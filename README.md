@@ -465,10 +465,10 @@ QEMU 명령의 표준 출력에 펌웨어의 시리얼 콘솔을 연결하고 �
 
 ### 벤치 및 복구
 
-장비를 사용하는 러너에만 해당 SDK와 Python 패키지를 설치합니다. PyVISA는 장비에 맞는 VISA 백엔드가 필요하며, Saleae는 실행 중인 Logic 2 자동화 서버와 실제 장비의 시리얼을 사용합니다. Digilent는 WaveForms SDK를 설치하고 라이브러리 경로와 장비 인덱스를 설정합니다. 실제 배선과 로직 레벨은 장비 및 타겟 사양에 맞게 확인합니다. [PyVISA 리소스 설정](https://pyvisa.readthedocs.io/en/stable/introduction/resources.html) · [Saleae 자동화 가이드](https://docs.saleae.com/automation/guides/getting-started) · [WaveForms SDK 매뉴얼](https://digilent.com/reference/_media/waveforms_sdk_reference_manual.pdf)
+`requirements.txt`를 설치하면 PyVISA와 Saleae Python 클라이언트도 설치됩니다. 실장비 러너에는 장비에 맞는 VISA 백엔드와 Logic 2 자동화 서버를 준비합니다. Digilent 어댑터는 Python 표준 라이브러리 `ctypes`로 WaveForms SDK를 불러옵니다. 실제 배선과 로직 레벨은 장비 및 타겟 사양에 맞게 확인합니다. [PyVISA 리소스 설정](https://pyvisa.readthedocs.io/en/stable/introduction/resources.html) · [Saleae 자동화 가이드](https://docs.saleae.com/automation/guides/getting-started) · [WaveForms SDK 매뉴얼](https://digilent.com/reference/_media/waveforms_sdk_reference_manual.pdf)
 
 ```powershell
-python -m pip install pyvisa "logic2-automation>=2.4.51,<3"
+python -m pip install -r requirements.txt
 ```
 
 | 벤치 설정 | pytest 판정에 사용할 수 있는 값 |
