@@ -437,44 +437,50 @@ test_reports/
 
 <br/>
 
-## 추가할 사항정리 
+## 단계별 연속 테스트
 
-아직 미구현  
+Tier 1에서 `unittest`와 기존 Mock HAL 회귀 테스트를 실행합니다. 펌웨어 설정이 있으면 빌드하거나 기존 이미지를 복사한 뒤 QEMU 시리얼 콘솔에서 준비 메시지를 확인합니다. Tier 2는 Tier 1 전체가 통과한 실행에서만 장비를 잠그고, 동일한 펌웨어 파일을 플래시한 뒤 pytest로 계측값의 허용 범위를 검사합니다.
 
-### 시스템 개요 및 핵심 철학
+### 실행
 
-**Python (`pytest`) 기반의 결정론적 테스트 자동화 파이프라인** 에 **다중 계측기 제어(HIL)**, **가상 타겟 검증(QEMU)**, 그리고 **선택적 로컬 AI 분석(Ollama)** 을 결합한 임베디드·하드웨어 연속 테스트(CT).
+프로젝트의 `.venv`를 활성화하거나 VS Code의 `CT: Run Tier 1 Host Tests` 작업을 사용합니다.
 
-* **결정론적 실행 보장:** 빌드, 하드웨어 제어, 신호 계측, Pass/Fail 판정, 리포트 생성은 100% 결정론적 코드로 수행.
-* **AI 역할 격리 (옵션화):** 로컬 LLM(Ollama)은 실패 로그 요약, 원인 후보 분류, 테스트 케이스 확장을 돕는 **선택적 보조 모듈**로 분리하여, AI 장애가 파이프라인 전체의 단일 장애점(SPOF)이 되지 않도록 설계.
-* **하드웨어 추상화 계층 (HAL):** 상위 테스트 시나리오가 개별 장비 SDK나 통신 규약에 종속되지 않도록 공통 인터페이스를 제공.
+```powershell
+# 호스트 단위 테스트와 Mock HAL
+python -m test_envs.test_pipeline.tiered
 
+# 펌웨어 빌드 또는 준비, 호스트 테스트, QEMU 부팅 확인
+Copy-Item test_envs/configs/ct.example.json test_envs/configs/ct.local.json
+# 타겟의 펌웨어, QEMU 머신, 플래시 도구와 계측기 설정으로 예시를 수정합니다.
+python -m test_envs.test_pipeline.tiered --config test_envs/configs/ct.local.json
 
-###  계층별 기술 스택 및 통합 구조
+# 검증된 펌웨어로 실물 벤치까지 실행
+$env:PYTEST_HIL_ALLOW = 'true'
+python -m test_envs.test_pipeline.tiered --config test_envs/configs/ct.local.json --hil
+```
 
-*  계측기 및 타겟 제어 계층 (Python 통합)  
-모든 제어 계층은 Python 환경 아래 공통 인터페이스(Protocol / ABC)로 캡슐화하여 실장비와 Mock/시뮬레이션(Mock HAL) 환경 간 전환을 지원. 
+벤치 설정은 [JSON 예시](test_envs/configs/ct.example.json)를 사용합니다. 실행 파일과 인수는 배열로 지정하고, 플래시 도구는 `{firmware}` 인수로 받은 이미지를 실제 타겟에 써야 합니다. 최상위 `build` 배열을 추가하면 빌드 도구가 `{firmware}` 위치에 이미지를 직접 생성합니다. `build`가 없으면 `firmware` 위치의 기존 이미지를 복사합니다. 각 실행에서 사본의 SHA-256을 기록하고 QEMU 검증 후와 플래시 전후에 확인합니다.
 
-| 계층 / 도구 | 제어 방식 / 패키지 | 주요 역할 | 설계 시 핵심 통제 항목 |
-| :--- | :--- | :--- | :--- |
-| **PyVISA** | `pyvisa` (USB-TMC, LAN, Serial, GPIB) | 오실로스코프, 파워서플라이, 신호발생기 등 SCPI 계측기 제어 | 제조사별 SCPI 방언 추상화, `*OPC?` 동기화, 버퍼 초기화 |
-| **Digilent (`dwf`)** | `ctypes` + WaveForms SDK (`dwf.dll`/`libdwf.so`) | FPGA/타겟 보드 연동, 디지털 패턴 인가, 아날로그/로직 계측 | 로직 전압 레벨(1.8V/3.3V) 일치, 공통 GND 확보, 장비 점유 직렬화 |
-| **Saleae** | `logic2-automation` (`saleae.automation`, gRPC) | 고속 디지털/아날로그 캡처, SPI/I2C/UART 프로토콜 디코딩 | Logic 2 프로세스·gRPC 세션 수명 관리, 캡처 후 Python 측 정밀 판정 |
-| **QEMU** | CLI / QMP (QEMU Machine Protocol) | 실물 장비 점유 전 펌웨어 부팅, 커널/드라이버 로직 1차 필터링 | 실물 타이밍·FPGA 커스텀 IP와의 괴리(Fidelity Gap) 인지 및 범위 제한 |
+QEMU 명령의 표준 출력에 펌웨어의 시리얼 콘솔을 연결하고 모니터 출력을 끕니다. 부팅 및 가상 환경 자체 점검이 끝난 펌웨어가 `qemu.ready_line`과 동일한 한 줄을 출력해야 통과합니다. QEMU 단계의 범위는 펌웨어와 가상 머신이 제공하는 동작이며, 전기적 타이밍이나 보드 전용 FPGA IP는 실물에서 검증합니다. [QEMU CLI 문서](https://www.qemu.org/docs/master/system/invocation.html)
 
-* 다계층 검증 파이프라인 (Tiered Verification)  
-물리 계측 장비의 병목과 점유 충돌을 최소화하기 위해 검증 단계를 계층화.
+### 벤치 및 복구
 
-1. **Tier 1 — 가상 및 단위 검증 (QEMU + Mock HAL)**
-   * 실물 보드·계측기 없이 호스트 자원으로 병렬/고속 실행.
-   * 부팅 시퀀스, 상태 머신, 네트워크·프로토콜 스택 등 전기적 계측이 불필요한 로직 회귀 검증.
-2. **Tier 2 — 실물 HIL 검증 (PyVISA + `dwf` + Saleae + FPGA/Target)**
-   * Tier 1을 통과한 빌드에 한해 물리 장비 세션을 할당(직렬화 큐).
-   * 실제 전원 인가, 파형/타이밍 측정, 프로토콜 디코딩 및 스펙 임계값 자동 판정.
+장비를 사용하는 러너에만 해당 SDK와 Python 패키지를 설치합니다. PyVISA는 장비에 맞는 VISA 백엔드가 필요하며, Saleae는 실행 중인 Logic 2 자동화 서버와 실제 장비의 시리얼을 사용합니다. Digilent는 WaveForms SDK를 설치하고 라이브러리 경로와 장비 인덱스를 설정합니다. 실제 배선과 로직 레벨은 장비 및 타겟 사양에 맞게 확인합니다. [PyVISA 리소스 설정](https://pyvisa.readthedocs.io/en/stable/introduction/resources.html) · [Saleae 자동화 가이드](https://docs.saleae.com/automation/guides/getting-started) · [WaveForms SDK 매뉴얼](https://digilent.com/reference/_media/waveforms_sdk_reference_manual.pdf)
 
-### 운영 환경 및 안정성 설계
+```powershell
+python -m pip install pyvisa "logic2-automation>=2.4.51,<3"
+```
 
-* **리소스 수명 관리:** 모든 계측기 핸들, gRPC 세션, QEMU 인스턴스는 컨텍스트 매니저(`with`)와 `try...finally` 블록으로 강제 해제하여 테스트 중단 시 포트/장비 잠김을 방지.
-* **하드 타임아웃 및 타겟 복구:** 타겟 행(Hang)이나 통신 두절에 대비해 전원 사이클링(PyVISA 파워서플라이 제어) 또는 리셋 핀 제어(`dwf`) 기반 자동 복구 루틴을 포함.
-* **환경 격리 및 설정 일관성:** VS Code 프로필 및 프로젝트 단위 인터프리터 경로를 고정하고, 산출물 로그와 로컬 설정 파일의 Git 추적 범위를 `.gitignore`로 명확히 통제.
+| 벤치 설정 | pytest 판정에 사용할 수 있는 값 |
+|---|---|
+| `visa` | 모델별 SCPI 쿼리의 수치 결과 `visa.<이름>`. `setup`, `clear`, 종결 문자 및 타임아웃을 계측기별로 설정 |
+| `dwf` | 디지털 출력 마스크와 정적 패턴 인가 후 읽은 `dwf.input_bits`. 복구용 핀과 극성은 별도로 설정 |
+| `saleae` | 디지털 에지 수, 평균 주기, 선택적 아날로그 최솟값·최댓값, SPI/I2C/UART 등 설정한 분석기의 디코딩 행 수 |
+| `limits` | 측정 항목별 `[최솟값, 최댓값]`. 경계를 포함하며 필수 측정값이 누락되면 실패 |
+
+`hil.lock_path`가 같으면 같은 호스트의 모든 실행이 장비를 한 번에 하나씩 사용합니다. 플래시 실패, 벤치 프로세스 타임아웃 또는 계측 세션 실패 시 잠금을 유지한 채 전원 사이클 또는 리셋 펄스를 한 번 시도합니다. 정상 종료 시 전원 프로필의 `off`를 실행하고, 복구 후에도 전원을 끈 상태로 반환합니다. 임계값 실패는 계측 세션을 정상 정리한 뒤 기록하며 복구로 판정을 바꾸지 않습니다.
+
+### 산출물과 선택적 AI 분석
+
+각 실행의 `test_reports/tiered/ct-*/`에 `result.json`, `report.md`, 단계별 로그와 JUnit XML이 생성됩니다. HIL 실행은 계측 JSON과 활성화한 Saleae CSV도 저장합니다. CLI 종료 코드가 최종 판정을 전달합니다. `--analyze`를 지정한 실패 실행만 Ollama를 별도 프로세스로 호출하며, 분석 결과는 `analysis.json`에 저장합니다. 로컬 프로필인 `test_envs/configs/ct.local.json`과 실행 산출물은 Git에서 제외됩니다.
 

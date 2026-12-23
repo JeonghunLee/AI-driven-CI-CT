@@ -1,0 +1,43 @@
+{
+  "firmware": "build/firmware.elf",
+  "qemu": {
+    "command": ["qemu-system-arm", "-M", "mps2-an385", "-display", "none", "-monitor", "none", "-serial", "stdio", "-kernel", "{firmware}"],
+    "ready_line": "CT_READY",
+    "timeout": 30
+  },
+  "hil": {
+    "flash": ["python", "tools/flash_board.py", "{firmware}"],
+    "bench": {
+      "power": {
+        "resource": "REPLACE_WITH_POWER_SUPPLY_VISA_RESOURCE",
+        "on": "OUTP ON",
+        "off": "OUTP OFF",
+        "off_seconds": 1,
+        "settle_seconds": 2
+      },
+      "visa": {
+        "signal_frequency": {
+          "resource": "REPLACE_WITH_SCOPE_VISA_RESOURCE",
+          "query": "MEAS:FREQ?",
+          "timeout_ms": 3000
+        }
+      },
+      "dwf": {
+        "device_index": 0,
+        "input_mask": 1
+      },
+      "saleae": {
+        "device_id": "REPLACE_WITH_SALEAE_SERIAL",
+        "channels": [0],
+        "sample_rate": 1000000,
+        "duration_seconds": 1,
+        "timeout_seconds": 15
+      },
+      "limits": {
+        "visa.signal_frequency": [950, 1050],
+        "dwf.input_bits": [1, 1],
+        "saleae.edges.0": [1900, 2100]
+      }
+    }
+  }
+}

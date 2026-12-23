@@ -101,6 +101,14 @@
         // Test Case Task Section
         // "TEST CASE" prefix for easy identification and Input Section for test case ID and fixture mode        
         {
+            "label": "CT: Run Tier 1 Host Tests",
+            "type": "process",
+            "command": "${config:python.defaultInterpreterPath}",
+            "args": ["-m", "test_envs.test_pipeline.tiered"],
+            "group": "test",
+            "problemMatcher": []
+        },
+        {
             "label": "TEST CASE: ALL",
             "type": "process",
             "command": "${config:python.defaultInterpreterPath}",
