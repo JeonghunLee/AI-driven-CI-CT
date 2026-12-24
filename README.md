@@ -437,50 +437,184 @@ test_reports/
 
 <br/>
 
-## 단계별 연속 테스트
+## 단계별 연속 테스트 (Tiered Continuous Testing)
 
-Tier 1에서 `unittest`와 기존 Mock HAL 회귀 테스트를 실행합니다. 펌웨어 설정이 있으면 빌드하거나 기존 이미지를 복사한 뒤 QEMU 시리얼 콘솔에서 준비 메시지를 확인합니다. Tier 2는 Tier 1 전체가 통과한 실행에서만 장비를 잠그고, 동일한 펌웨어 파일을 플래시한 뒤 pytest로 계측값의 허용 범위를 검사합니다.
+### 테스트 구성
 
-### 실행
+| 단계 | 테스트 항목 | 검증 환경 |
+|---|---|---|
+| Tier 1 | Python unittest | Host |
+| Tier 1 | Mock HAL 회귀 테스트 | Host |
+| Tier 1 | Firmware Build/Copy 및 부팅 검증 | QEMU |
+| Tier 2 | Firmware Flash | Target Board |
+| Tier 2 | 계측 및 허용 범위 검증 | HIL / pytest |
 
-프로젝트의 `.venv`를 활성화하거나 VS Code의 `CT: Run Tier 1 Host Tests` 작업을 사용합니다.
+* Tier 1 전체 통과 후 Tier 2 실행
+* QEMU와 HIL에서 동일한 Firmware 이미지 사용
+* SHA-256 기반 Firmware 무결성 검증
+
+### 실행 방법
+
+* 프로젝트의 `.venv` 활성화
+* VS Code의 `CT: Run Tier 1 Host Tests` 실행 가능
+
+#### Tier 1: Host Test
 
 ```powershell
-# 호스트 단위 테스트와 Mock HAL
 python -m test_envs.test_pipeline.tiered
-
-# 펌웨어 빌드 또는 준비, 호스트 테스트, QEMU 부팅 확인
-Copy-Item test_envs/configs/ct.example.json test_envs/configs/ct.local.json
-# 타겟의 펌웨어, QEMU 머신, 플래시 도구와 계측기 설정으로 예시를 수정합니다.
-python -m test_envs.test_pipeline.tiered --config test_envs/configs/ct.local.json
-
-# 검증된 펌웨어로 실물 벤치까지 실행
-$env:PYTEST_HIL_ALLOW = 'true'
-python -m test_envs.test_pipeline.tiered --config test_envs/configs/ct.local.json --hil
 ```
 
-벤치 설정은 [JSON 예시](test_envs/configs/ct.example.json)를 사용합니다. 실행 파일과 인수는 배열로 지정하고, 플래시 도구는 `{firmware}` 인수로 받은 이미지를 실제 타겟에 써야 합니다. 최상위 `build` 배열을 추가하면 빌드 도구가 `{firmware}` 위치에 이미지를 직접 생성합니다. `build`가 없으면 `firmware` 위치의 기존 이미지를 복사합니다. 각 실행에서 사본의 SHA-256을 기록하고 QEMU 검증 후와 플래시 전후에 확인합니다.
+#### Tier 1: Host Test + QEMU
 
-QEMU 명령의 표준 출력에 펌웨어의 시리얼 콘솔을 연결하고 모니터 출력을 끕니다. 부팅 및 가상 환경 자체 점검이 끝난 펌웨어가 `qemu.ready_line`과 동일한 한 줄을 출력해야 통과합니다. QEMU 단계의 범위는 펌웨어와 가상 머신이 제공하는 동작이며, 전기적 타이밍이나 보드 전용 FPGA IP는 실물에서 검증합니다. [QEMU CLI 문서](https://www.qemu.org/docs/master/system/invocation.html)
+```powershell
+Copy-Item test_envs/configs/ct.example.json `
+          test_envs/configs/ct.local.json
+```
 
-### 벤치 및 복구
+* Firmware 및 Build 환경 설정
+* QEMU Machine 설정
+* Flash Tool 및 계측기 설정
 
-`requirements.txt`를 설치하면 PyVISA와 Saleae Python 클라이언트도 설치됩니다. 실장비 러너에는 장비에 맞는 VISA 백엔드와 Logic 2 자동화 서버를 준비합니다. Digilent 어댑터는 Python 표준 라이브러리 `ctypes`로 WaveForms SDK를 불러옵니다. 실제 배선과 로직 레벨은 장비 및 타겟 사양에 맞게 확인합니다. [PyVISA 리소스 설정](https://pyvisa.readthedocs.io/en/stable/introduction/resources.html) · [Saleae 자동화 가이드](https://docs.saleae.com/automation/guides/getting-started) · [WaveForms SDK 매뉴얼](https://digilent.com/reference/_media/waveforms_sdk_reference_manual.pdf)
+```powershell
+python -m test_envs.test_pipeline.tiered `
+    --config test_envs/configs/ct.local.json
+```
+
+#### Tier 2: HIL Test
+
+```powershell
+$env:PYTEST_HIL_ALLOW = 'true'
+
+python -m test_envs.test_pipeline.tiered `
+    --config test_envs/configs/ct.local.json `
+    --hil
+```
+
+### Firmware 관리
+
+* 설정 파일: [ct.example.json](test_envs/configs/ct.example.json)
+* 실행 명령과 인수는 JSON 배열로 구성
+* `build` 설정
+    * 설정 존재: `{firmware}` 경로에 이미지 생성
+    * 설정 없음: 기존 `firmware` 이미지 복사
+* Flash Tool: `{firmware}` 이미지 사용
+* 실행별 Firmware SHA-256 기록
+* QEMU 검증 후 및 Flash 전·후 무결성 확인
+
+### QEMU 검증
+
+* Firmware Serial Console을 표준 출력에 연결
+* QEMU Monitor 출력 비활성화
+* Firmware 부팅 및 가상 환경 Self-Test 수행
+* `qemu.ready_line`과 일치하는 메시지 확인
+
+| QEMU 검증 | HIL 검증 |
+|---|---|
+| Firmware 부팅 | 실제 Board 동작 |
+| 가상 환경 Self-Test | 전기적 타이밍 |
+| 가상 Peripheral 동작 | Board 전용 FPGA IP |
+
+* [QEMU CLI Documentation](https://www.qemu.org/docs/master/system/invocation.html)
+
+### HIL 벤치 환경
+
+#### 라이브러리 설치
 
 ```powershell
 python -m pip install -r requirements.txt
 ```
 
-| 벤치 설정 | pytest 판정에 사용할 수 있는 값 |
+#### 계측기 구성
+
+| 계측 환경 | 구성 요소 |
 |---|---|
-| `visa` | 모델별 SCPI 쿼리의 수치 결과 `visa.<이름>`. `setup`, `clear`, 종결 문자 및 타임아웃을 계측기별로 설정 |
-| `dwf` | 디지털 출력 마스크와 정적 패턴 인가 후 읽은 `dwf.input_bits`. 복구용 핀과 극성은 별도로 설정 |
-| `saleae` | 디지털 에지 수, 평균 주기, 선택적 아날로그 최솟값·최댓값, SPI/I2C/UART 등 설정한 분석기의 디코딩 행 수 |
-| `limits` | 측정 항목별 `[최솟값, 최댓값]`. 경계를 포함하며 필수 측정값이 누락되면 실패 |
+| VISA | PyVISA 및 VISA Backend |
+| Saleae | Logic 2 Automation Server |
+| Digilent | WaveForms SDK 및 Python ctypes |
 
-`hil.lock_path`가 같으면 같은 호스트의 모든 실행이 장비를 한 번에 하나씩 사용합니다. 플래시 실패, 벤치 프로세스 타임아웃 또는 계측 세션 실패 시 잠금을 유지한 채 전원 사이클 또는 리셋 펄스를 한 번 시도합니다. 정상 종료 시 전원 프로필의 `off`를 실행하고, 복구 후에도 전원을 끈 상태로 반환합니다. 임계값 실패는 계측 세션을 정상 정리한 뒤 기록하며 복구로 판정을 바꾸지 않습니다.
+* 실제 배선 및 Logic Level 확인
+* Target 및 계측기별 설정 적용
 
-### 산출물과 선택적 AI 분석
+#### 계측 및 판정 항목
 
-각 실행의 `test_reports/tiered/ct-*/`에 `result.json`, `report.md`, 단계별 로그와 JUnit XML이 생성됩니다. HIL 실행은 계측 JSON과 활성화한 Saleae CSV도 저장합니다. CLI 종료 코드가 최종 판정을 전달합니다. `--analyze`를 지정한 실패 실행만 Ollama를 별도 프로세스로 호출하며, 분석 결과는 `analysis.json`에 저장합니다. 로컬 프로필인 `test_envs/configs/ct.local.json`과 실행 산출물은 Git에서 제외됩니다.
+| JSON 설정 | 검증 항목 |
+|---|---|
+| `visa` | SCPI Query 결과 (`visa.<이름>`) |
+| `dwf` | Digital Input (`dwf.input_bits`) |
+| `saleae` | Digital Edge Count, 평균 주기 |
+| `saleae` | Analog Min/Max |
+| `saleae` | SPI/I2C/UART 디코딩 행 수 |
+| `limits` | 측정값 허용 범위 |
+
+* `visa`
+    * `setup`, `clear` 명령 설정
+    * 종결 문자 및 Timeout 설정
+* `dwf`
+    * Digital Output Mask 및 정적 패턴 설정
+    * 복구용 Pin 및 Polarity 설정
+* `limits`
+    * `[최솟값, 최댓값]` 범위 검사
+    * 경계값 포함
+    * 필수 계측값 누락 시 FAIL
+
+#### 참고 문서
+
+* [PyVISA Resource Configuration](https://pyvisa.readthedocs.io/en/stable/introduction/resources.html)
+* [Saleae Automation Guide](https://docs.saleae.com/automation/guides/getting-started)
+* [WaveForms SDK Manual](https://digilent.com/reference/_media/waveforms_sdk_reference_manual.pdf)
+
+### 장비 동시 접근 제어 및 복구
+
+#### Device Lock
+
+* `hil.lock_path` 기반 장비 접근 제어
+* 동일 Host 내 장비 동시 접근 방지
+* Flash 및 계측 중 Lock 유지
+
+#### Error Recovery
+
+* 복구 조건
+    * Firmware Flash 실패
+    * Bench Process Timeout
+    * 계측 Session 실패
+* 복구 동작
+    * Device Lock 유지
+    * Power Cycle 또는 Reset Pulse 1회 수행
+    * 복구 후 Power OFF
+
+#### 종료 처리
+
+* 계측 Session 정리
+* 전원 프로필의 `off` 실행
+* 허용 범위 초과 시 FAIL 기록
+* 복구 동작에 의한 테스트 판정 변경 금지
+
+### 테스트 산출물
+
+* 저장 경로: `test_reports/tiered/ct-*/`
+
+| 파일 | 내용 |
+|---|---|
+| `result.json` | 테스트 결과 |
+| `report.md` | 테스트 보고서 |
+| Log | 단계별 실행 로그 |
+| JUnit XML | 테스트 판정 결과 |
+| 계측 JSON | HIL 측정 결과 |
+| Saleae CSV | 활성화된 계측 데이터 |
+| `analysis.json` | 선택적 AI 분석 결과 |
+
+* CLI Exit Code 기반 최종 PASS/FAIL 전달
+
+### AI 기반 실패 분석 (Optional)
+
+* `--analyze` 옵션으로 활성화
+* 실패한 테스트만 분석
+* Ollama 별도 프로세스 실행
+* 분석 결과를 `analysis.json`에 저장
+
+### Git 관리
+
+* Git 추적 제외 항목
+    * `test_envs/configs/ct.local.json`
+    * `test_reports/tiered/` 실행 산출물
 
