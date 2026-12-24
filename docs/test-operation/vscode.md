@@ -17,6 +17,13 @@
     VS Code, AI Agent, and GitHub run the same allowlisted Pytest CT or Unittest pipeline.
     Each run creates **result JSON and log** files, canonical Markdown, published test history, and optional **Pandoc HTML/DOCX**.
     Tests come from the catalog or a scope; a run creates results and reports, not new test code.
+
+    | Entry point | Test type | How the test reaches the test machine |
+    | --- | --- | --- |
+    | VS Code | Local | The person runs it in the workspace |
+    | AI Agent | **Remote** | Through **MCP** over SSH (or HTTP, planned): the agent requests and runs the test |
+    | GitHub | **Remote** | Through a **self-hosted runner**: an Issue or manual run sends the test |
+
     Other entry points: [AI Agent](ai-agent.md) · [GitHub](github-actions.md)
 
 ## Flow

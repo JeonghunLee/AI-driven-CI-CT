@@ -7,10 +7,23 @@
     **GitHub Actions** executes the request and provides job logs and artifacts.
     [GitHub setup](../github_environment.md)
 
+!!! success "GitHub = Remote Test through a self-hosted runner"
+    Open a GitHub Issue from anywhere; GitHub sends the test to a **registered self-hosted runner**, such as a lab PC with test equipment,
+    and the result comes back as an **Issue comment**. The requester does not need access to that machine.
+    GitHub-hosted runners also run remotely, but only on a fresh virtual machine without your equipment.
+    [Self-hosted runners](#self-hosted-runners) · [Register a runner](../github_environment.md#register-a-self-hosted-runner)
+
 !!! info "One pipeline for every entry point"
     VS Code, AI Agent, and GitHub run the same allowlisted Pytest CT or Unittest pipeline.
     Each run creates **result JSON and log** files, canonical Markdown, published test history, and optional **Pandoc HTML/DOCX**.
     Tests come from the catalog or a scope; a run creates results and reports, not new test code.
+
+    | Entry point | Test type | How the test reaches the test machine |
+    | --- | --- | --- |
+    | VS Code | Local | The person runs it in the workspace |
+    | AI Agent | **Remote** | Through **MCP** over SSH (or HTTP, planned): the agent requests and runs the test |
+    | GitHub | **Remote** | Through a **self-hosted runner**: an Issue or manual run sends the test |
+
     Other entry points: [VS Code](vscode.md) · [AI Agent](ai-agent.md)
 
 ## Flow

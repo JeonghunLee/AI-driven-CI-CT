@@ -200,4 +200,11 @@ flowchart TD
     The default server is local `stdio`, so it is available to external MCP applications on the same machine without opening a TCP port.
     A remotely hosted Streamable HTTP endpoint requires authentication, TLS, and runner authorization and is intentionally not enabled by this configuration.
 
+| Remote option | Status |
+|---|---|
+| **SSH**: the remote MCP host runs `ssh -T user@host "… python -m test_envs.mcp_server"` | Works with the current `stdio` server |
+| **HTTP**: Streamable HTTP endpoint | Planned; needs a code change, TLS, and authentication |
+
+See [Test Operation: Remote Test through MCP](test-operation/ai-agent.md#remote-test-through-mcp) for the SSH configuration.
+
 <br/>
