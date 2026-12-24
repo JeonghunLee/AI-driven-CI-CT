@@ -39,7 +39,7 @@ on:
       unittest_target:
         description: Pytest path or node ID for one Unittest target
         required: false
-        default: test_envs/tests/unittest
+        default: test_programs/unittest
       test_environment:
         description: Test execution environment
         required: true
@@ -145,10 +145,10 @@ jobs:
       report_html: ${{ steps.request.outputs.report_html }}
     steps:
       - name: Checkout request parser
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up request parser Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 
@@ -220,12 +220,12 @@ jobs:
       GITHUB_SHA: ${{ github.sha }}
     steps:
       - name: Checkout requested revision
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           ref: ${{ needs.request.outputs.request_ref }}
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.12"
           cache: pip
@@ -285,18 +285,28 @@ jobs:
             $coverageArgs = @("--cov=test_envs", "--cov-report=term-missing", "--cov-report=html")
           }
 
+          $testRoot = if (Test-Path -LiteralPath "test_programs" -PathType Container) {
+            "test_programs"
+          } else {
+            "test_envs/tests"
+          }
+
           if ($env:TEST_TYPE -eq "Unittest") {
+            $unittestRoot = "$testRoot/unittest"
             $target = switch ($env:UNITTEST_SCOPE) {
-              "CT Framework Python" { "test_envs/tests/unittest/ct_framework/python" }
-              "One test file or function" { $env:UNITTEST_TARGET }
-              default { "test_envs/tests/unittest" }
-            }
-            if ($target -notmatch '^test_envs[/\\]tests[/\\]unittest(?:[/\\]|$)') {
-              throw "Unittest target must stay under test_envs/tests/unittest"
+              "CT Framework Python" { "$unittestRoot/ct_framework/python" }
+              "One test file or function" {
+                $rootPattern = '^(?:test_programs|test_envs[/\\]tests)[/\\]unittest(?=[/\\]|$)'
+                if ($env:UNITTEST_TARGET -notmatch $rootPattern) {
+                  throw "Unittest target must start with $unittestRoot"
+                }
+                $env:UNITTEST_TARGET -replace $rootPattern, $unittestRoot
+              }
+              default { $unittestRoot }
             }
             & $env:VENV_PYTHON -m pytest -p no:cacheprovider $target -s @coverageArgs
           } else {
-            & $env:VENV_PYTHON -m pytest -p no:cacheprovider test_envs/tests/pytest/test_cases `
+            & $env:VENV_PYTHON -m pytest -p no:cacheprovider "$testRoot/pytest/test_cases" `
               --test-id $env:TEST_ID --fixture-mode $env:FIXTURE_MODE -m ct -s @coverageArgs
           }
           exit $LASTEXITCODE
@@ -402,7 +412,7 @@ jobs:
 
       - name: Upload test evidence
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: test-request-${{ github.run_id }}
           if-no-files-found: warn
