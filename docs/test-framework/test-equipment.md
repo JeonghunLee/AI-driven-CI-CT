@@ -1,0 +1,412 @@
+# Test Equipment
+
+<br/>
+
+!!! abstract "Test Equipment"
+    Test equipment **measures** signals from the device under test (DUT) or **controls** the test setup.
+    For `CT-UART-001`, the UART interface sends data and the Saleae instrument measures its timing.
+    [Test Interface](test-interface.md)
+
+```mermaid
+flowchart LR
+    IF["UART interface <br/> sends data"] --> DUT["DUT <br/> or mock"]
+    DUT --> EQ["**Saleae** <br/> measures timing"]
+    EQ --> REC["**ct_result.metrics** <br/> ct_result.statistics"]
+
+    classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
+    classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a
+    classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
+    class IF entry
+    class EQ result
+    class REC focus
+```
+
+## Fixture equipment
+
+<br/>
+
+Equipment implementations live in the `mock/` and `hil/` folders under
+`test_programs/pytest/test_equipments/<equipment>/`.
+
+| Equipment | Mock behavior | Fixture | Source | Reference |
+| --- | --- | --- | --- | --- |
+| [Saleae](#saleae) | Calculates baud-rate error and jitter from a UART transmission. | `FIXTURE-001` | [`saleae/`](https://github.com/JeonghunLee/AI-driven-CI-CT/tree/main/test_programs/pytest/test_equipments/saleae) | [Logic 2 Automation](https://docs.saleae.com/automation/guides/getting-started) |
+| [Digilent](#digilent) | Provides USB byte and packet counts, voltage, and integrity data. | `FIXTURE-002` | [`digilent/`](https://github.com/JeonghunLee/AI-driven-CI-CT/tree/main/test_programs/pytest/test_equipments/digilent) | [WaveForms SDK Manual](https://digilent.com/reference/_media/waveforms_sdk_reference_manual.pdf) |
+| [FPGA](#fpga) | Records connection state and the programmed image name. | `FIXTURE-004` extension | [`fpga/`](https://github.com/JeonghunLee/AI-driven-CI-CT/tree/main/test_programs/pytest/test_equipments/fpga) | No vendor SDK connected yet |
+| [FTDI](#ftdi-planned) (Planned) | Records SPI, I2C, GPIO, and JTAG transactions in memory. | To be assigned | `ftdi/` planned | [PyFtdi](https://eblot.github.io/pyftdi/) · [Blog: FT2232 OpenOCD](https://ahyuo79.blogspot.com/2020/02/openocd-ftdi-jtag.html) |
+| [Wireshark](#wireshark-planned) (Planned) | Replays a saved Network or USB capture file and reports packet statistics. | `FIXTURE-006` planned | `wireshark/` planned | [tshark](https://www.wireshark.org/docs/man-pages/tshark.html) · [tcpdump](https://www.tcpdump.org/manpages/tcpdump.1.html) |
+
+!!! info "Where measurements go"
+    The fixture supplies the instrument objects.
+    Tests assert against the measurements and record selected values in `ct_result.metrics` and `ct_result.statistics`.
+    [Fixtures](fixtures.md)
+
+### Saleae
+
+<br/>
+
+!!! info "Saleae logic analyzer"
+    Measures UART timing for `CT-UART-001` (`FIXTURE-001`). On a physical bench, captures come from the **Logic 2 automation server**.
+
+    | Link | Purpose |
+    | --- | --- |
+    | [`test_equipments/saleae/`](https://github.com/JeonghunLee/AI-driven-CI-CT/tree/main/test_programs/pytest/test_equipments/saleae) | `mock/` and `hil/` implementations |
+    | [Saleae Automation Guide](https://docs.saleae.com/automation/guides/getting-started) | Logic 2 automation setup |
+    | [Blog: Logic Analyzer](https://ahyuo79.blogspot.com/2020/02/logic-analyzer.html) | Logic analyzer basics |
+
+### Digilent
+
+<br/>
+
+!!! info "Digilent instrument"
+    Measures the USB transfer for `CT-USB-001` (`FIXTURE-002`). On a physical bench, digital I/O goes through the **WaveForms SDK**.
+    For a host-side view of the same transfers, see [USB capture](#usb-capture) (Planned).
+
+    | Link | Purpose |
+    | --- | --- |
+    | [`test_equipments/digilent/`](https://github.com/JeonghunLee/AI-driven-CI-CT/tree/main/test_programs/pytest/test_equipments/digilent) | `mock/` and `hil/` implementations |
+    | [WaveForms SDK Manual](https://digilent.com/reference/_media/waveforms_sdk_reference_manual.pdf) | SDK reference |
+    | [Blog: Analog Discovery 2 기본 기능 확인](https://ahyuo79.blogspot.com/2022/07/analog-discovery-2.html) | Analog Discovery 2 functions |
+    | [Blog: Analog Discovery2 - 기본 Scope 사용법](https://ahyuo79.blogspot.com/2023/01/analog-discovery2-scope.html) | Oscilloscope use |
+    | [Blog: Analog Discovery Studio - Logic Analyzer 사용후기](https://ahyuo79.blogspot.com/2023/01/analog-discovery-studio-logic-analyzer.html) | Logic analyzer use |
+
+### FPGA
+
+<br/>
+
+!!! note "FPGA target"
+    Tracks the connection and programmed image for the `FIXTURE-004` extension (JTAG + FPGA). No CT case uses it yet.
+    The `hil/` class is a generic `HILEquipmentController`; no vendor SDK is connected.
+
+    | Link | Purpose |
+    | --- | --- |
+    | [`test_equipments/fpga/`](https://github.com/JeonghunLee/AI-driven-CI-CT/tree/main/test_programs/pytest/test_equipments/fpga) | `mock/` and `hil/` implementations |
+
+#### FPGA waveform with GTKWave (Planned)
+
+<br/>
+
+!!! tip "Planned: FPGA simulation waveform"
+    Not implemented yet. GTKWave belongs to the FPGA equipment, not to a separate instrument:
+    in `mock` mode the FPGA runs as an RTL simulation that writes a waveform,
+    Python judges the waveform, and GTKWave is only for viewing it.
+
+| FPGA mode | Target | Evidence |
+| --- | --- | --- |
+| `mock` | RTL simulation (cocotb + Icarus Verilog or Verilator) | VCD/FST waveform, checked in Python, viewed in GTKWave |
+| `hil` | Physical FPGA board programmed over JTAG (for example an FTDI JTAG cable), controlled over UART and FTDI | Programmed image, UART responses, and measurements from bench equipment |
+
+```mermaid
+flowchart LR
+    SIM["**FPGA mock** <br/> RTL simulation <br/> cocotb + Icarus / Verilator"] --> WAVE["Waveform file <br/> VCD or FST"]
+    WAVE --> PARSE["Python VCD parser <br/> edges, period, timing"]
+    PARSE --> REC["**ct_result** <br/> metrics · statistics <br/> PASS / FAIL"]
+    WAVE --> GTKW["view.gtkw <br/> generated by pyvcd"]
+    GTKW -.->|on failure| VIEW["GTKWave <br/> manual review"]
+
+    classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
+    classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a
+    classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
+    class SIM entry
+    class WAVE,GTKW result
+    class REC focus
+```
+
+The whole FPGA flow can stay in Python:
+
+| Library | Role | FPGA mode | Reference |
+| --- | --- | --- | --- |
+| `pytest` | Runs and manages every test, including the FPGA CT case | `mock`, `hil` | [pytest](https://docs.pytest.org/) |
+| `cocotb` | Python-based RTL testbench, with Icarus Verilog or Verilator as the simulator | `mock` | [cocotb](https://www.cocotb.org/) |
+| `vcdvcd` | Analyzes the VCD waveform: edges, periods, timing | `mock` | [vcdvcd](https://github.com/cirosantilli/vcdvcd) |
+| `pyvcd` | Writes and parses VCD files, and writes `.gtkw` view files (`vcd.gtkw`) | `mock` | [pyvcd](https://pyvcd.readthedocs.io/) |
+| `matplotlib` | Plots the waveform as an image for the report | `mock` | [matplotlib](https://matplotlib.org/) |
+| `pyserial` | Controls the physical FPGA over UART (already in `requirements.txt`) | `hil` | [pySerial](https://pyserial.readthedocs.io/) |
+| `pyftdi` | Controls SPI, I2C, and GPIO through an FTDI adapter. See [FTDI](#ftdi-planned) | `hil` | [PyFtdi](https://eblot.github.io/pyftdi/) |
+| GTKWave | Views the waveform; scripted with Tcl (`gtkwave -S script.tcl`), not a Python library | Manual review | [GTKWave](https://gtkwave.github.io/gtkwave/) |
+
+!!! info "GTKWave has no Python API"
+    Python controls GTKWave only by launching it with `subprocess`, a waveform file, a `.gtkw` view file, and an optional Tcl script.
+    The PASS/FAIL decision therefore stays in Python, like the Saleae measurements.
+
+!!! warning "Headless runners"
+    GitHub-hosted runners have no display, so they cannot open the GTKWave window.
+    Run only the Python waveform checks in CI, and store the VCD and `.gtkw` files as evidence for manual review.
+
+!!! success "Waveform image in the report"
+    `matplotlib` with the non-GUI `Agg` backend saves a PNG of the key signals without a display,
+    so the waveform can appear in the Markdown report even on headless runners.
+
+Planned layout. It reuses `FIXTURE-004` (JTAG + FPGA), which has no CT case yet,
+and follows the [Equipment Extension](../pytest_framework.md#equipment-extension) rules:
+
+```text
+test_programs/pytest/
+├── test_equipments/fpga/
+│   ├── mock/      # cocotb simulation, vcdvcd/pyvcd analysis, .gtkw and matplotlib output
+│   └── hil/       # Physical FPGA over JTAG, pyserial UART, pyftdi SPI/I2C/GPIO
+├── fixtures/fixture_004_jtag_fpga.py          # existing fixture
+└── test_cases/test_fixture_004_fpga_waveform.py   # planned CT case
+```
+
+### FTDI (Planned)
+
+<br/>
+
+!!! tip "Planned: FTDI bus adapter"
+    Not implemented yet. An FTDI USB adapter with the MPSSE engine (FT232H, FT2232H, FT4232H) gives Python direct control of
+    **SPI**, **I2C**, **GPIO**, **UART**, and **JTAG** on the DUT or FPGA board.
+    It acts as control equipment: it drives reset and boot pins, reads registers, programs the FPGA, and checks bus responses.
+
+!!! info "Blog: FTDI and JTAG"
+    | Post | Topic |
+    | --- | --- |
+    | [FTDI기반의 OpenOCD 설정 (FT2232)](https://ahyuo79.blogspot.com/2020/02/openocd-ftdi-jtag.html) | FT2232 MPSSE as a JTAG adapter with OpenOCD |
+    | [ESP32 OpenOCD 와 GDB 사용](https://ahyuo79.blogspot.com/2021/04/esp32-openocd.html) | OpenOCD and GDB over JTAG |
+    | [ESP32 OpenOCD 설정 과 VS Code 설정](https://ahyuo79.blogspot.com/2021/08/esp32-openocd-gdb-on-window.html) | OpenOCD debugging from VS Code on Windows |
+    | [Raspberry-Pi3 관련프로젝트 및 OpenOCD 자료수집](https://ahyuo79.blogspot.com/2018/04/raspberry-pi3-test.html) | JTAG and OpenOCD references |
+
+| FTDI function | pyftdi API | Example use |
+| --- | --- | --- |
+| SPI master | `pyftdi.spi.SpiController` | Read the FPGA ID register, write SPI flash |
+| I2C master | `pyftdi.i2c.I2cController` | Read a sensor or EEPROM on the DUT, scan the bus |
+| GPIO | `pyftdi.gpio.GpioAsyncController` (or the GPIO port of the SPI/I2C controller) | Toggle DUT reset, select boot mode, read a status pin |
+| UART | `pyftdi.serialext` (`ftdi://` URL with pySerial) | Console of the DUT or FPGA soft core |
+| JTAG | `pyftdi.jtag` (basic TAP control: IR/DR shift), or OpenOCD / openFPGALoader with the FTDI cable | Read the IDCODE, program the FPGA, boundary scan, CPU debug |
+| Device URL | `ftdi://ftdi:232h/1`, `ftdi://ftdi:2232h/2` | Select the adapter and its port |
+
+| FTDI mode | Behavior | Use |
+| --- | --- | --- |
+| `mock` | Records each SPI, I2C, GPIO, and JTAG transaction and returns scripted responses | Check the test logic without hardware |
+| `hil` | Opens the FTDI adapter through `pyftdi` (libusb via `pyusb`) | Real bus traffic to the DUT |
+
+```mermaid
+flowchart LR
+    TEST["**Test case**"] --> FTDI["FTDI adapter <br/> pyftdi · MPSSE"]
+    FTDI -->|SPI| SPI["FPGA register <br/> SPI flash"]
+    FTDI -->|I2C| I2C["Sensor <br/> EEPROM"]
+    FTDI -->|GPIO| GPIO["Reset · boot <br/> status pins"]
+    FTDI -->|JTAG| JTAG["**FPGA / CPU** <br/> IDCODE · program · debug"]
+    SPI --> REC["**ct_result** <br/> metrics · statistics"]
+    I2C --> REC
+    GPIO --> REC
+    JTAG --> REC
+
+    classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
+    classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a
+    classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
+    class TEST entry
+    class SPI,I2C,GPIO,JTAG result
+    class REC focus
+```
+
+| Check | Example `ct_result` value |
+| --- | --- |
+| SPI ID register matches the expected value | `spi_id_match` |
+| I2C devices answer at the expected addresses | `i2c_addresses` |
+| DUT comes out of reset and sets its ready pin | `ready_after_reset_ms` |
+| Bytes written over SPI or I2C read back unchanged | `bus_readback_errors` |
+| JTAG IDCODE matches the expected FPGA or CPU | `jtag_idcode_match` |
+| FPGA programs over JTAG and reports done | `fpga_program_ok` |
+
+#### FTDI JTAG
+
+<br/>
+
+Many FPGA boards and JTAG cables use an FT2232H or FT232H as the JTAG adapter.
+The same FTDI device can then program the FPGA in `hil` mode and back the existing JTAG interface.
+
+| Tool | Use from Python | Reference |
+| --- | --- | --- |
+| `pyftdi.jtag` | Direct TAP control: reset, shift IR/DR, read the IDCODE | [PyFtdi](https://eblot.github.io/pyftdi/) |
+| OpenOCD | Run with `subprocess` and an `adapter driver ftdi` interface file; program, boundary scan, CPU debug | [OpenOCD](https://openocd.org/doc/html/Debug-Adapter-Configuration.html) · [Blog: FT2232 OpenOCD](https://ahyuo79.blogspot.com/2020/02/openocd-ftdi-jtag.html) |
+| openFPGALoader | Run with `subprocess` to load a bitstream through an FTDI cable | [openFPGALoader](https://github.com/trabucayre/openFPGALoader) |
+
+!!! info "Connects to the existing JTAG interface"
+    `test_programs/pytest/test_interfaces/jtag/` already has `mock/` and `hil/` folders.
+    An FTDI JTAG handler is a natural `hil` implementation for it, and `FIXTURE-004` (JTAG + FPGA) can use it to program the FPGA.
+
+!!! warning "One owner per FTDI channel"
+    A JTAG channel cannot be shared: close `pyftdi` before starting OpenOCD or openFPGALoader on the same channel.
+    On an FT2232H, use channel A for JTAG and channel B for UART or SPI.
+
+!!! warning "USB driver for pyftdi"
+    `pyftdi` talks to the adapter through libusb (`pyusb` is already in `requirements.txt`), not through the FTDI virtual COM port driver.
+    On Windows, replace the driver of the FTDI interface with WinUSB or libusbK (for example with Zadig);
+    on Linux, add a udev rule so the runner user can open the device.
+
+!!! info "Equipment or interface?"
+    FTDI is listed here as control equipment. For a CT case where SPI or I2C is the protocol under test,
+    the same `pyftdi` code can sit under `test_interfaces/` instead, following the [Test Interface](test-interface.md) contract.
+
+Planned layout (fixture number to be assigned):
+
+```text
+test_programs/pytest/
+└── test_equipments/ftdi/
+    ├── mock/      # Recorded SPI/I2C/GPIO transactions and scripted responses
+    └── hil/       # pyftdi SpiController, I2cController, GpioAsyncController, JTAG
+```
+
+### Wireshark (Planned)
+
+<br/>
+
+!!! tip "Planned: Network and USB capture equipment"
+    Not implemented yet. Wireshark is **capture equipment** for the **Network** and **USB** interfaces, not a replacement for them:
+    the interface sends and receives DUT traffic, and the capture observes that traffic and turns it into `ct_result.statistics`.
+    Python drives it through **tshark** (the Wireshark command line), so it also works on headless CI runners.
+    Captures can come from **dumpcap** or **tcpdump**; tshark reads both.
+
+!!! info "Blog: Wireshark, tcpdump, and USB"
+    | Post | Topic |
+    | --- | --- |
+    | [Wireshark를 이용하여 Window에서 USB 분석](https://ahyuo79.blogspot.com/2016/04/wireshark-usb.html) | USB capture on Windows |
+    | [Linux USB Host URB 분석](https://ahyuo79.blogspot.com/2014/11/usb-host-gadget-debug-2.html) | Linux USB URB and usbmon |
+    | [TCPDUMP 사용법](https://ahyuo79.blogspot.com/2015/09/tcpdump.html) | tcpdump usage |
+    | [Android 의 TCPDUMP 설치 및 Linux Tool 설치(bash)](https://ahyuo79.blogspot.com/2015/03/httpsearchme.html) | tcpdump on an embedded/Android device |
+    | [Wireshark로 RTSP 와 H.264 분석](https://ahyuo79.blogspot.com/2016/12/wireshark-rtsp-h264.html) | Protocol analysis example |
+
+| Capture mode | Source of packets | Use |
+| --- | --- | --- |
+| `mock` | Saved `.pcap`/`.pcapng` file, or packets generated with Scapy | Repeatable checks without a network or USB device |
+| `hil` | Live capture with `dumpcap` or `tcpdump` on the bench Network interface, or USBPcap / usbmon on the USB bus | Real DUT traffic |
+
+```mermaid
+flowchart LR
+    NET["**Network interface** <br/> DUT traffic"] --> CAP["Live capture <br/> dumpcap · tcpdump"]
+    USB["**USB interface** <br/> DUT transfers"] --> UCAP["USB capture <br/> USBPcap · usbmon"]
+    PCAP["Saved .pcapng <br/> mock"] --> TS
+    CAP --> FILE["Capture file <br/> .pcap · .pcapng"]
+    UCAP --> FILE
+    FILE --> TS["tshark / pyshark <br/> display filter · statistics"]
+    TS --> REC["**ct_result.statistics** <br/> PASS / FAIL"]
+    FILE -.->|on failure| VIEW["Wireshark GUI <br/> manual review"]
+
+    classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
+    classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a
+    classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
+    class NET,USB entry
+    class FILE,TS result
+    class REC focus
+```
+
+#### What Wireshark can check
+
+<br/>
+
+| Check | How (tshark) | Example `ct_result.statistics` |
+| --- | --- | --- |
+| Packet and byte count | `tshark -r cap.pcapng -q -z io,stat,0` | `capture_packets`, `capture_bytes` |
+| Only the DUT traffic | Capture filter `-f "host 192.168.0.10 and port 9000"` | — |
+| Protocol fields | Display filter `-Y "udp.port == 9000"` and `-T fields -e frame.time_relative -e udp.length` | `payload_bytes` |
+| Latency / round-trip time | `tcp.analysis.ack_rtt`, or request/response time deltas | `rtt_ms_max`, `rtt_ms_avg` |
+| Retransmission and loss | `-Y "tcp.analysis.retransmission"`, `tcp.analysis.lost_segment` | `retransmissions`, `lost_segments` |
+| Malformed or unexpected packets | `-Y "_ws.malformed or _ws.expert.severity >= warning"` | `malformed_packets`, `expert_warnings` |
+| Conversations and throughput | `-z conv,tcp`, `-z conv,udp`, `-z io,stat,1` | `throughput_bps` |
+| Protocol mix | `-z io,phs` (protocol hierarchy) | `protocols` |
+| Decode custom ports | `-d udp.port==9000,<protocol>` | — |
+
+These checks extend the current `CT-NETWORK-001` metrics (`bytes_transferred`, `packet_count`, `latency_ms`, `integrity_error`)
+with an independent view of the same traffic.
+
+#### tcpdump
+
+<br/>
+
+`tcpdump` is a command-line capture tool on Linux and macOS. It writes `.pcap` files that tshark and Wireshark read, so it can replace `dumpcap` for `hil` capture.
+[Blog: TCPDUMP 사용법](https://ahyuo79.blogspot.com/2015/09/tcpdump.html) · [Blog: Android 의 TCPDUMP 설치](https://ahyuo79.blogspot.com/2015/03/httpsearchme.html)
+
+| Use | Command | Why |
+| --- | --- | --- |
+| Capture DUT traffic on a Linux bench | `tcpdump -i eth0 -w cap.pcap host 192.168.0.10 and port 9000` | Often preinstalled; no Wireshark package needed |
+| Capture on an embedded Linux DUT itself | `tcpdump -i eth0 -w /tmp/dut.pcap`, then copy the file back | Sees traffic from inside the device |
+| Limit the capture | `-c 1000` (packets), `-G 30 -W 1` (seconds), `-s 0` (full packets) | Keeps evidence files small |
+| Quick text check | `tcpdump -r cap.pcap -nn` | Readable without tshark |
+| Capture Linux USB | `tcpdump -i usbmon1 -w usb.pcap` | Same usbmon source as Wireshark |
+
+!!! note "Analysis stays in tshark"
+    tcpdump captures and prints packets, but it has no protocol statistics like `-z io,stat` or `tcp.analysis.*`.
+    Capture with tcpdump, then run the checks above with tshark on the `.pcap` file.
+
+#### USB capture
+
+<br/>
+
+Wireshark also captures USB traffic. This adds an independent view to `CT-USB-001`, next to the Digilent measurement.
+[Blog: Wireshark USB 분석 (Windows)](https://ahyuo79.blogspot.com/2016/04/wireshark-usb.html) · [Blog: Linux USB Host URB 분석](https://ahyuo79.blogspot.com/2014/11/usb-host-gadget-debug-2.html)
+
+| OS | Capture source | Setup |
+| --- | --- | --- |
+| Windows | **USBPcap** (`USBPcap1`, `USBPcap2`, …) | Install USBPcap with Wireshark, then capture on the root hub the DUT is attached to |
+| Linux | **usbmon** (`usbmon0` for all buses, `usbmon1` for bus 1, …) | `sudo modprobe usbmon`, then capture with dumpcap or tcpdump |
+
+| Check | How (tshark) | Example `ct_result.statistics` |
+| --- | --- | --- |
+| Only the DUT device | `-Y "usb.device_address == 5"` | — |
+| Transfers per endpoint | `-Y "usb.endpoint_address == 0x81"` with `-T fields -e usb.endpoint_address -e usb.data_len` | `usb_in_bytes`, `usb_out_bytes` |
+| Transfer type | `usb.transfer_type` (control, bulk, interrupt, isochronous) | `bulk_transfers` |
+| Errors and stalls | `-Y "usb.urb_status != 0"` (usbmon) or `usbpcap.status` / `usb.usbd_status` (USBPcap) | `usb_errors` |
+| Payload check | `-T fields -e usb.capdata` compared with the bytes the test wrote | `usb_payload_match` |
+| Enumeration | `-Y "usb.bDescriptorType"` for device and configuration descriptors | `usb_vid_pid` |
+
+!!! warning "USB capture limits"
+    USBPcap and usbmon capture on the **host** side, so they see what the host stack sends and receives, not electrical signals.
+    Field names differ between USBPcap and usbmon; check each filter on a sample capture from the runner's OS.
+
+#### Tools
+
+<br/>
+
+| Role | Tool | Reference |
+| --- | --- | --- |
+| Capture live traffic | `dumpcap` | [dumpcap](https://www.wireshark.org/docs/man-pages/dumpcap.html) |
+| Capture on Linux, macOS, or the DUT | `tcpdump` | [tcpdump](https://www.tcpdump.org/manpages/tcpdump.1.html) |
+| Capture USB on Windows | USBPcap | [USBPcap](https://desowin.org/usbpcap/) |
+| Capture USB on Linux | usbmon | [usbmon](https://docs.kernel.org/usb/usbmon.html) · [Wireshark USB capture](https://wiki.wireshark.org/CaptureSetup/USB) |
+| Read captures and compute statistics | `tshark` from Python `subprocess` | [tshark](https://www.wireshark.org/docs/man-pages/tshark.html) |
+| Python wrapper for tshark | `pyshark` | [pyshark](https://github.com/KimiNewt/pyshark) |
+| Generate or edit packets for `mock` | `scapy` | [Scapy](https://scapy.net/) |
+| Filter syntax | Display filter reference | [Display filters](https://www.wireshark.org/docs/dfref/) |
+| Windows capture driver | Npcap | [Npcap](https://npcap.com/) |
+
+!!! warning "Capture permissions"
+    Live capture needs privileges: Npcap or USBPcap on Windows; on Linux, membership in the `wireshark` group (or `cap_net_raw` on `dumpcap`),
+    `sudo` for tcpdump, and read access to `/dev/usbmon*` for USB.
+    Run `hil` capture only on a self-hosted runner whose network interface or USB port reaches the DUT.
+
+!!! info "Works on headless runners"
+    Unlike GTKWave, tshark needs no display. `mock` checks on saved captures can run on GitHub-hosted runners;
+    keep the `.pcapng` file as evidence and open it in the Wireshark GUI only for manual review.
+
+Planned layout, matching the [Equipment Extension](../pytest_framework.md#equipment-extension) plan:
+
+```text
+test_programs/pytest/
+├── test_equipments/wireshark/
+│   ├── mock/      # Replay .pcap/.pcapng or Scapy packets, then run tshark statistics
+│   └── hil/       # dumpcap or tcpdump on Network; USBPcap or usbmon on USB
+├── fixtures/fixture_006_network_wireshark.py
+└── test_cases/test_fixture_006_network_capture.py
+```
+
+## Physical bench equipment
+
+<br/>
+
+In the tiered pipeline, `HardwareBench` connects to the configured instruments and collects measurements.
+`test_programs/pytest/hil_bench.py` checks each required value against the configured range.
+
+| Profile field | Data or control |
+| --- | --- |
+| `power` | VISA/SCPI power control ([PyVISA](https://pyvisa.readthedocs.io/en/stable/introduction/resources.html)) |
+| `visa` | SCPI query result `visa.<name>` ([PyVISA](https://pyvisa.readthedocs.io/en/stable/introduction/resources.html)) |
+| `dwf` | Digital output and input `dwf.input_bits` through the [WaveForms SDK](https://digilent.com/reference/_media/waveforms_sdk_reference_manual.pdf) |
+| `saleae` | Edge count and period from [Logic 2](https://docs.saleae.com/automation/guides/getting-started) captures, with optional analog range and decoded row count |
+| `limits` | Inclusive `[minimum, maximum]` bounds for each reading. Missing required values fail the test. |
+
+!!! warning "Physical runner requirements"
+    A physical runner needs the VISA backend, WaveForms SDK, or Logic 2 automation server appropriate to the installed instruments.
+    The local bench profile defines the instruments and measurement limits.
+
+[Configuration](../developer-guide/configuration.md) · [Mock / QEMU / HIL](../architecture/mock-qemu-hil.md)

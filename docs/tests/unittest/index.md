@@ -1,11 +1,31 @@
 # Unittest Results Index
 
+## Remote Test
+
+<br/>
+
+!!! info "Remote Test based on GitHub"
+    A **Unittest Request** issue runs this test on the selected GitHub-hosted or self-hosted runner.
+    The workflow posts the result as a comment on the same issue and uploads the `test-request-<run-id>` artifact.
+    This page lists the published Markdown results; open each issue for its GitHub result.
+
+    | Link | Purpose |
+    |---|---|
+    | [All Unittest Request issues](https://github.com/JeonghunLee/AI-driven-CI-CT/issues?q=is%3Aissue+in%3Atitle+%22%5BUNITTEST-REQUEST%5D%22) | Each request and its result comment |
+    | [Example #18](https://github.com/JeonghunLee/AI-driven-CI-CT/issues/18) | A completed request |
+    | [New request](https://github.com/JeonghunLee/AI-driven-CI-CT/issues/new/choose) | Open a new Unittest Request |
+
+
+## Local Test
+
+<br/>
+
 * **VSCode-Task**
      * REPORT-Mkdocs: Generate Markdown to Pytest/Unittest 
 
 <br/>
 
-## Unit Tests
+### Unit Tests
 
 <br/>
 
@@ -18,14 +38,14 @@ Unittest Function Count : Tests
 |---:|---|---|
 | 126 | PASS | [2026-10-25](20261025_005713_217401.md) |
 
-## Recent Executions
+### Recent Executions
 
-<br/>
+!!! note "Why show only 20 executions?"
+    The site publishes the latest 20 Pytest executions and
+    the latest 20 Unittest executions. This keeps the result
+    pages and search index smaller. The full Markdown archive is in `docs/tests/`
+    in the repository.
 
-* **Unittest Test History**       
-Find **Execution ID** History for test results below (Max: 100).
-
-<br/>
 
 | Execution ID | Result | Tests | Passed | Failed |
 |---|---|---:|---:|---:|
@@ -49,26 +69,3 @@ Find **Execution ID** History for test results below (Max: 100).
 | [`20261024_195933_055077`](20261024_195933_055077.md) | FAIL | 123 | 121 | 1 |
 | [`20261024_195815_112408`](20261024_195815_112408.md) | PASS | 20 | 19 | 0 |
 | [`20261024_195207_404055`](20261024_195207_404055.md) | PASS | 51 | 50 | 0 |
-| [`20261024_194857_345133`](20261024_194857_345133.md) | PASS | 31 | 31 | 0 |
-| [`20261024_194104_388963`](20261024_194104_388963.md) | FAIL | 120 | 118 | 1 |
-| [`20261024_190632_051176`](20261024_190632_051176.md) | PASS | 8 | 8 | 0 |
-| [`20261024_190624_843004`](20261024_190624_843004.md) | PASS | 8 | 8 | 0 |
-| [`20261024_190621_848423`](20261024_190621_848423.md) | FAIL | 8 | 6 | 2 |
-| [`20261024_190454_479646`](20261024_190454_479646.md) | FAIL | 1 | 0 | 1 |
-| [`20261024_190452_028769`](20261024_190452_028769.md) | FAIL | 8 | 6 | 2 |
-| [`20261024_190355_272048`](20261024_190355_272048.md) | FAIL | 120 | 117 | 2 |
-| [`20261024_190139_958563`](20261024_190139_958563.md) | PASS | 9 | 8 | 0 |
-| [`20261024_185758_310700`](20261024_185758_310700.md) | PASS | 1 | 1 | 0 |
-| [`20261024_185702_086925`](20261024_185702_086925.md) | PASS | 9 | 8 | 0 |
-| [`20261024_185646_268734`](20261024_185646_268734.md) | FAIL | 9 | 7 | 1 |
-| [`20261024_184413_750360`](20261024_184413_750360.md) | PASS | 10 | 10 | 0 |
-| [`20261024_183638_153495`](20261024_183638_153495.md) | PASS | 10 | 10 | 0 |
-| [`20261024_183041_883783`](20261024_183041_883783.md) | PASS | 9 | 9 | 0 |
-| [`20261024_182648_666091`](20261024_182648_666091.md) | PASS | 9 | 9 | 0 |
-| [`20261024_182630_177072`](20261024_182630_177072.md) | FAIL | 17 | 15 | 2 |
-| [`20261024_182530_353516`](20261024_182530_353516.md) | PASS | 9 | 9 | 0 |
-| [`20261024_182459_475657`](20261024_182459_475657.md) | PASS | 9 | 9 | 0 |
-| [`20261024_182106_581096`](20261024_182106_581096.md) | PASS | 8 | 8 | 0 |
-| [`20261024_175014_581850`](20261024_175014_581850.md) | PASS | 1 | 1 | 0 |
-| [`20261024_174940_568410`](20261024_174940_568410.md) | FAIL | 1 | 0 | 1 |
-| [`20261024_174937_339614`](20261024_174937_339614.md) | PASS | 8 | 7 | 0 |

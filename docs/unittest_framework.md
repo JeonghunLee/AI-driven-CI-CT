@@ -2,9 +2,14 @@
 
 <br/>
 
+!!! abstract "Unittest in this project"
+    The unittest area validates the CT framework and provides extension points for product-level Python, C/C++, firmware, and shared tests.
+    Tests may use `unittest.TestCase`, but VS Code and the project command run them **through the pytest adapter** so that the repository result hook is applied.
+    Results are keyed by **Execution ID**; TEST ID, fixtures, and the Local LLM are not used.
+
 ## Scope
 
-The unittest area validates the CT framework and provides extension points for product-level Python, C/C++, firmware, and shared tests. Tests may use `unittest.TestCase`, but VS Code and the project command run them through the pytest adapter so that the repository result hook is applied.
+<br/>
 
 | Item | unittest rule |
 |---|---|
@@ -23,51 +28,63 @@ The unittest area validates the CT framework and provides extension points for p
 
 ```mermaid
 flowchart TD
-    A[VS Extension Testing or pytest command] --> B[pytest adapter]
-    B --> C[test_programs/unittest]
-    C --> D[Function-level reports]
-    D --> E[unittest conftest hooks]
-    E --> F[Execution Result JSON]
-    E --> G[Execution Result log]
-    F --> H[Unittest Markdown reporter]
+    A["**VS Code Testing** <br/> or pytest command"] --> B["pytest adapter"]
+    B --> C["test_programs/unittest"]
+    C --> D["Function-level <br/> reports"]
+    D --> E["unittest <br/> conftest hooks"]
+    E --> F["**Execution Result** <br/> JSON"]
+    E --> G["Execution Result <br/> log"]
+    F --> H["Unittest <br/> Markdown reporter"]
     G --> H
-    H --> I[MkDocs execution page and index]
+    H --> I["**MkDocs** <br/> execution page and index"]
+
+    classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
+    classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a
+    classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
+    class A entry
+    class F,G result
+    class I focus
 ```
 
-The unittest branch does not call Ollama, create a Local LLM log, add `test_analysis`, or evaluate Codex escalation.
+!!! note "No Local LLM"
+    The unittest branch does not call Ollama, create a Local LLM log, add `test_analysis`, or evaluate Codex escalation.
 
 <br/>
 
 ## Repository Structure
 
-```text
-test_programs/unittest/
-├── conftest.py
-├── ct_framework/
-│   └── python/
-│       ├── test_configuration.py
-│       ├── test_environment_setup.py
-│       ├── test_extension_runner.py
-│       ├── test_fixture_contract.py
-│       ├── test_issue_parser.py
-│       ├── test_latest_result.py
-│       ├── test_local_llm.py
-│       ├── test_log_parser.py
-│       ├── test_markdown_reporter.py
-│       ├── test_mock_digilent.py
-│       ├── test_mock_network.py
-│       ├── test_mock_uart.py
-│       ├── test_mock_usb.py
-│       ├── test_pandoc_reporter.py
-│       ├── test_reporting.py
-│       ├── test_repository_structure.py
-│       ├── test_result_normalizer.py
-│       └── test_vscode_local_llm_contract.py
-├── python/
-├── c_cpp/
-├── firmware/
-└── common/
-```
+<br/>
+
+??? example "test_programs/unittest/"
+
+    ```text
+    test_programs/unittest/
+    ├── conftest.py
+    ├── ct_framework/
+    │   └── python/
+    │       ├── test_configuration.py
+    │       ├── test_environment_setup.py
+    │       ├── test_extension_runner.py
+    │       ├── test_fixture_contract.py
+    │       ├── test_issue_parser.py
+    │       ├── test_latest_result.py
+    │       ├── test_local_llm.py
+    │       ├── test_log_parser.py
+    │       ├── test_markdown_reporter.py
+    │       ├── test_mock_digilent.py
+    │       ├── test_mock_network.py
+    │       ├── test_mock_uart.py
+    │       ├── test_mock_usb.py
+    │       ├── test_pandoc_reporter.py
+    │       ├── test_reporting.py
+    │       ├── test_repository_structure.py
+    │       ├── test_result_normalizer.py
+    │       └── test_vscode_local_llm_contract.py
+    ├── python/
+    ├── c_cpp/
+    ├── firmware/
+    └── common/
+    ```
 
 | Directory | Role | Current state |
 |---|---|---|
@@ -100,7 +117,8 @@ test_programs/unittest/
 | Native unittest adapter | Disabled |
 | Result capture | `test_programs/unittest/conftest.py` |
 
-Running `python -m unittest` bypasses the pytest hooks and therefore does not generate this framework's normalized result or log.
+!!! warning "Do not use `python -m unittest`"
+    It bypasses the pytest hooks and therefore does not generate this framework's normalized result or log.
 
 <br/>
 
@@ -108,21 +126,25 @@ Running `python -m unittest` bypasses the pytest hooks and therefore does not ge
 
 `continuous-test.yml` selects the Unittest path when the request comes from `unittest_request.yml` or the manual Test Type is `Unittest`:
 
-```text
-unittest_request.yml Issue
-        ↓
-`test_envs.tool_github.issue_parser` selects Unittest scope and runner
-        ↓
-pytest test_programs/unittest
-        ↓
-unittest conftest session result
-        ↓
-pipeline processes the explicit result
-        ↓
-Markdown + Issue comment + uploaded evidence
+```mermaid
+flowchart TD
+    ISSUE["**unittest_request.yml** <br/> Issue"] --> PARSE["test_envs.tool_github.issue_parser <br/> selects Unittest scope and runner"]
+    PARSE --> RUN["pytest <br/> test_programs/unittest"]
+    RUN --> SESSION["unittest conftest <br/> session result"]
+    SESSION --> PIPE["pipeline processes <br/> the explicit result"]
+    PIPE --> OUT["**Markdown + Issue comment** <br/> + uploaded evidence"]
+
+    classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
+    classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a
+    classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
+    class ISSUE entry
+    class SESSION result
+    class OUT focus
 ```
 
-The unified workflow uses the unittest pytest hook as the single result-capture path. It does not run Local LLM analysis for the resulting `category: unit` record.
+!!! info "Single result-capture path"
+    The unified workflow uses the unittest pytest hook as the single result-capture path.
+    It does not run Local LLM analysis for the resulting `category: unit` record.
 
 <br/>
 
@@ -145,7 +167,8 @@ The `pytest_runtest_logreport` hook accepts only node IDs under `test_programs/u
 | Call | Skipped | `SKIP` | Empty |
 | Teardown | Failed | `ERROR` | Teardown traceback |
 
-A teardown error replaces the earlier function result and adds teardown duration to the previously captured duration.
+!!! note "Teardown errors"
+    A teardown error replaces the earlier function result and adds teardown duration to the previously captured duration.
 
 <br/>
 
@@ -160,7 +183,9 @@ A teardown error replaces the earlier function result and adds teardown duration
 | Commit / branch | CI environment variables or local Git |
 | Timestamp / Execution ID | Project-configured time |
 
-If no unittest function report is captured, the session hook does not create result files. A session containing only skipped functions currently has overall status `PASS`, while each function retains `SKIP`.
+!!! warning "Edge cases"
+    - If no unittest function report is captured, the session hook does not create result files.
+    - A session containing only skipped functions currently has overall status `PASS`, while each function retains `SKIP`.
 
 <br/>
 
@@ -183,31 +208,33 @@ test_reports/results/unittest/
 
 ### Result JSON schema
 
-```text
-execution
-├── execution_id
-├── timestamp
-├── status
-├── duration
-├── environment
-├── runner
-├── commit
-├── branch
-└── logs
-summary
-├── total
-├── passed
-├── failed
-├── errors
-└── skipped
-test_functions[]
-├── path
-├── function
-├── pass
-├── status
-├── duration
-└── failure
-```
+??? example "Result JSON schema"
+
+    ```text
+    execution
+    ├── execution_id
+    ├── timestamp
+    ├── status
+    ├── duration
+    ├── environment
+    ├── runner
+    ├── commit
+    ├── branch
+    └── logs
+    summary
+    ├── total
+    ├── passed
+    ├── failed
+    ├── errors
+    └── skipped
+    test_functions[]
+    ├── path
+    ├── function
+    ├── pass
+    ├── status
+    ├── duration
+    └── failure
+    ```
 
 | Function field | Rule |
 |---|---|
@@ -222,45 +249,53 @@ test_functions[]
 
 ### Result log schema
 
-```text
-[execution]
-execution_id=...
-timestamp=...
-status=...
-total=...
-passed=...
-failed=...
-errors=...
-skipped=...
+??? example "Result log schema"
 
-[test_functions]
-PASS | <function> | duration=<seconds>s
+    ```text
+    [execution]
+    execution_id=...
+    timestamp=...
+    status=...
+    total=...
+    passed=...
+    failed=...
+    errors=...
+    skipped=...
 
-[failed_functions]
-<function> | FAIL or ERROR
-<failure detail>
-```
+    [test_functions]
+    PASS | <function> | duration=<seconds>s
 
-The `[failed_functions]` section is emitted only when at least one function has `FAIL` or `ERROR` status.
+    [failed_functions]
+    <function> | FAIL or ERROR
+    <failure detail>
+    ```
+
+!!! note
+    The `[failed_functions]` section is emitted only when at least one function has `FAIL` or `ERROR` status.
 
 <br/>
 
 ## Markdown and MkDocs
 
-Generate every pending execution report and publish the MkDocs pages with:
+Generate every pending execution report and publish the MkDocs pages
+(VS Code: `REPORT-Mkdocs: Generate Markdown to Pytest/Unittest`):
 
 ```powershell
 .\.venv\Scripts\python.exe -m test_envs.tools.test_result --pending --docs
 ```
 
-```text
-test_reports/results/unittest/<execution-id>_result.json
-                         ↓
-test_reports/markdown/unittest/<execution-id>_result.md
-                         ↓
-docs/tests/unittest/<execution-id>.md
-                         ↓
-docs/tests/unittest/index.md
+```mermaid
+flowchart TD
+    JSON["**test_reports/results/unittest/** <br/> {execution-id}_result.json"] --> MD["test_reports/markdown/unittest/ <br/> {execution-id}_result.md"]
+    MD --> PAGE["docs/tests/unittest/ <br/> {execution-id}.md"]
+    PAGE --> INDEX["**docs/tests/unittest/index.md**"]
+
+    classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
+    classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a
+    classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
+    class JSON entry
+    class MD,PAGE result
+    class INDEX focus
 ```
 
 | Output | Rule |
@@ -287,7 +322,10 @@ docs/tests/unittest/index.md
     └── Logs
 ```
 
-The function table's `Pass` column is a simplified Boolean display: `PASS` when `test_functions[].pass` is true and `FAIL` otherwise. Use the JSON `status` field for the authoritative distinction between `FAIL`, `ERROR`, and `SKIP`; skipped functions are excluded from the Markdown Failed Functions section. Each failed function keeps its multiline error or traceback in a fenced `text` code block.
+!!! info "`Pass` column"
+    The function table's `Pass` column is a simplified Boolean display: `PASS` when `test_functions[].pass` is true and `FAIL` otherwise.
+    Use the JSON `status` field for the authoritative distinction between `FAIL`, `ERROR`, and `SKIP`.
+    Skipped functions are excluded from the Failed Functions section; each failed function keeps its traceback in a fenced `text` code block.
 
 <br/>
 
@@ -295,14 +333,14 @@ The function table's `Pass` column is a simplified Boolean display: `PASS` when 
 
 | Section | Column | Source |
 |---|---|---|
-| Unit Tests | Test Function Count | Latest `summary.total` |
-| Unit Tests | Pass | Latest execution status |
-| Unit Tests | Latest | Latest timestamp and execution-page link |
-| Recent Executions | Execution ID | Execution-page link |
-| Recent Executions | Result | Execution status |
-| Recent Executions | Tests | `summary.total` |
-| Recent Executions | Passed | `summary.passed` |
-| Recent Executions | Failed | `summary.failed + summary.errors` |
+| Local Test → Unit Tests | Test Function Count | Latest `summary.total` |
+| Local Test → Unit Tests | Pass | Latest execution status |
+| Local Test → Unit Tests | Latest | Latest timestamp and execution-page link |
+| Local Test → Recent Executions | Execution ID | Execution-page link |
+| Local Test → Recent Executions | Result | Execution status |
+| Local Test → Recent Executions | Tests | `summary.total` |
+| Local Test → Recent Executions | Passed | `summary.passed` |
+| Local Test → Recent Executions | Failed | `summary.failed + summary.errors` |
 
 <br/>
 
@@ -339,19 +377,21 @@ Unittest and Pytest connect to the same Markdown-first Report pipeline. Unittest
 
 <br/>
 
-```text
-Unittest result JSON + result log
-                ↓
-test_envs.tools.test_result
-                ↓
-Local LLM and escalation: not used
-                ↓
-test_envs.tools.mkdocs_reporter
-                ↓
-Canonical Markdown
-       ┌────────┴────────┐
-       ↓                 ↓
-MkDocs Results       Pandoc Report
+```mermaid
+flowchart TD
+    IN["**Unittest result JSON** <br/> + result log"] --> TR["test_envs.tools.test_result"]
+    TR --> SKIP["Local LLM and escalation <br/> not used"]
+    SKIP --> MR["test_envs.tools.mkdocs_reporter"]
+    MR --> MD["**Canonical Markdown**"]
+    MD --> SITE["**MkDocs Results**"]
+    MD --> PAN["Pandoc Report <br/> HTML or DOCX"]
+
+    classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
+    classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a
+    classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
+    class IN entry
+    class MD,PAN result
+    class SITE focus
 ```
 
 <br/>
@@ -368,36 +408,15 @@ MkDocs Results       Pandoc Report
 
 <br/>
 
-Generate pending Markdown and publish MkDocs result pages:
+| Goal | Command | VS Code |
+|---|---|---|
+| Generate pending Markdown and publish MkDocs pages | `.\.venv\Scripts\python.exe -m test_envs.tools.test_result --pending --docs` | `REPORT-Mkdocs: Generate Markdown to Pytest/Unittest` |
+| Convert the latest Markdown to HTML | `.\.venv\Scripts\python.exe -m test_envs.tools.pandoc_reporter --latest --format html` | `REPORT-Pandoc: Convert Latest Markdown to HTML` |
+| Convert the latest Markdown to DOCX | `.\.venv\Scripts\python.exe -m test_envs.tools.pandoc_reporter --latest --format docx` | `REPORT-Pandoc: Convert Latest Markdown to DOCX` |
 
-<br/>
+The VS Code entries are available in [Run and Debug-Report](vscode_environment.md#run-and-debug-report) and [Tasks-Report](vscode_environment.md#tasks-report).
 
-```powershell
-.\.venv\Scripts\python.exe -m test_envs.tools.test_result --pending --docs
-```
-
-<br/>
-
-Convert the latest Markdown to HTML:
-
-<br/>
-
-```powershell
-.\.venv\Scripts\python.exe -m test_envs.tools.pandoc_reporter --latest --format html
-```
-
-<br/>
-
-Convert the latest Markdown to DOCX:
-
-<br/>
-
-```powershell
-.\.venv\Scripts\python.exe -m test_envs.tools.pandoc_reporter --latest --format docx
-```
-
-<br/>
-
-The same commands are available from VS Code through [Run and Debug-Report](vscode_environment.md#run-and-debug-report) and [Tasks-Report](vscode_environment.md#tasks-report). Unittest result pages are published under [Unittest Results](tests/unittest/index.md).
+!!! success "Browse published test results"
+    Unittest result pages are published under [Unittest Results](tests/unittest/index.md).
 
 <br/>

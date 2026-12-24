@@ -2,19 +2,20 @@
 
 <br/>
 
+!!! abstract "VS Code setup for this project"
+    VS Code runs this project through **Testing**, **Run and Debug**, and **Tasks**, all configured in `.vscode/`.
+    This page explains the configuration. To run tests, see [Test Operation: VS Code](test-operation/vscode.md).
+
+<br/>
+
 ## VS Code Files
 
 <br/>
 
-Go To [VS Code Testing](https://jeonghunlee.github.io/vscode_doc/#vscode-testing) 
-
-* **VS Code Testing**    
-https://code.visualstudio.com/docs/debugtest/testing
-
-<br/>
-
-* **VS Code Testing for Python**     
-https://code.visualstudio.com/docs/python/testing  
+!!! info "VS Code documentation"
+    [VS Code Testing](https://code.visualstudio.com/docs/debugtest/testing) ·
+    [Testing for Python](https://code.visualstudio.com/docs/python/testing) ·
+    [Project guide: VS Code Testing](https://jeonghunlee.github.io/vscode_doc/#vscode-testing)
 
 <br/>
 
@@ -27,15 +28,16 @@ https://code.visualstudio.com/docs/python/testing
 
 <br/>
 
-| File | Responsibility |
-|---|---|
-| `settings.json` | Define project settings for [Testing](#testing) and the [Python Extension](#python-extension) |
-| `launch.json` | Define [Run and Debug](#run-and-debug) configurations |
-| `tasks.json` | Define [Run Tasks](#run-tasks) configurations |
+| File | Responsibility | How to use |
+|---|---|---|
+| `settings.json` | Define project settings for [Testing](#testing) and the [Python Extension](#python-extension) | [Test Operation: Testing](test-operation/vscode.md#testing) |
+| `launch.json` | Define [Run and Debug](#run-and-debug) configurations | [Test Operation: Run and Debug](test-operation/vscode.md#run-and-debug) |
+| `tasks.json` | Define [Run Tasks](#run-tasks) configurations | [Test Operation: Tasks](test-operation/vscode.md#tasks) |
 
 <br/>
 
-There is currently no `.vscode/extensions.json`; extension recommendations are not managed by the repository.
+!!! note "No extensions.json"
+    There is currently no `.vscode/extensions.json`; extension recommendations are not managed by the repository.
 
 <br/>
 
@@ -43,41 +45,38 @@ There is currently no `.vscode/extensions.json`; extension recommendations are n
 
 <br/>
 
-* **VS Code Testing for Python**     
-https://code.visualstudio.com/docs/python/testing  
+Connected VS Code features: [Testing](#testing) and [Python Extension](#python-extension) ·
+[VS Code docs](https://code.visualstudio.com/docs/python/testing)
 
-<br/>
+??? example "Source: .vscode/settings.json"
 
-* Source: `.vscode/settings.json`
-Connected VS Code features: [Testing](#testing) and [Python Extension](#python-extension)
-```json
-{
-  //.venv
-  //Python Automatic Environment Activation 
-  //    true: automatically activate venv  (.\.venv\Scripts\Activate.ps1)
-  //    false: do not automatically activate venv  
-  "python.terminal.activateEnvironment": false,
-  
-  //venv path for Python
-  "python.defaultInterpreterPath": "${workspaceFolder}/.venv/Scripts/python.exe",
-  
-  //Python Testing Configuration
-  "python.testing.pytestEnabled": true,
-  "python.testing.unittestEnabled": false,
-  "python.testing.pytestArgs": [
-    "-p",
-    "no:cacheprovider",
-    "test_programs/pytest",
-    "test_programs/unittest"
-  ],
-  "python.testing.cwd": "${workspaceFolder}",
-  "python.testing.autoTestDiscoverOnSaveEnabled": true,
-  "python.analysis.extraPaths": [
-    "${workspaceFolder}"
-  ]
-}
+    ```json
+    {
+      //.venv
+      //Python Automatic Environment Activation 
+      //    true: automatically activate venv  (.\.venv\Scripts\Activate.ps1)
+      //    false: do not automatically activate venv  
+      "python.terminal.activateEnvironment": false,
 
-```
+      //venv path for Python
+      "python.defaultInterpreterPath": "${workspaceFolder}/.venv/Scripts/python.exe",
+
+      //Python Testing Configuration
+      "python.testing.pytestEnabled": true,
+      "python.testing.unittestEnabled": false,
+      "python.testing.pytestArgs": [
+        "-p",
+        "no:cacheprovider",
+        "test_programs/pytest",
+        "test_programs/unittest"
+      ],
+      "python.testing.cwd": "${workspaceFolder}",
+      "python.testing.autoTestDiscoverOnSaveEnabled": true,
+      "python.analysis.extraPaths": [
+        "${workspaceFolder}"
+      ]
+    }
+    ```
 
 <br/>
 
@@ -92,7 +91,8 @@ Connected VS Code features: [Testing](#testing) and [Python Extension](#python-e
 | `python.testing.autoTestDiscoverOnSaveEnabled` | `true` | Recollects tests after test-file saves |
 | `python.analysis.extraPaths` | `${workspaceFolder}` | Lets Pylance resolve repository packages |
 
-`-p no:cacheprovider` disables pytest's cache provider, so VS Code discovery and execution do not create or update `.pytest_cache`.
+!!! note "`-p no:cacheprovider`"
+    Disables pytest's cache provider, so VS Code discovery and execution do not create or update `.pytest_cache`.
 
 <br/>
 
@@ -100,336 +100,342 @@ Connected VS Code features: [Testing](#testing) and [Python Extension](#python-e
 
 <br/>
 
-* **Tasks**   
-https://code.visualstudio.com/docs/debugtest/tasks
+Connected VS Code feature: [Run Tasks](#run-tasks) ·
+[VS Code docs](https://code.visualstudio.com/docs/debugtest/tasks)
 
-<br/>
+??? example "Source: .vscode/tasks.json"
 
-* Source: `.vscode/tasks.json`    
-Connected VS Code feature: [Run Tasks](#run-tasks)
-```
-{
-    "version": "2.0.0",
-    "tasks": [
-        //Setup Task Section
-        // This section contains tasks for setting up the development environment, including selecting the OS, installing Python virtual environment, and installing Ollama and local LLM.
-        // Each task is labeled with a "SETUP" prefix for easy identification.
-        {
-            "label": "SETUP 1: Select Operating System",
-            "type": "process",
-            "command": "python",
-            "args": [
-                "-m",
-                "test_envs.tools.configuration",
-                "select-os"
-            ],
-            "presentation": {
-                "reveal": "always",
-                "panel": "dedicated",
-                "clear": true
+    ```json
+    {
+        "version": "2.0.0",
+        "tasks": [
+            //Setup Task Section
+            // This section contains tasks for setting up the development environment, including selecting the OS, installing Python virtual environment, and installing Ollama and local LLM.
+            // Each task is labeled with a "SETUP" prefix for easy identification.
+            {
+                "label": "SETUP 1: Select Operating System",
+                "type": "process",
+                "command": "python",
+                "args": [
+                    "-m",
+                    "test_envs.tools.configuration",
+                    "select-os"
+                ],
+                "presentation": {
+                    "reveal": "always",
+                    "panel": "dedicated",
+                    "clear": true
+                },
+                "problemMatcher": []
             },
-            "problemMatcher": []
-        },
-        {
-            "label": "SETUP 2: Install Python Virtual Environment",
-            "type": "process",
-            "command": "python",
-            "args": [
-                "-m",
-                "test_envs.test_pipeline.environment_setup",
-                "python"
-            ],
-            "problemMatcher": []
-        },
-        {
-            "label": "SETUP 3: Install Ollama and Local LLM",
-            "type": "process",
-            "command": "${config:python.defaultInterpreterPath}",
-            "args": [
-                "-m",
-                "test_envs.test_pipeline.environment_setup",
-                "ollama"
-            ],
-            "problemMatcher": []
-        },
-        {
-            "label": "SETUP 4: Register Pytest Test Catalog",
-            "type": "process",
-            "command": "${config:python.defaultInterpreterPath}",
-            "args": [
-                "-m",
-                "test_envs.tools.test_catalog"
-            ],
-            "problemMatcher": []
-        },
-        // Check Task Section
-        // This section contains tasks for checking the environment and running the Ollama server.
-        // Each task is labeled with a "CHECK" prefix for easy identification.
-        {
-            "label": "CHECK 1: Refresh Environment Check Files",
-            "type": "process",
-            "command": "${config:python.defaultInterpreterPath}",
-            "args": [
-                "-m",
-                "test_envs.tools.configuration",
-                "check"
-            ],
-            "problemMatcher": []
-        },
-        {
-            "label": "CHECK 2: Show Environment Configuration",
-            "type": "process",
-            "command": "${config:python.defaultInterpreterPath}",
-            "args": [
-                "-m",
-                "test_envs.tools.configuration",
-                "config"
-            ],
-            "problemMatcher": []
-        },
-        {
-            "label": "CHECK 3: Run Ollama Server (Foreground)",
-            "type": "process",
-            "command": "${config:python.defaultInterpreterPath}",
-            "args": [
-                "-m",
-                "test_envs.test_pipeline.environment_setup",
-                "serve"
-            ],
-            "presentation": {
-                "reveal": "always",
-                "panel": "dedicated",
-                "clear": true
+            {
+                "label": "SETUP 2: Install Python Virtual Environment",
+                "type": "process",
+                "command": "python",
+                "args": [
+                    "-m",
+                    "test_envs.test_pipeline.environment_setup",
+                    "python"
+                ],
+                "problemMatcher": []
             },
-            "problemMatcher": []
-        },
-        // Test Case Task Section
-        // "TEST CASE" prefix for easy identification and Input Section for test case ID and fixture mode
-        {
-            "label": "TEST CASE: ALL",
-            "type": "process",
-            "command": "${config:python.defaultInterpreterPath}",
-            "args": [
-                "-m",
-                "pytest",
-                "-p",
-                "no:cacheprovider",
-                "test_programs/pytest/test_cases",
-                "--fixture-mode",
-                "${input:fixtureMode}"
-            ],
-            "group": {
-                "kind": "test",
-                "isDefault": true
+            {
+                "label": "SETUP 3: Install Ollama and Local LLM",
+                "type": "process",
+                "command": "${config:python.defaultInterpreterPath}",
+                "args": [
+                    "-m",
+                    "test_envs.test_pipeline.environment_setup",
+                    "ollama"
+                ],
+                "problemMatcher": []
             },
-            "problemMatcher": []
-        },
-        {
-            "label": "TEST CASE: TEST ID",
-            "type": "process",
-            "command": "${config:python.defaultInterpreterPath}",
-            "args": [
-                "-m",
-                "pytest",
-                "-p",
-                "no:cacheprovider",
-                "test_programs/pytest/test_cases",
-                "--test-id",
-                "${input:testCaseId}",
-                "--fixture-mode",
-                "${input:fixtureMode}"
-            ],
-            "group": {
-                "kind": "test",
-                "isDefault": false
+            {
+                "label": "SETUP 4: Register Pytest Test Catalog",
+                "type": "process",
+                "command": "${config:python.defaultInterpreterPath}",
+                "args": [
+                    "-m",
+                    "test_envs.tools.test_catalog"
+                ],
+                "presentation": {
+                    "reveal": "always",
+                    "panel": "dedicated",
+                    "clear": true
+                },
+                "problemMatcher": []
             },
-            "problemMatcher": []
-        },
-        {
-            "label": "TEST AI Agent: Ollama MCP Workflow",
-            "type": "process",
-            "command": "${config:python.defaultInterpreterPath}",
-            "args": [
-                "-m",
-                "test_envs.mcp_server.ollama_workflow",
-                "--command",
-                "${input:ollamaTestCommand}"
-            ],
-            "group": {
-                "kind": "test",
-                "isDefault": false
+            // Check Task Section
+            // This section contains tasks for checking the environment and running the Ollama server.
+            // Each task is labeled with a "CHECK" prefix for easy identification.
+            {
+                "label": "CHECK 1: Refresh Environment Check Files",
+                "type": "process",
+                "command": "${config:python.defaultInterpreterPath}",
+                "args": [
+                    "-m",
+                    "test_envs.tools.configuration",
+                    "check"
+                ],
+                "problemMatcher": []
             },
-            "presentation": {
-                "reveal": "always",
-                "panel": "dedicated",
-                "clear": true
+            {
+                "label": "CHECK 2: Show Environment Configuration",
+                "type": "process",
+                "command": "${config:python.defaultInterpreterPath}",
+                "args": [
+                    "-m",
+                    "test_envs.tools.configuration",
+                    "config"
+                ],
+                "problemMatcher": []
             },
-            "problemMatcher": []
-        },
-        // Report Task Section
-        // This section contains tasks for generating and converting test reports.
-        // Each task is labeled with a "REPORT" prefix for easy identification.
-        {
-            "label": "REPORT-Mkdocs: Generate Latest Markdown",
-            "type": "process",
-            "command": "${config:python.defaultInterpreterPath}",
-            "args": [
-                "-m",
-                "test_envs.tools.test_result",
-                "--docs"
-            ],
-            "problemMatcher": []
-        },
-        {
-            "label": "REPORT-Mkdocs: Generate Pending Markdown (All)",
-            "type": "process",
-            "command": "${config:python.defaultInterpreterPath}",
-            "args": [
-                "-m",
-                "test_envs.tools.test_result",
-                "--pending",
-                "--docs"
-            ],
-            "presentation": {
-                "reveal": "always",
-                "panel": "dedicated",
-                "clear": true
+            {
+                "label": "CHECK 3: Run Ollama Server (Foreground)",
+                "type": "process",
+                "command": "${config:python.defaultInterpreterPath}",
+                "args": [
+                    "-m",
+                    "test_envs.test_pipeline.environment_setup",
+                    "serve"
+                ],
+                "presentation": {
+                    "reveal": "always",
+                    "panel": "dedicated",
+                    "clear": true
+                },
+                "problemMatcher": []
             },
-            "problemMatcher": []
-        },
-        {
-            "label": "REPORT-Pandoc: Convert Latest Markdown to HTML",
-            "type": "process",
-            "command": "${config:python.defaultInterpreterPath}",
-            "args": [
-                "-m",
-                "test_envs.tools.pandoc_reporter",
-                "--latest",
-                "--format",
-                "html"
-            ],
-            "problemMatcher": []
-        },
-        {
-            "label": "REPORT-Pandoc: Convert Latest Markdown to DOCX",
-            "type": "process",
-            "command": "${config:python.defaultInterpreterPath}",
-            "args": [
-                "-m",
-                "test_envs.tools.pandoc_reporter",
-                "--latest",
-                "--format",
-                "docx"
-            ],
-            "problemMatcher": []
-        },
-        // MkDocs Task Section
-        // This section contains tasks for serving and building MkDocs documentation.
-        // Each task is labeled with a "MkDocs" prefix for easy identification.
-        {
-            "label": "MkDocs: Serve Local 8000",
-            "type": "process",
-            "command": "${config:python.defaultInterpreterPath}",
-            "args": [
-                "-m",
-                "mkdocs",
-                "serve"
-            ],
-            "problemMatcher": []
-        },
-        {
-            "label": "MkDocs: Serve Local 8080",
-            "type": "process",
-            "command": "${config:python.defaultInterpreterPath}",
-            "args": [
-                "-m",
-                "mkdocs",
-                "serve",
-                "-a",
-                "0.0.0.0:8080"
-            ],
-            "problemMatcher": []
-        },
-        {
-            "label": "MkDocs: Serve Remote ",
-            "type": "process",
-            "command": "${config:python.defaultInterpreterPath}",
-            "args": [
-                "-m",
-                "mkdocs",
-                "serve",
-                "-a",
-                "0.0.0.0:8000"
-            ],
-            "problemMatcher": []
-        },
-        {
-            "label": "MkDocs: Build",
-            "type": "process",
-            "command": "${config:python.defaultInterpreterPath}",
-            "args": [
-                "-m",
-                "mkdocs",
-                "build"
-            ]
-        },
-        {
-            "label": "MkDocs: Build Strict",
-            "type": "process",
-            "command": "${config:python.defaultInterpreterPath}",
-            "args": [
-                "-m",
-                "mkdocs",
-                "build",
-                "--strict"
-            ]
-        }
-    ],
-    // End of tasks array
-    // End of tasks section
+            // Test Case Task Section
+            // "TEST CASE" prefix for easy identification and Input Section for test case ID and fixture mode        
+            {
+                "label": "CT: Run Tier 1 Host Tests",
+                "type": "process",
+                "command": "${config:python.defaultInterpreterPath}",
+                "args": ["-m", "test_envs.test_pipeline.tiered"],
+                "group": "test",
+                "problemMatcher": []
+            },
+            {
+                "label": "TEST CASE: ALL",
+                "type": "process",
+                "command": "${config:python.defaultInterpreterPath}",
+                "args": [
+                    "-m",
+                    "pytest",
+                    "-p",
+                    "no:cacheprovider",
+                    "test_programs/pytest/test_cases",
+                    "--fixture-mode",
+                    "${input:fixtureMode}"
+                ],
+                "group": {
+                    "kind": "test",
+                    "isDefault": true
+                },
+                "problemMatcher": []
+            },
+            {
+                "label": "TEST CASE: TEST ID",
+                "type": "process",
+                "command": "${config:python.defaultInterpreterPath}",
+                "args": [
+                    "-m",
+                    "pytest",
+                    "-p",
+                    "no:cacheprovider",
+                    "test_programs/pytest/test_cases",
+                    "--test-id",
+                    "${input:testCaseId}",
+                    "--fixture-mode",
+                    "${input:fixtureMode}"
+                ],
+                "group": {
+                    "kind": "test",
+                    "isDefault": false
+                },
+                "problemMatcher": []
+            },
+            {
+                "label": "TEST AI Agent: Ollama MCP Workflow",
+                "type": "process",
+                "command": "${config:python.defaultInterpreterPath}",
+                "args": [
+                    "-m",
+                    "test_envs.mcp_server.ollama_workflow",
+                    "--command",
+                    "${input:ollamaTestCommand}"
+                ],
+                "group": {
+                    "kind": "test",
+                    "isDefault": false
+                },
+                "presentation": {
+                    "reveal": "always",
+                    "panel": "dedicated",
+                    "clear": true
+                },
+                "problemMatcher": []
+            },
+            // Report Task Section
+            // This section contains tasks for generating and converting test reports.
+            // Each task is labeled with a "REPORT" prefix for easy identification.
+            {
+                "label": "REPORT-Mkdocs: Generate Markdown to Pytest/Unittest",
+                "type": "process",
+                "command": "${config:python.defaultInterpreterPath}",
+                "args": [
+                    "-m",
+                    "test_envs.tools.test_result",
+                    "--pending",
+                    "--docs"
+                ],
+                "problemMatcher": []
+            },
+            {
+                "label": "REPORT-Pandoc: Convert Latest Markdown to HTML",
+                "type": "process",
+                "command": "${config:python.defaultInterpreterPath}",
+                "args": [
+                    "-m",
+                    "test_envs.tools.pandoc_reporter",
+                    "--latest",
+                    "--format",
+                    "html"
+                ],
+                "problemMatcher": []
+            },
+            {
+                "label": "REPORT-Pandoc: Convert Latest Markdown to DOCX",
+                "type": "process",
+                "command": "${config:python.defaultInterpreterPath}",
+                "args": [
+                    "-m",
+                    "test_envs.tools.pandoc_reporter",
+                    "--latest",
+                    "--format",
+                    "docx"
+                ],
+                "problemMatcher": []
+            },
+            // MkDocs Task Section
+            // This section contains tasks for serving and building MkDocs documentation.
+            // Each task is labeled with a "MkDocs" prefix for easy identification.
+            {
+                "label": "MkDocs: Serve Local 8000",
+                "type": "process",
+                "command": "${config:python.defaultInterpreterPath}",
+                "args": [
+                    "-m",
+                    "mkdocs",
+                    "serve"
+                ],
+                "problemMatcher": []
+            },
+            {
+                "label": "MkDocs: Serve Local 8080",
+                "type": "process",
+                "command": "${config:python.defaultInterpreterPath}",
+                "args": [
+                    "-m",
+                    "mkdocs",
+                    "serve",
+                    "-a",
+                    "0.0.0.0:8080"
+                ],
+                "problemMatcher": []
+            },
+            {
+                "label": "MkDocs: Serve Remote ",
+                "type": "process",
+                "command": "${config:python.defaultInterpreterPath}",
+                "args": [
+                    "-m",
+                    "mkdocs",
+                    "serve",
+                    "-a",
+                    "0.0.0.0:8000"
+                ],
+                "problemMatcher": []
+            },
+            {
+                "label": "MkDocs: Build",
+                "type": "process",
+                "command": "${config:python.defaultInterpreterPath}",
+                "args": [
+                    "-m",
+                    "mkdocs",
+                    "build"
+                ]
+            },
+            {
+                "label": "MkDocs: Build Strict",
+                "type": "process",
+                "command": "${config:python.defaultInterpreterPath}",
+                "args": [
+                    "-m",
+                    "mkdocs",
+                    "build",
+                    "--strict"
+                ]
+            },
+            {
+                "label": "Git: Show Local Config",
+                "type": "shell",
+                "command": "git config --local --list",
+                "problemMatcher": []
+            },
+            {
+                "label": "Git: Show Remotes",
+                "type": "shell",
+                "command": "git remote -v",
+                "problemMatcher": []
+            }
+        ],
+        // End of tasks array
+        // End of tasks section
 
-    // Inputs for TEST CASE Tasks and the Ollama MCP workflow Task
-    // "TEST CASE: TEST ID", "TEST CASE: ALL", and "TEST AI Agent: Ollama MCP Workflow"
-    "inputs": [
-        {
-            "id": "testCaseId",
-            "type": "pickString",
-            "description": "TEST ID",
-            "options": [
-                "CT-UART-001",
-                "CT-USB-001",
-                "CT-NETWORK-001"
-            ],
-            "default": "CT-UART-001"
-        },
-        {
-            "id": "fixtureMode",
-            "type": "pickString",
-            "description": "Fixture mode",
-            "options": [
-                "marker",
-                "mock",
-                "hil"
-            ],
-            "default": "marker"
-        },
-        {
-            "id": "ollamaTestCommand",
-            "type": "pickString",
-            "description": "Ollama MCP test rule",
-            "options": [
-                "default",
-                "all",
-                "uart",
-                "usb",
-                "network"
-            ],
-            "default": "default"
-        }
-    ]
-}
-
-```
+        // Inputs section (Test case and fixture mode inputs)
+        // "TEST CASE: TEST ID", and "TEST CASE: ALL" 
+        "inputs": [
+            {
+                "id": "testCaseId",
+                "type": "pickString",
+                "description": "TEST ID",
+                "options": [
+                    "CT-UART-001",
+                    "CT-USB-001",
+                    "CT-NETWORK-001"
+                ],
+                "default": "CT-UART-001"
+            },
+            {
+                "id": "fixtureMode",
+                "type": "pickString",
+                "description": "Fixture mode",
+                "options": [
+                    "marker",
+                    "mock",
+                    "hil"
+                ],
+                "default": "marker"
+            },
+            {
+                "id": "ollamaTestCommand",
+                "type": "pickString",
+                "description": "Ollama MCP test rule",
+                "options": [
+                    "default",
+                    "all",
+                    "uart",
+                    "usb",
+                    "network"
+                ],
+                "default": "default"
+            }
+        ]
+    }
+    ```
 
 <br/>
 
@@ -437,147 +443,144 @@ Connected VS Code feature: [Run Tasks](#run-tasks)
 
 <br/>
 
-* **Run and Debug**
-https://code.visualstudio.com/docs/debugtest/debugging
-https://code.visualstudio.com/docs/debugtest/debugging-configuration
+Connected VS Code feature: [Run and Debug](#run-and-debug) ·
+[VS Code docs](https://code.visualstudio.com/docs/debugtest/debugging) ·
+[Debug configuration](https://code.visualstudio.com/docs/debugtest/debugging-configuration)
 
-<br/>
+??? example "Source: .vscode/launch.json"
 
-* Source: `.vscode/launch.json`
-Connected VS Code feature: [Run and Debug](#run-and-debug)
-```
-{
-  "version": "0.2.0",
-  "configurations": [
-    //
-    // Setup Section : OS and Python/LLM Envs
+    ```json
     {
-      "name": "SETUP 1: Select Operating System",
-      "type": "debugpy",
-      "request": "launch",
-      "python": "python",
-      "module": "test_envs.tools.configuration",
-      "args": ["config"],
-      "preLaunchTask": "SETUP 1: Select Operating System",
-      "console": "internalConsole",
-      "internalConsoleOptions": "neverOpen",
-      "cwd": "${workspaceFolder}",
-      "justMyCode": true
-    },
-    {
-      "name": "SETUP 2: Install Python Virtual Environment",
-      "type": "debugpy",
-      "request": "launch",
-      "python": "python",
-      "module": "test_envs.tools.configuration",
-      "args": ["config"],
-      "preLaunchTask": "SETUP 2: Install Python Virtual Environment",
-      "console": "internalConsole",
-      "internalConsoleOptions": "neverOpen",
-      "cwd": "${workspaceFolder}",
-      "justMyCode": true
-    },
-    {
-      "name": "SETUP 3: Install Ollama and Local LLM",
-      "type": "debugpy",
-      "request": "launch",
-      "python": "${config:python.defaultInterpreterPath}",
-      "module": "test_envs.tools.configuration",
-      "args": ["config"],
-      "preLaunchTask": "SETUP 3: Install Ollama and Local LLM",
-      "console": "internalConsole",
-      "internalConsoleOptions": "neverOpen",
-      "cwd": "${workspaceFolder}",
-      "justMyCode": true
-    },
-    {
-      "name": "SETUP 4: Register Pytest Test Catalog",
-      "type": "debugpy",
-      "request": "launch",
-      "python": "${config:python.defaultInterpreterPath}",
-      "module": "test_envs.tools.configuration",
-      "args": ["config"],
-      "preLaunchTask": "SETUP 4: Register Pytest Test Catalog",
-      "console": "internalConsole",
-      "internalConsoleOptions": "neverOpen",
-      "cwd": "${workspaceFolder}",
-      "justMyCode": true
-    },
-    {
-      "name": "CHECK 1: Refresh Environment Check Files",
-      "type": "debugpy",
-      "request": "launch",
-      "python": "${config:python.defaultInterpreterPath}",
-      "module": "test_envs.tools.configuration",
-      "args": ["config"],
-      "preLaunchTask": "CHECK 1: Refresh Environment Check Files",
-      "console": "internalConsole",
-      "internalConsoleOptions": "neverOpen",
-      "cwd": "${workspaceFolder}",
-      "justMyCode": true
-    },
-    // Run and Debug Section
-    {
-      "name": "Run : Extension Module (Not Support Now)",
-      "type": "debugpy",
-      "request": "launch",
-      "python": "${config:python.defaultInterpreterPath}",
-      "module": "test_envs.tools.extension_runner",
-      "args": ["--module", "test_envs.tools.extensions.example"],
-      "console": "integratedTerminal",
-      "cwd": "${workspaceFolder}",
-      "justMyCode": true
-    },
-    // Reporting Section (Mkdocs Markdown and Pandoc(HTML/DOCX))
-    {
-      "name": "REPORT-Mkdocs: Generate Latest Markdown",
-      "type": "debugpy",
-      "request": "launch",
-      "python": "${config:python.defaultInterpreterPath}",
-      "module": "test_envs.tools.test_result",
-      "args": ["--docs"],
-      "console": "integratedTerminal",
-      "cwd": "${workspaceFolder}",
-      "justMyCode": true
-    },
-    {
-      "name": "REPORT-Pandoc: Convert Latest Markdown to HTML",
-      "type": "debugpy",
-      "request": "launch",
-      "python": "${config:python.defaultInterpreterPath}",
-      "module": "test_envs.tools.pandoc_reporter",
-      "args": ["--latest", "--format", "html"],
-      "console": "integratedTerminal",
-      "cwd": "${workspaceFolder}",
-      "justMyCode": true
-    },
-    {
-      "name": "REPORT-Pandoc: Convert Latest Markdown to DOCX",
-      "type": "debugpy",
-      "request": "launch",
-      "python": "${config:python.defaultInterpreterPath}",
-      "module": "test_envs.tools.pandoc_reporter",
-      "args": ["--latest", "--format", "docx"],
-      "console": "integratedTerminal",
-      "cwd": "${workspaceFolder}",
-      "justMyCode": true
+      "version": "0.2.0",
+      "configurations": [
+        //
+        // Setup Section : OS and Python/LLM Envs
+        {
+          "name": "SETUP 1: Select Operating System",
+          "type": "debugpy",
+          "request": "launch",
+          "python": "python",
+          "module": "test_envs.tools.configuration",
+          "args": ["config"],
+          "preLaunchTask": "SETUP 1: Select Operating System",
+          "console": "internalConsole",
+          "internalConsoleOptions": "neverOpen",
+          "cwd": "${workspaceFolder}",
+          "justMyCode": true
+        },
+        {
+          "name": "SETUP 2: Install Python Virtual Environment",
+          "type": "debugpy",
+          "request": "launch",
+          "python": "python",
+          "module": "test_envs.tools.configuration",
+          "args": ["config"],
+          "preLaunchTask": "SETUP 2: Install Python Virtual Environment",
+          "console": "internalConsole",
+          "internalConsoleOptions": "neverOpen",
+          "cwd": "${workspaceFolder}",
+          "justMyCode": true
+        },
+        {
+          "name": "SETUP 3: Install Ollama and Local LLM",
+          "type": "debugpy",
+          "request": "launch",
+          "python": "${config:python.defaultInterpreterPath}",
+          "module": "test_envs.tools.configuration",
+          "args": ["config"],
+          "preLaunchTask": "SETUP 3: Install Ollama and Local LLM",
+          "console": "internalConsole",
+          "internalConsoleOptions": "neverOpen",
+          "cwd": "${workspaceFolder}",
+          "justMyCode": true
+        },
+        {
+          "name": "SETUP 4: Register Pytest Test Catalog",
+          "type": "debugpy",
+          "request": "launch",
+          "python": "${config:python.defaultInterpreterPath}",
+          "module": "test_envs.tools.configuration",
+          "args": ["config"],
+          "preLaunchTask": "SETUP 4: Register Pytest Test Catalog",
+          "console": "internalConsole",
+          "internalConsoleOptions": "neverOpen",
+          "cwd": "${workspaceFolder}",
+          "justMyCode": true
+        },
+        {
+          "name": "CHECK 1: Refresh Environment Check Files",
+          "type": "debugpy",
+          "request": "launch",
+          "python": "${config:python.defaultInterpreterPath}",
+          "module": "test_envs.tools.configuration",
+          "args": ["config"],
+          "preLaunchTask": "CHECK 1: Refresh Environment Check Files",
+          "console": "internalConsole",
+          "internalConsoleOptions": "neverOpen",
+          "cwd": "${workspaceFolder}",
+          "justMyCode": true
+        },
+        // Run and Debug Section
+        {
+          "name": "Run : Extension Module (Not Support Now)",
+          "type": "debugpy",
+          "request": "launch",
+          "python": "${config:python.defaultInterpreterPath}",
+          "module": "test_envs.tools.extension_runner",
+          "args": ["--module", "test_envs.tools.extensions.example"],
+          "console": "integratedTerminal",
+          "cwd": "${workspaceFolder}",
+          "justMyCode": true
+        },
+        // Reporting Section (Mkdocs Markdown and Pandoc(HTML/DOCX))
+        {
+          "name": "REPORT-Mkdocs: Generate Markdown to Pytest/Unittest",
+          "type": "debugpy",
+          "request": "launch",
+          "python": "${config:python.defaultInterpreterPath}",
+          "module": "test_envs.tools.test_result",
+          "args": ["--pending", "--docs"],
+          "console": "integratedTerminal",
+          "cwd": "${workspaceFolder}",
+          "justMyCode": true
+        },
+        {
+          "name": "REPORT-Pandoc: Convert Latest Markdown to HTML",
+          "type": "debugpy",
+          "request": "launch",
+          "python": "${config:python.defaultInterpreterPath}",
+          "module": "test_envs.tools.pandoc_reporter",
+          "args": ["--latest", "--format", "html"],
+          "console": "integratedTerminal",
+          "cwd": "${workspaceFolder}",
+          "justMyCode": true
+        },
+        {
+          "name": "REPORT-Pandoc: Convert Latest Markdown to DOCX",
+          "type": "debugpy",
+          "request": "launch",
+          "python": "${config:python.defaultInterpreterPath}",
+          "module": "test_envs.tools.pandoc_reporter",
+          "args": ["--latest", "--format", "docx"],
+          "console": "integratedTerminal",
+          "cwd": "${workspaceFolder}",
+          "justMyCode": true
+        }
+      ],
+      // End of Configurations Section
+
+      // Inputs Section for fixture mode selection (Not use currently, reserved for future use)
+      "inputs": [
+        {
+          "id": "fixtureMode",
+          "type": "pickString",
+          "description": "Fixture mode",
+          "options": ["marker", "mock", "hil"],
+          "default": "marker"
+        }
+      ]
     }
-  ],
-  // End of Configurations Section
-
-  // Inputs Section for fixture mode selection (Not use currently, reserved for future use)
-  "inputs": [
-    {
-      "id": "fixtureMode",
-      "type": "pickString",
-      "description": "Fixture mode",
-      "options": ["marker", "mock", "hil"],
-      "default": "marker"
-    }
-  ]
-}
-
-```
+    ```
 
 <br/>
 
@@ -586,7 +589,8 @@ Connected VS Code feature: [Run and Debug](#run-and-debug)
 
 <br/>
 
-Source: `.vscode/launch.json`
+Source: `.vscode/launch.json`    
+How to use: [Test Operation: Run and Debug](test-operation/vscode.md#run-and-debug)
 
 ![VS Code Run and Debug panel](imgs/vscode_runanddebug_00.png)
 
@@ -601,19 +605,19 @@ Source: `.vscode/launch.json`
 | `SETUP 1: Select Operating System` | System `python` | Same label | Selects the project operating system, then displays the resulting configuration | [Tasks-Setup and Check](#tasks-setup-and-check) |
 | `SETUP 2: Install Python Virtual Environment` | System `python` | Same label | Creates `.venv`, then displays the resulting configuration | [Tasks-Setup and Check](#tasks-setup-and-check) |
 | `SETUP 3: Install Ollama and Local LLM` | Project Python | Same label | Installs or checks Ollama and the configured model, then displays the resulting configuration | [Tasks-Setup and Check](#tasks-setup-and-check) |
+| `SETUP 4: Register Pytest Test Catalog` | Project Python | Same label | Registers the Pytest test catalog, then displays the resulting configuration | [Tasks-Setup and Check](#tasks-setup-and-check) |
 | `CHECK 1: Refresh Environment Check Files` | Project Python | Same label | Refreshes `check_envs.json` and `check_ollama.json`, then displays the resulting configuration | [Tasks-Setup and Check](#tasks-setup-and-check) |
 
 <br/>
 
-“Project Python” means `${config:python.defaultInterpreterPath}`.
+!!! info "Overlap with Run Tasks"
+    These configurations intentionally overlap with [Run Tasks](#run-tasks).
+    The matching Task performs the setup or check operation through `preLaunchTask`;
+    after it succeeds, Run and Debug executes `test_envs.tools.configuration config` to show the current configuration.
 
-<br/>
-
-These four configurations intentionally overlap with [Run Tasks](#run-tasks). The matching Task performs the setup or check operation through `preLaunchTask`; after it succeeds, Run and Debug executes `test_envs.tools.configuration config` to show the current configuration.
-
-<br/>
-
-Setup 1 and Setup 2 use system `python`. Setup 3 and later configurations use the interpreter selected by `python.defaultInterpreterPath`.
+!!! note "Python interpreter"
+    Setup 1 and Setup 2 use system `python`.
+    “Project Python” (Setup 3 and later) means `${config:python.defaultInterpreterPath}`.
 
 <br/>
 
@@ -627,7 +631,9 @@ Setup 1 and Setup 2 use system `python`. Setup 3 and later configurations use th
 
 <br/>
 
-This configuration is a placeholder and is not part of the currently supported test workflow. It has no matching Task. A future implementation will connect extension modules to GDB or another target debugger.
+!!! warning "Not supported now"
+    This configuration is a placeholder and is not part of the currently supported test workflow.
+    It has no matching Task. A future implementation will connect extension modules to GDB or another target debugger.
 
 <br/>
 
@@ -637,13 +643,16 @@ This configuration is a placeholder and is not part of the currently supported t
 
 | Launch configuration | Entry point and arguments | Purpose | Related Task |
 |---|---|---|---|
-| `REPORT-Mkdocs: Generate Latest Markdown` | `test_envs.tools.test_result --docs` | Generates and publishes only the latest Pytest or Unittest result for fast feedback | [Tasks-Report](#tasks-report) |
+| `REPORT-Mkdocs: Generate Markdown to Pytest/Unittest` | `test_envs.tools.test_result --pending --docs` | Generates every pending Pytest or Unittest report and publishes it to `docs/tests/` | [Tasks-Report](#tasks-report) |
 | `REPORT-Pandoc: Convert Latest Markdown to HTML` | `test_envs.tools.pandoc_reporter --latest --format html` | Converts the latest Markdown report to HTML | [Tasks-Report](#tasks-report) |
 | `REPORT-Pandoc: Convert Latest Markdown to DOCX` | `test_envs.tools.pandoc_reporter --latest --format docx` | Converts the latest Markdown to DOCX using `docx/reference/reference.docx` | [Tasks-Report](#tasks-report) |
 
 <br/>
 
-These configurations overlap with [Tasks-Report](#tasks-report), but they do not use `preLaunchTask`. Run and Debug starts the same Python modules through `debugpy`, while Run Tasks executes them directly as foreground processes. Use Run Tasks for normal report generation and Run and Debug when breakpoints or debugger inspection are required.
+!!! tip "Tasks or Run and Debug?"
+    These configurations overlap with [Tasks-Report](#tasks-report), but they do not use `preLaunchTask`.
+    Run and Debug starts the same Python modules through `debugpy`, while Run Tasks executes them directly as foreground processes.
+    Use Run Tasks for normal report generation and Run and Debug when breakpoints or debugger inspection are required.
 
 <br/>
 
@@ -661,13 +670,16 @@ These configurations overlap with [Tasks-Report](#tasks-report), but they do not
 
 <br/>
 
-Source: `.vscode/tasks.json`
+Source: `.vscode/tasks.json`    
+How to use: [Test Operation: Tasks](test-operation/vscode.md#tasks)
 
 ![VS Code Tasks](imgs/vscode_task_00.png)
 
 <br/>
 
-Every Task has `type: process`, runs in the foreground, and has no `isBackground` flag. Setup 1 and Setup 2 use system `python`; all later Tasks use `${config:python.defaultInterpreterPath}`.
+!!! note "Task execution"
+    Every Task runs in the foreground as a process; none sets `isBackground`.
+    Setup 1 and Setup 2 use system `python`; all later Tasks use `${config:python.defaultInterpreterPath}`.
 
 <br/>
 
@@ -687,11 +699,13 @@ Every Task has `type: process`, runs in the foreground, and has no `isBackground
 
 <br/>
 
-The dedicated-terminal presentation is configured for Setup 1 and Check 3. Closing or stopping Check 3 ends the foreground server process owned by that Task.
+!!! note "Dedicated terminals"
+    Setup 1, Setup 4, Check 3, and the AI Agent Task open a dedicated terminal.
+    Closing or stopping Check 3 ends the foreground Ollama server owned by that Task.
 
-<br/>
-
-Setup 1 through Setup 4 and Check 1 are also exposed through [Run and Debug-Setup and Check](#run-and-debug-setup-and-check). In Run and Debug, each matching Task runs first through `preLaunchTask`.
+!!! info "Also in Run and Debug"
+    Setup 1 through Setup 4 and Check 1 are also exposed through [Run and Debug-Setup and Check](#run-and-debug-setup-and-check).
+    In Run and Debug, each matching Task runs first through `preLaunchTask`.
 
 <br/>
 
@@ -718,7 +732,10 @@ Both Tasks disable the pytest cache provider and execute `test_programs/pytest/t
 |---|---|---|---|
 | `TEST AI Agent: Ollama MCP Workflow` | `test_envs.mcp_server.ollama_workflow` | `${input:ollamaTestCommand}` | Resolves the registered rule from `test_config.json`, runs allowlisted Pytest and Unittest targets, then creates Markdown and Pandoc DOCX/HTML reports |
 
-The Task prints progress for each selected Pytest TEST ID and Unittest scope. `all` runs every cataloged Pytest TEST ID and the complete Unittest scope; `default`, `uart`, `usb`, and `network` use their mapped YAML rules under `test_envs/configs/test_rules`.
+!!! info "Rules"
+    The Task prints progress for each selected Pytest TEST ID and Unittest scope.
+    `all` runs every cataloged Pytest TEST ID and the complete Unittest scope;
+    `default`, `uart`, `usb`, and `network` use their mapped YAML rules under `test_envs/configs/test_rules`.
 
 <br/>
 
@@ -728,14 +745,15 @@ The Task prints progress for each selected Pytest TEST ID and Unittest scope. `a
 
 | Task label | Entry point | Function |
 |---|---|---|
-| `REPORT-Mkdocs: Generate Latest Markdown` | `test_envs.tools.test_result --docs` | Generates and publishes only the latest report for fast feedback |
-| `REPORT-Mkdocs: Generate Pending Markdown (All)` | `test_envs.tools.test_result --pending --docs` | Processes every missing report; use for bulk backfill rather than normal test execution |
+| `REPORT-Mkdocs: Generate Markdown to Pytest/Unittest` | `test_envs.tools.test_result --pending --docs` | Generates every pending report and publishes it to `docs/tests/` |
 | `REPORT-Pandoc: Convert Latest Markdown to HTML` | `test_envs.tools.pandoc_reporter --latest --format html` | Converts the latest Markdown to HTML |
 | `REPORT-Pandoc: Convert Latest Markdown to DOCX` | `test_envs.tools.pandoc_reporter --latest --format docx` | Converts the latest Markdown to Word using `docx/reference/reference.docx` |
 
 <br/>
 
-The same report operations are available through [Run and Debug-Report](#run-and-debug-report). Run Tasks is the normal execution path; Run and Debug uses `debugpy` when debugger inspection is needed.
+!!! tip "Also in Run and Debug"
+    The same report operations are available through [Run and Debug-Report](#run-and-debug-report).
+    Run Tasks is the normal execution path; Run and Debug uses `debugpy` when debugger inspection is needed.
 
 <br/>
 
@@ -751,7 +769,8 @@ The same report operations are available through [Run and Debug-Report](#run-and
 | `MkDocs: Build` | `mkdocs build` | Generates the static site |
 | `MkDocs: Build Strict` | `mkdocs build --strict` | Treats build warnings as errors |
 
-The `MkDocs: Serve Remote ` source label currently contains a trailing space.
+!!! note
+    The `MkDocs: Serve Remote ` source label currently contains a trailing space.
 
 <br/>
 
@@ -765,9 +784,12 @@ The `MkDocs: Serve Remote ` source label currently contains a trailing space.
 | `fixtureMode` | `pickString` | `marker`, `mock`, `hil` | `marker` | Both TEST CASE Tasks |
 | `ollamaTestCommand` | `pickString` | `default`, `all`, `uart`, `usb`, `network` | `default` | `TEST AI Agent: Ollama MCP Workflow` |
 
-OS selection is not a Task or launch input. It is managed by `test_envs/configs/config_env.json` through the Setup 1 command.
+!!! note "OS selection"
+    OS selection is not a Task or launch input. It is managed by `test_envs/configs/config_env.json` through the Setup 1 command.
 
-Run Setup 4 after adding or changing a `@pytest.mark.ct` test. VS Code must reload `.vscode/tasks.json` before a newly generated picker option appears.
+!!! tip "New TEST ID"
+    Run Setup 4 after adding or changing a `@pytest.mark.ct` test.
+    VS Code must reload `.vscode/tasks.json` before a newly generated picker option appears.
 
 <br/>
 
@@ -775,11 +797,12 @@ Run Setup 4 after adding or changing a `@pytest.mark.ct` test. VS Code must relo
 
 <br/>
 
-* **Pytest and Unittest**   
-![](imgs/vscode_testing_00.png)
+Source: `.vscode/settings.json`    
+How to use: [Test Operation: Testing](test-operation/vscode.md#testing)
 
-* **Testing Coverage**   
-![](imgs/vscode_testing_01.png)
+| Pytest and Unittest | Testing Coverage |
+|---|---|
+| ![VS Code Testing tree](imgs/vscode_testing_00.png) | ![VS Code Testing coverage](imgs/vscode_testing_01.png) |
 
 <br/>
 
@@ -816,16 +839,19 @@ VS Code Testing
 
 <br/>
 
-```text
-Open workspace
-      ↓
-Load settings.json
-      ↓
-Select .venv/Scripts/python.exe
-      ↓
-Run pytest collection from workspace root
-      ↓
-Build the unified Testing tree
+```mermaid
+flowchart LR
+    OPEN["**Open** <br/> workspace"] --> LOAD["Load <br/> settings.json"]
+    LOAD --> PY["Select <br/> .venv/Scripts/python.exe"]
+    PY --> COL["Run pytest collection <br/> from workspace root"]
+    COL --> TREE["**Unified <br/> Testing tree**"]
+
+    classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
+    classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a
+    classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
+    class OPEN entry
+    class COL result
+    class TREE focus
 ```
 <br/>
 
@@ -847,7 +873,9 @@ Build the unified Testing tree
 | pytest CT | TEST ID | Final mode is `mock` or `hil` | `<execution-id>_result.json` + `<execution-id>_test.log` |
 | unittest | Test function | Fixture mode is not used | `<execution-id>_result.json` + `<execution-id>_result.log` |
 
-The Testing panel supports running or debugging the full tree, a folder, a module, a class, or one test function. CT normalization is handled by `test_programs/pytest/conftest.py`; unittest normalization is handled by `test_programs/unittest/conftest.py`.
+!!! info "Run scope and normalization"
+    The Testing panel supports running or debugging the full tree, a folder, a module, a class, or one test function.
+    CT normalization is handled by `test_programs/pytest/conftest.py`; unittest normalization is handled by `test_programs/unittest/conftest.py`.
 
 <br/>
 

@@ -7,6 +7,35 @@ from typing import Any
 from test_envs.tools.local_llm import Analysis
 from test_envs.tools.result_normalizer import ResultRecord, ResultStore
 
+from .site_limits import RECENT_EXECUTION_LIMIT, RECENT_EXECUTION_NOTE, execution_sort_key
+
+
+GITHUB_ISSUES_URL = "https://github.com/JeonghunLee/AI-driven-CI-CT/issues"
+
+
+def _github_issue_note(form_name: str, title_prefix: str, example_issue: int) -> str:
+    """Admonition that links the GitHub Issue requests whose results are posted on each issue."""
+    query = f'is%3Aissue+in%3Atitle+%22{title_prefix.replace("[", "%5B").replace("]", "%5D")}%22'
+    return f"""## Remote Test
+
+<br/>
+
+!!! info "Remote Test based on GitHub"
+    A **{form_name}** issue runs this test on the selected GitHub-hosted or self-hosted runner.
+    The workflow posts the result as a comment on the same issue and uploads the `test-request-<run-id>` artifact.
+    This page lists the published Markdown results; open each issue for its GitHub result.
+
+    | Link | Purpose |
+    |---|---|
+    | [All {form_name} issues]({GITHUB_ISSUES_URL}?q={query}) | Each request and its result comment |
+    | [Example #{example_issue}]({GITHUB_ISSUES_URL}/{example_issue}) | A completed request |
+    | [New request]({GITHUB_ISSUES_URL}/new/choose) | Open a new {form_name} |
+"""
+
+
+PYTEST_ISSUE_NOTE = _github_issue_note("Pytest Request", "[PYTEST-REQUEST]", 22)
+UNITTEST_ISSUE_NOTE = _github_issue_note("Unittest Request", "[UNITTEST-REQUEST]", 18)
+
 
 def _safe(value: Any) -> str:
     return str(value).replace("|", "\\|").replace("\n", " ")
@@ -166,41 +195,39 @@ class MarkdownReporter:
             )
 
         if unit_execution_rows:
-            latest_unit = max(unit_execution_rows, key=lambda item: item[0])
+            latest_unit = max(unit_execution_rows, key=lambda item: execution_sort_key(item[0]))
             unit_summary = (
                 f"| {latest_unit[2]} | {_safe(latest_unit[1])} | "
                 f"[{_safe(latest_unit[6].partition('T')[0])}]({latest_unit[5]}) |"
             )
         else:
             unit_summary = "| 0 | - | - |"
-#
-# Recent Executions Section for Pytest
-# Max: 100
-#
         ct_recent = "\n".join(
             f"| [`{_safe(execution_id)}`]({link}) | {_safe(category)} | `{_safe(test_id)}` |"
             for execution_id, category, test_id, link in sorted(
-                ct_execution_rows, key=lambda item: item[0], reverse=True
-            )[:100]
+                ct_execution_rows, key=lambda item: (execution_sort_key(item[0]), item[3]), reverse=True
+            )[:RECENT_EXECUTION_LIMIT]
         ) or "| - | - | - |"
-#
-# Recent Executions Section for Unit Tests
-# Max: 100
-#
         unit_recent = "\n".join(
             f"| [`{execution_id}`]({link}) | {_safe(status)} | {total} | {passed} | {failed} |"
             for execution_id, status, total, passed, failed, link, _timestamp in sorted(
-                unit_execution_rows, key=lambda item: item[0], reverse=True
-            )[:100]
+                unit_execution_rows, key=lambda item: (execution_sort_key(item[0]), item[5]), reverse=True
+            )[:RECENT_EXECUTION_LIMIT]
         ) or "| - | - | 0 | 0 | 0 |"
         pytest_index = f"""# Pytest Results Index
+
+{PYTEST_ISSUE_NOTE}
+
+## Local Test
+
+<br/>
 
 * **VSCode-Task**
      * REPORT-Mkdocs: Generate Markdown to Pytest/Unittest 
 
 <br/>
 
-## Continuous Tests
+### Continuous Tests
 
 <br/>
 
@@ -212,14 +239,9 @@ Find **Test ID** History for the test results below .
 |---|---|---|---|---:|
 {chr(10).join(ct_rows) or '| - | - | - | - | 0 |'}
 
-## Recent Executions
+### Recent Executions
 
-<br/>
-
-* **Pytest Test History**   
-Find **Execution ID** History for test results below (Max: 100).
-
-<br/>
+{RECENT_EXECUTION_NOTE}
 
 | Execution ID | Category | Test ID |
 |---|---|---|
@@ -227,12 +249,18 @@ Find **Execution ID** History for test results below (Max: 100).
 """
         unittest_index = f"""# Unittest Results Index
 
+{UNITTEST_ISSUE_NOTE}
+
+## Local Test
+
+<br/>
+
 * **VSCode-Task**
      * REPORT-Mkdocs: Generate Markdown to Pytest/Unittest 
 
 <br/>
 
-## Unit Tests
+### Unit Tests
 
 <br/>
 
@@ -245,14 +273,9 @@ Unittest Function Count : Tests
 |---:|---|---|
 {unit_summary}
 
-## Recent Executions
+### Recent Executions
 
-<br/>
-
-* **Unittest Test History**       
-Find **Execution ID** History for test results below (Max: 100).
-
-<br/>
+{RECENT_EXECUTION_NOTE}
 
 | Execution ID | Result | Tests | Passed | Failed |
 |---|---|---:|---:|---:|

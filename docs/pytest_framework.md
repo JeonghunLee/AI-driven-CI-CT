@@ -1,16 +1,20 @@
 # Pytest CT Framework
 
-## Scope
+<br/>
 
-The pytest area runs continuous tests (CT) that combine a test case,  
-a fixture composition, DUT interfaces, and optional measurement or control   equipment.    
-Every pytest CT execution resolves to one of two modes: `mock` or `hil`.
+!!! abstract "Pytest CT in this project"
+    The pytest area runs continuous tests (CT) that combine a **test case**, a **fixture** composition,
+    DUT **interfaces**, and optional measurement or control **equipment**.
+    Every pytest CT execution resolves to one of two modes: **`mock`** or **`hil`**.
+    Details: [Test Interface](test-framework/test-interface.md) · [Test Equipment](test-framework/test-equipment.md) · [Fixtures](test-framework/fixtures.md)
+
+## Scope
 
 <br/>
 
 | Area | Current coverage |
 |---|---|
-| Communication | USB, JTAG, and Network , UART transport |
+| Communication | USB, JTAG, Network, and UART transport |
 | Timing | UART baudrate error and jitter |
 | Available tool implementations | USB, UART, JTAG, Network; FPGA, Saleae, Digilent |
 | Result capture | Status, duration, configuration, metrics, statistics, source revision, logs |
@@ -22,16 +26,23 @@ Every pytest CT execution resolves to one of two modes: `mock` or `hil`.
 
 ```mermaid
 flowchart TD
-    A[pytest CT test case] --> B[ct marker]
-    A --> C[fixture_NNN]
-    B --> D[Fixture mode selection]
-    C --> E[Test interface]
-    C --> F[Test equipment]
-    E --> G[DUT or loopback]
+    A["**pytest CT** <br/> test case"] --> B["@pytest.mark.ct <br/> marker"]
+    A --> C["**fixture_NNN**"]
+    B --> D["Fixture mode selection <br/> mock or hil"]
+    C --> E["Test interface"]
+    C --> F["Test equipment"]
+    E --> G["DUT <br/> or loopback"]
     F --> G
-    A --> H[ct_result recorder]
+    A --> H["ct_result <br/> recorder"]
     D --> H
-    H --> I[Result JSON and test log]
+    H --> I["**Result JSON** <br/> and test log"]
+
+    classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
+    classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a
+    classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
+    class A entry
+    class C,H result
+    class I focus
 ```
 
 | Layer | Location | Responsibility |
@@ -46,40 +57,42 @@ flowchart TD
 
 <br/>
 
-```text
-test_programs/
-├── pytest/                       # CT execution mode: mock or hil
-│   ├── test_cases/
-│   │   ├── test_fixture_001_uart_timing.py
-│   │   ├── test_fixture_002_usb_loopback.py
-│   │   └── test_fixture_003_network_loopback.py
-│   ├── fixtures/
-│   │   ├── fixture_001_uart_saleae.py
-│   │   ├── fixture_002_usb_digilent.py
-│   │   ├── fixture_003_network.py
-│   │   ├── fixture_004_jtag_fpga.py
-│   │   └── fixture_005_full_hil.py
-│   ├── test_equipments/
-│   │   ├── hil_base.py
-│   │   ├── fpga/{mock,hil}/
-│   │   ├── saleae/{mock,hil}/
-│   │   └── digilent/{mock,hil}/
-│   ├── test_interfaces/
-│   │   ├── base.py
-│   │   ├── hil_base.py
-│   │   ├── usb/{mock,hil}/
-│   │   ├── uart/{mock,hil}/
-│   │   ├── jtag/{mock,hil}/
-│   │   └── network/{mock,hil}/
-│   └── conftest.py
-└── unittest/
-    ├── ct_framework/
-    │   └── python/
-    ├── python/
-    ├── c_cpp/
-    ├── firmware/
-    └── common/
-```
+??? example "test_programs/"
+
+    ```text
+    test_programs/
+    ├── pytest/                       # CT execution mode: mock or hil
+    │   ├── test_cases/
+    │   │   ├── test_fixture_001_uart_timing.py
+    │   │   ├── test_fixture_002_usb_loopback.py
+    │   │   └── test_fixture_003_network_loopback.py
+    │   ├── fixtures/
+    │   │   ├── fixture_001_uart_saleae.py
+    │   │   ├── fixture_002_usb_digilent.py
+    │   │   ├── fixture_003_network.py
+    │   │   ├── fixture_004_jtag_fpga.py
+    │   │   └── fixture_005_full_hil.py
+    │   ├── test_equipments/
+    │   │   ├── hil_base.py
+    │   │   ├── fpga/{mock,hil}/
+    │   │   ├── saleae/{mock,hil}/
+    │   │   └── digilent/{mock,hil}/
+    │   ├── test_interfaces/
+    │   │   ├── base.py
+    │   │   ├── hil_base.py
+    │   │   ├── usb/{mock,hil}/
+    │   │   ├── uart/{mock,hil}/
+    │   │   ├── jtag/{mock,hil}/
+    │   │   └── network/{mock,hil}/
+    │   └── conftest.py
+    └── unittest/
+        ├── ct_framework/
+        │   └── python/
+        ├── python/
+        ├── c_cpp/
+        ├── firmware/
+        └── common/
+    ```
 
 ## Identifiers and Test Cases
 
@@ -104,8 +117,9 @@ test_programs/
 | `FIXTURE-002` | USB + Digilent | `test_fixture_002_usb_loopback.py` | `CT-USB-001` | `communication` | `mock` |
 | `FIXTURE-003` | Network | `test_fixture_003_network_loopback.py` | `CT-NETWORK-001` | `communication` | `mock` |
 
-`FIXTURE-004` and `FIXTURE-005` are registered metadata/fixture scaffolds,        
-but there are no matching `test_fixture_004_*.py` or `test_fixture_005_*.py` CT test cases.
+!!! note "Extension fixtures"
+    `FIXTURE-004` and `FIXTURE-005` are registered metadata/fixture scaffolds,
+    but there are no matching `test_fixture_004_*.py` or `test_fixture_005_*.py` CT test cases.
 
 <br/>
 
@@ -132,16 +146,15 @@ but there are no matching `test_fixture_004_*.py` or `test_fixture_005_*.py` CT 
 | `test_prompt` | No | Test case | Local LLM prompt override; an empty value uses the configured default |
 | `description` | No | Test case | Result description; the function name is the fallback |
 
-Collection performs the following validation for every CT item:
+!!! warning "Collection validation"
+    Collection checks every CT item before execution. An invalid contract raises a pytest collection/usage error.
 
-- Required marker fields exist.
-- `test_id` is a non-empty string and is not duplicated.
-- A file named `test_fixture_<NNN>_*.py` declares `fixture_id="FIXTURE-<NNN>"`.
-- The test function requests `fixture_<NNN>`.
-- The fixture ID exists in the registry.
-- `fixture_mode` is `mock` or `hil`, and that mode is enabled in `FIXTURE_META`.
-
-An invalid contract raises a pytest collection/usage error before test execution.
+    - Required marker fields exist.
+    - `test_id` is a non-empty string and is not duplicated.
+    - A file named `test_fixture_<NNN>_*.py` declares `fixture_id="FIXTURE-<NNN>"`.
+    - The test function requests `fixture_<NNN>`.
+    - The fixture ID exists in the registry.
+    - `fixture_mode` is `mock` or `hil`, and that mode is enabled in `FIXTURE_META`.
 
 <br/>
 
@@ -149,7 +162,9 @@ An invalid contract raises a pytest collection/usage error before test execution
 
 <br/>
 
-`test_programs.pytest.test_cases` Python files are the registration source. The catalog generator reads their `@pytest.mark.ct` decorators with Python AST; it does not import or execute the test modules.
+!!! info "Registration source"
+    `test_programs.pytest.test_cases` Python files are the registration source.
+    The catalog generator reads their `@pytest.mark.ct` decorators with Python AST; it does not import or execute the test modules.
 
 ```powershell
 .\.venv\Scripts\python.exe -m test_envs.tools.test_catalog
@@ -165,13 +180,15 @@ An invalid contract raises a pytest collection/usage error before test execution
 | Synchronized consumers | VS Code Task picker, Pytest Issue Form, and GitHub `workflow_dispatch` picker |
 | Runtime consumers | MCP, GitHub request parser, and GitHub reporter |
 
-The generated static VS Code and GitHub YAML selections must be committed together with a new test case. Runtime consumers reload the catalog and automatically regenerate it when it is missing or older than a Python test case.
+!!! tip "Commit the generated pickers"
+    The generated static VS Code and GitHub YAML selections must be committed together with a new test case.
+    Runtime consumers reload the catalog and automatically regenerate it when it is missing or older than a Python test case.
 
 ## Fixture Registry and Metadata
 
 <br/>
 
-`fixture_registry()` imports every `fixture_*.py` module in the fixtures package and reads its `FIXTURE_META` mapping.      
+`fixture_registry()` imports every `fixture_*.py` module in the fixtures package and reads its `FIXTURE_META` mapping.
 Registry validation therefore applies even to fixture scaffolds that do not yet have test cases.
 
 ```python
@@ -206,7 +223,9 @@ FIXTURE_META = {
 | `FIXTURE-004` | JTAG | FPGA | Yes | No | Mock component fixtures only; no CT test case |
 | `FIXTURE-005` | None | None | No | Yes | `CICT_HIL=1` gate scaffold; no CT test case |
 
-`enabled: true` declares that a mode may be selected. It does not prove that the fixture has been wired to physical hardware. The current repository has no end-to-end executable HIL CT test case.
+!!! warning "`enabled: true` is not a hardware connection"
+    `enabled: true` declares that a mode may be selected. It does not prove that the fixture has been wired to physical hardware.
+    The current repository has no end-to-end executable HIL CT test case.
 
 <br/>
 
@@ -218,19 +237,24 @@ A CT Test Case does not create hardware or communication objects directly. It re
 
 <br/>
 
-```text
-Test Case
-   ├── @pytest.mark.ct
-   │   ├── TEST ID
-   │   ├── Fixture ID
-   │   └── Default mock or hil mode
-   ├── fixture_<NNN>
-   │   ├── Interface: DUT communication and data transfer
-   │   ├── Equipment: measurement, capture, or target control
-   │   └── connect → yield → disconnect lifecycle
-   └── ct_result
-       ├── metrics: interface and protocol measurements
-       └── statistics: equipment observations
+```mermaid
+flowchart LR
+    TC["**Test Case**"] --> MARK["@pytest.mark.ct <br/> TEST ID · Fixture ID <br/> default mock or hil"]
+    TC --> FIX["**fixture_NNN** <br/> connect → yield → disconnect"]
+    FIX --> IF["Interface <br/> DUT communication <br/> and data transfer"]
+    FIX --> EQ["Equipment <br/> measurement, capture, <br/> or target control"]
+    TC --> REC["**ct_result**"]
+    IF -.-> MET["metrics <br/> interface and protocol"]
+    EQ -.-> STAT["statistics <br/> equipment observations"]
+    MET --> REC
+    STAT --> REC
+
+    classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
+    classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a
+    classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
+    class TC entry
+    class MET,STAT result
+    class REC focus
 ```
 
 <br/>
@@ -259,7 +283,9 @@ Test Case
 
 <br/>
 
-The numbered contract connects the files and runtime objects: `test_fixture_001_*.py` must declare `FIXTURE-001` and request `fixture_001`. Collection stops before execution if the number, marker metadata, fixture argument, or registry entry does not agree.
+!!! info "Numbered contract"
+    `test_fixture_001_*.py` must declare `FIXTURE-001` and request `fixture_001`.
+    Collection stops before execution if the number, marker metadata, fixture argument, or registry entry does not agree.
 
 <br/>
 
@@ -281,7 +307,11 @@ test_equipments/
 
 <br/>
 
-Wireshark should be added as Network capture equipment, not as a replacement for `NetworkInterface`. The Network interface continues to send and receive DUT traffic; the Wireshark equipment adapter starts capture, stops capture, and converts packet observations into fixture statistics.
+!!! tip "Planned: Wireshark as equipment"
+    Wireshark should be added as Network capture equipment, not as a replacement for `NetworkInterface`.
+    The Network interface continues to send and receive DUT traffic; the Wireshark equipment adapter starts capture,
+    stops capture, and converts packet observations into fixture statistics.
+    What Wireshark can check: [Test Equipment: Wireshark](test-framework/test-equipment.md#wireshark-planned)
 
 <br/>
 
@@ -298,7 +328,11 @@ test_programs/pytest/
 
 <br/>
 
-The extension must add `Wireshark` to `FIXTURE_META.equipments`, declare both mode flags, keep capture cleanup in `finally`, and record capture statistics through `ct_result.statistics`. HIL availability must fail or skip explicitly and must never fall back silently to mock behavior.
+!!! warning "Extension rules"
+    - Add `Wireshark` to `FIXTURE_META.equipments` and declare both mode flags.
+    - Keep capture cleanup in `finally`.
+    - Record capture statistics through `ct_result.statistics`.
+    - HIL availability must fail or skip explicitly and must never fall back silently to mock behavior.
 
 <br/>
 
@@ -319,11 +353,11 @@ pytest CT
 | 1 | CLI override | `--fixture-mode=mock`, `--fixture-mode=hil` |
 | 2 | CT marker default | `fixture_mode="mock"`, `fixture_mode="hil"` |
 
-`--fixture-mode=marker` is the CLI default, but `marker` is not an execution mode.   
-It means “use the `mock` or `hil` value declared by the CT marker.”      `effective_fixture_mode()` resolves the final mode and verifies that it is enabled by the fixture metadata.   
+!!! note "`marker` and `none` are not execution modes"
+    `--fixture-mode=marker` is the CLI default. It means “use the `mock` or `hil` value declared by the CT marker.”
+    `effective_fixture_mode()` resolves the final mode and verifies that it is enabled by the fixture metadata.
 
-`none` is also not a pytest execution mode.     
-It is used only for result fields such as `equipment_mode` when a fixture has no equipment.
+    `none` is used only for result fields such as `equipment_mode` when a fixture has no equipment.
 
 | Result field | Value source |
 |---|---|
@@ -355,18 +389,20 @@ It is used only for result fields such as `equipment_mode` when a fixture has no
 
 `HILTransportInterface` delegates connection and I/O to injected handlers and rejects reads/writes while disconnected. `HILEquipmentController` similarly delegates equipment connect/disconnect operations. The UART, USB, JTAG, Network, Saleae, Digilent, and FPGA HIL classes currently inherit these generic adapters without device-specific logic.
 
-A completed HIL fixture must:
+!!! danger "A completed HIL fixture must"
+    - Enable `modes.hil.enabled` only when HIL selection is intended.
+    - Instantiate the HIL interface/equipment with real handlers.
+    - Connect every configured interface and equipment before yielding.
+    - Disconnect resources in a `finally` block.
+    - Fail or skip explicitly if hardware or configuration is unavailable.
+    - Never fall back silently to a mock implementation.
 
-- Enable `modes.hil.enabled` only when HIL selection is intended.
-- Instantiate the HIL interface/equipment with real handlers.
-- Connect every configured interface and equipment before yielding.
-- Disconnect resources in a `finally` block.
-- Fail or skip explicitly if hardware or configuration is unavailable.
-- Never fall back silently to a mock implementation.
-
-`full_hil` is an independent gate scaffold and skips unless `CICT_HIL=1`; it is not currently connected to a `fixture_005` CT test case.
+!!! note "`full_hil` gate"
+    `full_hil` is an independent gate scaffold and skips unless `CICT_HIL=1`; it is not currently connected to a `fixture_005` CT test case.
 
 ## Interface Lifecycle
+
+<br/>
 
 All DUT transports implement this contract:
 
@@ -381,6 +417,8 @@ execute(command)
 `TestInterface` also supports a context manager. Its default `execute()` encodes a command, writes it, and returns one read. Current composed fixtures connect tools before `yield` and disconnect them in reverse order in `finally`.
 
 ## Result Recording
+
+<br/>
 
 Tests receive `ct_result: CTResultRecorder` and add measurement data explicitly:
 
@@ -399,69 +437,50 @@ After the test call, the fixture creates a normalized `ResultRecord`.
 | `test_src` | Git commit and branch |
 | `test_result` | Execution ID, timestamp, metrics, statistics, log name |
 
-Status is `PASS`, `FAIL`, or `SKIP` from the pytest call report. The environment is `github_local_runner` when `GITHUB_ACTIONS=true`, otherwise `local`; runner name comes from `RUNNER_NAME` or defaults to `local`.
+!!! info "Status and environment"
+    Status is `PASS`, `FAIL`, or `SKIP` from the pytest call report.
+    The environment is `github_local_runner` when `GITHUB_ACTIONS=true`, otherwise `local`;
+    the runner name comes from `RUNNER_NAME` or defaults to `local`.
 
-The generated test log contains these sections:
-
-```text
-[TEST]
-[STDOUT]
-[STDERR]
-[EQUIPMENT]
-[INTERFACE]
-```
-
-Statistics are written to `EQUIPMENT`; metrics are written to `INTERFACE`.
+| Test log section | Contents |
+|---|---|
+| `[TEST]` | Test case summary |
+| `[STDOUT]` / `[STDERR]` | Captured output |
+| `[EQUIPMENT]` | `ct_result.statistics` |
+| `[INTERFACE]` | `ct_result.metrics` |
 
 ## Commands
 
 <br/>
 
-* pytest.ini
-```
-[pytest]
-testpaths = test_programs
-python_files = test_*.py
-addopts = -ra
-markers =
-    ct: continuous/integration test
-    hardware: test requiring real hardware
-```
-<br/>
+??? example "pytest.ini"
 
-* Powershell  
-Python Command Examples in venv   
-
-All configured tests under pytest.ini testpaths
-```powershell
-.\.venv\Scripts\python.exe -m pytest
-```
-
-pytest CT area only
-```
-.\.venv\Scripts\python.exe -m pytest test_programs/pytest -m ct -s
-```
-Keep each test marker's default mode
-```
-.\.venv\Scripts\python.exe -m pytest test_programs/pytest/test_cases --fixture-mode=marker
-```
-
-Force Mock mode
-```
-.\.venv\Scripts\python.exe -m pytest test_programs/pytest/test_cases --fixture-mode=mock
-```
-
-**Select one TEST ID**     
-VSCode -> Task   
-VSCode -> Testing
-```
-.\.venv\Scripts\python.exe -m pytest test_programs/pytest/test_cases --test-id CT-UART-001 --fixture-mode=mock
-```
+    ```ini
+    [pytest]
+    testpaths = test_programs
+    python_files = test_*.py
+    addopts = -ra
+    markers =
+        ct: continuous/integration test
+        hardware: test requiring real hardware
+    ```
 
 <br/>
 
-For the current three CT test cases,    
-forcing `--fixture-mode=hil` fails with an explicit “HIL implementation is required” message.
+Run from the repository root with the project `.venv` (PowerShell):
+
+| Goal | Command | VS Code |
+|---|---|---|
+| All tests under `testpaths` | `.\.venv\Scripts\python.exe -m pytest` | Testing |
+| pytest CT area only | `.\.venv\Scripts\python.exe -m pytest test_programs/pytest -m ct -s` | Testing |
+| Keep each marker's default mode | `.\.venv\Scripts\python.exe -m pytest test_programs/pytest/test_cases --fixture-mode=marker` | Task `TEST CASE: ALL` → `marker` |
+| Force Mock mode | `.\.venv\Scripts\python.exe -m pytest test_programs/pytest/test_cases --fixture-mode=mock` | Task `TEST CASE: ALL` → `mock` |
+| **Select one TEST ID** | `.\.venv\Scripts\python.exe -m pytest test_programs/pytest/test_cases --test-id CT-UART-001 --fixture-mode=mock` | Task `TEST CASE: TEST ID` |
+
+<br/>
+
+!!! warning "HIL is not implemented for the current cases"
+    For the current three CT test cases, forcing `--fixture-mode=hil` fails with an explicit “HIL implementation is required” message.
 
 <br/>
 
@@ -487,19 +506,21 @@ Pytest and unittest connect to the same Markdown-first Report pipeline. Pytest a
 
 <br/>
 
-```text
-Pytest result JSON + test log
-              ↓
-test_envs.tools.test_result
-              ↓
-Local LLM analysis + escalation decision
-              ↓
-test_envs.tools.mkdocs_reporter
-              ↓
-Canonical Markdown
-       ┌──────┴──────┐
-       ↓             ↓
-MkDocs Results   Pandoc Report
+```mermaid
+flowchart TD
+    IN["**Pytest result JSON** <br/> + test log"] --> TR["test_envs.tools.test_result"]
+    TR --> LLM["Local LLM analysis <br/> + escalation decision"]
+    LLM --> MR["test_envs.tools.mkdocs_reporter"]
+    MR --> MD["**Canonical Markdown**"]
+    MD --> SITE["**MkDocs Results**"]
+    MD --> PAN["Pandoc Report <br/> HTML or DOCX"]
+
+    classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
+    classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a
+    classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
+    class IN entry
+    class MD,PAN result
+    class SITE focus
 ```
 
 <br/>
@@ -516,36 +537,15 @@ MkDocs Results   Pandoc Report
 
 <br/>
 
-Generate pending Markdown and publish MkDocs result pages:
+| Goal | Command | VS Code |
+|---|---|---|
+| Generate pending Markdown and publish MkDocs pages | `.\.venv\Scripts\python.exe -m test_envs.tools.test_result --pending --docs` | `REPORT-Mkdocs: Generate Markdown to Pytest/Unittest` |
+| Convert the latest Markdown to HTML | `.\.venv\Scripts\python.exe -m test_envs.tools.pandoc_reporter --latest --format html` | `REPORT-Pandoc: Convert Latest Markdown to HTML` |
+| Convert the latest Markdown to DOCX | `.\.venv\Scripts\python.exe -m test_envs.tools.pandoc_reporter --latest --format docx` | `REPORT-Pandoc: Convert Latest Markdown to DOCX` |
 
-<br/>
+The VS Code entries are available in [Run and Debug-Report](vscode_environment.md#run-and-debug-report) and [Tasks-Report](vscode_environment.md#tasks-report).
 
-```powershell
-.\.venv\Scripts\python.exe -m test_envs.tools.test_result --pending --docs
-```
-
-<br/>
-
-Convert the latest Markdown to HTML:
-
-<br/>
-
-```powershell
-.\.venv\Scripts\python.exe -m test_envs.tools.pandoc_reporter --latest --format html
-```
-
-<br/>
-
-Convert the latest Markdown to DOCX:
-
-<br/>
-
-```powershell
-.\.venv\Scripts\python.exe -m test_envs.tools.pandoc_reporter --latest --format docx
-```
-
-<br/>
-
-The same commands are available from VS Code through [Run and Debug-Report](vscode_environment.md#run-and-debug-report) and [Tasks-Report](vscode_environment.md#tasks-report). Pytest result pages are published under [Pytest Results](tests/pytest/index.md).
+!!! success "Browse published test results"
+    Pytest result pages are published under [Pytest Results](tests/pytest/index.md).
 
 <br/>

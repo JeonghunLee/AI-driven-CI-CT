@@ -1,5 +1,5 @@
 site_name: AI-driven CI/CT
-site_description: Test results and execution history
+site_description: AI-driven continuous testing, architecture, and execution history
 docs_dir: docs
 
 #
@@ -9,21 +9,40 @@ repo_url: https://github.com/JeonghunLee/AI-driven-CI-CT
 repo_name: JeonghunLee/AI-driven-CI-CT
 
 nav:
-  - Overview: index.md
+  - Overview:
+    - Introduction: index.md
+    - Core Features: overview/core-features.md
+  - Architecture:
+    - System Architecture: architecture/system-architecture.md
+    - AI Agent & MCP: architecture/ai-agent-mcp.md
+    - Test Pipeline: architecture/test-pipeline.md
+    - Mock / QEMU / HIL: architecture/mock-qemu-hil.md
+    - Report Pipeline: architecture/report-pipeline.md
   - Getting Started:
-    - Setup VSCode: vscode_environment.md  
-    - Setup Python: python_environment.md
-    - Setup Ollama LLM: local_llm_environment.md  
-    - Setup MCP: mcp_environment.md
-  - TEST Framework:
-    - Pytest (HIL or Mock): pytest_framework.md
+    - Quick Start: getting-started/quick-start.md
+    - Python: python_environment.md
+    - VS Code: vscode_environment.md
+    - Ollama: local_llm_environment.md
+    - MCP: mcp_environment.md
+    - GitHub: github_environment.md
+  - Test Framework:
+    - Pytest:
+      - Overview: pytest_framework.md
+      - Test Interface: test-framework/test-interface.md
+      - Test Equipment: test-framework/test-equipment.md
+      - Fixtures: test-framework/fixtures.md
     - Unittest: unittest_framework.md
-  - TEST Operation:       
-    - Pytest: pytest_operation.md 
-    - Unittest: unittest_operation.md
-  - TEST Results:
-    - Pytest: tests/pytest/index.md
-    - Unittest: tests/unittest/index.md
+  - Test Operation:
+    - VS Code: test-operation/vscode.md
+    - AI Agent: test-operation/ai-agent.md
+    - GitHub: test-operation/github-actions.md
+  - Test Results:
+    - Pytest Results: tests/pytest/index.md
+    - Unittest Results: tests/unittest/index.md
+  - Developer Guide:
+    - Configuration: developer-guide/configuration.md
+    - Repository Structure: developer-guide/repository-structure.md
+    - Extension Guide: developer-guide/extension-guide.md
   - Go To My Profile Page: https://jeonghunlee.github.io/project_ai.html#ai-driven-embedded-continuous-testing
 
 plugins:
@@ -31,11 +50,14 @@ plugins:
   - mermaid2
   - offline
 
+hooks:
+  - test_envs/tools/mkdocs_reporter/site_limits.py
+
 # Material theme configuration
 # https://squidfunk.github.io/mkdocs-material/
 theme:
   name: material
-  language: ko
+  language: en
   
   # My Site Logo and Favicon  
   logo: imgs/logo.jpg     # my logo
@@ -89,6 +111,8 @@ markdown_extensions:
   - pymdownx.smartsymbols
   - pymdownx.tasklist:
       custom_checkbox: true
+  - pymdownx.tabbed:
+      alternate_style: true
   - pymdownx.tilde
   - md_in_html  
   - pymdownx.superfences:

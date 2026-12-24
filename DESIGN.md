@@ -85,13 +85,15 @@ Source: `.vscode/launch.json`
 
 | Order | Configuration | Runtime | Entry point | Purpose |
 |---:|---|---|---|---|
-| 1 | `SETUP 1: Select Operating System` | Task delegation | `test_envs.tools.configuration select-os` | OS config update |
-| 2 | `SETUP 2: Install Python Virtual Environment` | Task delegation | `preLaunchTask` | `.venv` creation, dependency installation |
-| 3 | `SETUP 3: Install Ollama and Local LLM` | Task delegation | `preLaunchTask` | Ollama installation, selected model pull |
-| 4 | `SETUP 4: Register Pytest Test Catalog` | Task delegation | `preLaunchTask` | Generate the shared TEST ID catalog and static pickers |
-| 5 | `CHECK 1: Refresh Environment Check Files` | Task delegation | `preLaunchTask` | Environment checks |
-| 6 | `Run 3: Extension Module` | `.venv` Python | `test_envs.tools.extension_runner` | Future module execution |
-| 7 | `Test Result: Generate Pending Markdown` | `.venv` Python | `test_envs.tools.test_result --pending --docs` | Missing Execution ID analysis, Markdown generation |
+| 1 | `SETUP 1: Select Operating System` | Task delegation | `preLaunchTask`, then `test_envs.tools.configuration config` | OS config update |
+| 2 | `SETUP 2: Install Python Virtual Environment` | Task delegation | `preLaunchTask`, then `test_envs.tools.configuration config` | `.venv` creation, dependency installation |
+| 3 | `SETUP 3: Install Ollama and Local LLM` | Task delegation | `preLaunchTask`, then `test_envs.tools.configuration config` | Ollama installation, selected model pull |
+| 4 | `SETUP 4: Register Pytest Test Catalog` | Task delegation | `preLaunchTask`, then `test_envs.tools.configuration config` | Generate the shared TEST ID catalog and static pickers |
+| 5 | `CHECK 1: Refresh Environment Check Files` | Task delegation | `preLaunchTask`, then `test_envs.tools.configuration config` | Environment checks |
+| 6 | `Run : Extension Module (Not Support Now)` | `.venv` Python | `test_envs.tools.extension_runner` | Future module execution |
+| 7 | `REPORT-Mkdocs: Generate Markdown to Pytest/Unittest` | `.venv` Python | `test_envs.tools.test_result --pending --docs` | Missing Execution ID analysis, Markdown generation |
+| 8 | `REPORT-Pandoc: Convert Latest Markdown to HTML` | `.venv` Python | `test_envs.tools.pandoc_reporter --latest --format html` | HTML report |
+| 9 | `REPORT-Pandoc: Convert Latest Markdown to DOCX` | `.venv` Python | `test_envs.tools.pandoc_reporter --latest --format docx` | DOCX report |
 
 | Pending progress | Format |
 |---|---|
@@ -99,8 +101,6 @@ Source: `.vscode/launch.json`
 | Complete | `[current/total] COMPLETE <seconds>s <TEST-ID> / <Execution-ID>` |
 | Error | `[current/total] ERROR <seconds>s <TEST-ID> / <Execution-ID>` |
 | Interval | `1 second` |
-| 7 | `Debug: Current Python File` | `.venv` Python | Current file | Application/tool debugging |
-| 8 | `Debug: Current pytest File` | `.venv` Python | pytest current file | Test debugging |
 
 | Launch constraint | Value |
 |---|---|
@@ -117,9 +117,14 @@ Source: `.vscode/launch.json`
 | `sys.prefix != sys.base_prefix` | System Python `execv` |
 | System executable | `sys._base_executable` |
 
-| Setup input | Options | Default | Validation |
-|---|---|---|---|
-| `targetOS` | `auto`, `windows`, `linux`, `macos` | `auto` | Stored in `test_envs/configs/config_env.json` |
+| Setup 1 OS selection | Value |
+|---|---|
+| Input | Terminal prompt from `test_envs.tools.configuration select-os` (not a VS Code `inputs` entry) |
+| Options | `1. auto`, `2. windows`, `3. linux`, `4. macos` |
+| Default | `1` (`auto`) when Enter is pressed |
+| Invalid choice | Argument error, configuration unchanged |
+| Storage | `os` in `test_envs/configs/config_env.json` |
+| Non-interactive | `python -m test_envs.tools.configuration set-os --os <auto\|windows\|linux\|macos>` |
 
 | VS Code Python path | Value |
 |---|---|
@@ -232,15 +237,20 @@ Source: `.vscode/tasks.json`
 | CHECK | `CHECK 1: Refresh Environment Check Files` |
 | CHECK | `CHECK 2: Show Environment Configuration` |
 | CHECK | `CHECK 3: Run Ollama Server (Foreground)` |
+| TEST CASE | `CT: Run Tier 1 Host Tests` |
 | TEST CASE | `TEST CASE: ALL` |
 | TEST CASE | `TEST CASE: TEST ID` / marker ID picker |
-| REPORT | `REPORT: Generate Pending Markdown` |
-| REPORT | `REPORT: Convert Latest Markdown to HTML` |
-| REPORT | `REPORT: Convert Latest Markdown to DOCX` |
-| MkDocs | `MkDocs: Serve Locally` |
-| MkDocs | `MkDocs: Serve on Network` |
+| TEST AI Agent | `TEST AI Agent: Ollama MCP Workflow` |
+| REPORT | `REPORT-Mkdocs: Generate Markdown to Pytest/Unittest` |
+| REPORT | `REPORT-Pandoc: Convert Latest Markdown to HTML` |
+| REPORT | `REPORT-Pandoc: Convert Latest Markdown to DOCX` |
+| MkDocs | `MkDocs: Serve Local 8000` |
+| MkDocs | `MkDocs: Serve Local 8080` |
+| MkDocs | `MkDocs: Serve Remote` |
 | MkDocs | `MkDocs: Build` |
 | MkDocs | `MkDocs: Build Strict` |
+| Git | `Git: Show Local Config` |
+| Git | `Git: Show Remotes` |
 
 | Task runtime | Command |
 |---|---|
@@ -872,13 +882,21 @@ Excluded from GitHub Issue:
 ├── .venv/                         # Git ignored
 ├── docs/
 │   ├── index.md                     # Manual system overview
+│   ├── overview/                    # Core features
+│   ├── architecture/                # System, AI Agent & MCP, pipelines, Mock/QEMU/HIL
+│   ├── getting-started/             # Quick start
 │   ├── python_environment.md        # Python environment
-│   ├── local_llm_environment.md     # Local LLM environment
 │   ├── vscode_environment.md        # VS Code environment
-│   ├── pytest_operation.md          # Pytest operation
-│   ├── unittest_operation.md        # Unittest operation
+│   ├── local_llm_environment.md     # Local LLM environment
+│   ├── mcp_environment.md           # MCP environment
+│   ├── github_environment.md        # GitHub repository, Pages, and runner setup
 │   ├── pytest_framework.md          # pytest system, HIL, and Mock
 │   ├── unittest_framework.md        # unittest system description
+│   ├── test-framework/              # Test interface, equipment, fixtures
+│   ├── pytest_operation.md          # Pytest operation
+│   ├── unittest_operation.md        # Unittest operation
+│   ├── test-operation/              # VS Code, AI Agent, GitHub Actions operation
+│   ├── developer-guide/             # Configuration, repository structure, extension
 │   └── tests/
 │       ├── pytest/                  # Markdown only
 │       └── unittest/                # Markdown only
@@ -918,6 +936,7 @@ Excluded from GitHub Issue:
 │   ├── pandocs/{pytest/test_cases,unittest}/
 │   └── local_llm/
 ├── DESIGN.md
+├── RULE_MKDOCS.md                 # MkDocs writing rules
 ├── mkdocs.yml
 ├── pytest.ini
 ├── requirements.txt

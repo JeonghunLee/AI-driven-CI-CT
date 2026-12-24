@@ -12,6 +12,7 @@
 | Document conversion | Pandoc |
 | External test control | Local MCP `stdio` server |
 | Design | [DESIGN.md](DESIGN.md) |
+| Documentation rules | [RULE_MKDOCS.md](RULE_MKDOCS.md) |
 
 ## Setup Python venv  
 
@@ -50,14 +51,35 @@ Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process
 │       └── github_pages.yaml
 ├── docs/
 │   ├── index.md
+│   ├── overview/core-features.md
+│   ├── architecture/
+│   │   ├── system-architecture.md
+│   │   ├── ai-agent-mcp.md
+│   │   ├── test-pipeline.md
+│   │   ├── mock-qemu-hil.md
+│   │   └── report-pipeline.md
+│   ├── getting-started/quick-start.md
 │   ├── python_environment.md
+│   ├── vscode_environment.md
 │   ├── local_llm_environment.md
 │   ├── mcp_environment.md
-│   ├── vscode_environment.md
-│   ├── pytest_operation.md
-│   ├── unittest_operation.md
+│   ├── github_environment.md
 │   ├── pytest_framework.md
 │   ├── unittest_framework.md
+│   ├── test-framework/
+│   │   ├── test-interface.md
+│   │   ├── test-equipment.md
+│   │   └── fixtures.md
+│   ├── pytest_operation.md
+│   ├── unittest_operation.md
+│   ├── test-operation/
+│   │   ├── vscode.md
+│   │   ├── ai-agent.md
+│   │   └── github-actions.md
+│   ├── developer-guide/
+│   │   ├── configuration.md
+│   │   ├── repository-structure.md
+│   │   └── extension-guide.md
 │   └── tests/{pytest,unittest}/
 ├── test_envs/
 │   ├── configs/

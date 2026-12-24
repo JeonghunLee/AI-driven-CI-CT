@@ -1,0 +1,140 @@
+# GitHub
+
+<br/>
+
+!!! abstract "GitHub"
+    Use **GitHub Issues** to request a test or check a runner.
+    **GitHub Actions** executes the request and provides job logs and artifacts.
+    [GitHub setup](../github_environment.md)
+
+!!! info "One pipeline for every entry point"
+    VS Code, AI Agent, and GitHub run the same allowlisted Pytest CT or Unittest pipeline.
+    Each run creates **result JSON and log** files, canonical Markdown, published test history, and optional **Pandoc HTML/DOCX**.
+    Tests come from the catalog or a scope; a run creates results and reports, not new test code.
+    Other entry points: [VS Code](vscode.md) · [AI Agent](ai-agent.md)
+
+## Flow
+
+```mermaid
+flowchart TD
+    ISSUE["**Issue form** <br/> Pytest, Unittest, <br/> or Environment Check"] --> REQUEST["request job <br/> on ubuntu-latest"]
+    MANUAL["**Manual** <br/> Test Request workflow"] --> REQUEST
+    REQUEST --> ROUTE{"Match <br/> runner labels"}
+    ROUTE --> HOSTED["GitHub-hosted <br/> Ubuntu or Windows"]
+    ROUTE --> SELF["**Self-hosted** <br/> Ubuntu or Windows <br/> Remote Test"]
+    HOSTED --> SETUP["Checkout requested revision <br/> Set up Python 3.12"]
+    SELF --> SETUP
+    SETUP --> KIND{"Request kind"}
+    KIND -->|Environment check| CHECK["Inspect runner, <br/> Python, and Ollama"]
+    KIND -->|Test| RUN["Run Pytest CT or Unittest <br/> in the project environment"]
+    CHECK --> COMMENT["**Issue comment**"]
+    RUN --> RESULT["Result JSON, log, <br/> and optional coverage"]
+    RESULT -->|Result available| REPORT["Generate Markdown <br/> and requested Pandoc reports"]
+    REPORT -->|Issue linked| COMMENT
+    REPORT -->|MkDocs output <br/> selected| MKDOCS["**Copy reports** <br/> to docs/tests"]
+    RESULT --> ARTIFACT["**test-request** <br/> artifact"]
+    REPORT --> ARTIFACT
+    MKDOCS --> ARTIFACT
+
+    classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
+    classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a
+    classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
+    class ISSUE,MANUAL entry
+    class RESULT,REPORT result
+    class COMMENT,MKDOCS,ARTIFACT focus
+```
+
+| Stage | GitHub operation |
+| --- | --- |
+| **Submit a request** | Open a Pytest Request, Unittest Request, or Test Environment Check Issue. Use `workflow_dispatch` to start a test manually. |
+| **Route to a runner** | The `request` job reads the inputs and selects hosted or self-hosted Ubuntu or Windows runner labels. |
+| **Review the run** | Open Actions for step logs and the `test-request-<run-id>` artifact. Read the result in the Issue comments when an Issue is linked. |
+| **Publish docs** | Select MkDocs output to copy reports into the run’s `docs/tests/` and include them in the artifact. The separate GitHub Pages workflow deploys the site. |
+
+## GitHub Issues
+
+Track requests and read their result comments in the live issue list. [Open issues](https://github.com/JeonghunLee/AI-driven-CI-CT/issues?q=is%3Aissue+is%3Aopen)
+
+| Issue form | Use it to | Existing request |
+| --- | --- | --- |
+| Pytest Request | Run a CT case by **Test ID** and **Fixture Mode**. | [Pytest #22](https://github.com/JeonghunLee/AI-driven-CI-CT/issues/22) |
+| Unittest Request | Run **All Unittest** or **CT Framework Python**. | [Unittest #18](https://github.com/JeonghunLee/AI-driven-CI-CT/issues/18) |
+| Test Environment Check | Inspect a runner’s OS, Python, and Ollama status. | [Environment check #17](https://github.com/JeonghunLee/AI-driven-CI-CT/issues/17) |
+
+### Request a test
+
+1. Open the issue form chooser and select the form for your request. [New issue](https://github.com/JeonghunLee/AI-driven-CI-CT/issues/new/choose)
+2. Choose the runner and operating system. For a test run, also specify **Branch / Tag / Commit**, coverage, and report formats.
+3. Submit the issue and check its comments for the outcome.
+
+## GitHub Actions
+
+The workflow starts when a matching issue is opened, edited, or reopened.
+It routes the request to the selected runner and executes the test or environment check. [Test Request workflow](https://github.com/JeonghunLee/AI-driven-CI-CT/actions/workflows/continuous-test.yml)
+
+### Run a test manually
+
+To start a manual run, use **Actions → Test Request → Run workflow**.
+For an individual Unittest file or function, select **One test file or function** and specify a pytest path or node ID under `test_programs/unittest`.
+To leave results on an existing issue, enter `issue_number`.
+
+### Select a runner
+
+All four combinations support remote requests through a GitHub Issue or a manual workflow run.
+Choose **Test Environment** and **Operating System** independently.
+GitHub sends the test job to the selected runner, where the workflow checks out the requested revision and runs the tests.
+
+| Test environment | Ubuntu | Windows |
+| --- | --- | --- |
+| GitHub-hosted Runner | `ubuntu-latest` | `windows-latest` |
+| Self-hosted Runner | `self-hosted`, `linux`, `hw-test` | `self-hosted`, `windows`, `hw-test` |
+
+#### GitHub-hosted runners
+
+GitHub starts a fresh Ubuntu or Windows virtual machine for the job.
+Either OS supports Mock CT, Unittest, and the **Test Environment Check** issue.
+[Using GitHub-hosted runners](https://docs.github.com/en/actions/how-tos/manage-runners/github-hosted-runners/use-github-hosted-runners)
+
+#### Self-hosted runners
+
+!!! success "Self-hosted Runner = Remote Test"
+    The request from a GitHub Issue or a manual workflow run runs on a registered Ubuntu or Windows machine,
+    such as a lab PC or a server on your network, and the result returns to the issue.
+
+The job can use that machine’s installed drivers, reachable devices, and attached equipment.
+Keep the runner application online and make the machine available to this repository.
+GitHub selects any available runner with all the listed labels. Assign `hw-test` even for Mock CT, Unittest, and environment checks.
+The **Ubuntu** option matches `linux`, so assign `hw-test` to the intended Ubuntu hosts if your runner pool includes other Linux distributions.
+[Self-hosted runner requirements and routing](https://docs.github.com/en/actions/reference/runners/self-hosted-runners)
+
+!!! warning "HIL"
+    HIL requires a self-hosted runner with access to the hardware and a fixture that implements `hil`.
+    The workflow passes the repository variable `PYTEST_HIL_ALLOW` to the runner.
+    The three current CT cases use Mock implementations. Use the separate tiered pipeline on the bench machine for physical testing.
+
+[Mock / QEMU / HIL](../architecture/mock-qemu-hil.md) · [Fixtures](../test-framework/fixtures.md)
+
+#### Check the remote environment
+
+Open a **Test Environment Check** issue with the same environment and OS before the first test on a runner.
+The issue comment reports the actual runner name, OS, architecture, Python version, and Ollama status.
+If a self-hosted job stays queued, check the runner’s status and labels under **Settings → Actions → Runners**.
+[Assigning runner labels](https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/apply-labels)
+
+### Review results
+
+Read the result in the issue comments.
+Open the run in **Actions** to see the step logs and the `test-request-<run-id>` artifact.
+The artifact contains the outputs generated for the request, such as result JSON, test logs, reports, and HTML coverage.
+[Report Pipeline](../architecture/report-pipeline.md)
+
+### Deploy the documentation
+
+Use the separate deployment workflow to publish the site. [Deploy (mkdocs) to GitHub Pages](https://github.com/JeonghunLee/AI-driven-CI-CT/actions/workflows/github_pages.yaml)
+Manual runs and `v*` tag pushes run `mkdocs build --strict` before deploying.
+Tag runs also attach the documentation ZIP to the GitHub Release.
+[Blog: Github Pages/Mkdocs/ReadMe 정리2](https://ahyuo79.blogspot.com/2026/01/github-pagesmkdocsreadme-2.html) · [Blog: Github Action 기본사용법](https://ahyuo79.blogspot.com/2023/11/github-action.html)
+
+!!! success "Browse published test results"
+    The website includes the latest 20 executions per test type.
+    [Pytest Results](../tests/pytest/index.md) · [Unittest Results](../tests/unittest/index.md)

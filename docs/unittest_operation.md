@@ -2,11 +2,10 @@
 
 <br/>
 
-Unittest executes Python unit-test functions through the pytest adapter. It records function-level results and generates reports without Local LLM analysis.
-
-<br/>
-
-Framework structure and result contracts are documented in [Unittest Framework](unittest_framework.md).
+!!! abstract "Unittest Operation"
+    Unittest executes Python unit-test functions **through the pytest adapter**.
+    It records function-level results and generates reports **without Local LLM analysis**.
+    Framework structure and result contracts: [Unittest Framework](unittest_framework.md)
 
 <br/>
 
@@ -30,16 +29,19 @@ Framework structure and result contracts are documented in [Unittest Framework](
 
 <br/>
 
-```text
-Collect unittest tests through pytest
-        ↓
-Execute setup, call, and teardown phases
-        ↓
-Capture function status, duration, and failure detail
-        ↓
-Aggregate every function at session finish
-        ↓
-Write Result JSON and Result Log
+```mermaid
+flowchart TD
+    COL["**Collect** unittest tests <br/> through pytest"] --> EXE["Execute setup, call, <br/> and teardown phases"]
+    EXE --> CAP["Capture function status, <br/> duration, and failure detail"]
+    CAP --> AGG["Aggregate every function <br/> at session finish"]
+    AGG --> OUT["**Write Result JSON** <br/> and Result Log"]
+
+    classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
+    classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a
+    classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
+    class COL entry
+    class CAP result
+    class OUT focus
 ```
 
 <br/>
@@ -54,7 +56,8 @@ Write Result JSON and Result Log
 
 <br/>
 
-Setup or teardown failures become `ERROR`. Assertion failures during the call phase become `FAIL`.
+!!! note "`ERROR` and `FAIL`"
+    Setup or teardown failures become `ERROR`. Assertion failures during the call phase become `FAIL`.
 
 <br/>
 
@@ -62,27 +65,16 @@ Setup or teardown failures become `ERROR`. Assertion failures during the call ph
 
 <br/>
 
-Run the complete Unittest area:
+| Goal | Command |
+|---|---|
+| Complete Unittest area | `.\.venv\Scripts\python.exe -m pytest -p no:cacheprovider test_programs/unittest` |
+| One test file | `.\.venv\Scripts\python.exe -m pytest -p no:cacheprovider test_programs/unittest/ct_framework/python/test_configuration.py` |
 
 <br/>
 
-```powershell
-.\.venv\Scripts\python.exe -m pytest -p no:cacheprovider test_programs/unittest
-```
-
-<br/>
-
-Run one test file:
-
-<br/>
-
-```powershell
-.\.venv\Scripts\python.exe -m pytest -p no:cacheprovider test_programs/unittest/ct_framework/python/test_configuration.py
-```
-
-<br/>
-
-VS Code Testing also discovers these tests through the pytest adapter. Native VS Code unittest discovery remains disabled to prevent duplicate nodes.
+!!! info "VS Code Testing"
+    VS Code Testing also discovers these tests through the pytest adapter.
+    Native VS Code unittest discovery remains disabled to prevent duplicate nodes.
 
 <br/>
 
@@ -100,11 +92,9 @@ Run Unittest and print missing Python lines:
 
 <br/>
 
-`pytest-cov` stores coverage data in `.coverage`. Add `--cov-report=html` to generate an HTML report under `htmlcov/`.
-
-<br/>
-
-In VS Code Testing, select the Unittest tree or a test node and use **Run Test with Coverage**.
+!!! tip "HTML coverage"
+    `pytest-cov` stores coverage data in `.coverage`. Add `--cov-report=html` to generate an HTML report under `htmlcov/`.
+    In VS Code Testing, select the Unittest tree or a test node and use **Run Test with Coverage**.
 
 <br/>
 
@@ -116,18 +106,21 @@ Unittest execution and Report generation are separate operations. The shared Rep
 
 <br/>
 
-```text
-Unittest execution
-        ↓
-Result JSON + Result Log
-        ↓
-test_envs.tools.test_result
-        ↓
-Local LLM and escalation: skipped
-        ↓
-Canonical Markdown
-        ├── MkDocs Results
-        └── Pandoc Report
+```mermaid
+flowchart TD
+    RUN["**Unittest execution**"] --> RES["Result JSON <br/> + Result Log"]
+    RES --> TR["test_envs.tools.test_result"]
+    TR --> SKIP["Local LLM and escalation <br/> skipped"]
+    SKIP --> MD["**Canonical Markdown**"]
+    MD --> SITE["**MkDocs Results**"]
+    MD --> PAN["Pandoc Report"]
+
+    classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
+    classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a
+    classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
+    class RUN entry
+    class RES,MD,PAN result
+    class SITE focus
 ```
 
 <br/>
@@ -144,7 +137,8 @@ Canonical Markdown
 
 <br/>
 
-Generate every pending Markdown report and publish MkDocs result pages:
+Generate every pending Markdown report and publish MkDocs result pages
+(VS Code: `REPORT-Mkdocs: Generate Markdown to Pytest/Unittest`):
 
 <br/>
 
@@ -154,10 +148,10 @@ Generate every pending Markdown report and publish MkDocs result pages:
 
 <br/>
 
-The command is shared with Pytest, but Unittest produces its Markdown directly from the aggregated function results without contacting Ollama.
+!!! info "Shared command"
+    The command is shared with Pytest, but Unittest produces its Markdown directly from the aggregated function results without contacting Ollama.
 
-<br/>
-
-See [Unittest Results](tests/unittest/index.md) for published results.
+!!! success "Browse published test results"
+    [Unittest Results](tests/unittest/index.md)
 
 <br/>

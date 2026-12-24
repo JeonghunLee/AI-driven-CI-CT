@@ -2,11 +2,10 @@
 
 <br/>
 
-Pytest executes Fixture-based CT Test Cases in `mock` or `hil` mode. After execution, the Report operation uses a Local LLM to analyze the result and generate Markdown.
-
-<br/>
-
-Framework structure and Fixture contracts are documented in [Pytest CT Framework](pytest_framework.md).
+!!! abstract "Pytest Operation"
+    Pytest executes Fixture-based CT Test Cases in **`mock`** or **`hil`** mode.
+    After execution, the Report operation uses a Local LLM to analyze the result and generate Markdown.
+    Framework structure and Fixture contracts: [Pytest CT Framework](pytest_framework.md)
 
 <br/>
 
@@ -31,24 +30,23 @@ Framework structure and Fixture contracts are documented in [Pytest CT Framework
 
 <br/>
 
-```text
-Register Python CT markers in test_catalog.json
-        ↓
-Collect CT Test Cases
-        ↓
-Validate TEST ID, Fixture ID, marker, and Fixture metadata
-        ↓
-Apply optional --test-id selection
-        ↓
-Resolve mock or hil mode
-        ↓
-Connect Fixture interfaces and equipment
-        ↓
-Execute Test Case and record metrics/statistics
-        ↓
-Disconnect Fixture resources
-        ↓
-Write Result JSON and Test Log
+```mermaid
+flowchart TD
+    REG["**Register** <br/> CT markers in test_catalog.json"] --> COL["Collect <br/> CT Test Cases"]
+    COL --> VAL["Validate TEST ID, Fixture ID, <br/> marker, and Fixture metadata"]
+    VAL --> SEL["Apply optional <br/> --test-id selection"]
+    SEL --> MODE["Resolve <br/> mock or hil mode"]
+    MODE --> CON["Connect Fixture <br/> interfaces and equipment"]
+    CON --> EXE["Execute Test Case <br/> record metrics/statistics"]
+    EXE --> DIS["Disconnect <br/> Fixture resources"]
+    DIS --> OUT["**Write Result JSON** <br/> and Test Log"]
+
+    classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
+    classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a
+    classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
+    class REG entry
+    class EXE result
+    class OUT focus
 ```
 
 <br/>
@@ -67,7 +65,8 @@ Write Result JSON and Test Log
 
 <br/>
 
-`marker` is a mode-selection instruction, not a final execution mode. It resolves to the `mock` or `hil` value declared by `@pytest.mark.ct`.
+!!! note "`marker` is not an execution mode"
+    `marker` is a mode-selection instruction. It resolves to the `mock` or `hil` value declared by `@pytest.mark.ct`.
 
 <br/>
 
@@ -75,47 +74,18 @@ Write Result JSON and Test Log
 
 <br/>
 
-Run every configured test:
+| Goal | Command | VS Code |
+|---|---|---|
+| Every configured test | `.\.venv\Scripts\python.exe -m pytest` | Testing |
+| All CT cases with marker modes | `.\.venv\Scripts\python.exe -m pytest test_programs/pytest/test_cases --fixture-mode=marker` | Task `TEST CASE: ALL` → `marker` |
+| Force Mock mode | `.\.venv\Scripts\python.exe -m pytest test_programs/pytest/test_cases --fixture-mode=mock` | Task `TEST CASE: ALL` → `mock` |
+| **One TEST ID** | `.\.venv\Scripts\python.exe -m pytest test_programs/pytest/test_cases --test-id CT-UART-001 --fixture-mode=mock` | Task `TEST CASE: TEST ID` |
 
 <br/>
 
-```powershell
-.\.venv\Scripts\python.exe -m pytest
-```
-
-<br/>
-
-Run all CT Test Cases with their marker modes:
-
-<br/>
-
-```powershell
-.\.venv\Scripts\python.exe -m pytest test_programs/pytest/test_cases --fixture-mode=marker
-```
-
-<br/>
-
-Force Mock mode:
-
-<br/>
-
-```powershell
-.\.venv\Scripts\python.exe -m pytest test_programs/pytest/test_cases --fixture-mode=mock
-```
-
-<br/>
-
-Run one TEST ID:
-
-<br/>
-
-```powershell
-.\.venv\Scripts\python.exe -m pytest test_programs/pytest/test_cases --test-id CT-UART-001 --fixture-mode=mock
-```
-
-<br/>
-
-The current executable CT Test Cases use Mock implementations. Selecting HIL fails explicitly where a physical Fixture implementation has not been completed.
+!!! warning "HIL"
+    The current executable CT Test Cases use Mock implementations.
+    Selecting HIL fails explicitly where a physical Fixture implementation has not been completed.
 
 <br/>
 
@@ -133,11 +103,12 @@ Run CT Test Cases and print missing Python lines:
 
 <br/>
 
-`pytest-cov` stores coverage data in `.coverage`. Add `--cov-report=html` when an HTML report under `htmlcov/` is needed.
+!!! tip "HTML coverage"
+    `pytest-cov` stores coverage data in `.coverage`. Add `--cov-report=html` when an HTML report under `htmlcov/` is needed.
+    In VS Code Testing, select a Pytest node and use **Run Test with Coverage**.
 
-<br/>
-
-In VS Code Testing, select a Pytest node and use **Run Test with Coverage**. Coverage measures executed Python code; it does not measure physical HIL signal or protocol coverage.
+!!! note "What coverage measures"
+    Coverage measures executed Python code; it does not measure physical HIL signal or protocol coverage.
 
 <br/>
 
@@ -149,20 +120,22 @@ Pytest execution and Report generation are separate operations.
 
 <br/>
 
-```text
-Pytest execution
-      ↓
-Result JSON + Test Log
-      ↓
-test_envs.tools.test_result
-      ↓
-Local LLM analysis
-      ↓
-Conditional escalation decision
-      ↓
-Canonical Markdown
-      ├── MkDocs Results
-      └── Pandoc Report
+```mermaid
+flowchart TD
+    RUN["**Pytest execution**"] --> RES["Result JSON <br/> + Test Log"]
+    RES --> TR["test_envs.tools.test_result"]
+    TR --> LLM["Local LLM analysis"]
+    LLM --> ESC["Conditional <br/> escalation decision"]
+    ESC --> MD["**Canonical Markdown**"]
+    MD --> SITE["**MkDocs Results**"]
+    MD --> PAN["Pandoc Report"]
+
+    classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
+    classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a
+    classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
+    class RUN entry
+    class RES,MD,PAN result
+    class SITE focus
 ```
 
 <br/>
@@ -179,7 +152,8 @@ Canonical Markdown
 
 <br/>
 
-Generate every pending Markdown report and publish MkDocs result pages:
+Generate every pending Markdown report and publish MkDocs result pages
+(VS Code: `REPORT-Mkdocs: Generate Markdown to Pytest/Unittest`):
 
 <br/>
 
@@ -189,10 +163,11 @@ Generate every pending Markdown report and publish MkDocs result pages:
 
 <br/>
 
-If Ollama is unavailable or returns invalid analysis, the reporter records the attempts and uses deterministic fallback analysis so Report generation can continue.
+!!! info "Ollama fallback"
+    If Ollama is unavailable or returns invalid analysis, the reporter records the attempts
+    and uses deterministic fallback analysis so Report generation can continue.
 
-<br/>
-
-See [Pytest Results](tests/pytest/index.md) for published results.
+!!! success "Browse published test results"
+    [Pytest Results](tests/pytest/index.md)
 
 <br/>

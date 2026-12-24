@@ -2,9 +2,10 @@
 
 <br/>
 
-The current Local LLM integration uses Ollama to analyze Pytest CT results. Unittest reports do not use the Local LLM.
-
-<br/>
+!!! abstract "Ollama in this project"
+    The Local LLM integration uses **Ollama** to analyze **Pytest CT** results.
+    Unittest reports do not use the Local LLM.
+    Create the Python environment first. See [Python Environment](python_environment.md).
 
 ![Ollama Local LLM](imgs/ollama_llm_00.png)
 
@@ -31,21 +32,24 @@ The current Local LLM integration uses Ollama to analyze Pytest CT results. Unit
 
 <br/>
 
-```text
-Pytest CT result and execution log
-                ↓
-Normalize result and parse log evidence
-                ↓
-Select test prompt or default prompt
-                ↓
-POST /api/generate to the configured Ollama model
-                ↓
-Validate structured analysis response
-                ↓
-Write Local LLM log and Pytest Markdown report
-```
+```mermaid
+flowchart TD
+    INPUT["**Pytest CT result** <br/> and execution log"] --> PARSE["Normalize result <br/> and parse log evidence"]
+    PARSE --> PROMPT["Select test prompt <br/> or default prompt"]
+    PROMPT --> GENERATE["POST /api/generate <br/> to the configured Ollama model"]
+    GENERATE --> VALIDATE{"Structured response <br/> valid?"}
+    VALIDATE -->|Yes| REPORT["**Write** Local LLM log <br/> and Pytest Markdown report"]
+    VALIDATE -->|No, retries left| GENERATE
+    VALIDATE -->|No, all attempts failed| FALLBACK["Deterministic <br/> fallback analysis"]
+    FALLBACK --> REPORT
 
-<br/>
+    classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
+    classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a
+    classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
+    class INPUT entry
+    class FALLBACK result
+    class REPORT focus
+```
 
 | Prompt source | Priority |
 |---|---:|
@@ -54,7 +58,10 @@ Write Local LLM log and Pytest Markdown report
 
 <br/>
 
-The analyzer sends normalized test data, extracted errors, warnings, important log lines, and an optional source diff. The model must return structured JSON containing summary, classification, confidence, warnings, failure analysis, source review, recommendations, and escalation status.
+!!! info "What the model receives and returns"
+    The analyzer sends normalized test data, extracted errors, warnings, important log lines, and an optional source diff.
+    The model must return structured JSON containing summary, classification, confidence, warnings, failure analysis,
+    source review, recommendations, and escalation status.
 
 <br/>
 
@@ -69,9 +76,8 @@ The analyzer sends normalized test data, extracted errors, warnings, important l
 | All attempts fail | Generate a deterministic fallback analysis |
 | Ollama is unavailable | Preserve report generation through the fallback |
 
-<br/>
-
-With the current `max_retry: 3`, the analyzer can make up to four total attempts.
+!!! note "Attempts"
+    With the current `max_retry: 3`, the analyzer can make up to four total attempts.
 
 <br/>
 
@@ -85,8 +91,6 @@ With the current `max_retry: 3`, the analyzer can make up to four total attempts
 
 Source: `test_envs/configs/config_ollama.json`
 
-<br/>
-
 ```json
 {
   "ollama": {
@@ -99,8 +103,6 @@ Source: `test_envs/configs/config_ollama.json`
 }
 ```
 
-<br/>
-
 | Field | Role |
 |---|---|
 | `url` | Ollama API endpoint |
@@ -109,9 +111,8 @@ Source: `test_envs/configs/config_ollama.json`
 | `max_timeout_s` | Timeout for each analysis request |
 | `max_retry` | Additional attempts after the first failure |
 
-<br/>
-
-`OLLAMA_URL` and `OLLAMA_MODEL` can override the configured endpoint and model for the current process.
+!!! tip "Environment overrides"
+    `OLLAMA_URL` and `OLLAMA_MODEL` override the configured endpoint and model for the current process.
 
 <br/>
 
@@ -120,8 +121,6 @@ Source: `test_envs/configs/config_ollama.json`
 <br/>
 
 Source: `test_envs/configs/check_ollama.json`
-
-<br/>
 
 | Field | Meaning |
 |---|---|
@@ -134,9 +133,8 @@ Source: `test_envs/configs/check_ollama.json`
 | `selected_model_installed` | Selected model exists in the Ollama inventory |
 | `supported_models` | Model inventory returned by Ollama |
 
-<br/>
-
-Refresh this generated status instead of manually editing `check_ollama.json`.
+!!! warning "Generated file"
+    Refresh this generated status instead of editing `check_ollama.json` manually.
 
 <br/>
 
@@ -144,33 +142,13 @@ Refresh this generated status instead of manually editing `check_ollama.json`.
 
 <br/>
 
-Show the selected endpoint and model:
+| Purpose | Command |
+|---|---|
+| Show the selected endpoint and model | `.\.venv\Scripts\python.exe -m test_envs.tools.local_llm config` |
+| Show endpoint availability and installed models | `.\.venv\Scripts\python.exe -m test_envs.tools.local_llm status` |
+| Refresh the complete project environment status | `.\.venv\Scripts\python.exe -m test_envs.tools.configuration check` |
 
-<br/>
-
-```powershell
-.\.venv\Scripts\python.exe -m test_envs.tools.local_llm config
-```
-
-<br/>
-
-Show endpoint availability and the installed model inventory:
-
-<br/>
-
-```powershell
-.\.venv\Scripts\python.exe -m test_envs.tools.local_llm status
-```
-
-<br/>
-
-Refresh the complete project environment status:
-
-<br/>
-
-```powershell
-.\.venv\Scripts\python.exe -m test_envs.tools.configuration check
-```
+On Linux and macOS, use `./.venv/bin/python` instead of `.\.venv\Scripts\python.exe`.
 
 <br/>
 
@@ -184,11 +162,9 @@ Refresh the complete project environment status:
 | `CHECK 1: Refresh Environment Check Files` | Refreshes Python status in `check_envs.json` and Ollama status in `check_ollama.json` |
 | `CHECK 3: Run Ollama Server (Foreground)` | Runs the local Ollama server in its Task terminal |
 
-<br/>
-
-The server Task is deliberately foreground-owned. Stopping or closing that Task stops the process it owns. No hidden background-server lifecycle is managed by the repository.
-
-<br/>
+!!! info "Foreground server"
+    The server Task is deliberately foreground-owned. Stopping or closing that Task stops the process it owns.
+    No hidden background-server lifecycle is managed by the repository.
 
 See [VS Code Environment](vscode_environment.md) for the corresponding Run and Debug and Run Tasks configuration.
 
@@ -204,9 +180,9 @@ See [VS Code Environment](vscode_environment.md) for the corresponding Run and D
 | Generated Markdown | `test_reports/markdown/pytest/test_cases/` | Pytest reports processed with Local LLM analysis |
 | Published MkDocs result | `docs/tests/pytest/` | Pytest result pages |
 
-<br/>
-
-The Local LLM log records the execution ID, TEST ID, model, endpoint, timeout, retry count, effective prompt, each attempt, and fallback source when used.
+!!! note "Local LLM log contents"
+    The log records the execution ID, TEST ID, model, endpoint, timeout, retry count, effective prompt,
+    each attempt, and fallback source when used.
 
 <br/>
 
@@ -260,10 +236,6 @@ The Local LLM log records the execution ID, TEST ID, model, endpoint, timeout, r
 
 <br/>
 
-Create the Python environment first by following [Python Environment](python_environment.md).
-
-<br/>
-
 ### OS Installers
 
 <br/>
@@ -274,69 +246,55 @@ Create the Python environment first by following [Python Environment](python_env
 | macOS | `brew install ollama` |
 | Linux | Download and run `https://ollama.com/install.sh` with `sh` |
 
-<br/>
-
-The installer is used only when the configured endpoint is local and an Ollama executable cannot be found. A remote Ollama endpoint is never installed or started by this project.
-
-<br/>
-
-### Windows PowerShell
+!!! warning "Local endpoint only"
+    The installer is used only when the configured endpoint is local and an Ollama executable cannot be found.
+    A remote Ollama endpoint is never installed or started by this project.
 
 <br/>
 
-Start the local server in a dedicated foreground terminal:
+### Install Steps
 
 <br/>
 
-```powershell
-.\.venv\Scripts\python.exe -m test_envs.test_pipeline.environment_setup serve --platform config
-```
+=== "Windows PowerShell"
 
-<br/>
+    1. Start the local server in a dedicated foreground terminal and keep it running.
 
-Keep that terminal running. In another PowerShell terminal, install or update the selected model:
+        ```powershell
+        .\.venv\Scripts\python.exe -m test_envs.test_pipeline.environment_setup serve --platform config
+        ```
 
-<br/>
+    2. In another terminal, install or update the selected model.
 
-```powershell
-.\.venv\Scripts\python.exe -m test_envs.test_pipeline.environment_setup ollama --platform config
-```
+        ```powershell
+        .\.venv\Scripts\python.exe -m test_envs.test_pipeline.environment_setup ollama --platform config
+        ```
 
-<br/>
+    3. Refresh the environment status.
 
-Refresh the environment status:
+        ```powershell
+        .\.venv\Scripts\python.exe -m test_envs.tools.configuration check
+        ```
 
-<br/>
+=== "Linux and macOS"
 
-```powershell
-.\.venv\Scripts\python.exe -m test_envs.tools.configuration check
-```
+    1. Start the local server in a dedicated foreground terminal and keep it running.
 
-<br/>
+        ```bash
+        ./.venv/bin/python -m test_envs.test_pipeline.environment_setup serve --platform config
+        ```
 
-### Linux and macOS
+    2. In another terminal, install or update the selected model.
 
-<br/>
+        ```bash
+        ./.venv/bin/python -m test_envs.test_pipeline.environment_setup ollama --platform config
+        ```
 
-```bash
-./.venv/bin/python -m test_envs.test_pipeline.environment_setup serve --platform config
-```
+    3. Refresh the environment status.
 
-<br/>
-
-In another terminal:
-
-<br/>
-
-```bash
-./.venv/bin/python -m test_envs.test_pipeline.environment_setup ollama --platform config
-```
-
-<br/>
-
-```bash
-./.venv/bin/python -m test_envs.tools.configuration check
-```
+        ```bash
+        ./.venv/bin/python -m test_envs.tools.configuration check
+        ```
 
 <br/>
 
@@ -344,22 +302,23 @@ In another terminal:
 
 <br/>
 
-```text
-Resolve config_env.json OS settings and config_ollama.json Ollama settings
-                ↓
-Verify configured OS matches the host OS
-                ↓
-Locate Ollama executable
-                ↓
-Install Ollama when the endpoint is local and executable is missing
-                ↓
-Run the Ollama server in the foreground
-                ↓
-Read /api/tags model inventory
-                ↓
-Pull the configured selected_model through /api/pull
-                ↓
-Refresh check_envs.json and check_ollama.json
+```mermaid
+flowchart TD
+    CONFIG["**Resolve settings** <br/> config_env.json OS <br/> config_ollama.json Ollama"] --> VERIFY["Verify configured OS <br/> matches the host OS"]
+    VERIFY --> LOCATE{"Ollama <br/> executable found?"}
+    LOCATE -->|No, local endpoint| INSTALL["Install Ollama <br/> with the OS installer"]
+    LOCATE -->|Yes| SERVE["Run the Ollama server <br/> in the foreground"]
+    INSTALL --> SERVE
+    SERVE --> TAGS["Read /api/tags <br/> model inventory"]
+    TAGS --> PULL["**Pull** selected_model <br/> through /api/pull"]
+    PULL --> CHECK["**Refresh** <br/> check_envs.json <br/> check_ollama.json"]
+
+    classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
+    classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a
+    classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
+    class CONFIG entry
+    class PULL result
+    class CHECK focus
 ```
 
 <br/>
@@ -368,29 +327,31 @@ Refresh check_envs.json and check_ollama.json
 
 <br/>
 
-```text
-test_envs/
-├── configs/
-│   ├── config_env.json             # Selected OS and timezone
-│   ├── config_ollama.json          # Endpoint, model, prompt, timeout, and retry
-│   ├── check_envs.json             # OS and Python runtime status
-│   └── check_ollama.json           # Ollama executable, server, and model inventory status
-├── test_pipeline/
-│   └── environment_setup.py        # Install Ollama, run server, and pull model
-└── tools/
-    ├── local_llm/
-    │   ├── __init__.py             # Runtime status and LocalLLMAnalyzer
-    │   └── __main__.py             # config and status CLI
-    ├── log_parser/                 # Extracts errors, warnings, and important logs
-    ├── result_normalizer/          # Provides normalized ResultRecord input
-    └── test_result/                # Connects results, analysis, and reporting
+??? example "Local LLM files"
 
-test_reports/
-├── local_llm/                      # Per-execution Local LLM logs
-└── markdown/pytest/test_cases/     # Generated Pytest Markdown
+    ```text
+    test_envs/
+    ├── configs/
+    │   ├── config_env.json             # Selected OS and timezone
+    │   ├── config_ollama.json          # Endpoint, model, prompt, timeout, and retry
+    │   ├── check_envs.json             # OS and Python runtime status
+    │   └── check_ollama.json           # Ollama executable, server, and model inventory status
+    ├── test_pipeline/
+    │   └── environment_setup.py        # Install Ollama, run server, and pull model
+    └── tools/
+        ├── local_llm/
+        │   ├── __init__.py             # Runtime status and LocalLLMAnalyzer
+        │   └── __main__.py             # config and status CLI
+        ├── log_parser/                 # Extracts errors, warnings, and important logs
+        ├── result_normalizer/          # Provides normalized ResultRecord input
+        └── test_result/                # Connects results, analysis, and reporting
 
-docs/
-└── tests/pytest/                    # Published Pytest result pages
-```
+    test_reports/
+    ├── local_llm/                      # Per-execution Local LLM logs
+    └── markdown/pytest/test_cases/     # Generated Pytest Markdown
+
+    docs/
+    └── tests/pytest/                   # Published Pytest result pages
+    ```
 
 <br/>
