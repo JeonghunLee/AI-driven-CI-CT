@@ -560,6 +560,37 @@
 </a>
 </li>
 <li class="md-nav__item">
+<a class="md-nav__link" href="#remote-test-through-mcp">
+<span class="md-ellipsis">
+      
+        Remote Test through MCP
+      
+    </span>
+</a>
+<nav aria-label="Remote Test through MCP" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#ssh">
+<span class="md-ellipsis">
+      
+        SSH
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#http-planned">
+<span class="md-ellipsis">
+      
+        HTTP (Planned)
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="#run-a-registered-rule">
 <span class="md-ellipsis">
       
@@ -743,6 +774,37 @@
 </a>
 </li>
 <li class="md-nav__item">
+<a class="md-nav__link" href="#remote-test-through-mcp">
+<span class="md-ellipsis">
+      
+        Remote Test through MCP
+      
+    </span>
+</a>
+<nav aria-label="Remote Test through MCP" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#ssh">
+<span class="md-ellipsis">
+      
+        SSH
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#http-planned">
+<span class="md-ellipsis">
+      
+        HTTP (Planned)
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="#run-a-registered-rule">
 <span class="md-ellipsis">
       
@@ -775,16 +837,54 @@
 You can run a <strong>registered YAML rule</strong> or select an <strong>individual test</strong>.
 <a href="../mcp_environment.html">MCP connection</a> · <a href="../local_llm_environment.html">Ollama setup</a></p>
 </div>
+<div class="admonition success">
+<p class="admonition-title">AI Agent = Remote Test through MCP</p>
+<p>The person gives the request to the AI Agent; the agent <strong>checks the environment, runs the test, and reads the result through MCP</strong>.
+Nobody has to operate the test machine or VS Code for the run.
+Install one MCP test server per test machine and give each a unique <code>TEST_NAME</code>, such as <code>local_01</code> or <code>hil_lab_01</code>,
+so every result shows which machine ran it.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title"><code>stdio</code> needs SSH or HTTP for a remote machine</p>
+<p>The MCP server uses <code>stdio</code>. To reach a test machine from another PC, connect through <strong>SSH</strong> (supported now)
+or <strong>HTTP</strong> (planned). See <a href="#remote-test-through-mcp">Remote Test through MCP</a>.</p>
+</div>
 <div class="admonition info">
 <p class="admonition-title">One pipeline for every entry point</p>
 <p>VS Code, AI Agent, and GitHub run the same allowlisted Pytest CT or Unittest pipeline.
 Each run creates <strong>result JSON and log</strong> files, canonical Markdown, published test history, and optional <strong>Pandoc HTML/DOCX</strong>.
-Tests come from the catalog or a scope; a run creates results and reports, not new test code.
-Other entry points: <a href="vscode.html">VS Code</a> · <a href="github-actions.html">GitHub</a></p>
+Tests come from the catalog or a scope; a run creates results and reports, not new test code.</p>
+<table>
+<thead>
+<tr>
+<th>Entry point</th>
+<th>Test type</th>
+<th>How the test reaches the test machine</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VS Code</td>
+<td>Local</td>
+<td>The person runs it in the workspace</td>
+</tr>
+<tr>
+<td>AI Agent</td>
+<td><strong>Remote</strong></td>
+<td>Through <strong>MCP</strong> over SSH (or HTTP, planned): the agent requests and runs the test</td>
+</tr>
+<tr>
+<td>GitHub</td>
+<td><strong>Remote</strong></td>
+<td>Through a <strong>self-hosted runner</strong>: an Issue or manual run sends the test</td>
+</tr>
+</tbody>
+</table>
+<p>Other entry points: <a href="vscode.html">VS Code</a> · <a href="github-actions.html">GitHub</a></p>
 </div>
 <h2 id="flow">Flow</h2>
 <pre class="mermaid"><code>flowchart TD
-    AGENT["**Codex or &lt;br/&gt; local AI Agent**"] --&gt; MCP["Local ai-driven-ci-ct &lt;br/&gt; MCP server over stdio"]
+    AGENT["**Codex or &lt;br/&gt; local AI Agent**"] --&gt;|Remote Test| MCP["**ai-driven-ci-ct &lt;br/&gt; MCP server** &lt;br/&gt; stdio"]
     MCP --&gt; ENV["get_test_envs"]
     ENV --&gt; PATH{"Request type"}
     PATH --&gt;|Individual test| LIST["get_test_list_all"]
@@ -830,6 +930,169 @@ Other entry points: <a href="vscode.html">VS Code</a> · <a href="github-actions
 </tr>
 </tbody>
 </table>
+<h2 id="remote-test-through-mcp">Remote Test through MCP</h2>
+<p><br/></p>
+<p>The MCP server speaks <strong><code>stdio</code></strong>, so the process that starts it must run on the test machine.
+To make the AI Agent a <strong>server-based Remote Test</strong>, connect the agent's machine to the test machine with <strong>SSH</strong> or <strong>HTTP</strong>.</p>
+<pre class="mermaid"><code>flowchart LR
+    AGENT["**AI Agent** &lt;br/&gt; MCP host &lt;br/&gt; agent's PC"] --&gt;|SSH &lt;br/&gt; stdio tunnel| SSH["sshd &lt;br/&gt; test machine"]
+    AGENT -.-&gt;|HTTP + TLS &lt;br/&gt; Planned| HTTP["Streamable HTTP &lt;br/&gt; endpoint"]
+    SSH --&gt; SERVER["**ai-driven-ci-ct &lt;br/&gt; MCP server**"]
+    HTTP -.-&gt; SERVER
+    SERVER --&gt; BENCH["Test machine &lt;br/&gt; .venv · equipment"]
+    BENCH --&gt; RES["**Result** &lt;br/&gt; TEST_NAME = hil_lab_01"]
+
+    classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
+    classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a
+    classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
+    class AGENT entry
+    class SERVER,BENCH result
+    class RES focus</code></pre>
+<table>
+<thead>
+<tr>
+<th>Connection</th>
+<th>Status</th>
+<th>How it works</th>
+<th>Needs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Local <code>stdio</code></td>
+<td>Supported</td>
+<td>The MCP host runs on the test machine and starts the server directly</td>
+<td>Nothing extra</td>
+</tr>
+<tr>
+<td><strong>SSH</strong></td>
+<td><strong>Supported, no code change</strong></td>
+<td>The MCP host on the agent's PC runs <code>ssh</code>, which starts the server on the test machine; <code>stdio</code> travels inside SSH</td>
+<td>SSH server on the test machine, key-based login</td>
+</tr>
+<tr>
+<td><strong>HTTP</strong></td>
+<td>Planned</td>
+<td>The server listens as a Streamable HTTP endpoint and the agent connects over the network</td>
+<td>Code change, TLS, authentication, firewall rules</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ssh">SSH</h3>
+<p><br/></p>
+<p>Register the remote server in the MCP host on the agent's PC. The host starts <code>ssh</code> as the server command:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio"/><input id="__tabbed_1_2" name="__tabbed_1" type="radio"/><div class="tabbed-labels"><label for="__tabbed_1_1">Linux test machine</label><label for="__tabbed_1_2">Windows test machine</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"servers"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"ai-driven-ci-ct-hil-lab-01"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"stdio"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"command"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ssh"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"args"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="s2">"-T"</span><span class="p">,</span><span class="w"> </span><span class="s2">"ci@hil-lab-01"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"cd ~/AI-driven-CI-CT &amp;&amp; TEST_NAME=hil_lab_01 PYTEST_HIL_ALLOW=false MKDOC_UPDATE=false ./.venv/bin/python -m test_envs.mcp_server"</span>
+<span class="w">      </span><span class="p">]</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"servers"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"ai-driven-ci-ct-hil-lab-01"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"stdio"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"command"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ssh"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"args"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="s2">"-T"</span><span class="p">,</span><span class="w"> </span><span class="s2">"ci@hil-lab-01"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"powershell -NoProfile -Command \"cd D:\\AI-driven-CI-CT; $env:TEST_NAME='hil_lab_01'; .\\.venv\\Scripts\\python.exe -m test_envs.mcp_server\""</span>
+<span class="w">      </span><span class="p">]</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Use key-based login (<code>ssh-agent</code> or a key file)</td>
+<td>The MCP host cannot answer a password prompt</td>
+</tr>
+<tr>
+<td>Pass <code>-T</code> (no terminal)</td>
+<td>A terminal would add control characters to <code>stdout</code>, which carries MCP messages</td>
+</tr>
+<tr>
+<td>Keep login scripts quiet</td>
+<td>Any banner or <code>echo</code> in the shell profile breaks the MCP stream</td>
+</tr>
+<tr>
+<td>Set <code>TEST_NAME</code> per machine</td>
+<td>Each result records which machine ran it</td>
+</tr>
+<tr>
+<td>Set the permission flags on the test machine</td>
+<td><code>PYTEST_HIL_ALLOW</code> and <code>MKDOC_UPDATE</code> stay under the bench owner's control</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">Check the connection first</p>
+<p>Run the same <code>ssh -T …</code> command in a terminal. It should print nothing and wait for input; press <code>Ctrl+C</code> to stop it.
+Any text printed before that comes from the login shell and must be removed.</p>
+</div>
+<h3 id="http-planned">HTTP (Planned)</h3>
+<p><br/></p>
+<div class="admonition warning">
+<p class="admonition-title">Not enabled yet</p>
+<p><code>test_envs/mcp_server/__main__.py</code> starts the server with <code>mcp.run()</code>, which uses <code>stdio</code>.
+The Python MCP SDK also provides a Streamable HTTP transport, but this repository does not enable it.</p>
+</div>
+<p>An HTTP endpoint needs all of the following before it is safe to expose:</p>
+<table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Run the server with the Streamable HTTP transport</td>
+<td>Replaces <code>stdio</code> with a network endpoint</td>
+</tr>
+<tr>
+<td>TLS, for example behind a reverse proxy</td>
+<td>MCP messages include test results and environment details</td>
+</tr>
+<tr>
+<td>Authentication on every request</td>
+<td>The endpoint can start tests, and HIL when allowed</td>
+</tr>
+<tr>
+<td>Network limits (VPN, firewall, allowlist)</td>
+<td>Keeps the bench off the open internet</td>
+</tr>
+<tr>
+<td>One server per bench with its own <code>TEST_NAME</code></td>
+<td>Results stay traceable to the machine</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition info">
+<p class="admonition-title">SSH or self-hosted runner?</p>
+<p>SSH and HTTP make the <strong>AI Agent</strong> remote. For remote tests requested from <strong>GitHub Issues</strong>, use a
+<a href="github-actions.html#self-hosted-runners">self-hosted runner</a> instead; it needs no inbound port on the test machine.</p>
+</div>
 <h2 id="run-a-registered-rule">Run a registered rule</h2>
 <ol>
 <li>Use <code>get_test_envs</code> to check the Python virtual environment, Ollama server, and model status.</li>

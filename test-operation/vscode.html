@@ -907,8 +907,34 @@ VS Code runs this project in three ways: <strong>Tasks</strong>, <strong>Run and
 <p class="admonition-title">One pipeline for every entry point</p>
 <p>VS Code, AI Agent, and GitHub run the same allowlisted Pytest CT or Unittest pipeline.
 Each run creates <strong>result JSON and log</strong> files, canonical Markdown, published test history, and optional <strong>Pandoc HTML/DOCX</strong>.
-Tests come from the catalog or a scope; a run creates results and reports, not new test code.
-Other entry points: <a href="ai-agent.html">AI Agent</a> · <a href="github-actions.html">GitHub</a></p>
+Tests come from the catalog or a scope; a run creates results and reports, not new test code.</p>
+<table>
+<thead>
+<tr>
+<th>Entry point</th>
+<th>Test type</th>
+<th>How the test reaches the test machine</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VS Code</td>
+<td>Local</td>
+<td>The person runs it in the workspace</td>
+</tr>
+<tr>
+<td>AI Agent</td>
+<td><strong>Remote</strong></td>
+<td>Through <strong>MCP</strong> over SSH (or HTTP, planned): the agent requests and runs the test</td>
+</tr>
+<tr>
+<td>GitHub</td>
+<td><strong>Remote</strong></td>
+<td>Through a <strong>self-hosted runner</strong>: an Issue or manual run sends the test</td>
+</tr>
+</tbody>
+</table>
+<p>Other entry points: <a href="ai-agent.html">AI Agent</a> · <a href="github-actions.html">GitHub</a></p>
 </div>
 <h2 id="flow">Flow</h2>
 <pre class="mermaid"><code>flowchart TD

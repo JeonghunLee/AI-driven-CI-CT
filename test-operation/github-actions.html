@@ -943,12 +943,45 @@
 <strong>GitHub Actions</strong> executes the request and provides job logs and artifacts.
 <a href="../github_environment.html">GitHub setup</a></p>
 </div>
+<div class="admonition success">
+<p class="admonition-title">GitHub = Remote Test through a self-hosted runner</p>
+<p>Open a GitHub Issue from anywhere; GitHub sends the test to a <strong>registered self-hosted runner</strong>, such as a lab PC with test equipment,
+and the result comes back as an <strong>Issue comment</strong>. The requester does not need access to that machine.
+GitHub-hosted runners also run remotely, but only on a fresh virtual machine without your equipment.
+<a href="#self-hosted-runners">Self-hosted runners</a> · <a href="../github_environment.html#register-a-self-hosted-runner">Register a runner</a></p>
+</div>
 <div class="admonition info">
 <p class="admonition-title">One pipeline for every entry point</p>
 <p>VS Code, AI Agent, and GitHub run the same allowlisted Pytest CT or Unittest pipeline.
 Each run creates <strong>result JSON and log</strong> files, canonical Markdown, published test history, and optional <strong>Pandoc HTML/DOCX</strong>.
-Tests come from the catalog or a scope; a run creates results and reports, not new test code.
-Other entry points: <a href="vscode.html">VS Code</a> · <a href="ai-agent.html">AI Agent</a></p>
+Tests come from the catalog or a scope; a run creates results and reports, not new test code.</p>
+<table>
+<thead>
+<tr>
+<th>Entry point</th>
+<th>Test type</th>
+<th>How the test reaches the test machine</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VS Code</td>
+<td>Local</td>
+<td>The person runs it in the workspace</td>
+</tr>
+<tr>
+<td>AI Agent</td>
+<td><strong>Remote</strong></td>
+<td>Through <strong>MCP</strong> over SSH (or HTTP, planned): the agent requests and runs the test</td>
+</tr>
+<tr>
+<td>GitHub</td>
+<td><strong>Remote</strong></td>
+<td>Through a <strong>self-hosted runner</strong>: an Issue or manual run sends the test</td>
+</tr>
+</tbody>
+</table>
+<p>Other entry points: <a href="vscode.html">VS Code</a> · <a href="ai-agent.html">AI Agent</a></p>
 </div>
 <h2 id="flow">Flow</h2>
 <pre class="mermaid"><code>flowchart TD
