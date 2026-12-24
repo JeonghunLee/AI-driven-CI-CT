@@ -1,0 +1,1936 @@
+
+<!DOCTYPE html>
+
+<html class="no-js" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="AI-driven continuous testing, architecture, and execution history" name="description"/>
+<link href="test-interface.html" rel="prev"/>
+<link href="fixtures.html" rel="next"/>
+<link href="../imgs/logo.jpg" rel="icon"/>
+<meta content="mkdocs-1.6.1, mkdocs-material-9.8.3" name="generator"/>
+<title>Test Equipment - AI-driven CI/CT</title>
+<link href="../assets/stylesheets/main.57a0d79d.min.css" rel="stylesheet"/>
+<link href="../assets/stylesheets/palette.fb2fffe2.min.css" rel="stylesheet"/>
+<script src="https://unpkg.com/iframe-worker/shim"></script>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback" rel="stylesheet"/>
+<style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+<link href="../stylesheets/1_basic.css" rel="stylesheet"/>
+<link href="../stylesheets/2_toc.css" rel="stylesheet"/>
+<link href="../stylesheets/3_admonition.css" rel="stylesheet"/>
+<link href="../stylesheets/4_numbering.css" rel="stylesheet"/>
+<script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+</head>
+<body data-md-color-accent="indigo" data-md-color-primary="indigo" data-md-color-scheme="default" dir="ltr">
+<input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
+<input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
+<label class="md-overlay" for="__drawer"></label>
+<div data-md-component="skip">
+<a class="md-skip" href="#test-equipment">
+          Skip to content
+        </a>
+</div>
+<div data-md-component="announce">
+</div>
+<header class="md-header md-header--shadow" data-md-component="header">
+<nav aria-label="Header" class="md-header__inner md-grid">
+<a aria-label="AI-driven CI/CT" class="md-header__button md-logo" data-md-component="logo" href=".." title="AI-driven CI/CT">
+<img alt="logo" src="../imgs/logo.jpg"/>
+</a>
+<label class="md-header__button md-icon" for="__drawer">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+</label>
+<div class="md-header__title" data-md-component="header-title">
+<div class="md-header__ellipsis">
+<div class="md-header__topic">
+<span class="md-ellipsis">
+            AI-driven CI/CT
+          </span>
+</div>
+<div class="md-header__topic" data-md-component="header-topic">
+<span class="md-ellipsis">
+            
+              Test Equipment
+            
+          </span>
+</div>
+</div>
+</div>
+<form class="md-header__option" data-md-component="palette">
+<input aria-label="Switch to light mode" class="md-option" data-md-color-accent="indigo" data-md-color-media="(prefers-color-scheme)" data-md-color-primary="indigo" data-md-color-scheme="default" id="__palette_0" name="__palette" type="radio"/>
+<label class="md-header__button md-icon" for="__palette_1" hidden="" title="Switch to light mode">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"></path></svg>
+</label>
+<input aria-label="Switch to dark mode" class="md-option" data-md-color-accent="indigo" data-md-color-media="(prefers-color-scheme: light)" data-md-color-primary="indigo" data-md-color-scheme="default" id="__palette_1" name="__palette" type="radio"/>
+<label class="md-header__button md-icon" for="__palette_2" hidden="" title="Switch to dark mode">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"></path></svg>
+</label>
+<input aria-label="Switch to system preference" class="md-option" data-md-color-accent="indigo" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-primary="indigo" data-md-color-scheme="slate" id="__palette_2" name="__palette" type="radio"/>
+<label class="md-header__button md-icon" for="__palette_0" hidden="" title="Switch to system preference">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"></path></svg>
+</label>
+</form>
+<script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+<label class="md-header__button md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+</label>
+<div class="md-search" data-md-component="search" role="dialog">
+<label class="md-search__overlay" for="__search"></label>
+<div class="md-search__inner" role="search">
+<form class="md-search__form" name="search">
+<input aria-label="Search" autocapitalize="off" autocomplete="off" autocorrect="off" class="md-search__input" data-md-component="search-query" name="query" placeholder="Search" required="" spellcheck="false" type="text"/>
+<label class="md-search__icon md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+</label>
+<nav aria-label="Search" class="md-search__options">
+<button aria-label="Clear" class="md-search__icon md-icon" tabindex="-1" title="Clear" type="reset">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+</button>
+</nav>
+<div class="md-search__suggest" data-md-component="search-suggest"></div>
+</form>
+<div class="md-search__output">
+<div class="md-search__scrollwrap" data-md-scrollfix="" tabindex="0">
+<div class="md-search-result" data-md-component="search-result">
+<div class="md-search-result__meta">
+            Initializing search
+          </div>
+<ol class="md-search-result__list" role="presentation"></ol>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="md-header__source">
+<a class="md-source" data-md-component="source" href="https://github.com/JeonghunLee/AI-driven-CI-CT" title="Go to repository">
+<div class="md-source__icon md-icon">
+<svg viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
+</div>
+<div class="md-source__repository">
+    JeonghunLee/AI-driven-CI-CT
+  </div>
+</a>
+</div>
+</nav>
+</header>
+<div class="md-container" data-md-component="container">
+<main class="md-main" data-md-component="main">
+<div class="md-main__inner md-grid">
+<div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="Navigation" class="md-nav md-nav--primary" data-md-level="0">
+<label class="md-nav__title" for="__drawer">
+<a aria-label="AI-driven CI/CT" class="md-nav__button md-logo" data-md-component="logo" href=".." title="AI-driven CI/CT">
+<img alt="logo" src="../imgs/logo.jpg"/>
+</a>
+    AI-driven CI/CT
+  </label>
+<div class="md-nav__source">
+<a class="md-source" data-md-component="source" href="https://github.com/JeonghunLee/AI-driven-CI-CT" title="Go to repository">
+<div class="md-source__icon md-icon">
+<svg viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
+</div>
+<div class="md-source__repository">
+    JeonghunLee/AI-driven-CI-CT
+  </div>
+</a>
+</div>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_1" type="checkbox"/>
+<label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_1_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_1">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Overview
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../index.html">
+<span class="md-ellipsis">
+    
+  
+    Introduction
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../overview/core-features.html">
+<span class="md-ellipsis">
+    
+  
+    Core Features
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_2_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_2">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../architecture/system-architecture.html">
+<span class="md-ellipsis">
+    
+  
+    System Architecture
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../architecture/ai-agent-mcp.html">
+<span class="md-ellipsis">
+    
+  
+    AI Agent &amp; MCP
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../architecture/test-pipeline.html">
+<span class="md-ellipsis">
+    
+  
+    Test Pipeline
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../architecture/mock-qemu-hil.html">
+<span class="md-ellipsis">
+    
+  
+    Mock / QEMU / HIL
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../architecture/report-pipeline.html">
+<span class="md-ellipsis">
+    
+  
+    Report Pipeline
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_3" type="checkbox"/>
+<label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_3_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_3">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting Started
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../getting-started/quick-start.html">
+<span class="md-ellipsis">
+    
+  
+    Quick Start
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../python_environment.html">
+<span class="md-ellipsis">
+    
+  
+    Python
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../vscode_environment.html">
+<span class="md-ellipsis">
+    
+  
+    VS Code
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../local_llm_environment.html">
+<span class="md-ellipsis">
+    
+  
+    Ollama
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../mcp_environment.html">
+<span class="md-ellipsis">
+    
+  
+    MCP
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../github_environment.html">
+<span class="md-ellipsis">
+    
+  
+    GitHub
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--active md-nav__item--nested">
+<input checked="" class="md-nav__toggle md-toggle" id="__nav_4" type="checkbox"/>
+<label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Test Framework
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="true" aria-labelledby="__nav_4_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_4">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Test Framework
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item md-nav__item--active md-nav__item--nested">
+<input checked="" class="md-nav__toggle md-toggle" id="__nav_4_1" type="checkbox"/>
+<label class="md-nav__link" for="__nav_4_1" id="__nav_4_1_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Pytest
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="true" aria-labelledby="__nav_4_1_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_4_1">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Pytest
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../pytest_framework.html">
+<span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="test-interface.html">
+<span class="md-ellipsis">
+    
+  
+    Test Interface
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--active">
+<input class="md-nav__toggle md-toggle" id="__toc" type="checkbox"/>
+<label class="md-nav__link md-nav__link--active" for="__toc">
+<span class="md-ellipsis">
+    
+  
+    Test Equipment
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<a class="md-nav__link md-nav__link--active" href="test-equipment.html">
+<span class="md-ellipsis">
+    
+  
+    Test Equipment
+  
+
+    
+  </span>
+</a>
+<nav aria-label="Table of contents" class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">
+<span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#fixture-equipment">
+<span class="md-ellipsis">
+      
+        Fixture equipment
+      
+    </span>
+</a>
+<nav aria-label="Fixture equipment" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#saleae">
+<span class="md-ellipsis">
+      
+        Saleae
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#digilent">
+<span class="md-ellipsis">
+      
+        Digilent
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#fpga">
+<span class="md-ellipsis">
+      
+        FPGA
+      
+    </span>
+</a>
+<nav aria-label="FPGA" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#fpga-waveform-with-gtkwave-planned">
+<span class="md-ellipsis">
+      
+        FPGA waveform with GTKWave (Planned)
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#ftdi-planned">
+<span class="md-ellipsis">
+      
+        FTDI (Planned)
+      
+    </span>
+</a>
+<nav aria-label="FTDI (Planned)" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#ftdi-jtag">
+<span class="md-ellipsis">
+      
+        FTDI JTAG
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#wireshark-planned">
+<span class="md-ellipsis">
+      
+        Wireshark (Planned)
+      
+    </span>
+</a>
+<nav aria-label="Wireshark (Planned)" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#what-wireshark-can-check">
+<span class="md-ellipsis">
+      
+        What Wireshark can check
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#tcpdump">
+<span class="md-ellipsis">
+      
+        tcpdump
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#usb-capture">
+<span class="md-ellipsis">
+      
+        USB capture
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#tools">
+<span class="md-ellipsis">
+      
+        Tools
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#physical-bench-equipment">
+<span class="md-ellipsis">
+      
+        Physical bench equipment
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="fixtures.html">
+<span class="md-ellipsis">
+    
+  
+    Fixtures
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../unittest_framework.html">
+<span class="md-ellipsis">
+    
+  
+    Unittest
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_5" type="checkbox"/>
+<label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Test Operation
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_5_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_5">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Test Operation
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../test-operation/vscode.html">
+<span class="md-ellipsis">
+    
+  
+    VS Code
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../test-operation/ai-agent.html">
+<span class="md-ellipsis">
+    
+  
+    AI Agent
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../test-operation/github-actions.html">
+<span class="md-ellipsis">
+    
+  
+    GitHub
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_6" type="checkbox"/>
+<label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Test Results
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_6_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_6">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Test Results
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../tests/pytest/index.html">
+<span class="md-ellipsis">
+    
+  
+    Pytest Results
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../tests/unittest/index.html">
+<span class="md-ellipsis">
+    
+  
+    Unittest Results
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_7" type="checkbox"/>
+<label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Developer Guide
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_7_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_7">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Developer Guide
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../developer-guide/configuration.html">
+<span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../developer-guide/repository-structure.html">
+<span class="md-ellipsis">
+    
+  
+    Repository Structure
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../developer-guide/extension-guide.html">
+<span class="md-ellipsis">
+    
+  
+    Extension Guide
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="https://jeonghunlee.github.io/project_ai.html#ai-driven-embedded-continuous-testing">
+<span class="md-ellipsis">
+    
+  
+    Go To My Profile Page
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="Table of contents" class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">
+<span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#fixture-equipment">
+<span class="md-ellipsis">
+      
+        Fixture equipment
+      
+    </span>
+</a>
+<nav aria-label="Fixture equipment" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#saleae">
+<span class="md-ellipsis">
+      
+        Saleae
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#digilent">
+<span class="md-ellipsis">
+      
+        Digilent
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#fpga">
+<span class="md-ellipsis">
+      
+        FPGA
+      
+    </span>
+</a>
+<nav aria-label="FPGA" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#fpga-waveform-with-gtkwave-planned">
+<span class="md-ellipsis">
+      
+        FPGA waveform with GTKWave (Planned)
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#ftdi-planned">
+<span class="md-ellipsis">
+      
+        FTDI (Planned)
+      
+    </span>
+</a>
+<nav aria-label="FTDI (Planned)" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#ftdi-jtag">
+<span class="md-ellipsis">
+      
+        FTDI JTAG
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#wireshark-planned">
+<span class="md-ellipsis">
+      
+        Wireshark (Planned)
+      
+    </span>
+</a>
+<nav aria-label="Wireshark (Planned)" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#what-wireshark-can-check">
+<span class="md-ellipsis">
+      
+        What Wireshark can check
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#tcpdump">
+<span class="md-ellipsis">
+      
+        tcpdump
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#usb-capture">
+<span class="md-ellipsis">
+      
+        USB capture
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#tools">
+<span class="md-ellipsis">
+      
+        Tools
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#physical-bench-equipment">
+<span class="md-ellipsis">
+      
+        Physical bench equipment
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div class="md-content" data-md-component="content">
+<nav aria-label="Navigation" class="md-path">
+<ol class="md-path__list">
+<li class="md-path__item">
+<a class="md-path__link" href="../pytest_framework.html">
+<span class="md-ellipsis">
+    Test Framework
+  </span>
+</a>
+</li>
+<li class="md-path__item">
+<a class="md-path__link" href="../pytest_framework.html">
+<span class="md-ellipsis">
+    Pytest
+  </span>
+</a>
+</li>
+</ol>
+</nav>
+<article class="md-content__inner md-typeset">
+<h1 id="test-equipment">Test Equipment</h1>
+<p><br/></p>
+<div class="admonition abstract">
+<p class="admonition-title">Test Equipment</p>
+<p>Test equipment <strong>measures</strong> signals from the device under test (DUT) or <strong>controls</strong> the test setup.
+For <code>CT-UART-001</code>, the UART interface sends data and the Saleae instrument measures its timing.
+<a href="test-interface.html">Test Interface</a></p>
+</div>
+<pre class="mermaid"><code>flowchart LR
+    IF["UART interface &lt;br/&gt; sends data"] --&gt; DUT["DUT &lt;br/&gt; or mock"]
+    DUT --&gt; EQ["**Saleae** &lt;br/&gt; measures timing"]
+    EQ --&gt; REC["**ct_result.metrics** &lt;br/&gt; ct_result.statistics"]
+
+    classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
+    classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a
+    classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
+    class IF entry
+    class EQ result
+    class REC focus</code></pre>
+<h2 id="fixture-equipment">Fixture equipment</h2>
+<p><br/></p>
+<p>Equipment implementations live in the <code>mock/</code> and <code>hil/</code> folders under
+<code>test_programs/pytest/test_equipments/&lt;equipment&gt;/</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Equipment</th>
+<th>Mock behavior</th>
+<th>Fixture</th>
+<th>Source</th>
+<th>Reference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#saleae">Saleae</a></td>
+<td>Calculates baud-rate error and jitter from a UART transmission.</td>
+<td><code>FIXTURE-001</code></td>
+<td><a href="https://github.com/JeonghunLee/AI-driven-CI-CT/tree/main/test_programs/pytest/test_equipments/saleae"><code>saleae/</code></a></td>
+<td><a href="https://docs.saleae.com/automation/guides/getting-started">Logic 2 Automation</a></td>
+</tr>
+<tr>
+<td><a href="#digilent">Digilent</a></td>
+<td>Provides USB byte and packet counts, voltage, and integrity data.</td>
+<td><code>FIXTURE-002</code></td>
+<td><a href="https://github.com/JeonghunLee/AI-driven-CI-CT/tree/main/test_programs/pytest/test_equipments/digilent"><code>digilent/</code></a></td>
+<td><a href="https://digilent.com/reference/_media/waveforms_sdk_reference_manual.pdf">WaveForms SDK Manual</a></td>
+</tr>
+<tr>
+<td><a href="#fpga">FPGA</a></td>
+<td>Records connection state and the programmed image name.</td>
+<td><code>FIXTURE-004</code> extension</td>
+<td><a href="https://github.com/JeonghunLee/AI-driven-CI-CT/tree/main/test_programs/pytest/test_equipments/fpga"><code>fpga/</code></a></td>
+<td>No vendor SDK connected yet</td>
+</tr>
+<tr>
+<td><a href="#ftdi-planned">FTDI</a> (Planned)</td>
+<td>Records SPI, I2C, GPIO, and JTAG transactions in memory.</td>
+<td>To be assigned</td>
+<td><code>ftdi/</code> planned</td>
+<td><a href="https://eblot.github.io/pyftdi/">PyFtdi</a> · <a href="https://ahyuo79.blogspot.com/2020/02/openocd-ftdi-jtag.html">Blog: FT2232 OpenOCD</a></td>
+</tr>
+<tr>
+<td><a href="#wireshark-planned">Wireshark</a> (Planned)</td>
+<td>Replays a saved Network or USB capture file and reports packet statistics.</td>
+<td><code>FIXTURE-006</code> planned</td>
+<td><code>wireshark/</code> planned</td>
+<td><a href="https://www.wireshark.org/docs/man-pages/tshark.html">tshark</a> · <a href="https://www.tcpdump.org/manpages/tcpdump.1.html">tcpdump</a></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition info">
+<p class="admonition-title">Where measurements go</p>
+<p>The fixture supplies the instrument objects.
+Tests assert against the measurements and record selected values in <code>ct_result.metrics</code> and <code>ct_result.statistics</code>.
+<a href="fixtures.html">Fixtures</a></p>
+</div>
+<h3 id="saleae">Saleae</h3>
+<p><br/></p>
+<div class="admonition info">
+<p class="admonition-title">Saleae logic analyzer</p>
+<p>Measures UART timing for <code>CT-UART-001</code> (<code>FIXTURE-001</code>). On a physical bench, captures come from the <strong>Logic 2 automation server</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Link</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/JeonghunLee/AI-driven-CI-CT/tree/main/test_programs/pytest/test_equipments/saleae"><code>test_equipments/saleae/</code></a></td>
+<td><code>mock/</code> and <code>hil/</code> implementations</td>
+</tr>
+<tr>
+<td><a href="https://docs.saleae.com/automation/guides/getting-started">Saleae Automation Guide</a></td>
+<td>Logic 2 automation setup</td>
+</tr>
+<tr>
+<td><a href="https://ahyuo79.blogspot.com/2020/02/logic-analyzer.html">Blog: Logic Analyzer</a></td>
+<td>Logic analyzer basics</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="digilent">Digilent</h3>
+<p><br/></p>
+<div class="admonition info">
+<p class="admonition-title">Digilent instrument</p>
+<p>Measures the USB transfer for <code>CT-USB-001</code> (<code>FIXTURE-002</code>). On a physical bench, digital I/O goes through the <strong>WaveForms SDK</strong>.
+For a host-side view of the same transfers, see <a href="#usb-capture">USB capture</a> (Planned).</p>
+<table>
+<thead>
+<tr>
+<th>Link</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/JeonghunLee/AI-driven-CI-CT/tree/main/test_programs/pytest/test_equipments/digilent"><code>test_equipments/digilent/</code></a></td>
+<td><code>mock/</code> and <code>hil/</code> implementations</td>
+</tr>
+<tr>
+<td><a href="https://digilent.com/reference/_media/waveforms_sdk_reference_manual.pdf">WaveForms SDK Manual</a></td>
+<td>SDK reference</td>
+</tr>
+<tr>
+<td><a href="https://ahyuo79.blogspot.com/2022/07/analog-discovery-2.html">Blog: Analog Discovery 2 기본 기능 확인</a></td>
+<td>Analog Discovery 2 functions</td>
+</tr>
+<tr>
+<td><a href="https://ahyuo79.blogspot.com/2023/01/analog-discovery2-scope.html">Blog: Analog Discovery2 - 기본 Scope 사용법</a></td>
+<td>Oscilloscope use</td>
+</tr>
+<tr>
+<td><a href="https://ahyuo79.blogspot.com/2023/01/analog-discovery-studio-logic-analyzer.html">Blog: Analog Discovery Studio - Logic Analyzer 사용후기</a></td>
+<td>Logic analyzer use</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="fpga">FPGA</h3>
+<p><br/></p>
+<div class="admonition note">
+<p class="admonition-title">FPGA target</p>
+<p>Tracks the connection and programmed image for the <code>FIXTURE-004</code> extension (JTAG + FPGA). No CT case uses it yet.
+The <code>hil/</code> class is a generic <code>HILEquipmentController</code>; no vendor SDK is connected.</p>
+<table>
+<thead>
+<tr>
+<th>Link</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/JeonghunLee/AI-driven-CI-CT/tree/main/test_programs/pytest/test_equipments/fpga"><code>test_equipments/fpga/</code></a></td>
+<td><code>mock/</code> and <code>hil/</code> implementations</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h4 id="fpga-waveform-with-gtkwave-planned">FPGA waveform with GTKWave (Planned)</h4>
+<p><br/></p>
+<div class="admonition tip">
+<p class="admonition-title">Planned: FPGA simulation waveform</p>
+<p>Not implemented yet. GTKWave belongs to the FPGA equipment, not to a separate instrument:
+in <code>mock</code> mode the FPGA runs as an RTL simulation that writes a waveform,
+Python judges the waveform, and GTKWave is only for viewing it.</p>
+</div>
+<table>
+<thead>
+<tr>
+<th>FPGA mode</th>
+<th>Target</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mock</code></td>
+<td>RTL simulation (cocotb + Icarus Verilog or Verilator)</td>
+<td>VCD/FST waveform, checked in Python, viewed in GTKWave</td>
+</tr>
+<tr>
+<td><code>hil</code></td>
+<td>Physical FPGA board programmed over JTAG (for example an FTDI JTAG cable), controlled over UART and FTDI</td>
+<td>Programmed image, UART responses, and measurements from bench equipment</td>
+</tr>
+</tbody>
+</table>
+<pre class="mermaid"><code>flowchart LR
+    SIM["**FPGA mock** &lt;br/&gt; RTL simulation &lt;br/&gt; cocotb + Icarus / Verilator"] --&gt; WAVE["Waveform file &lt;br/&gt; VCD or FST"]
+    WAVE --&gt; PARSE["Python VCD parser &lt;br/&gt; edges, period, timing"]
+    PARSE --&gt; REC["**ct_result** &lt;br/&gt; metrics · statistics &lt;br/&gt; PASS / FAIL"]
+    WAVE --&gt; GTKW["view.gtkw &lt;br/&gt; generated by pyvcd"]
+    GTKW -.-&gt;|on failure| VIEW["GTKWave &lt;br/&gt; manual review"]
+
+    classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
+    classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a
+    classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
+    class SIM entry
+    class WAVE,GTKW result
+    class REC focus</code></pre>
+<p>The whole FPGA flow can stay in Python:</p>
+<table>
+<thead>
+<tr>
+<th>Library</th>
+<th>Role</th>
+<th>FPGA mode</th>
+<th>Reference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pytest</code></td>
+<td>Runs and manages every test, including the FPGA CT case</td>
+<td><code>mock</code>, <code>hil</code></td>
+<td><a href="https://docs.pytest.org/">pytest</a></td>
+</tr>
+<tr>
+<td><code>cocotb</code></td>
+<td>Python-based RTL testbench, with Icarus Verilog or Verilator as the simulator</td>
+<td><code>mock</code></td>
+<td><a href="https://www.cocotb.org/">cocotb</a></td>
+</tr>
+<tr>
+<td><code>vcdvcd</code></td>
+<td>Analyzes the VCD waveform: edges, periods, timing</td>
+<td><code>mock</code></td>
+<td><a href="https://github.com/cirosantilli/vcdvcd">vcdvcd</a></td>
+</tr>
+<tr>
+<td><code>pyvcd</code></td>
+<td>Writes and parses VCD files, and writes <code>.gtkw</code> view files (<code>vcd.gtkw</code>)</td>
+<td><code>mock</code></td>
+<td><a href="https://pyvcd.readthedocs.io/">pyvcd</a></td>
+</tr>
+<tr>
+<td><code>matplotlib</code></td>
+<td>Plots the waveform as an image for the report</td>
+<td><code>mock</code></td>
+<td><a href="https://matplotlib.org/">matplotlib</a></td>
+</tr>
+<tr>
+<td><code>pyserial</code></td>
+<td>Controls the physical FPGA over UART (already in <code>requirements.txt</code>)</td>
+<td><code>hil</code></td>
+<td><a href="https://pyserial.readthedocs.io/">pySerial</a></td>
+</tr>
+<tr>
+<td><code>pyftdi</code></td>
+<td>Controls SPI, I2C, and GPIO through an FTDI adapter. See <a href="#ftdi-planned">FTDI</a></td>
+<td><code>hil</code></td>
+<td><a href="https://eblot.github.io/pyftdi/">PyFtdi</a></td>
+</tr>
+<tr>
+<td>GTKWave</td>
+<td>Views the waveform; scripted with Tcl (<code>gtkwave -S script.tcl</code>), not a Python library</td>
+<td>Manual review</td>
+<td><a href="https://gtkwave.github.io/gtkwave/">GTKWave</a></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition info">
+<p class="admonition-title">GTKWave has no Python API</p>
+<p>Python controls GTKWave only by launching it with <code>subprocess</code>, a waveform file, a <code>.gtkw</code> view file, and an optional Tcl script.
+The PASS/FAIL decision therefore stays in Python, like the Saleae measurements.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Headless runners</p>
+<p>GitHub-hosted runners have no display, so they cannot open the GTKWave window.
+Run only the Python waveform checks in CI, and store the VCD and <code>.gtkw</code> files as evidence for manual review.</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">Waveform image in the report</p>
+<p><code>matplotlib</code> with the non-GUI <code>Agg</code> backend saves a PNG of the key signals without a display,
+so the waveform can appear in the Markdown report even on headless runners.</p>
+</div>
+<p>Planned layout. It reuses <code>FIXTURE-004</code> (JTAG + FPGA), which has no CT case yet,
+and follows the <a href="../pytest_framework.html#equipment-extension">Equipment Extension</a> rules:</p>
+<div class="highlight"><pre><span></span><code>test_programs/pytest/
+├── test_equipments/fpga/
+│   ├── mock/      # cocotb simulation, vcdvcd/pyvcd analysis, .gtkw and matplotlib output
+│   └── hil/       # Physical FPGA over JTAG, pyserial UART, pyftdi SPI/I2C/GPIO
+├── fixtures/fixture_004_jtag_fpga.py          # existing fixture
+└── test_cases/test_fixture_004_fpga_waveform.py   # planned CT case
+</code></pre></div>
+<h3 id="ftdi-planned">FTDI (Planned)</h3>
+<p><br/></p>
+<div class="admonition tip">
+<p class="admonition-title">Planned: FTDI bus adapter</p>
+<p>Not implemented yet. An FTDI USB adapter with the MPSSE engine (FT232H, FT2232H, FT4232H) gives Python direct control of
+<strong>SPI</strong>, <strong>I2C</strong>, <strong>GPIO</strong>, <strong>UART</strong>, and <strong>JTAG</strong> on the DUT or FPGA board.
+It acts as control equipment: it drives reset and boot pins, reads registers, programs the FPGA, and checks bus responses.</p>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Blog: FTDI and JTAG</p>
+<table>
+<thead>
+<tr>
+<th>Post</th>
+<th>Topic</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://ahyuo79.blogspot.com/2020/02/openocd-ftdi-jtag.html">FTDI기반의 OpenOCD 설정 (FT2232)</a></td>
+<td>FT2232 MPSSE as a JTAG adapter with OpenOCD</td>
+</tr>
+<tr>
+<td><a href="https://ahyuo79.blogspot.com/2021/04/esp32-openocd.html">ESP32 OpenOCD 와 GDB 사용</a></td>
+<td>OpenOCD and GDB over JTAG</td>
+</tr>
+<tr>
+<td><a href="https://ahyuo79.blogspot.com/2021/08/esp32-openocd-gdb-on-window.html">ESP32 OpenOCD 설정 과 VS Code 설정</a></td>
+<td>OpenOCD debugging from VS Code on Windows</td>
+</tr>
+<tr>
+<td><a href="https://ahyuo79.blogspot.com/2018/04/raspberry-pi3-test.html">Raspberry-Pi3 관련프로젝트 및 OpenOCD 자료수집</a></td>
+<td>JTAG and OpenOCD references</td>
+</tr>
+</tbody>
+</table>
+</div>
+<table>
+<thead>
+<tr>
+<th>FTDI function</th>
+<th>pyftdi API</th>
+<th>Example use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SPI master</td>
+<td><code>pyftdi.spi.SpiController</code></td>
+<td>Read the FPGA ID register, write SPI flash</td>
+</tr>
+<tr>
+<td>I2C master</td>
+<td><code>pyftdi.i2c.I2cController</code></td>
+<td>Read a sensor or EEPROM on the DUT, scan the bus</td>
+</tr>
+<tr>
+<td>GPIO</td>
+<td><code>pyftdi.gpio.GpioAsyncController</code> (or the GPIO port of the SPI/I2C controller)</td>
+<td>Toggle DUT reset, select boot mode, read a status pin</td>
+</tr>
+<tr>
+<td>UART</td>
+<td><code>pyftdi.serialext</code> (<code>ftdi://</code> URL with pySerial)</td>
+<td>Console of the DUT or FPGA soft core</td>
+</tr>
+<tr>
+<td>JTAG</td>
+<td><code>pyftdi.jtag</code> (basic TAP control: IR/DR shift), or OpenOCD / openFPGALoader with the FTDI cable</td>
+<td>Read the IDCODE, program the FPGA, boundary scan, CPU debug</td>
+</tr>
+<tr>
+<td>Device URL</td>
+<td><code>ftdi://ftdi:232h/1</code>, <code>ftdi://ftdi:2232h/2</code></td>
+<td>Select the adapter and its port</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>FTDI mode</th>
+<th>Behavior</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mock</code></td>
+<td>Records each SPI, I2C, GPIO, and JTAG transaction and returns scripted responses</td>
+<td>Check the test logic without hardware</td>
+</tr>
+<tr>
+<td><code>hil</code></td>
+<td>Opens the FTDI adapter through <code>pyftdi</code> (libusb via <code>pyusb</code>)</td>
+<td>Real bus traffic to the DUT</td>
+</tr>
+</tbody>
+</table>
+<pre class="mermaid"><code>flowchart LR
+    TEST["**Test case**"] --&gt; FTDI["FTDI adapter &lt;br/&gt; pyftdi · MPSSE"]
+    FTDI --&gt;|SPI| SPI["FPGA register &lt;br/&gt; SPI flash"]
+    FTDI --&gt;|I2C| I2C["Sensor &lt;br/&gt; EEPROM"]
+    FTDI --&gt;|GPIO| GPIO["Reset · boot &lt;br/&gt; status pins"]
+    FTDI --&gt;|JTAG| JTAG["**FPGA / CPU** &lt;br/&gt; IDCODE · program · debug"]
+    SPI --&gt; REC["**ct_result** &lt;br/&gt; metrics · statistics"]
+    I2C --&gt; REC
+    GPIO --&gt; REC
+    JTAG --&gt; REC
+
+    classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
+    classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a
+    classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
+    class TEST entry
+    class SPI,I2C,GPIO,JTAG result
+    class REC focus</code></pre>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Example <code>ct_result</code> value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SPI ID register matches the expected value</td>
+<td><code>spi_id_match</code></td>
+</tr>
+<tr>
+<td>I2C devices answer at the expected addresses</td>
+<td><code>i2c_addresses</code></td>
+</tr>
+<tr>
+<td>DUT comes out of reset and sets its ready pin</td>
+<td><code>ready_after_reset_ms</code></td>
+</tr>
+<tr>
+<td>Bytes written over SPI or I2C read back unchanged</td>
+<td><code>bus_readback_errors</code></td>
+</tr>
+<tr>
+<td>JTAG IDCODE matches the expected FPGA or CPU</td>
+<td><code>jtag_idcode_match</code></td>
+</tr>
+<tr>
+<td>FPGA programs over JTAG and reports done</td>
+<td><code>fpga_program_ok</code></td>
+</tr>
+</tbody>
+</table>
+<h4 id="ftdi-jtag">FTDI JTAG</h4>
+<p><br/></p>
+<p>Many FPGA boards and JTAG cables use an FT2232H or FT232H as the JTAG adapter.
+The same FTDI device can then program the FPGA in <code>hil</code> mode and back the existing JTAG interface.</p>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Use from Python</th>
+<th>Reference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pyftdi.jtag</code></td>
+<td>Direct TAP control: reset, shift IR/DR, read the IDCODE</td>
+<td><a href="https://eblot.github.io/pyftdi/">PyFtdi</a></td>
+</tr>
+<tr>
+<td>OpenOCD</td>
+<td>Run with <code>subprocess</code> and an <code>adapter driver ftdi</code> interface file; program, boundary scan, CPU debug</td>
+<td><a href="https://openocd.org/doc/html/Debug-Adapter-Configuration.html">OpenOCD</a> · <a href="https://ahyuo79.blogspot.com/2020/02/openocd-ftdi-jtag.html">Blog: FT2232 OpenOCD</a></td>
+</tr>
+<tr>
+<td>openFPGALoader</td>
+<td>Run with <code>subprocess</code> to load a bitstream through an FTDI cable</td>
+<td><a href="https://github.com/trabucayre/openFPGALoader">openFPGALoader</a></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition info">
+<p class="admonition-title">Connects to the existing JTAG interface</p>
+<p><code>test_programs/pytest/test_interfaces/jtag/</code> already has <code>mock/</code> and <code>hil/</code> folders.
+An FTDI JTAG handler is a natural <code>hil</code> implementation for it, and <code>FIXTURE-004</code> (JTAG + FPGA) can use it to program the FPGA.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">One owner per FTDI channel</p>
+<p>A JTAG channel cannot be shared: close <code>pyftdi</code> before starting OpenOCD or openFPGALoader on the same channel.
+On an FT2232H, use channel A for JTAG and channel B for UART or SPI.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">USB driver for pyftdi</p>
+<p><code>pyftdi</code> talks to the adapter through libusb (<code>pyusb</code> is already in <code>requirements.txt</code>), not through the FTDI virtual COM port driver.
+On Windows, replace the driver of the FTDI interface with WinUSB or libusbK (for example with Zadig);
+on Linux, add a udev rule so the runner user can open the device.</p>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Equipment or interface?</p>
+<p>FTDI is listed here as control equipment. For a CT case where SPI or I2C is the protocol under test,
+the same <code>pyftdi</code> code can sit under <code>test_interfaces/</code> instead, following the <a href="test-interface.html">Test Interface</a> contract.</p>
+</div>
+<p>Planned layout (fixture number to be assigned):</p>
+<div class="highlight"><pre><span></span><code>test_programs/pytest/
+└── test_equipments/ftdi/
+    ├── mock/      # Recorded SPI/I2C/GPIO transactions and scripted responses
+    └── hil/       # pyftdi SpiController, I2cController, GpioAsyncController, JTAG
+</code></pre></div>
+<h3 id="wireshark-planned">Wireshark (Planned)</h3>
+<p><br/></p>
+<div class="admonition tip">
+<p class="admonition-title">Planned: Network and USB capture equipment</p>
+<p>Not implemented yet. Wireshark is <strong>capture equipment</strong> for the <strong>Network</strong> and <strong>USB</strong> interfaces, not a replacement for them:
+the interface sends and receives DUT traffic, and the capture observes that traffic and turns it into <code>ct_result.statistics</code>.
+Python drives it through <strong>tshark</strong> (the Wireshark command line), so it also works on headless CI runners.
+Captures can come from <strong>dumpcap</strong> or <strong>tcpdump</strong>; tshark reads both.</p>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Blog: Wireshark, tcpdump, and USB</p>
+<table>
+<thead>
+<tr>
+<th>Post</th>
+<th>Topic</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://ahyuo79.blogspot.com/2016/04/wireshark-usb.html">Wireshark를 이용하여 Window에서 USB 분석</a></td>
+<td>USB capture on Windows</td>
+</tr>
+<tr>
+<td><a href="https://ahyuo79.blogspot.com/2014/11/usb-host-gadget-debug-2.html">Linux USB Host URB 분석</a></td>
+<td>Linux USB URB and usbmon</td>
+</tr>
+<tr>
+<td><a href="https://ahyuo79.blogspot.com/2015/09/tcpdump.html">TCPDUMP 사용법</a></td>
+<td>tcpdump usage</td>
+</tr>
+<tr>
+<td><a href="https://ahyuo79.blogspot.com/2015/03/httpsearchme.html">Android 의 TCPDUMP 설치 및 Linux Tool 설치(bash)</a></td>
+<td>tcpdump on an embedded/Android device</td>
+</tr>
+<tr>
+<td><a href="https://ahyuo79.blogspot.com/2016/12/wireshark-rtsp-h264.html">Wireshark로 RTSP 와 H.264 분석</a></td>
+<td>Protocol analysis example</td>
+</tr>
+</tbody>
+</table>
+</div>
+<table>
+<thead>
+<tr>
+<th>Capture mode</th>
+<th>Source of packets</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mock</code></td>
+<td>Saved <code>.pcap</code>/<code>.pcapng</code> file, or packets generated with Scapy</td>
+<td>Repeatable checks without a network or USB device</td>
+</tr>
+<tr>
+<td><code>hil</code></td>
+<td>Live capture with <code>dumpcap</code> or <code>tcpdump</code> on the bench Network interface, or USBPcap / usbmon on the USB bus</td>
+<td>Real DUT traffic</td>
+</tr>
+</tbody>
+</table>
+<pre class="mermaid"><code>flowchart LR
+    NET["**Network interface** &lt;br/&gt; DUT traffic"] --&gt; CAP["Live capture &lt;br/&gt; dumpcap · tcpdump"]
+    USB["**USB interface** &lt;br/&gt; DUT transfers"] --&gt; UCAP["USB capture &lt;br/&gt; USBPcap · usbmon"]
+    PCAP["Saved .pcapng &lt;br/&gt; mock"] --&gt; TS
+    CAP --&gt; FILE["Capture file &lt;br/&gt; .pcap · .pcapng"]
+    UCAP --&gt; FILE
+    FILE --&gt; TS["tshark / pyshark &lt;br/&gt; display filter · statistics"]
+    TS --&gt; REC["**ct_result.statistics** &lt;br/&gt; PASS / FAIL"]
+    FILE -.-&gt;|on failure| VIEW["Wireshark GUI &lt;br/&gt; manual review"]
+
+    classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
+    classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a
+    classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
+    class NET,USB entry
+    class FILE,TS result
+    class REC focus</code></pre>
+<h4 id="what-wireshark-can-check">What Wireshark can check</h4>
+<p><br/></p>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>How (tshark)</th>
+<th>Example <code>ct_result.statistics</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Packet and byte count</td>
+<td><code>tshark -r cap.pcapng -q -z io,stat,0</code></td>
+<td><code>capture_packets</code>, <code>capture_bytes</code></td>
+</tr>
+<tr>
+<td>Only the DUT traffic</td>
+<td>Capture filter <code>-f "host 192.168.0.10 and port 9000"</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>Protocol fields</td>
+<td>Display filter <code>-Y "udp.port == 9000"</code> and <code>-T fields -e frame.time_relative -e udp.length</code></td>
+<td><code>payload_bytes</code></td>
+</tr>
+<tr>
+<td>Latency / round-trip time</td>
+<td><code>tcp.analysis.ack_rtt</code>, or request/response time deltas</td>
+<td><code>rtt_ms_max</code>, <code>rtt_ms_avg</code></td>
+</tr>
+<tr>
+<td>Retransmission and loss</td>
+<td><code>-Y "tcp.analysis.retransmission"</code>, <code>tcp.analysis.lost_segment</code></td>
+<td><code>retransmissions</code>, <code>lost_segments</code></td>
+</tr>
+<tr>
+<td>Malformed or unexpected packets</td>
+<td><code>-Y "_ws.malformed or _ws.expert.severity &gt;= warning"</code></td>
+<td><code>malformed_packets</code>, <code>expert_warnings</code></td>
+</tr>
+<tr>
+<td>Conversations and throughput</td>
+<td><code>-z conv,tcp</code>, <code>-z conv,udp</code>, <code>-z io,stat,1</code></td>
+<td><code>throughput_bps</code></td>
+</tr>
+<tr>
+<td>Protocol mix</td>
+<td><code>-z io,phs</code> (protocol hierarchy)</td>
+<td><code>protocols</code></td>
+</tr>
+<tr>
+<td>Decode custom ports</td>
+<td><code>-d udp.port==9000,&lt;protocol&gt;</code></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>These checks extend the current <code>CT-NETWORK-001</code> metrics (<code>bytes_transferred</code>, <code>packet_count</code>, <code>latency_ms</code>, <code>integrity_error</code>)
+with an independent view of the same traffic.</p>
+<h4 id="tcpdump">tcpdump</h4>
+<p><br/></p>
+<p><code>tcpdump</code> is a command-line capture tool on Linux and macOS. It writes <code>.pcap</code> files that tshark and Wireshark read, so it can replace <code>dumpcap</code> for <code>hil</code> capture.
+<a href="https://ahyuo79.blogspot.com/2015/09/tcpdump.html">Blog: TCPDUMP 사용법</a> · <a href="https://ahyuo79.blogspot.com/2015/03/httpsearchme.html">Blog: Android 의 TCPDUMP 설치</a></p>
+<table>
+<thead>
+<tr>
+<th>Use</th>
+<th>Command</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Capture DUT traffic on a Linux bench</td>
+<td><code>tcpdump -i eth0 -w cap.pcap host 192.168.0.10 and port 9000</code></td>
+<td>Often preinstalled; no Wireshark package needed</td>
+</tr>
+<tr>
+<td>Capture on an embedded Linux DUT itself</td>
+<td><code>tcpdump -i eth0 -w /tmp/dut.pcap</code>, then copy the file back</td>
+<td>Sees traffic from inside the device</td>
+</tr>
+<tr>
+<td>Limit the capture</td>
+<td><code>-c 1000</code> (packets), <code>-G 30 -W 1</code> (seconds), <code>-s 0</code> (full packets)</td>
+<td>Keeps evidence files small</td>
+</tr>
+<tr>
+<td>Quick text check</td>
+<td><code>tcpdump -r cap.pcap -nn</code></td>
+<td>Readable without tshark</td>
+</tr>
+<tr>
+<td>Capture Linux USB</td>
+<td><code>tcpdump -i usbmon1 -w usb.pcap</code></td>
+<td>Same usbmon source as Wireshark</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Analysis stays in tshark</p>
+<p>tcpdump captures and prints packets, but it has no protocol statistics like <code>-z io,stat</code> or <code>tcp.analysis.*</code>.
+Capture with tcpdump, then run the checks above with tshark on the <code>.pcap</code> file.</p>
+</div>
+<h4 id="usb-capture">USB capture</h4>
+<p><br/></p>
+<p>Wireshark also captures USB traffic. This adds an independent view to <code>CT-USB-001</code>, next to the Digilent measurement.
+<a href="https://ahyuo79.blogspot.com/2016/04/wireshark-usb.html">Blog: Wireshark USB 분석 (Windows)</a> · <a href="https://ahyuo79.blogspot.com/2014/11/usb-host-gadget-debug-2.html">Blog: Linux USB Host URB 분석</a></p>
+<table>
+<thead>
+<tr>
+<th>OS</th>
+<th>Capture source</th>
+<th>Setup</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows</td>
+<td><strong>USBPcap</strong> (<code>USBPcap1</code>, <code>USBPcap2</code>, …)</td>
+<td>Install USBPcap with Wireshark, then capture on the root hub the DUT is attached to</td>
+</tr>
+<tr>
+<td>Linux</td>
+<td><strong>usbmon</strong> (<code>usbmon0</code> for all buses, <code>usbmon1</code> for bus 1, …)</td>
+<td><code>sudo modprobe usbmon</code>, then capture with dumpcap or tcpdump</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>How (tshark)</th>
+<th>Example <code>ct_result.statistics</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Only the DUT device</td>
+<td><code>-Y "usb.device_address == 5"</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>Transfers per endpoint</td>
+<td><code>-Y "usb.endpoint_address == 0x81"</code> with <code>-T fields -e usb.endpoint_address -e usb.data_len</code></td>
+<td><code>usb_in_bytes</code>, <code>usb_out_bytes</code></td>
+</tr>
+<tr>
+<td>Transfer type</td>
+<td><code>usb.transfer_type</code> (control, bulk, interrupt, isochronous)</td>
+<td><code>bulk_transfers</code></td>
+</tr>
+<tr>
+<td>Errors and stalls</td>
+<td><code>-Y "usb.urb_status != 0"</code> (usbmon) or <code>usbpcap.status</code> / <code>usb.usbd_status</code> (USBPcap)</td>
+<td><code>usb_errors</code></td>
+</tr>
+<tr>
+<td>Payload check</td>
+<td><code>-T fields -e usb.capdata</code> compared with the bytes the test wrote</td>
+<td><code>usb_payload_match</code></td>
+</tr>
+<tr>
+<td>Enumeration</td>
+<td><code>-Y "usb.bDescriptorType"</code> for device and configuration descriptors</td>
+<td><code>usb_vid_pid</code></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">USB capture limits</p>
+<p>USBPcap and usbmon capture on the <strong>host</strong> side, so they see what the host stack sends and receives, not electrical signals.
+Field names differ between USBPcap and usbmon; check each filter on a sample capture from the runner's OS.</p>
+</div>
+<h4 id="tools">Tools</h4>
+<p><br/></p>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Tool</th>
+<th>Reference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Capture live traffic</td>
+<td><code>dumpcap</code></td>
+<td><a href="https://www.wireshark.org/docs/man-pages/dumpcap.html">dumpcap</a></td>
+</tr>
+<tr>
+<td>Capture on Linux, macOS, or the DUT</td>
+<td><code>tcpdump</code></td>
+<td><a href="https://www.tcpdump.org/manpages/tcpdump.1.html">tcpdump</a></td>
+</tr>
+<tr>
+<td>Capture USB on Windows</td>
+<td>USBPcap</td>
+<td><a href="https://desowin.org/usbpcap/">USBPcap</a></td>
+</tr>
+<tr>
+<td>Capture USB on Linux</td>
+<td>usbmon</td>
+<td><a href="https://docs.kernel.org/usb/usbmon.html">usbmon</a> · <a href="https://wiki.wireshark.org/CaptureSetup/USB">Wireshark USB capture</a></td>
+</tr>
+<tr>
+<td>Read captures and compute statistics</td>
+<td><code>tshark</code> from Python <code>subprocess</code></td>
+<td><a href="https://www.wireshark.org/docs/man-pages/tshark.html">tshark</a></td>
+</tr>
+<tr>
+<td>Python wrapper for tshark</td>
+<td><code>pyshark</code></td>
+<td><a href="https://github.com/KimiNewt/pyshark">pyshark</a></td>
+</tr>
+<tr>
+<td>Generate or edit packets for <code>mock</code></td>
+<td><code>scapy</code></td>
+<td><a href="https://scapy.net/">Scapy</a></td>
+</tr>
+<tr>
+<td>Filter syntax</td>
+<td>Display filter reference</td>
+<td><a href="https://www.wireshark.org/docs/dfref/">Display filters</a></td>
+</tr>
+<tr>
+<td>Windows capture driver</td>
+<td>Npcap</td>
+<td><a href="https://npcap.com/">Npcap</a></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Capture permissions</p>
+<p>Live capture needs privileges: Npcap or USBPcap on Windows; on Linux, membership in the <code>wireshark</code> group (or <code>cap_net_raw</code> on <code>dumpcap</code>),
+<code>sudo</code> for tcpdump, and read access to <code>/dev/usbmon*</code> for USB.
+Run <code>hil</code> capture only on a self-hosted runner whose network interface or USB port reaches the DUT.</p>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Works on headless runners</p>
+<p>Unlike GTKWave, tshark needs no display. <code>mock</code> checks on saved captures can run on GitHub-hosted runners;
+keep the <code>.pcapng</code> file as evidence and open it in the Wireshark GUI only for manual review.</p>
+</div>
+<p>Planned layout, matching the <a href="../pytest_framework.html#equipment-extension">Equipment Extension</a> plan:</p>
+<div class="highlight"><pre><span></span><code>test_programs/pytest/
+├── test_equipments/wireshark/
+│   ├── mock/      # Replay .pcap/.pcapng or Scapy packets, then run tshark statistics
+│   └── hil/       # dumpcap or tcpdump on Network; USBPcap or usbmon on USB
+├── fixtures/fixture_006_network_wireshark.py
+└── test_cases/test_fixture_006_network_capture.py
+</code></pre></div>
+<h2 id="physical-bench-equipment">Physical bench equipment</h2>
+<p><br/></p>
+<p>In the tiered pipeline, <code>HardwareBench</code> connects to the configured instruments and collects measurements.
+<code>test_programs/pytest/hil_bench.py</code> checks each required value against the configured range.</p>
+<table>
+<thead>
+<tr>
+<th>Profile field</th>
+<th>Data or control</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>power</code></td>
+<td>VISA/SCPI power control (<a href="https://pyvisa.readthedocs.io/en/stable/introduction/resources.html">PyVISA</a>)</td>
+</tr>
+<tr>
+<td><code>visa</code></td>
+<td>SCPI query result <code>visa.&lt;name&gt;</code> (<a href="https://pyvisa.readthedocs.io/en/stable/introduction/resources.html">PyVISA</a>)</td>
+</tr>
+<tr>
+<td><code>dwf</code></td>
+<td>Digital output and input <code>dwf.input_bits</code> through the <a href="https://digilent.com/reference/_media/waveforms_sdk_reference_manual.pdf">WaveForms SDK</a></td>
+</tr>
+<tr>
+<td><code>saleae</code></td>
+<td>Edge count and period from <a href="https://docs.saleae.com/automation/guides/getting-started">Logic 2</a> captures, with optional analog range and decoded row count</td>
+</tr>
+<tr>
+<td><code>limits</code></td>
+<td>Inclusive <code>[minimum, maximum]</code> bounds for each reading. Missing required values fail the test.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Physical runner requirements</p>
+<p>A physical runner needs the VISA backend, WaveForms SDK, or Logic 2 automation server appropriate to the installed instruments.
+The local bench profile defines the instruments and measurement limits.</p>
+</div>
+<p><a href="../developer-guide/configuration.html">Configuration</a> · <a href="../architecture/mock-qemu-hil.html">Mock / QEMU / HIL</a></p>
+</article>
+</div>
+<script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+</div>
+<button class="md-top md-icon" data-md-component="top" hidden="" type="button">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"></path></svg>
+  Back to top
+</button>
+</main>
+<footer class="md-footer">
+<nav aria-label="Footer" class="md-footer__inner md-grid">
+<a aria-label="Previous: Test Interface" class="md-footer__link md-footer__link--prev" href="test-interface.html">
+<div class="md-footer__button md-icon">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+</div>
+<div class="md-footer__title">
+<span class="md-footer__direction">
+                Previous
+              </span>
+<div class="md-ellipsis">
+                Test Interface
+              </div>
+</div>
+</a>
+<a aria-label="Next: Fixtures" class="md-footer__link md-footer__link--next" href="fixtures.html">
+<div class="md-footer__title">
+<span class="md-footer__direction">
+                Next
+              </span>
+<div class="md-ellipsis">
+                Fixtures
+              </div>
+</div>
+<div class="md-footer__button md-icon">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"></path></svg>
+</div>
+</a>
+</nav>
+<div class="md-footer-meta md-typeset">
+<div class="md-footer-meta__inner md-grid">
+<div class="md-copyright">
+<div class="md-copyright__highlight">
+      © 2026 Jeonghun Lee. <br/> All rights reserved.
+
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" rel="noopener" target="_blank">
+      Material for MkDocs
+    </a>
+</div>
+</div>
+</div>
+</footer>
+</div>
+<div class="md-dialog" data-md-component="dialog">
+<div class="md-dialog__inner md-typeset"></div>
+</div>
+<div class="md-progress" data-md-component="progress" role="progressbar"></div>
+<script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["toc.follow", "navigation.instant", "navigation.instant.progress", "navigation.path", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.tooltips", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+<script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-MML-AM_CHTML"></script>
+<script src="https://unpkg.com/mermaid@11.12.0/dist/mermaid.min.js"></script>
+<script src="../javascripts/mermaid-init.js"></script>
+</body>
+</html>

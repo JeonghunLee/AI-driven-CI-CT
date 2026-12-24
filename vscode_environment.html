@@ -1,16 +1,16 @@
 
 <!DOCTYPE html>
 
-<html class="no-js" lang="ko">
+<html class="no-js" lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
-<meta content="Test results and execution history" name="description"/>
-<link href="index.html" rel="prev"/>
-<link href="python_environment.html" rel="next"/>
+<meta content="AI-driven continuous testing, architecture, and execution history" name="description"/>
+<link href="python_environment.html" rel="prev"/>
+<link href="local_llm_environment.html" rel="next"/>
 <link href="imgs/logo.jpg" rel="icon"/>
-<meta content="mkdocs-1.6.1, mkdocs-material-9.8.0" name="generator"/>
-<title>Setup VSCode - AI-driven CI/CT</title>
+<meta content="mkdocs-1.6.1, mkdocs-material-9.8.3" name="generator"/>
+<title>VS Code - AI-driven CI/CT</title>
 <link href="assets/stylesheets/main.57a0d79d.min.css" rel="stylesheet"/>
 <link href="assets/stylesheets/palette.fb2fffe2.min.css" rel="stylesheet"/>
 <script src="https://unpkg.com/iframe-worker/shim"></script>
@@ -21,7 +21,7 @@
 <link href="stylesheets/2_toc.css" rel="stylesheet"/>
 <link href="stylesheets/3_admonition.css" rel="stylesheet"/>
 <link href="stylesheets/4_numbering.css" rel="stylesheet"/>
-<script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+<script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
 </head>
 <body data-md-color-accent="indigo" data-md-color-primary="indigo" data-md-color-scheme="default" dir="ltr">
 <input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
@@ -29,14 +29,14 @@
 <label class="md-overlay" for="__drawer"></label>
 <div data-md-component="skip">
 <a class="md-skip" href="#vs-code-environment">
-          콘텐츠로 이동
+          Skip to content
         </a>
 </div>
 <div data-md-component="announce">
 </div>
 <header class="md-header md-header--shadow" data-md-component="header">
-<nav aria-label="상단/헤더" class="md-header__inner md-grid">
-<a aria-label="AI-driven CI/CT" class="md-header__button md-logo" data-md-component="logo" href="index.html" title="AI-driven CI/CT">
+<nav aria-label="Header" class="md-header__inner md-grid">
+<a aria-label="AI-driven CI/CT" class="md-header__button md-logo" data-md-component="logo" href="." title="AI-driven CI/CT">
 <img alt="logo" src="imgs/logo.jpg"/>
 </a>
 <label class="md-header__button md-icon" for="__drawer">
@@ -52,7 +52,7 @@
 <div class="md-header__topic" data-md-component="header-topic">
 <span class="md-ellipsis">
             
-              Setup VSCode
+              VS Code
             
           </span>
 </div>
@@ -80,13 +80,13 @@
 <label class="md-search__overlay" for="__search"></label>
 <div class="md-search__inner" role="search">
 <form class="md-search__form" name="search">
-<input aria-label="검색" autocapitalize="off" autocomplete="off" autocorrect="off" class="md-search__input" data-md-component="search-query" name="query" placeholder="검색" required="" spellcheck="false" type="text"/>
+<input aria-label="Search" autocapitalize="off" autocomplete="off" autocorrect="off" class="md-search__input" data-md-component="search-query" name="query" placeholder="Search" required="" spellcheck="false" type="text"/>
 <label class="md-search__icon md-icon" for="__search">
 <svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
 <svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
 </label>
-<nav aria-label="검색" class="md-search__options">
-<button aria-label="지우기" class="md-search__icon md-icon" tabindex="-1" title="지우기" type="reset">
+<nav aria-label="Search" class="md-search__options">
+<button aria-label="Clear" class="md-search__icon md-icon" tabindex="-1" title="Clear" type="reset">
 <svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
 </button>
 </nav>
@@ -96,7 +96,7 @@
 <div class="md-search__scrollwrap" data-md-scrollfix="" tabindex="0">
 <div class="md-search-result" data-md-component="search-result">
 <div class="md-search-result__meta">
-            검색 초기화
+            Initializing search
           </div>
 <ol class="md-search-result__list" role="presentation"></ol>
 </div>
@@ -105,7 +105,7 @@
 </div>
 </div>
 <div class="md-header__source">
-<a class="md-source" data-md-component="source" href="https://github.com/JeonghunLee/AI-driven-CI-CT" title="저장소로 이동">
+<a class="md-source" data-md-component="source" href="https://github.com/JeonghunLee/AI-driven-CI-CT" title="Go to repository">
 <div class="md-source__icon md-icon">
 <svg viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
 </div>
@@ -122,15 +122,15 @@
 <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
 <div class="md-sidebar__scrollwrap">
 <div class="md-sidebar__inner">
-<nav aria-label="네비게이션" class="md-nav md-nav--primary" data-md-level="0">
+<nav aria-label="Navigation" class="md-nav md-nav--primary" data-md-level="0">
 <label class="md-nav__title" for="__drawer">
-<a aria-label="AI-driven CI/CT" class="md-nav__button md-logo" data-md-component="logo" href="index.html" title="AI-driven CI/CT">
+<a aria-label="AI-driven CI/CT" class="md-nav__button md-logo" data-md-component="logo" href="." title="AI-driven CI/CT">
 <img alt="logo" src="imgs/logo.jpg"/>
 </a>
     AI-driven CI/CT
   </label>
 <div class="md-nav__source">
-<a class="md-source" data-md-component="source" href="https://github.com/JeonghunLee/AI-driven-CI-CT" title="저장소로 이동">
+<a class="md-source" data-md-component="source" href="https://github.com/JeonghunLee/AI-driven-CI-CT" title="Go to repository">
 <div class="md-source__icon md-icon">
 <svg viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
 </div>
@@ -140,8 +140,9 @@
 </a>
 </div>
 <ul class="md-nav__list" data-md-scrollfix="">
-<li class="md-nav__item">
-<a class="md-nav__link" href="index.html">
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_1" type="checkbox"/>
+<label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="0">
 <span class="md-ellipsis">
     
   
@@ -150,11 +151,134 @@
 
     
   </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_1_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_1">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Overview
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="index.html">
+<span class="md-ellipsis">
+    
+  
+    Introduction
+  
+
+    
+  </span>
 </a>
 </li>
-<li class="md-nav__item md-nav__item--active md-nav__item--nested">
-<input checked="" class="md-nav__toggle md-toggle" id="__nav_2" type="checkbox"/>
+<li class="md-nav__item">
+<a class="md-nav__link" href="overview/core-features.html">
+<span class="md-ellipsis">
+    
+  
+    Core Features
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_2" type="checkbox"/>
 <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_2_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_2">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="architecture/system-architecture.html">
+<span class="md-ellipsis">
+    
+  
+    System Architecture
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="architecture/ai-agent-mcp.html">
+<span class="md-ellipsis">
+    
+  
+    AI Agent &amp; MCP
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="architecture/test-pipeline.html">
+<span class="md-ellipsis">
+    
+  
+    Test Pipeline
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="architecture/mock-qemu-hil.html">
+<span class="md-ellipsis">
+    
+  
+    Mock / QEMU / HIL
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="architecture/report-pipeline.html">
+<span class="md-ellipsis">
+    
+  
+    Report Pipeline
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--active md-nav__item--nested">
+<input checked="" class="md-nav__toggle md-toggle" id="__nav_3" type="checkbox"/>
+<label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
 <span class="md-ellipsis">
     
   
@@ -165,8 +289,8 @@
   </span>
 <span class="md-nav__icon md-icon"></span>
 </label>
-<nav aria-expanded="true" aria-labelledby="__nav_2_label" class="md-nav" data-md-level="1">
-<label class="md-nav__title" for="__nav_2">
+<nav aria-expanded="true" aria-labelledby="__nav_3_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_3">
 <span class="md-nav__icon md-icon"></span>
             
   
@@ -175,13 +299,37 @@
 
           </label>
 <ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="getting-started/quick-start.html">
+<span class="md-ellipsis">
+    
+  
+    Quick Start
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="python_environment.html">
+<span class="md-ellipsis">
+    
+  
+    Python
+  
+
+    
+  </span>
+</a>
+</li>
 <li class="md-nav__item md-nav__item--active">
 <input class="md-nav__toggle md-toggle" id="__toc" type="checkbox"/>
 <label class="md-nav__link md-nav__link--active" for="__toc">
 <span class="md-ellipsis">
     
   
-    Setup VSCode
+    VS Code
   
 
     
@@ -192,16 +340,16 @@
 <span class="md-ellipsis">
     
   
-    Setup VSCode
+    VS Code
   
 
     
   </span>
 </a>
-<nav aria-label="목차" class="md-nav md-nav--secondary">
+<nav aria-label="Table of contents" class="md-nav md-nav--secondary">
 <label class="md-nav__title" for="__toc">
 <span class="md-nav__icon md-icon"></span>
-      목차
+      Table of contents
     </label>
 <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
 <li class="md-nav__item">
@@ -422,23 +570,11 @@
 </nav>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="python_environment.html">
-<span class="md-ellipsis">
-    
-  
-    Setup Python
-  
-
-    
-  </span>
-</a>
-</li>
-<li class="md-nav__item">
 <a class="md-nav__link" href="local_llm_environment.html">
 <span class="md-ellipsis">
     
   
-    Setup Ollama LLM
+    Ollama
   
 
     
@@ -450,45 +586,7 @@
 <span class="md-ellipsis">
     
   
-    Setup MCP
-  
-
-    
-  </span>
-</a>
-</li>
-</ul>
-</nav>
-</li>
-<li class="md-nav__item md-nav__item--nested">
-<input class="md-nav__toggle md-toggle" id="__nav_3" type="checkbox"/>
-<label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
-<span class="md-ellipsis">
-    
-  
-    TEST Framework
-  
-
-    
-  </span>
-<span class="md-nav__icon md-icon"></span>
-</label>
-<nav aria-expanded="false" aria-labelledby="__nav_3_label" class="md-nav" data-md-level="1">
-<label class="md-nav__title" for="__nav_3">
-<span class="md-nav__icon md-icon"></span>
-            
-  
-    TEST Framework
-  
-
-          </label>
-<ul class="md-nav__list" data-md-scrollfix="">
-<li class="md-nav__item">
-<a class="md-nav__link" href="pytest_framework.html">
-<span class="md-ellipsis">
-    
-  
-    Pytest (HIL or Mock)
+    MCP
   
 
     
@@ -496,11 +594,11 @@
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="unittest_framework.html">
+<a class="md-nav__link" href="github_environment.html">
 <span class="md-ellipsis">
     
   
-    Unittest
+    GitHub
   
 
     
@@ -516,7 +614,7 @@
 <span class="md-ellipsis">
     
   
-    TEST Operation
+    Test Framework
   
 
     
@@ -528,13 +626,14 @@
 <span class="md-nav__icon md-icon"></span>
             
   
-    TEST Operation
+    Test Framework
   
 
           </label>
 <ul class="md-nav__list" data-md-scrollfix="">
-<li class="md-nav__item">
-<a class="md-nav__link" href="pytest_operation.html">
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_4_1" type="checkbox"/>
+<label class="md-nav__link" for="__nav_4_1" id="__nav_4_1_label" tabindex="0">
 <span class="md-ellipsis">
     
   
@@ -543,10 +642,71 @@
 
     
   </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_4_1_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_4_1">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Pytest
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="pytest_framework.html">
+<span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="unittest_operation.html">
+<a class="md-nav__link" href="test-framework/test-interface.html">
+<span class="md-ellipsis">
+    
+  
+    Test Interface
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="test-framework/test-equipment.html">
+<span class="md-ellipsis">
+    
+  
+    Test Equipment
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="test-framework/fixtures.html">
+<span class="md-ellipsis">
+    
+  
+    Fixtures
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="unittest_framework.html">
 <span class="md-ellipsis">
     
   
@@ -566,7 +726,7 @@
 <span class="md-ellipsis">
     
   
-    TEST Results
+    Test Operation
   
 
     
@@ -578,7 +738,69 @@
 <span class="md-nav__icon md-icon"></span>
             
   
-    TEST Results
+    Test Operation
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="test-operation/vscode.html">
+<span class="md-ellipsis">
+    
+  
+    VS Code
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="test-operation/ai-agent.html">
+<span class="md-ellipsis">
+    
+  
+    AI Agent
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="test-operation/github-actions.html">
+<span class="md-ellipsis">
+    
+  
+    GitHub
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_6" type="checkbox"/>
+<label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Test Results
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_6_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_6">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Test Results
   
 
           </label>
@@ -588,7 +810,7 @@
 <span class="md-ellipsis">
     
   
-    Pytest
+    Pytest Results
   
 
     
@@ -600,7 +822,69 @@
 <span class="md-ellipsis">
     
   
-    Unittest
+    Unittest Results
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_7" type="checkbox"/>
+<label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Developer Guide
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_7_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_7">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Developer Guide
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="developer-guide/configuration.html">
+<span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="developer-guide/repository-structure.html">
+<span class="md-ellipsis">
+    
+  
+    Repository Structure
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="developer-guide/extension-guide.html">
+<span class="md-ellipsis">
+    
+  
+    Extension Guide
   
 
     
@@ -630,10 +914,10 @@
 <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
 <div class="md-sidebar__scrollwrap">
 <div class="md-sidebar__inner">
-<nav aria-label="목차" class="md-nav md-nav--secondary">
+<nav aria-label="Table of contents" class="md-nav md-nav--secondary">
 <label class="md-nav__title" for="__toc">
 <span class="md-nav__icon md-icon"></span>
-      목차
+      Table of contents
     </label>
 <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
 <li class="md-nav__item">
@@ -856,39 +1140,23 @@
 </div>
 </div>
 <div class="md-content" data-md-component="content">
-<nav aria-label="네비게이션" class="md-path">
-<ol class="md-path__list">
-<li class="md-path__item">
-<a class="md-path__link" href="index.html">
-<span class="md-ellipsis">
-    Overview
-  </span>
-</a>
-</li>
-<li class="md-path__item">
-<a class="md-path__link" href="vscode_environment.html">
-<span class="md-ellipsis">
-    Getting Started
-  </span>
-</a>
-</li>
-</ol>
-</nav>
 <article class="md-content__inner md-typeset">
 <h1 id="vs-code-environment">VS Code Environment</h1>
 <p><br/></p>
+<div class="admonition abstract">
+<p class="admonition-title">VS Code setup for this project</p>
+<p>VS Code runs this project through <strong>Testing</strong>, <strong>Run and Debug</strong>, and <strong>Tasks</strong>, all configured in <code>.vscode/</code>.
+This page explains the configuration. To run tests, see <a href="test-operation/vscode.html">Test Operation: VS Code</a>.</p>
+</div>
+<p><br/></p>
 <h2 id="vs-code-files">VS Code Files</h2>
 <p><br/></p>
-<p>Go To <a href="https://jeonghunlee.github.io/vscode_doc/#vscode-testing">VS Code Testing</a> </p>
-<ul>
-<li><strong>VS Code Testing</strong> <br/>
-<a href="https://code.visualstudio.com/docs/debugtest/testing">https://code.visualstudio.com/docs/debugtest/testing</a></li>
-</ul>
-<p><br/></p>
-<ul>
-<li><strong>VS Code Testing for Python</strong> <br/>
-<a href="https://code.visualstudio.com/docs/python/testing">https://code.visualstudio.com/docs/python/testing</a> </li>
-</ul>
+<div class="admonition info">
+<p class="admonition-title">VS Code documentation</p>
+<p><a href="https://code.visualstudio.com/docs/debugtest/testing">VS Code Testing</a> ·
+<a href="https://code.visualstudio.com/docs/python/testing">Testing for Python</a> ·
+<a href="https://jeonghunlee.github.io/vscode_doc/#vscode-testing">Project guide: VS Code Testing</a></p>
+</div>
 <p><br/></p>
 <div class="highlight"><pre><span></span><code>.vscode/
 ├── settings.json    # Python interpreter, analysis, and Testing
@@ -901,36 +1169,39 @@
 <tr>
 <th>File</th>
 <th>Responsibility</th>
+<th>How to use</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>settings.json</code></td>
 <td>Define project settings for <a href="#testing">Testing</a> and the <a href="#python-extension">Python Extension</a></td>
+<td><a href="test-operation/vscode.html#testing">Test Operation: Testing</a></td>
 </tr>
 <tr>
 <td><code>launch.json</code></td>
 <td>Define <a href="#run-and-debug">Run and Debug</a> configurations</td>
+<td><a href="test-operation/vscode.html#run-and-debug">Test Operation: Run and Debug</a></td>
 </tr>
 <tr>
 <td><code>tasks.json</code></td>
 <td>Define <a href="#run-tasks">Run Tasks</a> configurations</td>
+<td><a href="test-operation/vscode.html#tasks">Test Operation: Tasks</a></td>
 </tr>
 </tbody>
 </table>
 <p><br/></p>
+<div class="admonition note">
+<p class="admonition-title">No extensions.json</p>
 <p>There is currently no <code>.vscode/extensions.json</code>; extension recommendations are not managed by the repository.</p>
+</div>
 <p><br/></p>
 <h3 id="settings">settings</h3>
 <p><br/></p>
-<ul>
-<li><strong>VS Code Testing for Python</strong> <br/>
-<a href="https://code.visualstudio.com/docs/python/testing">https://code.visualstudio.com/docs/python/testing</a> </li>
-</ul>
-<p><br/></p>
-<ul>
-<li>Source: <code>.vscode/settings.json</code>
-Connected VS Code features: <a href="#testing">Testing</a> and <a href="#python-extension">Python Extension</a>
+<p>Connected VS Code features: <a href="#testing">Testing</a> and <a href="#python-extension">Python Extension</a> ·
+<a href="https://code.visualstudio.com/docs/python/testing">VS Code docs</a></p>
+<details class="example">
+<summary>Source: .vscode/settings.json</summary>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="c1">//.venv</span>
 <span class="w">  </span><span class="c1">//Python Automatic Environment Activation </span>
@@ -956,8 +1227,8 @@ Connected VS Code features: <a href="#testing">Testing</a> and <a href="#python-
 <span class="w">    </span><span class="s2">"${workspaceFolder}"</span>
 <span class="w">  </span><span class="p">]</span>
 <span class="p">}</span>
-</code></pre></div></li>
-</ul>
+</code></pre></div>
+</details>
 <p><br/></p>
 <table>
 <thead>
@@ -1010,488 +1281,493 @@ Connected VS Code features: <a href="#testing">Testing</a> and <a href="#python-
 </tr>
 </tbody>
 </table>
-<p><code>-p no:cacheprovider</code> disables pytest's cache provider, so VS Code discovery and execution do not create or update <code>.pytest_cache</code>.</p>
+<div class="admonition note">
+<p class="admonition-title"><code>-p no:cacheprovider</code></p>
+<p>Disables pytest's cache provider, so VS Code discovery and execution do not create or update <code>.pytest_cache</code>.</p>
+</div>
 <p><br/></p>
 <h3 id="tasks">tasks</h3>
 <p><br/></p>
-<ul>
-<li><strong>Tasks</strong> <br/>
-<a href="https://code.visualstudio.com/docs/debugtest/tasks">https://code.visualstudio.com/docs/debugtest/tasks</a></li>
-</ul>
-<p><br/></p>
-<ul>
-<li>Source: <code>.vscode/tasks.json</code> <br/>
-Connected VS Code feature: <a href="#run-tasks">Run Tasks</a>
-<div class="highlight"><pre><span></span><code>{
-    "version": "2.0.0",
-    "tasks": [
-        //Setup Task Section
-        // This section contains tasks for setting up the development environment, including selecting the OS, installing Python virtual environment, and installing Ollama and local LLM.
-        // Each task is labeled with a "SETUP" prefix for easy identification.
-        {
-            "label": "SETUP 1: Select Operating System",
-            "type": "process",
-            "command": "python",
-            "args": [
-                "-m",
-                "test_envs.tools.configuration",
-                "select-os"
-            ],
-            "presentation": {
-                "reveal": "always",
-                "panel": "dedicated",
-                "clear": true
-            },
-            "problemMatcher": []
-        },
-        {
-            "label": "SETUP 2: Install Python Virtual Environment",
-            "type": "process",
-            "command": "python",
-            "args": [
-                "-m",
-                "test_envs.test_pipeline.environment_setup",
-                "python"
-            ],
-            "problemMatcher": []
-        },
-        {
-            "label": "SETUP 3: Install Ollama and Local LLM",
-            "type": "process",
-            "command": "${config:python.defaultInterpreterPath}",
-            "args": [
-                "-m",
-                "test_envs.test_pipeline.environment_setup",
-                "ollama"
-            ],
-            "problemMatcher": []
-        },
-        {
-            "label": "SETUP 4: Register Pytest Test Catalog",
-            "type": "process",
-            "command": "${config:python.defaultInterpreterPath}",
-            "args": [
-                "-m",
-                "test_envs.tools.test_catalog"
-            ],
-            "problemMatcher": []
-        },
-        // Check Task Section
-        // This section contains tasks for checking the environment and running the Ollama server.
-        // Each task is labeled with a "CHECK" prefix for easy identification.
-        {
-            "label": "CHECK 1: Refresh Environment Check Files",
-            "type": "process",
-            "command": "${config:python.defaultInterpreterPath}",
-            "args": [
-                "-m",
-                "test_envs.tools.configuration",
-                "check"
-            ],
-            "problemMatcher": []
-        },
-        {
-            "label": "CHECK 2: Show Environment Configuration",
-            "type": "process",
-            "command": "${config:python.defaultInterpreterPath}",
-            "args": [
-                "-m",
-                "test_envs.tools.configuration",
-                "config"
-            ],
-            "problemMatcher": []
-        },
-        {
-            "label": "CHECK 3: Run Ollama Server (Foreground)",
-            "type": "process",
-            "command": "${config:python.defaultInterpreterPath}",
-            "args": [
-                "-m",
-                "test_envs.test_pipeline.environment_setup",
-                "serve"
-            ],
-            "presentation": {
-                "reveal": "always",
-                "panel": "dedicated",
-                "clear": true
-            },
-            "problemMatcher": []
-        },
-        // Test Case Task Section
-        // "TEST CASE" prefix for easy identification and Input Section for test case ID and fixture mode
-        {
-            "label": "TEST CASE: ALL",
-            "type": "process",
-            "command": "${config:python.defaultInterpreterPath}",
-            "args": [
-                "-m",
-                "pytest",
-                "-p",
-                "no:cacheprovider",
-                "test_programs/pytest/test_cases",
-                "--fixture-mode",
-                "${input:fixtureMode}"
-            ],
-            "group": {
-                "kind": "test",
-                "isDefault": true
-            },
-            "problemMatcher": []
-        },
-        {
-            "label": "TEST CASE: TEST ID",
-            "type": "process",
-            "command": "${config:python.defaultInterpreterPath}",
-            "args": [
-                "-m",
-                "pytest",
-                "-p",
-                "no:cacheprovider",
-                "test_programs/pytest/test_cases",
-                "--test-id",
-                "${input:testCaseId}",
-                "--fixture-mode",
-                "${input:fixtureMode}"
-            ],
-            "group": {
-                "kind": "test",
-                "isDefault": false
-            },
-            "problemMatcher": []
-        },
-        {
-            "label": "TEST AI Agent: Ollama MCP Workflow",
-            "type": "process",
-            "command": "${config:python.defaultInterpreterPath}",
-            "args": [
-                "-m",
-                "test_envs.mcp_server.ollama_workflow",
-                "--command",
-                "${input:ollamaTestCommand}"
-            ],
-            "group": {
-                "kind": "test",
-                "isDefault": false
-            },
-            "presentation": {
-                "reveal": "always",
-                "panel": "dedicated",
-                "clear": true
-            },
-            "problemMatcher": []
-        },
-        // Report Task Section
-        // This section contains tasks for generating and converting test reports.
-        // Each task is labeled with a "REPORT" prefix for easy identification.
-        {
-            "label": "REPORT-Mkdocs: Generate Latest Markdown",
-            "type": "process",
-            "command": "${config:python.defaultInterpreterPath}",
-            "args": [
-                "-m",
-                "test_envs.tools.test_result",
-                "--docs"
-            ],
-            "problemMatcher": []
-        },
-        {
-            "label": "REPORT-Mkdocs: Generate Pending Markdown (All)",
-            "type": "process",
-            "command": "${config:python.defaultInterpreterPath}",
-            "args": [
-                "-m",
-                "test_envs.tools.test_result",
-                "--pending",
-                "--docs"
-            ],
-            "presentation": {
-                "reveal": "always",
-                "panel": "dedicated",
-                "clear": true
-            },
-            "problemMatcher": []
-        },
-        {
-            "label": "REPORT-Pandoc: Convert Latest Markdown to HTML",
-            "type": "process",
-            "command": "${config:python.defaultInterpreterPath}",
-            "args": [
-                "-m",
-                "test_envs.tools.pandoc_reporter",
-                "--latest",
-                "--format",
-                "html"
-            ],
-            "problemMatcher": []
-        },
-        {
-            "label": "REPORT-Pandoc: Convert Latest Markdown to DOCX",
-            "type": "process",
-            "command": "${config:python.defaultInterpreterPath}",
-            "args": [
-                "-m",
-                "test_envs.tools.pandoc_reporter",
-                "--latest",
-                "--format",
-                "docx"
-            ],
-            "problemMatcher": []
-        },
-        // MkDocs Task Section
-        // This section contains tasks for serving and building MkDocs documentation.
-        // Each task is labeled with a "MkDocs" prefix for easy identification.
-        {
-            "label": "MkDocs: Serve Local 8000",
-            "type": "process",
-            "command": "${config:python.defaultInterpreterPath}",
-            "args": [
-                "-m",
-                "mkdocs",
-                "serve"
-            ],
-            "problemMatcher": []
-        },
-        {
-            "label": "MkDocs: Serve Local 8080",
-            "type": "process",
-            "command": "${config:python.defaultInterpreterPath}",
-            "args": [
-                "-m",
-                "mkdocs",
-                "serve",
-                "-a",
-                "0.0.0.0:8080"
-            ],
-            "problemMatcher": []
-        },
-        {
-            "label": "MkDocs: Serve Remote ",
-            "type": "process",
-            "command": "${config:python.defaultInterpreterPath}",
-            "args": [
-                "-m",
-                "mkdocs",
-                "serve",
-                "-a",
-                "0.0.0.0:8000"
-            ],
-            "problemMatcher": []
-        },
-        {
-            "label": "MkDocs: Build",
-            "type": "process",
-            "command": "${config:python.defaultInterpreterPath}",
-            "args": [
-                "-m",
-                "mkdocs",
-                "build"
-            ]
-        },
-        {
-            "label": "MkDocs: Build Strict",
-            "type": "process",
-            "command": "${config:python.defaultInterpreterPath}",
-            "args": [
-                "-m",
-                "mkdocs",
-                "build",
-                "--strict"
-            ]
-        }
-    ],
-    // End of tasks array
-    // End of tasks section
+<p>Connected VS Code feature: <a href="#run-tasks">Run Tasks</a> ·
+<a href="https://code.visualstudio.com/docs/debugtest/tasks">VS Code docs</a></p>
+<details class="example">
+<summary>Source: .vscode/tasks.json</summary>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">    </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2.0.0"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"tasks"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="c1">//Setup Task Section</span>
+<span class="w">        </span><span class="c1">// This section contains tasks for setting up the development environment, including selecting the OS, installing Python virtual environment, and installing Ollama and local LLM.</span>
+<span class="w">        </span><span class="c1">// Each task is labeled with a "SETUP" prefix for easy identification.</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"SETUP 1: Select Operating System"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"process"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"command"</span><span class="p">:</span><span class="w"> </span><span class="s2">"python"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"args"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                </span><span class="s2">"-m"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"test_envs.tools.configuration"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"select-os"</span>
+<span class="w">            </span><span class="p">],</span>
+<span class="w">            </span><span class="nt">"presentation"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="nt">"reveal"</span><span class="p">:</span><span class="w"> </span><span class="s2">"always"</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"panel"</span><span class="p">:</span><span class="w"> </span><span class="s2">"dedicated"</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"clear"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="nt">"problemMatcher"</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"SETUP 2: Install Python Virtual Environment"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"process"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"command"</span><span class="p">:</span><span class="w"> </span><span class="s2">"python"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"args"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                </span><span class="s2">"-m"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"test_envs.test_pipeline.environment_setup"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"python"</span>
+<span class="w">            </span><span class="p">],</span>
+<span class="w">            </span><span class="nt">"problemMatcher"</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"SETUP 3: Install Ollama and Local LLM"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"process"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"command"</span><span class="p">:</span><span class="w"> </span><span class="s2">"${config:python.defaultInterpreterPath}"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"args"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                </span><span class="s2">"-m"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"test_envs.test_pipeline.environment_setup"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ollama"</span>
+<span class="w">            </span><span class="p">],</span>
+<span class="w">            </span><span class="nt">"problemMatcher"</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"SETUP 4: Register Pytest Test Catalog"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"process"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"command"</span><span class="p">:</span><span class="w"> </span><span class="s2">"${config:python.defaultInterpreterPath}"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"args"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                </span><span class="s2">"-m"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"test_envs.tools.test_catalog"</span>
+<span class="w">            </span><span class="p">],</span>
+<span class="w">            </span><span class="nt">"presentation"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="nt">"reveal"</span><span class="p">:</span><span class="w"> </span><span class="s2">"always"</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"panel"</span><span class="p">:</span><span class="w"> </span><span class="s2">"dedicated"</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"clear"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="nt">"problemMatcher"</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="c1">// Check Task Section</span>
+<span class="w">        </span><span class="c1">// This section contains tasks for checking the environment and running the Ollama server.</span>
+<span class="w">        </span><span class="c1">// Each task is labeled with a "CHECK" prefix for easy identification.</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"CHECK 1: Refresh Environment Check Files"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"process"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"command"</span><span class="p">:</span><span class="w"> </span><span class="s2">"${config:python.defaultInterpreterPath}"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"args"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                </span><span class="s2">"-m"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"test_envs.tools.configuration"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"check"</span>
+<span class="w">            </span><span class="p">],</span>
+<span class="w">            </span><span class="nt">"problemMatcher"</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"CHECK 2: Show Environment Configuration"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"process"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"command"</span><span class="p">:</span><span class="w"> </span><span class="s2">"${config:python.defaultInterpreterPath}"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"args"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                </span><span class="s2">"-m"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"test_envs.tools.configuration"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"config"</span>
+<span class="w">            </span><span class="p">],</span>
+<span class="w">            </span><span class="nt">"problemMatcher"</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"CHECK 3: Run Ollama Server (Foreground)"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"process"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"command"</span><span class="p">:</span><span class="w"> </span><span class="s2">"${config:python.defaultInterpreterPath}"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"args"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                </span><span class="s2">"-m"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"test_envs.test_pipeline.environment_setup"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"serve"</span>
+<span class="w">            </span><span class="p">],</span>
+<span class="w">            </span><span class="nt">"presentation"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="nt">"reveal"</span><span class="p">:</span><span class="w"> </span><span class="s2">"always"</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"panel"</span><span class="p">:</span><span class="w"> </span><span class="s2">"dedicated"</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"clear"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="nt">"problemMatcher"</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="c1">// Test Case Task Section</span>
+<span class="w">        </span><span class="c1">// "TEST CASE" prefix for easy identification and Input Section for test case ID and fixture mode        </span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"CT: Run Tier 1 Host Tests"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"process"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"command"</span><span class="p">:</span><span class="w"> </span><span class="s2">"${config:python.defaultInterpreterPath}"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"args"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"-m"</span><span class="p">,</span><span class="w"> </span><span class="s2">"test_envs.test_pipeline.tiered"</span><span class="p">],</span>
+<span class="w">            </span><span class="nt">"group"</span><span class="p">:</span><span class="w"> </span><span class="s2">"test"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"problemMatcher"</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"TEST CASE: ALL"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"process"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"command"</span><span class="p">:</span><span class="w"> </span><span class="s2">"${config:python.defaultInterpreterPath}"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"args"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                </span><span class="s2">"-m"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"pytest"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"-p"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"no:cacheprovider"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"test_programs/pytest/test_cases"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"--fixture-mode"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"${input:fixtureMode}"</span>
+<span class="w">            </span><span class="p">],</span>
+<span class="w">            </span><span class="nt">"group"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="nt">"kind"</span><span class="p">:</span><span class="w"> </span><span class="s2">"test"</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"isDefault"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="nt">"problemMatcher"</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"TEST CASE: TEST ID"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"process"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"command"</span><span class="p">:</span><span class="w"> </span><span class="s2">"${config:python.defaultInterpreterPath}"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"args"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                </span><span class="s2">"-m"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"pytest"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"-p"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"no:cacheprovider"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"test_programs/pytest/test_cases"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"--test-id"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"${input:testCaseId}"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"--fixture-mode"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"${input:fixtureMode}"</span>
+<span class="w">            </span><span class="p">],</span>
+<span class="w">            </span><span class="nt">"group"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="nt">"kind"</span><span class="p">:</span><span class="w"> </span><span class="s2">"test"</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"isDefault"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="nt">"problemMatcher"</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"TEST AI Agent: Ollama MCP Workflow"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"process"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"command"</span><span class="p">:</span><span class="w"> </span><span class="s2">"${config:python.defaultInterpreterPath}"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"args"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                </span><span class="s2">"-m"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"test_envs.mcp_server.ollama_workflow"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"--command"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"${input:ollamaTestCommand}"</span>
+<span class="w">            </span><span class="p">],</span>
+<span class="w">            </span><span class="nt">"group"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="nt">"kind"</span><span class="p">:</span><span class="w"> </span><span class="s2">"test"</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"isDefault"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="nt">"presentation"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="nt">"reveal"</span><span class="p">:</span><span class="w"> </span><span class="s2">"always"</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"panel"</span><span class="p">:</span><span class="w"> </span><span class="s2">"dedicated"</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"clear"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="nt">"problemMatcher"</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="c1">// Report Task Section</span>
+<span class="w">        </span><span class="c1">// This section contains tasks for generating and converting test reports.</span>
+<span class="w">        </span><span class="c1">// Each task is labeled with a "REPORT" prefix for easy identification.</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"REPORT-Mkdocs: Generate Markdown to Pytest/Unittest"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"process"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"command"</span><span class="p">:</span><span class="w"> </span><span class="s2">"${config:python.defaultInterpreterPath}"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"args"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                </span><span class="s2">"-m"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"test_envs.tools.test_result"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"--pending"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"--docs"</span>
+<span class="w">            </span><span class="p">],</span>
+<span class="w">            </span><span class="nt">"problemMatcher"</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"REPORT-Pandoc: Convert Latest Markdown to HTML"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"process"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"command"</span><span class="p">:</span><span class="w"> </span><span class="s2">"${config:python.defaultInterpreterPath}"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"args"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                </span><span class="s2">"-m"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"test_envs.tools.pandoc_reporter"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"--latest"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"--format"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"html"</span>
+<span class="w">            </span><span class="p">],</span>
+<span class="w">            </span><span class="nt">"problemMatcher"</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"REPORT-Pandoc: Convert Latest Markdown to DOCX"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"process"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"command"</span><span class="p">:</span><span class="w"> </span><span class="s2">"${config:python.defaultInterpreterPath}"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"args"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                </span><span class="s2">"-m"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"test_envs.tools.pandoc_reporter"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"--latest"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"--format"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"docx"</span>
+<span class="w">            </span><span class="p">],</span>
+<span class="w">            </span><span class="nt">"problemMatcher"</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="c1">// MkDocs Task Section</span>
+<span class="w">        </span><span class="c1">// This section contains tasks for serving and building MkDocs documentation.</span>
+<span class="w">        </span><span class="c1">// Each task is labeled with a "MkDocs" prefix for easy identification.</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"MkDocs: Serve Local 8000"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"process"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"command"</span><span class="p">:</span><span class="w"> </span><span class="s2">"${config:python.defaultInterpreterPath}"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"args"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                </span><span class="s2">"-m"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"mkdocs"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"serve"</span>
+<span class="w">            </span><span class="p">],</span>
+<span class="w">            </span><span class="nt">"problemMatcher"</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"MkDocs: Serve Local 8080"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"process"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"command"</span><span class="p">:</span><span class="w"> </span><span class="s2">"${config:python.defaultInterpreterPath}"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"args"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                </span><span class="s2">"-m"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"mkdocs"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"serve"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"-a"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"0.0.0.0:8080"</span>
+<span class="w">            </span><span class="p">],</span>
+<span class="w">            </span><span class="nt">"problemMatcher"</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"MkDocs: Serve Remote "</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"process"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"command"</span><span class="p">:</span><span class="w"> </span><span class="s2">"${config:python.defaultInterpreterPath}"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"args"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                </span><span class="s2">"-m"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"mkdocs"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"serve"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"-a"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"0.0.0.0:8000"</span>
+<span class="w">            </span><span class="p">],</span>
+<span class="w">            </span><span class="nt">"problemMatcher"</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"MkDocs: Build"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"process"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"command"</span><span class="p">:</span><span class="w"> </span><span class="s2">"${config:python.defaultInterpreterPath}"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"args"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                </span><span class="s2">"-m"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"mkdocs"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"build"</span>
+<span class="w">            </span><span class="p">]</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"MkDocs: Build Strict"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"process"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"command"</span><span class="p">:</span><span class="w"> </span><span class="s2">"${config:python.defaultInterpreterPath}"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"args"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                </span><span class="s2">"-m"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"mkdocs"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"build"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"--strict"</span>
+<span class="w">            </span><span class="p">]</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Git: Show Local Config"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"shell"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"command"</span><span class="p">:</span><span class="w"> </span><span class="s2">"git config --local --list"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"problemMatcher"</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Git: Show Remotes"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"shell"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"command"</span><span class="p">:</span><span class="w"> </span><span class="s2">"git remote -v"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"problemMatcher"</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">],</span>
+<span class="w">    </span><span class="c1">// End of tasks array</span>
+<span class="w">    </span><span class="c1">// End of tasks section</span>
 
-    // Inputs for TEST CASE Tasks and the Ollama MCP workflow Task
-    // "TEST CASE: TEST ID", "TEST CASE: ALL", and "TEST AI Agent: Ollama MCP Workflow"
-    "inputs": [
-        {
-            "id": "testCaseId",
-            "type": "pickString",
-            "description": "TEST ID",
-            "options": [
-                "CT-UART-001",
-                "CT-USB-001",
-                "CT-NETWORK-001"
-            ],
-            "default": "CT-UART-001"
-        },
-        {
-            "id": "fixtureMode",
-            "type": "pickString",
-            "description": "Fixture mode",
-            "options": [
-                "marker",
-                "mock",
-                "hil"
-            ],
-            "default": "marker"
-        },
-        {
-            "id": "ollamaTestCommand",
-            "type": "pickString",
-            "description": "Ollama MCP test rule",
-            "options": [
-                "default",
-                "all",
-                "uart",
-                "usb",
-                "network"
-            ],
-            "default": "default"
-        }
-    ]
-}
-</code></pre></div></li>
-</ul>
+<span class="w">    </span><span class="c1">// Inputs section (Test case and fixture mode inputs)</span>
+<span class="w">    </span><span class="c1">// "TEST CASE: TEST ID", and "TEST CASE: ALL" </span>
+<span class="w">    </span><span class="nt">"inputs"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"testCaseId"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pickString"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"TEST ID"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"options"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                </span><span class="s2">"CT-UART-001"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"CT-USB-001"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"CT-NETWORK-001"</span>
+<span class="w">            </span><span class="p">],</span>
+<span class="w">            </span><span class="nt">"default"</span><span class="p">:</span><span class="w"> </span><span class="s2">"CT-UART-001"</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fixtureMode"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pickString"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Fixture mode"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"options"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                </span><span class="s2">"marker"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"mock"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"hil"</span>
+<span class="w">            </span><span class="p">],</span>
+<span class="w">            </span><span class="nt">"default"</span><span class="p">:</span><span class="w"> </span><span class="s2">"marker"</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ollamaTestCommand"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pickString"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Ollama MCP test rule"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"options"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                </span><span class="s2">"default"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"all"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"uart"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"usb"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"network"</span>
+<span class="w">            </span><span class="p">],</span>
+<span class="w">            </span><span class="nt">"default"</span><span class="p">:</span><span class="w"> </span><span class="s2">"default"</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">]</span>
+<span class="p">}</span>
+</code></pre></div>
+</details>
 <p><br/></p>
 <h3 id="launch">launch</h3>
 <p><br/></p>
-<ul>
-<li><strong>Run and Debug</strong>
-<a href="https://code.visualstudio.com/docs/debugtest/debugging">https://code.visualstudio.com/docs/debugtest/debugging</a>
-<a href="https://code.visualstudio.com/docs/debugtest/debugging-configuration">https://code.visualstudio.com/docs/debugtest/debugging-configuration</a></li>
-</ul>
-<p><br/></p>
-<ul>
-<li>Source: <code>.vscode/launch.json</code>
-Connected VS Code feature: <a href="#run-and-debug">Run and Debug</a>
-<div class="highlight"><pre><span></span><code>{
-  "version": "0.2.0",
-  "configurations": [
-    //
-    // Setup Section : OS and Python/LLM Envs
-    {
-      "name": "SETUP 1: Select Operating System",
-      "type": "debugpy",
-      "request": "launch",
-      "python": "python",
-      "module": "test_envs.tools.configuration",
-      "args": ["config"],
-      "preLaunchTask": "SETUP 1: Select Operating System",
-      "console": "internalConsole",
-      "internalConsoleOptions": "neverOpen",
-      "cwd": "${workspaceFolder}",
-      "justMyCode": true
-    },
-    {
-      "name": "SETUP 2: Install Python Virtual Environment",
-      "type": "debugpy",
-      "request": "launch",
-      "python": "python",
-      "module": "test_envs.tools.configuration",
-      "args": ["config"],
-      "preLaunchTask": "SETUP 2: Install Python Virtual Environment",
-      "console": "internalConsole",
-      "internalConsoleOptions": "neverOpen",
-      "cwd": "${workspaceFolder}",
-      "justMyCode": true
-    },
-    {
-      "name": "SETUP 3: Install Ollama and Local LLM",
-      "type": "debugpy",
-      "request": "launch",
-      "python": "${config:python.defaultInterpreterPath}",
-      "module": "test_envs.tools.configuration",
-      "args": ["config"],
-      "preLaunchTask": "SETUP 3: Install Ollama and Local LLM",
-      "console": "internalConsole",
-      "internalConsoleOptions": "neverOpen",
-      "cwd": "${workspaceFolder}",
-      "justMyCode": true
-    },
-    {
-      "name": "SETUP 4: Register Pytest Test Catalog",
-      "type": "debugpy",
-      "request": "launch",
-      "python": "${config:python.defaultInterpreterPath}",
-      "module": "test_envs.tools.configuration",
-      "args": ["config"],
-      "preLaunchTask": "SETUP 4: Register Pytest Test Catalog",
-      "console": "internalConsole",
-      "internalConsoleOptions": "neverOpen",
-      "cwd": "${workspaceFolder}",
-      "justMyCode": true
-    },
-    {
-      "name": "CHECK 1: Refresh Environment Check Files",
-      "type": "debugpy",
-      "request": "launch",
-      "python": "${config:python.defaultInterpreterPath}",
-      "module": "test_envs.tools.configuration",
-      "args": ["config"],
-      "preLaunchTask": "CHECK 1: Refresh Environment Check Files",
-      "console": "internalConsole",
-      "internalConsoleOptions": "neverOpen",
-      "cwd": "${workspaceFolder}",
-      "justMyCode": true
-    },
-    // Run and Debug Section
-    {
-      "name": "Run : Extension Module (Not Support Now)",
-      "type": "debugpy",
-      "request": "launch",
-      "python": "${config:python.defaultInterpreterPath}",
-      "module": "test_envs.tools.extension_runner",
-      "args": ["--module", "test_envs.tools.extensions.example"],
-      "console": "integratedTerminal",
-      "cwd": "${workspaceFolder}",
-      "justMyCode": true
-    },
-    // Reporting Section (Mkdocs Markdown and Pandoc(HTML/DOCX))
-    {
-      "name": "REPORT-Mkdocs: Generate Latest Markdown",
-      "type": "debugpy",
-      "request": "launch",
-      "python": "${config:python.defaultInterpreterPath}",
-      "module": "test_envs.tools.test_result",
-      "args": ["--docs"],
-      "console": "integratedTerminal",
-      "cwd": "${workspaceFolder}",
-      "justMyCode": true
-    },
-    {
-      "name": "REPORT-Pandoc: Convert Latest Markdown to HTML",
-      "type": "debugpy",
-      "request": "launch",
-      "python": "${config:python.defaultInterpreterPath}",
-      "module": "test_envs.tools.pandoc_reporter",
-      "args": ["--latest", "--format", "html"],
-      "console": "integratedTerminal",
-      "cwd": "${workspaceFolder}",
-      "justMyCode": true
-    },
-    {
-      "name": "REPORT-Pandoc: Convert Latest Markdown to DOCX",
-      "type": "debugpy",
-      "request": "launch",
-      "python": "${config:python.defaultInterpreterPath}",
-      "module": "test_envs.tools.pandoc_reporter",
-      "args": ["--latest", "--format", "docx"],
-      "console": "integratedTerminal",
-      "cwd": "${workspaceFolder}",
-      "justMyCode": true
-    }
-  ],
-  // End of Configurations Section
+<p>Connected VS Code feature: <a href="#run-and-debug">Run and Debug</a> ·
+<a href="https://code.visualstudio.com/docs/debugtest/debugging">VS Code docs</a> ·
+<a href="https://code.visualstudio.com/docs/debugtest/debugging-configuration">Debug configuration</a></p>
+<details class="example">
+<summary>Source: .vscode/launch.json</summary>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.2.0"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"configurations"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="c1">//</span>
+<span class="w">    </span><span class="c1">// Setup Section : OS and Python/LLM Envs</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"SETUP 1: Select Operating System"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"debugpy"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"request"</span><span class="p">:</span><span class="w"> </span><span class="s2">"launch"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"python"</span><span class="p">:</span><span class="w"> </span><span class="s2">"python"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"module"</span><span class="p">:</span><span class="w"> </span><span class="s2">"test_envs.tools.configuration"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"args"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"config"</span><span class="p">],</span>
+<span class="w">      </span><span class="nt">"preLaunchTask"</span><span class="p">:</span><span class="w"> </span><span class="s2">"SETUP 1: Select Operating System"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"console"</span><span class="p">:</span><span class="w"> </span><span class="s2">"internalConsole"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"internalConsoleOptions"</span><span class="p">:</span><span class="w"> </span><span class="s2">"neverOpen"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"cwd"</span><span class="p">:</span><span class="w"> </span><span class="s2">"${workspaceFolder}"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"justMyCode"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"SETUP 2: Install Python Virtual Environment"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"debugpy"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"request"</span><span class="p">:</span><span class="w"> </span><span class="s2">"launch"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"python"</span><span class="p">:</span><span class="w"> </span><span class="s2">"python"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"module"</span><span class="p">:</span><span class="w"> </span><span class="s2">"test_envs.tools.configuration"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"args"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"config"</span><span class="p">],</span>
+<span class="w">      </span><span class="nt">"preLaunchTask"</span><span class="p">:</span><span class="w"> </span><span class="s2">"SETUP 2: Install Python Virtual Environment"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"console"</span><span class="p">:</span><span class="w"> </span><span class="s2">"internalConsole"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"internalConsoleOptions"</span><span class="p">:</span><span class="w"> </span><span class="s2">"neverOpen"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"cwd"</span><span class="p">:</span><span class="w"> </span><span class="s2">"${workspaceFolder}"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"justMyCode"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"SETUP 3: Install Ollama and Local LLM"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"debugpy"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"request"</span><span class="p">:</span><span class="w"> </span><span class="s2">"launch"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"python"</span><span class="p">:</span><span class="w"> </span><span class="s2">"${config:python.defaultInterpreterPath}"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"module"</span><span class="p">:</span><span class="w"> </span><span class="s2">"test_envs.tools.configuration"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"args"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"config"</span><span class="p">],</span>
+<span class="w">      </span><span class="nt">"preLaunchTask"</span><span class="p">:</span><span class="w"> </span><span class="s2">"SETUP 3: Install Ollama and Local LLM"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"console"</span><span class="p">:</span><span class="w"> </span><span class="s2">"internalConsole"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"internalConsoleOptions"</span><span class="p">:</span><span class="w"> </span><span class="s2">"neverOpen"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"cwd"</span><span class="p">:</span><span class="w"> </span><span class="s2">"${workspaceFolder}"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"justMyCode"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"SETUP 4: Register Pytest Test Catalog"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"debugpy"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"request"</span><span class="p">:</span><span class="w"> </span><span class="s2">"launch"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"python"</span><span class="p">:</span><span class="w"> </span><span class="s2">"${config:python.defaultInterpreterPath}"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"module"</span><span class="p">:</span><span class="w"> </span><span class="s2">"test_envs.tools.configuration"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"args"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"config"</span><span class="p">],</span>
+<span class="w">      </span><span class="nt">"preLaunchTask"</span><span class="p">:</span><span class="w"> </span><span class="s2">"SETUP 4: Register Pytest Test Catalog"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"console"</span><span class="p">:</span><span class="w"> </span><span class="s2">"internalConsole"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"internalConsoleOptions"</span><span class="p">:</span><span class="w"> </span><span class="s2">"neverOpen"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"cwd"</span><span class="p">:</span><span class="w"> </span><span class="s2">"${workspaceFolder}"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"justMyCode"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"CHECK 1: Refresh Environment Check Files"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"debugpy"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"request"</span><span class="p">:</span><span class="w"> </span><span class="s2">"launch"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"python"</span><span class="p">:</span><span class="w"> </span><span class="s2">"${config:python.defaultInterpreterPath}"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"module"</span><span class="p">:</span><span class="w"> </span><span class="s2">"test_envs.tools.configuration"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"args"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"config"</span><span class="p">],</span>
+<span class="w">      </span><span class="nt">"preLaunchTask"</span><span class="p">:</span><span class="w"> </span><span class="s2">"CHECK 1: Refresh Environment Check Files"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"console"</span><span class="p">:</span><span class="w"> </span><span class="s2">"internalConsole"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"internalConsoleOptions"</span><span class="p">:</span><span class="w"> </span><span class="s2">"neverOpen"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"cwd"</span><span class="p">:</span><span class="w"> </span><span class="s2">"${workspaceFolder}"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"justMyCode"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="c1">// Run and Debug Section</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Run : Extension Module (Not Support Now)"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"debugpy"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"request"</span><span class="p">:</span><span class="w"> </span><span class="s2">"launch"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"python"</span><span class="p">:</span><span class="w"> </span><span class="s2">"${config:python.defaultInterpreterPath}"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"module"</span><span class="p">:</span><span class="w"> </span><span class="s2">"test_envs.tools.extension_runner"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"args"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"--module"</span><span class="p">,</span><span class="w"> </span><span class="s2">"test_envs.tools.extensions.example"</span><span class="p">],</span>
+<span class="w">      </span><span class="nt">"console"</span><span class="p">:</span><span class="w"> </span><span class="s2">"integratedTerminal"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"cwd"</span><span class="p">:</span><span class="w"> </span><span class="s2">"${workspaceFolder}"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"justMyCode"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="c1">// Reporting Section (Mkdocs Markdown and Pandoc(HTML/DOCX))</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"REPORT-Mkdocs: Generate Markdown to Pytest/Unittest"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"debugpy"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"request"</span><span class="p">:</span><span class="w"> </span><span class="s2">"launch"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"python"</span><span class="p">:</span><span class="w"> </span><span class="s2">"${config:python.defaultInterpreterPath}"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"module"</span><span class="p">:</span><span class="w"> </span><span class="s2">"test_envs.tools.test_result"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"args"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"--pending"</span><span class="p">,</span><span class="w"> </span><span class="s2">"--docs"</span><span class="p">],</span>
+<span class="w">      </span><span class="nt">"console"</span><span class="p">:</span><span class="w"> </span><span class="s2">"integratedTerminal"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"cwd"</span><span class="p">:</span><span class="w"> </span><span class="s2">"${workspaceFolder}"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"justMyCode"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"REPORT-Pandoc: Convert Latest Markdown to HTML"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"debugpy"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"request"</span><span class="p">:</span><span class="w"> </span><span class="s2">"launch"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"python"</span><span class="p">:</span><span class="w"> </span><span class="s2">"${config:python.defaultInterpreterPath}"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"module"</span><span class="p">:</span><span class="w"> </span><span class="s2">"test_envs.tools.pandoc_reporter"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"args"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"--latest"</span><span class="p">,</span><span class="w"> </span><span class="s2">"--format"</span><span class="p">,</span><span class="w"> </span><span class="s2">"html"</span><span class="p">],</span>
+<span class="w">      </span><span class="nt">"console"</span><span class="p">:</span><span class="w"> </span><span class="s2">"integratedTerminal"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"cwd"</span><span class="p">:</span><span class="w"> </span><span class="s2">"${workspaceFolder}"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"justMyCode"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"REPORT-Pandoc: Convert Latest Markdown to DOCX"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"debugpy"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"request"</span><span class="p">:</span><span class="w"> </span><span class="s2">"launch"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"python"</span><span class="p">:</span><span class="w"> </span><span class="s2">"${config:python.defaultInterpreterPath}"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"module"</span><span class="p">:</span><span class="w"> </span><span class="s2">"test_envs.tools.pandoc_reporter"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"args"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"--latest"</span><span class="p">,</span><span class="w"> </span><span class="s2">"--format"</span><span class="p">,</span><span class="w"> </span><span class="s2">"docx"</span><span class="p">],</span>
+<span class="w">      </span><span class="nt">"console"</span><span class="p">:</span><span class="w"> </span><span class="s2">"integratedTerminal"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"cwd"</span><span class="p">:</span><span class="w"> </span><span class="s2">"${workspaceFolder}"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"justMyCode"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="c1">// End of Configurations Section</span>
 
-  // Inputs Section for fixture mode selection (Not use currently, reserved for future use)
-  "inputs": [
-    {
-      "id": "fixtureMode",
-      "type": "pickString",
-      "description": "Fixture mode",
-      "options": ["marker", "mock", "hil"],
-      "default": "marker"
-    }
-  ]
-}
-</code></pre></div></li>
-</ul>
+<span class="w">  </span><span class="c1">// Inputs Section for fixture mode selection (Not use currently, reserved for future use)</span>
+<span class="w">  </span><span class="nt">"inputs"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fixtureMode"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pickString"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Fixture mode"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"options"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"marker"</span><span class="p">,</span><span class="w"> </span><span class="s2">"mock"</span><span class="p">,</span><span class="w"> </span><span class="s2">"hil"</span><span class="p">],</span>
+<span class="w">      </span><span class="nt">"default"</span><span class="p">:</span><span class="w"> </span><span class="s2">"marker"</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">}</span>
+</code></pre></div>
+</details>
 <p><br/></p>
 <h2 id="run-and-debug">Run and Debug</h2>
 <p><br/></p>
-<p>Source: <code>.vscode/launch.json</code></p>
+<p>Source: <code>.vscode/launch.json</code> <br/>
+How to use: <a href="test-operation/vscode.html#run-and-debug">Test Operation: Run and Debug</a></p>
 <p><img alt="VS Code Run and Debug panel" src="imgs/vscode_runanddebug_00.png"/></p>
 <p><br/></p>
 <h3 id="run-and-debug-setup-and-check">Run and Debug-Setup and Check</h3>
@@ -1529,6 +1805,13 @@ Connected VS Code feature: <a href="#run-and-debug">Run and Debug</a>
 <td><a href="#tasks-setup-and-check">Tasks-Setup and Check</a></td>
 </tr>
 <tr>
+<td><code>SETUP 4: Register Pytest Test Catalog</code></td>
+<td>Project Python</td>
+<td>Same label</td>
+<td>Registers the Pytest test catalog, then displays the resulting configuration</td>
+<td><a href="#tasks-setup-and-check">Tasks-Setup and Check</a></td>
+</tr>
+<tr>
 <td><code>CHECK 1: Refresh Environment Check Files</code></td>
 <td>Project Python</td>
 <td>Same label</td>
@@ -1538,11 +1821,17 @@ Connected VS Code feature: <a href="#run-and-debug">Run and Debug</a>
 </tbody>
 </table>
 <p><br/></p>
-<p>“Project Python” means <code>${config:python.defaultInterpreterPath}</code>.</p>
-<p><br/></p>
-<p>These four configurations intentionally overlap with <a href="#run-tasks">Run Tasks</a>. The matching Task performs the setup or check operation through <code>preLaunchTask</code>; after it succeeds, Run and Debug executes <code>test_envs.tools.configuration config</code> to show the current configuration.</p>
-<p><br/></p>
-<p>Setup 1 and Setup 2 use system <code>python</code>. Setup 3 and later configurations use the interpreter selected by <code>python.defaultInterpreterPath</code>.</p>
+<div class="admonition info">
+<p class="admonition-title">Overlap with Run Tasks</p>
+<p>These configurations intentionally overlap with <a href="#run-tasks">Run Tasks</a>.
+The matching Task performs the setup or check operation through <code>preLaunchTask</code>;
+after it succeeds, Run and Debug executes <code>test_envs.tools.configuration config</code> to show the current configuration.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Python interpreter</p>
+<p>Setup 1 and Setup 2 use system <code>python</code>.
+“Project Python” (Setup 3 and later) means <code>${config:python.defaultInterpreterPath}</code>.</p>
+</div>
 <p><br/></p>
 <h3 id="run-and-debug-extension-module">Run and Debug-Extension Module</h3>
 <p><br/></p>
@@ -1565,7 +1854,11 @@ Connected VS Code feature: <a href="#run-and-debug">Run and Debug</a>
 </tbody>
 </table>
 <p><br/></p>
-<p>This configuration is a placeholder and is not part of the currently supported test workflow. It has no matching Task. A future implementation will connect extension modules to GDB or another target debugger.</p>
+<div class="admonition warning">
+<p class="admonition-title">Not supported now</p>
+<p>This configuration is a placeholder and is not part of the currently supported test workflow.
+It has no matching Task. A future implementation will connect extension modules to GDB or another target debugger.</p>
+</div>
 <p><br/></p>
 <h3 id="run-and-debug-report">Run and Debug-Report</h3>
 <p><br/></p>
@@ -1580,9 +1873,9 @@ Connected VS Code feature: <a href="#run-and-debug">Run and Debug</a>
 </thead>
 <tbody>
 <tr>
-<td><code>REPORT-Mkdocs: Generate Latest Markdown</code></td>
-<td><code>test_envs.tools.test_result --docs</code></td>
-<td>Generates and publishes only the latest Pytest or Unittest result for fast feedback</td>
+<td><code>REPORT-Mkdocs: Generate Markdown to Pytest/Unittest</code></td>
+<td><code>test_envs.tools.test_result --pending --docs</code></td>
+<td>Generates every pending Pytest or Unittest report and publishes it to <code>docs/tests/</code></td>
 <td><a href="#tasks-report">Tasks-Report</a></td>
 </tr>
 <tr>
@@ -1600,7 +1893,12 @@ Connected VS Code feature: <a href="#run-and-debug">Run and Debug</a>
 </tbody>
 </table>
 <p><br/></p>
-<p>These configurations overlap with <a href="#tasks-report">Tasks-Report</a>, but they do not use <code>preLaunchTask</code>. Run and Debug starts the same Python modules through <code>debugpy</code>, while Run Tasks executes them directly as foreground processes. Use Run Tasks for normal report generation and Run and Debug when breakpoints or debugger inspection are required.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tasks or Run and Debug?</p>
+<p>These configurations overlap with <a href="#tasks-report">Tasks-Report</a>, but they do not use <code>preLaunchTask</code>.
+Run and Debug starts the same Python modules through <code>debugpy</code>, while Run Tasks executes them directly as foreground processes.
+Use Run Tasks for normal report generation and Run and Debug when breakpoints or debugger inspection are required.</p>
+</div>
 <p><br/></p>
 <h3 id="run-and-debug-inputs">Run and Debug-Inputs</h3>
 <p><br/></p>
@@ -1623,10 +1921,15 @@ Connected VS Code feature: <a href="#run-and-debug">Run and Debug</a>
 <p><br/></p>
 <h2 id="run-tasks">Run Tasks</h2>
 <p><br/></p>
-<p>Source: <code>.vscode/tasks.json</code></p>
+<p>Source: <code>.vscode/tasks.json</code> <br/>
+How to use: <a href="test-operation/vscode.html#tasks">Test Operation: Tasks</a></p>
 <p><img alt="VS Code Tasks" src="imgs/vscode_task_00.png"/></p>
 <p><br/></p>
-<p>Every Task has <code>type: process</code>, runs in the foreground, and has no <code>isBackground</code> flag. Setup 1 and Setup 2 use system <code>python</code>; all later Tasks use <code>${config:python.defaultInterpreterPath}</code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Task execution</p>
+<p>Every Task runs in the foreground as a process; none sets <code>isBackground</code>.
+Setup 1 and Setup 2 use system <code>python</code>; all later Tasks use <code>${config:python.defaultInterpreterPath}</code>.</p>
+</div>
 <p><br/></p>
 <h3 id="tasks-setup-and-check">Tasks-Setup and Check</h3>
 <p><br/></p>
@@ -1685,9 +1988,16 @@ Connected VS Code feature: <a href="#run-and-debug">Run and Debug</a>
 </tbody>
 </table>
 <p><br/></p>
-<p>The dedicated-terminal presentation is configured for Setup 1 and Check 3. Closing or stopping Check 3 ends the foreground server process owned by that Task.</p>
-<p><br/></p>
-<p>Setup 1 through Setup 4 and Check 1 are also exposed through <a href="#run-and-debug-setup-and-check">Run and Debug-Setup and Check</a>. In Run and Debug, each matching Task runs first through <code>preLaunchTask</code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Dedicated terminals</p>
+<p>Setup 1, Setup 4, Check 3, and the AI Agent Task open a dedicated terminal.
+Closing or stopping Check 3 ends the foreground Ollama server owned by that Task.</p>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Also in Run and Debug</p>
+<p>Setup 1 through Setup 4 and Check 1 are also exposed through <a href="#run-and-debug-setup-and-check">Run and Debug-Setup and Check</a>.
+In Run and Debug, each matching Task runs first through <code>preLaunchTask</code>.</p>
+</div>
 <p><br/></p>
 <h3 id="tasks-test-case">Tasks-TEST CASE</h3>
 <p><br/></p>
@@ -1738,7 +2048,12 @@ Connected VS Code feature: <a href="#run-and-debug">Run and Debug</a>
 </tr>
 </tbody>
 </table>
-<p>The Task prints progress for each selected Pytest TEST ID and Unittest scope. <code>all</code> runs every cataloged Pytest TEST ID and the complete Unittest scope; <code>default</code>, <code>uart</code>, <code>usb</code>, and <code>network</code> use their mapped YAML rules under <code>test_envs/configs/test_rules</code>.</p>
+<div class="admonition info">
+<p class="admonition-title">Rules</p>
+<p>The Task prints progress for each selected Pytest TEST ID and Unittest scope.
+<code>all</code> runs every cataloged Pytest TEST ID and the complete Unittest scope;
+<code>default</code>, <code>uart</code>, <code>usb</code>, and <code>network</code> use their mapped YAML rules under <code>test_envs/configs/test_rules</code>.</p>
+</div>
 <p><br/></p>
 <h3 id="tasks-report">Tasks-Report</h3>
 <p><br/></p>
@@ -1752,14 +2067,9 @@ Connected VS Code feature: <a href="#run-and-debug">Run and Debug</a>
 </thead>
 <tbody>
 <tr>
-<td><code>REPORT-Mkdocs: Generate Latest Markdown</code></td>
-<td><code>test_envs.tools.test_result --docs</code></td>
-<td>Generates and publishes only the latest report for fast feedback</td>
-</tr>
-<tr>
-<td><code>REPORT-Mkdocs: Generate Pending Markdown (All)</code></td>
+<td><code>REPORT-Mkdocs: Generate Markdown to Pytest/Unittest</code></td>
 <td><code>test_envs.tools.test_result --pending --docs</code></td>
-<td>Processes every missing report; use for bulk backfill rather than normal test execution</td>
+<td>Generates every pending report and publishes it to <code>docs/tests/</code></td>
 </tr>
 <tr>
 <td><code>REPORT-Pandoc: Convert Latest Markdown to HTML</code></td>
@@ -1774,7 +2084,11 @@ Connected VS Code feature: <a href="#run-and-debug">Run and Debug</a>
 </tbody>
 </table>
 <p><br/></p>
-<p>The same report operations are available through <a href="#run-and-debug-report">Run and Debug-Report</a>. Run Tasks is the normal execution path; Run and Debug uses <code>debugpy</code> when debugger inspection is needed.</p>
+<div class="admonition tip">
+<p class="admonition-title">Also in Run and Debug</p>
+<p>The same report operations are available through <a href="#run-and-debug-report">Run and Debug-Report</a>.
+Run Tasks is the normal execution path; Run and Debug uses <code>debugpy</code> when debugger inspection is needed.</p>
+</div>
 <p><br/></p>
 <h3 id="tasks-mkdocs">Tasks-MkDocs</h3>
 <p><br/></p>
@@ -1814,7 +2128,10 @@ Connected VS Code feature: <a href="#run-and-debug">Run and Debug</a>
 </tr>
 </tbody>
 </table>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
 <p>The <code>MkDocs: Serve Remote</code> source label currently contains a trailing space.</p>
+</div>
 <p><br/></p>
 <h3 id="tasks-inputs">Tasks-Inputs</h3>
 <p><br/></p>
@@ -1852,21 +2169,34 @@ Connected VS Code feature: <a href="#run-and-debug">Run and Debug</a>
 </tr>
 </tbody>
 </table>
+<div class="admonition note">
+<p class="admonition-title">OS selection</p>
 <p>OS selection is not a Task or launch input. It is managed by <code>test_envs/configs/config_env.json</code> through the Setup 1 command.</p>
-<p>Run Setup 4 after adding or changing a <code>@pytest.mark.ct</code> test. VS Code must reload <code>.vscode/tasks.json</code> before a newly generated picker option appears.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">New TEST ID</p>
+<p>Run Setup 4 after adding or changing a <code>@pytest.mark.ct</code> test.
+VS Code must reload <code>.vscode/tasks.json</code> before a newly generated picker option appears.</p>
+</div>
 <p><br/></p>
 <h2 id="testing">Testing</h2>
 <p><br/></p>
-<ul>
-<li>
-<p><strong>Pytest and Unittest</strong> <br/>
-<img alt="" src="imgs/vscode_testing_00.png"/></p>
-</li>
-<li>
-<p><strong>Testing Coverage</strong> <br/>
-<img alt="" src="imgs/vscode_testing_01.png"/></p>
-</li>
-</ul>
+<p>Source: <code>.vscode/settings.json</code> <br/>
+How to use: <a href="test-operation/vscode.html#testing">Test Operation: Testing</a></p>
+<table>
+<thead>
+<tr>
+<th>Pytest and Unittest</th>
+<th>Testing Coverage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="VS Code Testing tree" src="imgs/vscode_testing_00.png"/></td>
+<td><img alt="VS Code Testing coverage" src="imgs/vscode_testing_01.png"/></td>
+</tr>
+</tbody>
+</table>
 <p><br/></p>
 <h3 id="discovery-model">Discovery model</h3>
 <p><br/></p>
@@ -1924,16 +2254,18 @@ Connected VS Code feature: <a href="#run-and-debug">Run and Debug</a>
 <p><br/></p>
 <h3 id="discovery-lifecycle">Discovery lifecycle</h3>
 <p><br/></p>
-<p><div class="highlight"><pre><span></span><code>Open workspace
-      ↓
-Load settings.json
-      ↓
-Select .venv/Scripts/python.exe
-      ↓
-Run pytest collection from workspace root
-      ↓
-Build the unified Testing tree
-</code></pre></div>
+<p><pre class="mermaid"><code>flowchart LR
+    OPEN["**Open** &lt;br/&gt; workspace"] --&gt; LOAD["Load &lt;br/&gt; settings.json"]
+    LOAD --&gt; PY["Select &lt;br/&gt; .venv/Scripts/python.exe"]
+    PY --&gt; COL["Run pytest collection &lt;br/&gt; from workspace root"]
+    COL --&gt; TREE["**Unified &lt;br/&gt; Testing tree**"]
+
+    classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
+    classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a
+    classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
+    class OPEN entry
+    class COL result
+    class TREE focus</code></pre>
 <br/></p>
 <table>
 <thead>
@@ -1988,7 +2320,11 @@ Build the unified Testing tree
 </tr>
 </tbody>
 </table>
-<p>The Testing panel supports running or debugging the full tree, a folder, a module, a class, or one test function. CT normalization is handled by <code>test_programs/pytest/conftest.py</code>; unittest normalization is handled by <code>test_programs/unittest/conftest.py</code>.</p>
+<div class="admonition info">
+<p class="admonition-title">Run scope and normalization</p>
+<p>The Testing panel supports running or debugging the full tree, a folder, a module, a class, or one test function.
+CT normalization is handled by <code>test_programs/pytest/conftest.py</code>; unittest normalization is handled by <code>test_programs/unittest/conftest.py</code>.</p>
+</div>
 <p><br/></p>
 <h3 id="discovery-troubleshooting">Discovery troubleshooting</h3>
 <p><br/></p>
@@ -2065,31 +2401,31 @@ Build the unified Testing tree
 </div>
 <button class="md-top md-icon" data-md-component="top" hidden="" type="button">
 <svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"></path></svg>
-  맨위로
+  Back to top
 </button>
 </main>
 <footer class="md-footer">
-<nav aria-label="하단/푸터" class="md-footer__inner md-grid">
-<a aria-label="이전: Overview" class="md-footer__link md-footer__link--prev" href="index.html">
+<nav aria-label="Footer" class="md-footer__inner md-grid">
+<a aria-label="Previous: Python" class="md-footer__link md-footer__link--prev" href="python_environment.html">
 <div class="md-footer__button md-icon">
 <svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
 </div>
 <div class="md-footer__title">
 <span class="md-footer__direction">
-                이전
+                Previous
               </span>
 <div class="md-ellipsis">
-                Overview
+                Python
               </div>
 </div>
 </a>
-<a aria-label="다음: Setup Python" class="md-footer__link md-footer__link--next" href="python_environment.html">
+<a aria-label="Next: Ollama" class="md-footer__link md-footer__link--next" href="local_llm_environment.html">
 <div class="md-footer__title">
 <span class="md-footer__direction">
-                다음
+                Next
               </span>
 <div class="md-ellipsis">
-                Setup Python
+                Ollama
               </div>
 </div>
 <div class="md-footer__button md-icon">
@@ -2119,8 +2455,8 @@ Build the unified Testing tree
 <div class="md-dialog__inner md-typeset"></div>
 </div>
 <div class="md-progress" data-md-component="progress" role="progressbar"></div>
-<script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["toc.follow", "navigation.instant", "navigation.instant.progress", "navigation.path", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.tooltips", "content.code.copy"], "search": "assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\ud074\ub9bd\ubcf4\ub4dc\uc5d0 \ubcf5\uc0ac\ub428", "clipboard.copy": "\ud074\ub9bd\ubcf4\ub4dc\ub85c \ubcf5\uc0ac", "search.result.more.one": "\uc774 \ubb38\uc11c\uc5d0\uc11c 1\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.more.other": "\uc774 \ubb38\uc11c\uc5d0\uc11c #\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.none": "\uac80\uc0c9\uc5b4\uc640 \uc77c\uce58\ud558\ub294 \ubb38\uc11c\uac00 \uc5c6\uc2b5\ub2c8\ub2e4", "search.result.one": "1\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.other": "#\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.placeholder": "\uac80\uc0c9\uc5b4\ub97c \uc785\ub825\ud558\uc138\uc694", "search.result.term.missing": "\ud3ec\ud568\ub418\uc9c0 \uc54a\uc740 \uac80\uc0c9\uc5b4", "select.version": "\ubc84\uc804 \uc120\ud0dd"}, "version": null}</script>
-<script src="assets/javascripts/bundle.c21346df.min.js"></script>
+<script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["toc.follow", "navigation.instant", "navigation.instant.progress", "navigation.path", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.tooltips", "content.code.copy"], "search": "assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+<script src="assets/javascripts/bundle.a5f9d56c.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-MML-AM_CHTML"></script>
 <script src="https://unpkg.com/mermaid@11.12.0/dist/mermaid.min.js"></script>
 <script src="javascripts/mermaid-init.js"></script>

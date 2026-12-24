@@ -1,16 +1,16 @@
 
 <!DOCTYPE html>
 
-<html class="no-js" lang="ko">
+<html class="no-js" lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
-<meta content="Test results and execution history" name="description"/>
+<meta content="AI-driven continuous testing, architecture, and execution history" name="description"/>
 <link href="local_llm_environment.html" rel="prev"/>
-<link href="pytest_framework.html" rel="next"/>
+<link href="github_environment.html" rel="next"/>
 <link href="imgs/logo.jpg" rel="icon"/>
-<meta content="mkdocs-1.6.1, mkdocs-material-9.8.0" name="generator"/>
-<title>Setup MCP - AI-driven CI/CT</title>
+<meta content="mkdocs-1.6.1, mkdocs-material-9.8.3" name="generator"/>
+<title>MCP - AI-driven CI/CT</title>
 <link href="assets/stylesheets/main.57a0d79d.min.css" rel="stylesheet"/>
 <link href="assets/stylesheets/palette.fb2fffe2.min.css" rel="stylesheet"/>
 <script src="https://unpkg.com/iframe-worker/shim"></script>
@@ -21,7 +21,7 @@
 <link href="stylesheets/2_toc.css" rel="stylesheet"/>
 <link href="stylesheets/3_admonition.css" rel="stylesheet"/>
 <link href="stylesheets/4_numbering.css" rel="stylesheet"/>
-<script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+<script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
 </head>
 <body data-md-color-accent="indigo" data-md-color-primary="indigo" data-md-color-scheme="default" dir="ltr">
 <input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
@@ -29,14 +29,14 @@
 <label class="md-overlay" for="__drawer"></label>
 <div data-md-component="skip">
 <a class="md-skip" href="#mcp-external-test-execution">
-          콘텐츠로 이동
+          Skip to content
         </a>
 </div>
 <div data-md-component="announce">
 </div>
 <header class="md-header md-header--shadow" data-md-component="header">
-<nav aria-label="상단/헤더" class="md-header__inner md-grid">
-<a aria-label="AI-driven CI/CT" class="md-header__button md-logo" data-md-component="logo" href="index.html" title="AI-driven CI/CT">
+<nav aria-label="Header" class="md-header__inner md-grid">
+<a aria-label="AI-driven CI/CT" class="md-header__button md-logo" data-md-component="logo" href="." title="AI-driven CI/CT">
 <img alt="logo" src="imgs/logo.jpg"/>
 </a>
 <label class="md-header__button md-icon" for="__drawer">
@@ -52,7 +52,7 @@
 <div class="md-header__topic" data-md-component="header-topic">
 <span class="md-ellipsis">
             
-              Setup MCP
+              MCP
             
           </span>
 </div>
@@ -80,13 +80,13 @@
 <label class="md-search__overlay" for="__search"></label>
 <div class="md-search__inner" role="search">
 <form class="md-search__form" name="search">
-<input aria-label="검색" autocapitalize="off" autocomplete="off" autocorrect="off" class="md-search__input" data-md-component="search-query" name="query" placeholder="검색" required="" spellcheck="false" type="text"/>
+<input aria-label="Search" autocapitalize="off" autocomplete="off" autocorrect="off" class="md-search__input" data-md-component="search-query" name="query" placeholder="Search" required="" spellcheck="false" type="text"/>
 <label class="md-search__icon md-icon" for="__search">
 <svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
 <svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
 </label>
-<nav aria-label="검색" class="md-search__options">
-<button aria-label="지우기" class="md-search__icon md-icon" tabindex="-1" title="지우기" type="reset">
+<nav aria-label="Search" class="md-search__options">
+<button aria-label="Clear" class="md-search__icon md-icon" tabindex="-1" title="Clear" type="reset">
 <svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
 </button>
 </nav>
@@ -96,7 +96,7 @@
 <div class="md-search__scrollwrap" data-md-scrollfix="" tabindex="0">
 <div class="md-search-result" data-md-component="search-result">
 <div class="md-search-result__meta">
-            검색 초기화
+            Initializing search
           </div>
 <ol class="md-search-result__list" role="presentation"></ol>
 </div>
@@ -105,7 +105,7 @@
 </div>
 </div>
 <div class="md-header__source">
-<a class="md-source" data-md-component="source" href="https://github.com/JeonghunLee/AI-driven-CI-CT" title="저장소로 이동">
+<a class="md-source" data-md-component="source" href="https://github.com/JeonghunLee/AI-driven-CI-CT" title="Go to repository">
 <div class="md-source__icon md-icon">
 <svg viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
 </div>
@@ -122,15 +122,15 @@
 <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
 <div class="md-sidebar__scrollwrap">
 <div class="md-sidebar__inner">
-<nav aria-label="네비게이션" class="md-nav md-nav--primary" data-md-level="0">
+<nav aria-label="Navigation" class="md-nav md-nav--primary" data-md-level="0">
 <label class="md-nav__title" for="__drawer">
-<a aria-label="AI-driven CI/CT" class="md-nav__button md-logo" data-md-component="logo" href="index.html" title="AI-driven CI/CT">
+<a aria-label="AI-driven CI/CT" class="md-nav__button md-logo" data-md-component="logo" href="." title="AI-driven CI/CT">
 <img alt="logo" src="imgs/logo.jpg"/>
 </a>
     AI-driven CI/CT
   </label>
 <div class="md-nav__source">
-<a class="md-source" data-md-component="source" href="https://github.com/JeonghunLee/AI-driven-CI-CT" title="저장소로 이동">
+<a class="md-source" data-md-component="source" href="https://github.com/JeonghunLee/AI-driven-CI-CT" title="Go to repository">
 <div class="md-source__icon md-icon">
 <svg viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
 </div>
@@ -140,8 +140,9 @@
 </a>
 </div>
 <ul class="md-nav__list" data-md-scrollfix="">
-<li class="md-nav__item">
-<a class="md-nav__link" href="index.html">
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_1" type="checkbox"/>
+<label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="0">
 <span class="md-ellipsis">
     
   
@@ -150,11 +151,134 @@
 
     
   </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_1_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_1">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Overview
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="index.html">
+<span class="md-ellipsis">
+    
+  
+    Introduction
+  
+
+    
+  </span>
 </a>
 </li>
-<li class="md-nav__item md-nav__item--active md-nav__item--nested">
-<input checked="" class="md-nav__toggle md-toggle" id="__nav_2" type="checkbox"/>
+<li class="md-nav__item">
+<a class="md-nav__link" href="overview/core-features.html">
+<span class="md-ellipsis">
+    
+  
+    Core Features
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_2" type="checkbox"/>
 <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_2_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_2">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="architecture/system-architecture.html">
+<span class="md-ellipsis">
+    
+  
+    System Architecture
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="architecture/ai-agent-mcp.html">
+<span class="md-ellipsis">
+    
+  
+    AI Agent &amp; MCP
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="architecture/test-pipeline.html">
+<span class="md-ellipsis">
+    
+  
+    Test Pipeline
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="architecture/mock-qemu-hil.html">
+<span class="md-ellipsis">
+    
+  
+    Mock / QEMU / HIL
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="architecture/report-pipeline.html">
+<span class="md-ellipsis">
+    
+  
+    Report Pipeline
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--active md-nav__item--nested">
+<input checked="" class="md-nav__toggle md-toggle" id="__nav_3" type="checkbox"/>
+<label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
 <span class="md-ellipsis">
     
   
@@ -165,8 +289,8 @@
   </span>
 <span class="md-nav__icon md-icon"></span>
 </label>
-<nav aria-expanded="true" aria-labelledby="__nav_2_label" class="md-nav" data-md-level="1">
-<label class="md-nav__title" for="__nav_2">
+<nav aria-expanded="true" aria-labelledby="__nav_3_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_3">
 <span class="md-nav__icon md-icon"></span>
             
   
@@ -176,11 +300,11 @@
           </label>
 <ul class="md-nav__list" data-md-scrollfix="">
 <li class="md-nav__item">
-<a class="md-nav__link" href="vscode_environment.html">
+<a class="md-nav__link" href="getting-started/quick-start.html">
 <span class="md-ellipsis">
     
   
-    Setup VSCode
+    Quick Start
   
 
     
@@ -192,7 +316,19 @@
 <span class="md-ellipsis">
     
   
-    Setup Python
+    Python
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="vscode_environment.html">
+<span class="md-ellipsis">
+    
+  
+    VS Code
   
 
     
@@ -204,7 +340,7 @@
 <span class="md-ellipsis">
     
   
-    Setup Ollama LLM
+    Ollama
   
 
     
@@ -217,7 +353,7 @@
 <span class="md-ellipsis">
     
   
-    Setup MCP
+    MCP
   
 
     
@@ -228,16 +364,16 @@
 <span class="md-ellipsis">
     
   
-    Setup MCP
+    MCP
   
 
     
   </span>
 </a>
-<nav aria-label="목차" class="md-nav md-nav--secondary">
+<nav aria-label="Table of contents" class="md-nav md-nav--secondary">
 <label class="md-nav__title" for="__toc">
 <span class="md-nav__icon md-icon"></span>
-      목차
+      Table of contents
     </label>
 <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
 <li class="md-nav__item">
@@ -266,6 +402,19 @@
       
     </span>
 </a>
+<nav aria-label="VS Code MCP" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#rule-commands">
+<span class="md-ellipsis">
+      
+        Rule commands
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
 </li>
 <li class="md-nav__item">
 <a class="md-nav__link" href="#connection-test">
@@ -306,50 +455,12 @@
 </ul>
 </nav>
 </li>
-</ul>
-</nav>
-</li>
-<li class="md-nav__item md-nav__item--nested">
-<input class="md-nav__toggle md-toggle" id="__nav_3" type="checkbox"/>
-<label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
-<span class="md-ellipsis">
-    
-  
-    TEST Framework
-  
-
-    
-  </span>
-<span class="md-nav__icon md-icon"></span>
-</label>
-<nav aria-expanded="false" aria-labelledby="__nav_3_label" class="md-nav" data-md-level="1">
-<label class="md-nav__title" for="__nav_3">
-<span class="md-nav__icon md-icon"></span>
-            
-  
-    TEST Framework
-  
-
-          </label>
-<ul class="md-nav__list" data-md-scrollfix="">
 <li class="md-nav__item">
-<a class="md-nav__link" href="pytest_framework.html">
+<a class="md-nav__link" href="github_environment.html">
 <span class="md-ellipsis">
     
   
-    Pytest (HIL or Mock)
-  
-
-    
-  </span>
-</a>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="unittest_framework.html">
-<span class="md-ellipsis">
-    
-  
-    Unittest
+    GitHub
   
 
     
@@ -365,7 +476,7 @@
 <span class="md-ellipsis">
     
   
-    TEST Operation
+    Test Framework
   
 
     
@@ -377,13 +488,14 @@
 <span class="md-nav__icon md-icon"></span>
             
   
-    TEST Operation
+    Test Framework
   
 
           </label>
 <ul class="md-nav__list" data-md-scrollfix="">
-<li class="md-nav__item">
-<a class="md-nav__link" href="pytest_operation.html">
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_4_1" type="checkbox"/>
+<label class="md-nav__link" for="__nav_4_1" id="__nav_4_1_label" tabindex="0">
 <span class="md-ellipsis">
     
   
@@ -392,10 +504,71 @@
 
     
   </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_4_1_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_4_1">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Pytest
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="pytest_framework.html">
+<span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="unittest_operation.html">
+<a class="md-nav__link" href="test-framework/test-interface.html">
+<span class="md-ellipsis">
+    
+  
+    Test Interface
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="test-framework/test-equipment.html">
+<span class="md-ellipsis">
+    
+  
+    Test Equipment
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="test-framework/fixtures.html">
+<span class="md-ellipsis">
+    
+  
+    Fixtures
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="unittest_framework.html">
 <span class="md-ellipsis">
     
   
@@ -415,7 +588,7 @@
 <span class="md-ellipsis">
     
   
-    TEST Results
+    Test Operation
   
 
     
@@ -427,7 +600,69 @@
 <span class="md-nav__icon md-icon"></span>
             
   
-    TEST Results
+    Test Operation
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="test-operation/vscode.html">
+<span class="md-ellipsis">
+    
+  
+    VS Code
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="test-operation/ai-agent.html">
+<span class="md-ellipsis">
+    
+  
+    AI Agent
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="test-operation/github-actions.html">
+<span class="md-ellipsis">
+    
+  
+    GitHub
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_6" type="checkbox"/>
+<label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Test Results
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_6_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_6">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Test Results
   
 
           </label>
@@ -437,7 +672,7 @@
 <span class="md-ellipsis">
     
   
-    Pytest
+    Pytest Results
   
 
     
@@ -449,7 +684,69 @@
 <span class="md-ellipsis">
     
   
-    Unittest
+    Unittest Results
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_7" type="checkbox"/>
+<label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Developer Guide
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_7_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_7">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Developer Guide
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="developer-guide/configuration.html">
+<span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="developer-guide/repository-structure.html">
+<span class="md-ellipsis">
+    
+  
+    Repository Structure
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="developer-guide/extension-guide.html">
+<span class="md-ellipsis">
+    
+  
+    Extension Guide
   
 
     
@@ -479,10 +776,10 @@
 <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
 <div class="md-sidebar__scrollwrap">
 <div class="md-sidebar__inner">
-<nav aria-label="목차" class="md-nav md-nav--secondary">
+<nav aria-label="Table of contents" class="md-nav md-nav--secondary">
 <label class="md-nav__title" for="__toc">
 <span class="md-nav__icon md-icon"></span>
-      목차
+      Table of contents
     </label>
 <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
 <li class="md-nav__item">
@@ -511,6 +808,19 @@
       
     </span>
 </a>
+<nav aria-label="VS Code MCP" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#rule-commands">
+<span class="md-ellipsis">
+      
+        Rule commands
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
 </li>
 <li class="md-nav__item">
 <a class="md-nav__link" href="#connection-test">
@@ -554,83 +864,79 @@
 </div>
 </div>
 <div class="md-content" data-md-component="content">
-<nav aria-label="네비게이션" class="md-path">
-<ol class="md-path__list">
-<li class="md-path__item">
-<a class="md-path__link" href="index.html">
-<span class="md-ellipsis">
-    Overview
-  </span>
-</a>
-</li>
-<li class="md-path__item">
-<a class="md-path__link" href="vscode_environment.html">
-<span class="md-ellipsis">
-    Getting Started
-  </span>
-</a>
-</li>
-</ol>
-</nav>
 <article class="md-content__inner md-typeset">
 <h1 id="mcp-external-test-execution">MCP External Test Execution</h1>
 <p><br/></p>
-<p><code>test_envs.mcp_server</code> exposes the repository test pipeline to an external MCP host through the local <code>stdio</code> transport.</p>
+<div class="admonition abstract">
+<p class="admonition-title">MCP in this project</p>
+<p><code>test_envs.mcp_server</code> exposes the repository test pipeline to an external MCP host through the local <strong><code>stdio</code></strong> transport.
+To run tests through it, see <a href="test-operation/ai-agent.html">Test Operation: AI Agent</a>.</p>
+</div>
 <p><br/></p>
 <h2 id="exposed-tools">Exposed Tools</h2>
 <p><br/></p>
-<p><div class="highlight"><pre><span></span><code>test_envs\mcp_server
-</code></pre></div>
-<br/></p>
+<p>Source: <code>test_envs/mcp_server/</code></p>
 <table>
 <thead>
 <tr>
+<th>Group</th>
 <th>MCP tool</th>
 <th>Purpose</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>Inspect</td>
 <td><code>get_test_envs</code></td>
 <td>Checks OS, Python/venv, Ollama/model, Pandoc, and MCP permission flags</td>
 </tr>
 <tr>
+<td>Inspect</td>
 <td><code>get_test_list_pytest</code></td>
 <td>Reads <code>test_catalog.json</code> and lists Pytest TEST IDs, source paths, fixture metadata, modes, and HIL availability</td>
 </tr>
 <tr>
+<td>Inspect</td>
 <td><code>get_test_list_unittest</code></td>
 <td>Lists Unittest scopes and discovered test files</td>
 </tr>
 <tr>
+<td>Inspect</td>
 <td><code>get_test_list_all</code></td>
 <td>Returns the combined Pytest and Unittest inventory</td>
 </tr>
 <tr>
+<td>Run</td>
 <td><code>run_test_pytest</code></td>
 <td>Runs one allowlisted Pytest CT and returns its normalized result and report paths</td>
 </tr>
 <tr>
+<td>Run</td>
 <td><code>run_test_unittest</code></td>
 <td>Runs all Unittest tests, CT Framework Python, or another allowlisted extension scope</td>
 </tr>
 <tr>
+<td>Run</td>
 <td><code>run_test_all</code></td>
 <td>Runs <code>run_test_pytest</code> and <code>run_test_unittest</code> sequentially</td>
 </tr>
 <tr>
+<td>Rule</td>
 <td><code>get_ollama_test_plan</code></td>
 <td>Reads and validates the command-selected YAML rule registered in <code>test_config.json</code> without executing it</td>
 </tr>
 <tr>
+<td>Rule</td>
 <td><code>run_ollama_test_workflow</code></td>
 <td>Runs the command-selected YAML rule's allowlisted Pytest and Unittest selections, then generates Markdown and optional DOCX/HTML reports</td>
 </tr>
 <tr>
+<td>Report</td>
 <td><code>update_latest_result</code></td>
 <td>Reads the latest normalized result and log and updates Markdown or Pandoc DOCX/HTML outputs</td>
 </tr>
 <tr>
+<td>Report</td>
 <td><code>update_mkdocs</code></td>
 <td>Publishes the latest generated Markdown into <code>docs/tests</code></td>
 </tr>
@@ -639,13 +945,14 @@
 <p><br/></p>
 <h2 id="install">Install</h2>
 <p><br/></p>
+<p>The MCP server uses the project <code>.venv</code>. Install the project requirements:</p>
 <div class="highlight"><pre><span></span><code><span class="p">.\.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">-m</span> <span class="n">pip</span> <span class="n">install</span> <span class="n">-r</span> <span class="n">requirements</span><span class="p">.</span><span class="n">txt</span>
 </code></pre></div>
 <p><br/></p>
 <h2 id="vs-code-mcp">VS Code MCP</h2>
 <p><br/></p>
-<p>The workspace configuration is stored in <code>.vscode/mcp.json</code>. Open the Command Palette, run <code>MCP: List Servers</code>, and start <code>ai-driven-ci-ct</code>.</p>
-<p><br/></p>
+<p>The workspace configuration is stored in <code>.vscode/mcp.json</code>.
+Open the Command Palette, run <code>MCP: List Servers</code>, and start <code>ai-driven-ci-ct</code>.</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">"servers"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nt">"ai-driven-ci-ct"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
@@ -663,64 +970,200 @@
 <span class="w">  </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Environment variable</th>
+<th>Default</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TEST_NAME</code></td>
+<td><code>local_01</code></td>
+<td>Unique server name recorded in results, such as <code>local_02</code> or <code>hil_lab_01</code></td>
+</tr>
+<tr>
+<td><code>PYTEST_HIL_ALLOW</code></td>
+<td><code>false</code></td>
+<td>Allows Pytest HIL execution. See <a href="#hil-safety">HIL Safety</a></td>
+</tr>
+<tr>
+<td><code>MKDOC_UPDATE</code></td>
+<td><code>false</code></td>
+<td>Allows <code>update_mkdocs</code> to update <code>docs/tests</code></td>
+</tr>
+<tr>
+<td><code>OLLAMA_TEST_CONFIG</code></td>
+<td><code>test_envs/configs/test_config.json</code></td>
+<td>Maps rule commands to YAML files under <code>test_rules/</code></td>
+</tr>
+</tbody>
+</table>
+<p><img alt="VS Code MCP servers" src="imgs/vscode_mcp_00.png"/></p>
 <p><br/></p>
-<p><img alt="" src="imgs/vscode_mcp_00.png"/></p>
+<div class="admonition info">
+<p class="admonition-title">GitHub MCP</p>
+<p>GitHub access uses the GitHub MCP already installed and authenticated in VS Code.
+This workspace file registers only <code>ai-driven-ci-ct</code>, preventing duplicate GitHub MCP tools or conflicting server definitions.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Other MCP hosts</p>
+<p>Any MCP host that supports <code>stdio</code> can use the same Python command and repository working directory.
+Standard output is reserved for MCP protocol messages; test process output is captured and returned in the tool result.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Result records</p>
+<p>Results created through this server record <code>test_request</code> as <code>mcp</code>.</p>
+</div>
 <p><br/></p>
-<p>GitHub access uses the GitHub MCP already installed and authenticated in VS Code. This workspace file registers only <code>ai-driven-ci-ct</code>, preventing duplicate GitHub MCP tools or conflicting server definitions.</p>
+<h3 id="rule-commands">Rule commands</h3>
 <p><br/></p>
-<p>Any MCP host that supports <code>stdio</code> can use the same Python command and repository working directory. Standard output is reserved for MCP protocol messages; test process output is captured and returned in the tool result.</p>
-<p><br/></p>
-<p>Set a unique <code>TEST_NAME</code> such as <code>local_01</code>, <code>local_02</code>, or <code>hil_lab_01</code> for each installed test server. Results created through this server record <code>test_request</code> as <code>mcp</code>.</p>
-<p><code>OLLAMA_TEST_CONFIG</code> selects <code>test_config.json</code>, which maps commands such as <code>default</code>, <code>all</code>, <code>uart</code>, <code>usb</code>, and <code>network</code> to YAML files under <code>test_rules/</code>. An AI Agent passes the command to <code>get_ollama_test_plan</code> or <code>run_ollama_test_workflow</code>; the MCP server rejects unregistered commands and any YAML target outside <code>test_rules/</code>.</p>
-<p>VS Code exposes the same execution path as the <code>TEST AI Agent: Ollama MCP Workflow</code> task. Its picker supplies a registered command to <code>python -m test_envs.mcp_server.ollama_workflow --command &lt;command&gt;</code>.</p>
-<p>The CLI and VS Code Task print progress for each selected Pytest TEST ID and Unittest scope, including completion status and report generation. The MCP tool response remains structured and returns the same final result paths.</p>
+<p><code>OLLAMA_TEST_CONFIG</code> selects <code>test_config.json</code>, which maps commands such as <code>default</code>, <code>all</code>, <code>uart</code>, <code>usb</code>, and <code>network</code> to YAML files under <code>test_rules/</code>.
+An AI Agent passes the command to <code>get_ollama_test_plan</code> or <code>run_ollama_test_workflow</code>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Registered commands only</p>
+<p>The MCP server rejects unregistered commands and any YAML target outside <code>test_rules/</code>.</p>
+</div>
+<table>
+<thead>
+<tr>
+<th>Entry</th>
+<th>Command</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MCP tool</td>
+<td><code>run_ollama_test_workflow(command)</code></td>
+<td>Structured response with the final result paths</td>
+</tr>
+<tr>
+<td>VS Code Task</td>
+<td><code>TEST AI Agent: Ollama MCP Workflow</code></td>
+<td>Progress per Pytest TEST ID and Unittest scope, then the result paths</td>
+</tr>
+<tr>
+<td>CLI</td>
+<td><code>python -m test_envs.mcp_server.ollama_workflow --command &lt;command&gt;</code></td>
+<td>Same progress output as the VS Code Task</td>
+</tr>
+</tbody>
+</table>
 <p><br/></p>
 <h2 id="connection-test">Connection Test</h2>
 <p><br/></p>
-<p>Run the protocol contract tests without starting a child process:</p>
-<p><br/></p>
+<ol>
+<li>
+<p>Run the protocol contract tests without starting a child process.</p>
 <div class="highlight"><pre><span></span><code><span class="p">.\.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">-m</span> <span class="n">pytest</span> <span class="n">-p</span> <span class="n">no</span><span class="p">:</span><span class="n">cacheprovider</span> <span class="n">test_programs</span><span class="p">/</span><span class="n">unittest</span><span class="p">/</span><span class="n">ct_framework</span><span class="p">/</span><span class="n">python</span><span class="p">/</span><span class="n">test_mcp_runner</span><span class="p">.</span><span class="n">py</span> <span class="n">-k</span> <span class="s2">"not stdio"</span> <span class="n">-vv</span>
 </code></pre></div>
-<p><br/></p>
-<p>Run the optional integration test that launches the server as an external <code>stdio</code> process:</p>
-<p><br/></p>
+</li>
+<li>
+<p>Optional: run the integration test that launches the server as an external <code>stdio</code> process.</p>
 <div class="highlight"><pre><span></span><code><span class="nv">$env:AI_CT_RUN_STDIO_TEST</span> <span class="p">=</span> <span class="s2">"true"</span>
 <span class="p">.\.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">-m</span> <span class="n">pytest</span> <span class="n">-p</span> <span class="n">no</span><span class="p">:</span><span class="n">cacheprovider</span> <span class="n">test_programs</span><span class="p">/</span><span class="n">unittest</span><span class="p">/</span><span class="n">ct_framework</span><span class="p">/</span><span class="n">python</span><span class="p">/</span><span class="n">test_mcp_runner</span><span class="p">.</span><span class="n">py</span> <span class="n">-k</span> <span class="n">stdio</span> <span class="n">-vv</span>
 </code></pre></div>
+</li>
+</ol>
 <p><br/></p>
 <h2 id="result-flow">Result Flow</h2>
 <p><br/></p>
 <pre class="mermaid"><code>flowchart TD
-    HOST[External MCP Host] --&gt;|stdio| SERVER[test_envs.mcp_server]
-    SERVER --&gt; PYTEST[Pytest CT]
-    SERVER --&gt; UNITTEST[Unittest]
-    PYTEST --&gt; RESULT[test_reports/results]
+    HOST["**External MCP Host**"] --&gt;|stdio| SERVER["**test_envs.mcp_server**"]
+    SERVER --&gt; PYTEST["Pytest CT"]
+    SERVER --&gt; UNITTEST["Unittest"]
+    PYTEST --&gt; RESULT["test_reports/results &lt;br/&gt; result JSON and log"]
     UNITTEST --&gt; RESULT
-    RESULT --&gt; MARKDOWN[test_reports/markdown]
-    MARKDOWN -. update_mkdocs .-&gt; DOCS[docs/tests]
-    MARKDOWN -. pandoc .-&gt; PANDOC[test_reports/pandocs]
-    SERVER --&gt; RESPONSE[Structured MCP Result]</code></pre>
-<p><br/></p>
-<p><code>markdown</code> generates the canonical Markdown report. <code>update_mkdocs</code> separately copies that generated Markdown into <code>docs/tests</code>. Pandoc DOCX uses <code>docx/reference/reference.docx</code>.</p>
-<p>The MCP Pytest allowlist is loaded from <code>test_programs/pytest/test_cases/test_catalog.json</code>. Adding a Python CT case therefore requires no MCP source-code edit; run <code>python -m test_envs.tools.test_catalog</code> to register it.</p>
-<p><br/></p>
-<p>Local MCP remains an independent external test-control path. GitHub Issue Forms do not select Local MCP; Issue automation belongs to GitHub-hosted or GitHub Self-hosted runners.</p>
+    RESULT --&gt; MARKDOWN["test_reports/markdown &lt;br/&gt; canonical Markdown"]
+    MARKDOWN -. update_mkdocs .-&gt; DOCS["**docs/tests** &lt;br/&gt; MkDocs test history"]
+    MARKDOWN -. pandoc .-&gt; PANDOC["test_reports/pandocs &lt;br/&gt; HTML or DOCX"]
+    SERVER --&gt; RESPONSE["**Structured &lt;br/&gt; MCP Result**"]
+
+    classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
+    classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a
+    classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
+    class HOST entry
+    class RESULT,MARKDOWN,PANDOC result
+    class DOCS,RESPONSE focus</code></pre>
+<table>
+<thead>
+<tr>
+<th>Output</th>
+<th>Created by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Canonical Markdown report</td>
+<td><code>markdown</code> report option</td>
+</tr>
+<tr>
+<td><code>docs/tests</code> pages</td>
+<td><code>update_mkdocs</code>, as a separate copy of the generated Markdown</td>
+</tr>
+<tr>
+<td>Pandoc DOCX</td>
+<td><code>docx/reference/reference.docx</code> as the reference template</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">Adding a CT case</p>
+<p>The MCP Pytest allowlist is loaded from <code>test_programs/pytest/test_cases/test_catalog.json</code>.
+Adding a Python CT case requires no MCP source-code edit; run <code>python -m test_envs.tools.test_catalog</code> to register it.</p>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Local MCP and GitHub are separate paths</p>
+<p>Local MCP remains an independent external test-control path. GitHub Issue Forms do not select Local MCP;
+Issue automation belongs to GitHub-hosted or self-hosted runners. See <a href="github_environment.html">GitHub Environment</a>.</p>
+</div>
 <p><br/></p>
 <h2 id="hil-safety">HIL Safety</h2>
 <p><br/></p>
-<p>Pytest HIL execution is disabled by default. Enable it only on a machine connected to the intended equipment:</p>
-<p><br/></p>
+<div class="admonition danger">
+<p class="admonition-title">Pytest HIL is disabled by default</p>
+<p>Enable it only on a machine connected to the intended equipment.</p>
 <div class="highlight"><pre><span></span><code><span class="nv">$env:PYTEST_HIL_ALLOW</span> <span class="p">=</span> <span class="s2">"true"</span>
 <span class="p">.\.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">-m</span> <span class="n">test_envs</span><span class="p">.</span><span class="n">mcp_server</span>
 </code></pre></div>
-<p><br/></p>
-<p><code>update_mkdocs</code> is also disabled by default. Set <code>MKDOC_UPDATE=true</code> only when the MCP client is allowed to update <code>docs/tests</code>.</p>
-<p><br/></p>
-<p>The MCP server does not accept arbitrary pytest paths, node IDs, or shell commands. It only accepts the configured TEST IDs and Unittest scopes. Test calls are serialized to prevent report collisions.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">MkDocs updates are disabled by default</p>
+<p>Set <code>MKDOC_UPDATE=true</code> only when the MCP client is allowed to update <code>docs/tests</code>.</p>
+</div>
+<table>
+<thead>
+<tr>
+<th>Safeguard</th>
+<th>Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Allowlist</td>
+<td>Accepts only the configured TEST IDs and Unittest scopes</td>
+</tr>
+<tr>
+<td>No arbitrary input</td>
+<td>Rejects arbitrary pytest paths, node IDs, and shell commands</td>
+</tr>
+<tr>
+<td>Serialized calls</td>
+<td>Runs one test call at a time to prevent report collisions</td>
+</tr>
+</tbody>
+</table>
 <p><br/></p>
 <h2 id="network-boundary">Network Boundary</h2>
 <p><br/></p>
-<p>The default server is local <code>stdio</code>, so it is available to external MCP applications running on the same machine without opening a TCP port. A remotely hosted Streamable HTTP endpoint requires authentication, TLS, and runner authorization and is intentionally not enabled by this configuration.</p>
+<div class="admonition info">
+<p class="admonition-title">Local <code>stdio</code> only</p>
+<p>The default server is local <code>stdio</code>, so it is available to external MCP applications on the same machine without opening a TCP port.
+A remotely hosted Streamable HTTP endpoint requires authentication, TLS, and runner authorization and is intentionally not enabled by this configuration.</p>
+</div>
 <p><br/></p>
 </article>
 </div>
@@ -729,31 +1172,31 @@
 </div>
 <button class="md-top md-icon" data-md-component="top" hidden="" type="button">
 <svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"></path></svg>
-  맨위로
+  Back to top
 </button>
 </main>
 <footer class="md-footer">
-<nav aria-label="하단/푸터" class="md-footer__inner md-grid">
-<a aria-label="이전: Setup Ollama LLM" class="md-footer__link md-footer__link--prev" href="local_llm_environment.html">
+<nav aria-label="Footer" class="md-footer__inner md-grid">
+<a aria-label="Previous: Ollama" class="md-footer__link md-footer__link--prev" href="local_llm_environment.html">
 <div class="md-footer__button md-icon">
 <svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
 </div>
 <div class="md-footer__title">
 <span class="md-footer__direction">
-                이전
+                Previous
               </span>
 <div class="md-ellipsis">
-                Setup Ollama LLM
+                Ollama
               </div>
 </div>
 </a>
-<a aria-label="다음: Pytest (HIL or Mock)" class="md-footer__link md-footer__link--next" href="pytest_framework.html">
+<a aria-label="Next: GitHub" class="md-footer__link md-footer__link--next" href="github_environment.html">
 <div class="md-footer__title">
 <span class="md-footer__direction">
-                다음
+                Next
               </span>
 <div class="md-ellipsis">
-                Pytest (HIL or Mock)
+                GitHub
               </div>
 </div>
 <div class="md-footer__button md-icon">
@@ -783,8 +1226,8 @@
 <div class="md-dialog__inner md-typeset"></div>
 </div>
 <div class="md-progress" data-md-component="progress" role="progressbar"></div>
-<script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["toc.follow", "navigation.instant", "navigation.instant.progress", "navigation.path", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.tooltips", "content.code.copy"], "search": "assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\ud074\ub9bd\ubcf4\ub4dc\uc5d0 \ubcf5\uc0ac\ub428", "clipboard.copy": "\ud074\ub9bd\ubcf4\ub4dc\ub85c \ubcf5\uc0ac", "search.result.more.one": "\uc774 \ubb38\uc11c\uc5d0\uc11c 1\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.more.other": "\uc774 \ubb38\uc11c\uc5d0\uc11c #\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.none": "\uac80\uc0c9\uc5b4\uc640 \uc77c\uce58\ud558\ub294 \ubb38\uc11c\uac00 \uc5c6\uc2b5\ub2c8\ub2e4", "search.result.one": "1\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.other": "#\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.placeholder": "\uac80\uc0c9\uc5b4\ub97c \uc785\ub825\ud558\uc138\uc694", "search.result.term.missing": "\ud3ec\ud568\ub418\uc9c0 \uc54a\uc740 \uac80\uc0c9\uc5b4", "select.version": "\ubc84\uc804 \uc120\ud0dd"}, "version": null}</script>
-<script src="assets/javascripts/bundle.c21346df.min.js"></script>
+<script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["toc.follow", "navigation.instant", "navigation.instant.progress", "navigation.path", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.tooltips", "content.code.copy"], "search": "assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+<script src="assets/javascripts/bundle.a5f9d56c.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-MML-AM_CHTML"></script>
 <script src="https://unpkg.com/mermaid@11.12.0/dist/mermaid.min.js"></script>
 <script src="javascripts/mermaid-init.js"></script>

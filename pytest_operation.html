@@ -1,16 +1,14 @@
 
 <!DOCTYPE html>
 
-<html class="no-js" lang="ko">
+<html class="no-js" lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
-<meta content="Test results and execution history" name="description"/>
-<link href="unittest_framework.html" rel="prev"/>
-<link href="unittest_operation.html" rel="next"/>
+<meta content="AI-driven continuous testing, architecture, and execution history" name="description"/>
 <link href="imgs/logo.jpg" rel="icon"/>
-<meta content="mkdocs-1.6.1, mkdocs-material-9.8.0" name="generator"/>
-<title>Pytest - AI-driven CI/CT</title>
+<meta content="mkdocs-1.6.1, mkdocs-material-9.8.3" name="generator"/>
+<title>Pytest Operation - AI-driven CI/CT</title>
 <link href="assets/stylesheets/main.57a0d79d.min.css" rel="stylesheet"/>
 <link href="assets/stylesheets/palette.fb2fffe2.min.css" rel="stylesheet"/>
 <script src="https://unpkg.com/iframe-worker/shim"></script>
@@ -21,7 +19,7 @@
 <link href="stylesheets/2_toc.css" rel="stylesheet"/>
 <link href="stylesheets/3_admonition.css" rel="stylesheet"/>
 <link href="stylesheets/4_numbering.css" rel="stylesheet"/>
-<script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+<script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
 </head>
 <body data-md-color-accent="indigo" data-md-color-primary="indigo" data-md-color-scheme="default" dir="ltr">
 <input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
@@ -29,14 +27,14 @@
 <label class="md-overlay" for="__drawer"></label>
 <div data-md-component="skip">
 <a class="md-skip" href="#pytest-operation">
-          콘텐츠로 이동
+          Skip to content
         </a>
 </div>
 <div data-md-component="announce">
 </div>
 <header class="md-header md-header--shadow" data-md-component="header">
-<nav aria-label="상단/헤더" class="md-header__inner md-grid">
-<a aria-label="AI-driven CI/CT" class="md-header__button md-logo" data-md-component="logo" href="index.html" title="AI-driven CI/CT">
+<nav aria-label="Header" class="md-header__inner md-grid">
+<a aria-label="AI-driven CI/CT" class="md-header__button md-logo" data-md-component="logo" href="." title="AI-driven CI/CT">
 <img alt="logo" src="imgs/logo.jpg"/>
 </a>
 <label class="md-header__button md-icon" for="__drawer">
@@ -52,7 +50,7 @@
 <div class="md-header__topic" data-md-component="header-topic">
 <span class="md-ellipsis">
             
-              Pytest
+              Pytest Operation
             
           </span>
 </div>
@@ -80,13 +78,13 @@
 <label class="md-search__overlay" for="__search"></label>
 <div class="md-search__inner" role="search">
 <form class="md-search__form" name="search">
-<input aria-label="검색" autocapitalize="off" autocomplete="off" autocorrect="off" class="md-search__input" data-md-component="search-query" name="query" placeholder="검색" required="" spellcheck="false" type="text"/>
+<input aria-label="Search" autocapitalize="off" autocomplete="off" autocorrect="off" class="md-search__input" data-md-component="search-query" name="query" placeholder="Search" required="" spellcheck="false" type="text"/>
 <label class="md-search__icon md-icon" for="__search">
 <svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
 <svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
 </label>
-<nav aria-label="검색" class="md-search__options">
-<button aria-label="지우기" class="md-search__icon md-icon" tabindex="-1" title="지우기" type="reset">
+<nav aria-label="Search" class="md-search__options">
+<button aria-label="Clear" class="md-search__icon md-icon" tabindex="-1" title="Clear" type="reset">
 <svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
 </button>
 </nav>
@@ -96,7 +94,7 @@
 <div class="md-search__scrollwrap" data-md-scrollfix="" tabindex="0">
 <div class="md-search-result" data-md-component="search-result">
 <div class="md-search-result__meta">
-            검색 초기화
+            Initializing search
           </div>
 <ol class="md-search-result__list" role="presentation"></ol>
 </div>
@@ -105,7 +103,7 @@
 </div>
 </div>
 <div class="md-header__source">
-<a class="md-source" data-md-component="source" href="https://github.com/JeonghunLee/AI-driven-CI-CT" title="저장소로 이동">
+<a class="md-source" data-md-component="source" href="https://github.com/JeonghunLee/AI-driven-CI-CT" title="Go to repository">
 <div class="md-source__icon md-icon">
 <svg viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
 </div>
@@ -122,15 +120,15 @@
 <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
 <div class="md-sidebar__scrollwrap">
 <div class="md-sidebar__inner">
-<nav aria-label="네비게이션" class="md-nav md-nav--primary" data-md-level="0">
+<nav aria-label="Navigation" class="md-nav md-nav--primary" data-md-level="0">
 <label class="md-nav__title" for="__drawer">
-<a aria-label="AI-driven CI/CT" class="md-nav__button md-logo" data-md-component="logo" href="index.html" title="AI-driven CI/CT">
+<a aria-label="AI-driven CI/CT" class="md-nav__button md-logo" data-md-component="logo" href="." title="AI-driven CI/CT">
 <img alt="logo" src="imgs/logo.jpg"/>
 </a>
     AI-driven CI/CT
   </label>
 <div class="md-nav__source">
-<a class="md-source" data-md-component="source" href="https://github.com/JeonghunLee/AI-driven-CI-CT" title="저장소로 이동">
+<a class="md-source" data-md-component="source" href="https://github.com/JeonghunLee/AI-driven-CI-CT" title="Go to repository">
 <div class="md-source__icon md-icon">
 <svg viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
 </div>
@@ -140,8 +138,9 @@
 </a>
 </div>
 <ul class="md-nav__list" data-md-scrollfix="">
-<li class="md-nav__item">
-<a class="md-nav__link" href="index.html">
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_1" type="checkbox"/>
+<label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="0">
 <span class="md-ellipsis">
     
   
@@ -150,7 +149,44 @@
 
     
   </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_1_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_1">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Overview
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="index.html">
+<span class="md-ellipsis">
+    
+  
+    Introduction
+  
+
+    
+  </span>
 </a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="overview/core-features.html">
+<span class="md-ellipsis">
+    
+  
+    Core Features
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
 </li>
 <li class="md-nav__item md-nav__item--nested">
 <input class="md-nav__toggle md-toggle" id="__nav_2" type="checkbox"/>
@@ -158,7 +194,7 @@
 <span class="md-ellipsis">
     
   
-    Getting Started
+    Architecture
   
 
     
@@ -170,17 +206,17 @@
 <span class="md-nav__icon md-icon"></span>
             
   
-    Getting Started
+    Architecture
   
 
           </label>
 <ul class="md-nav__list" data-md-scrollfix="">
 <li class="md-nav__item">
-<a class="md-nav__link" href="vscode_environment.html">
+<a class="md-nav__link" href="architecture/system-architecture.html">
 <span class="md-ellipsis">
     
   
-    Setup VSCode
+    System Architecture
   
 
     
@@ -188,11 +224,11 @@
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="python_environment.html">
+<a class="md-nav__link" href="architecture/ai-agent-mcp.html">
 <span class="md-ellipsis">
     
   
-    Setup Python
+    AI Agent &amp; MCP
   
 
     
@@ -200,11 +236,11 @@
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="local_llm_environment.html">
+<a class="md-nav__link" href="architecture/test-pipeline.html">
 <span class="md-ellipsis">
     
   
-    Setup Ollama LLM
+    Test Pipeline
   
 
     
@@ -212,11 +248,23 @@
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="mcp_environment.html">
+<a class="md-nav__link" href="architecture/mock-qemu-hil.html">
 <span class="md-ellipsis">
     
   
-    Setup MCP
+    Mock / QEMU / HIL
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="architecture/report-pipeline.html">
+<span class="md-ellipsis">
+    
+  
+    Report Pipeline
   
 
     
@@ -232,7 +280,7 @@
 <span class="md-ellipsis">
     
   
-    TEST Framework
+    Getting Started
   
 
     
@@ -244,7 +292,128 @@
 <span class="md-nav__icon md-icon"></span>
             
   
-    TEST Framework
+    Getting Started
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="getting-started/quick-start.html">
+<span class="md-ellipsis">
+    
+  
+    Quick Start
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="python_environment.html">
+<span class="md-ellipsis">
+    
+  
+    Python
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="vscode_environment.html">
+<span class="md-ellipsis">
+    
+  
+    VS Code
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="local_llm_environment.html">
+<span class="md-ellipsis">
+    
+  
+    Ollama
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="mcp_environment.html">
+<span class="md-ellipsis">
+    
+  
+    MCP
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="github_environment.html">
+<span class="md-ellipsis">
+    
+  
+    GitHub
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_4" type="checkbox"/>
+<label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Test Framework
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_4_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_4">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Test Framework
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_4_1" type="checkbox"/>
+<label class="md-nav__link" for="__nav_4_1" id="__nav_4_1_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Pytest
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_4_1_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_4_1">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Pytest
   
 
           </label>
@@ -254,130 +423,54 @@
 <span class="md-ellipsis">
     
   
-    Pytest (HIL or Mock)
+    Overview
   
 
     
   </span>
 </a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="test-framework/test-interface.html">
+<span class="md-ellipsis">
+    
+  
+    Test Interface
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="test-framework/test-equipment.html">
+<span class="md-ellipsis">
+    
+  
+    Test Equipment
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="test-framework/fixtures.html">
+<span class="md-ellipsis">
+    
+  
+    Fixtures
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
 </li>
 <li class="md-nav__item">
 <a class="md-nav__link" href="unittest_framework.html">
-<span class="md-ellipsis">
-    
-  
-    Unittest
-  
-
-    
-  </span>
-</a>
-</li>
-</ul>
-</nav>
-</li>
-<li class="md-nav__item md-nav__item--active md-nav__item--nested">
-<input checked="" class="md-nav__toggle md-toggle" id="__nav_4" type="checkbox"/>
-<label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
-<span class="md-ellipsis">
-    
-  
-    TEST Operation
-  
-
-    
-  </span>
-<span class="md-nav__icon md-icon"></span>
-</label>
-<nav aria-expanded="true" aria-labelledby="__nav_4_label" class="md-nav" data-md-level="1">
-<label class="md-nav__title" for="__nav_4">
-<span class="md-nav__icon md-icon"></span>
-            
-  
-    TEST Operation
-  
-
-          </label>
-<ul class="md-nav__list" data-md-scrollfix="">
-<li class="md-nav__item md-nav__item--active">
-<input class="md-nav__toggle md-toggle" id="__toc" type="checkbox"/>
-<label class="md-nav__link md-nav__link--active" for="__toc">
-<span class="md-ellipsis">
-    
-  
-    Pytest
-  
-
-    
-  </span>
-<span class="md-nav__icon md-icon"></span>
-</label>
-<a class="md-nav__link md-nav__link--active" href="pytest_operation.html">
-<span class="md-ellipsis">
-    
-  
-    Pytest
-  
-
-    
-  </span>
-</a>
-<nav aria-label="목차" class="md-nav md-nav--secondary">
-<label class="md-nav__title" for="__toc">
-<span class="md-nav__icon md-icon"></span>
-      목차
-    </label>
-<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
-<li class="md-nav__item">
-<a class="md-nav__link" href="#operation-summary">
-<span class="md-ellipsis">
-      
-        Operation Summary
-      
-    </span>
-</a>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="#execution-sequence">
-<span class="md-ellipsis">
-      
-        Execution Sequence
-      
-    </span>
-</a>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="#run-pytest">
-<span class="md-ellipsis">
-      
-        Run Pytest
-      
-    </span>
-</a>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="#test-coverage">
-<span class="md-ellipsis">
-      
-        Test Coverage
-      
-    </span>
-</a>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="#result-and-report">
-<span class="md-ellipsis">
-      
-        Result and Report
-      
-    </span>
-</a>
-</li>
-</ul>
-</nav>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="unittest_operation.html">
 <span class="md-ellipsis">
     
   
@@ -397,7 +490,7 @@
 <span class="md-ellipsis">
     
   
-    TEST Results
+    Test Operation
   
 
     
@@ -409,7 +502,69 @@
 <span class="md-nav__icon md-icon"></span>
             
   
-    TEST Results
+    Test Operation
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="test-operation/vscode.html">
+<span class="md-ellipsis">
+    
+  
+    VS Code
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="test-operation/ai-agent.html">
+<span class="md-ellipsis">
+    
+  
+    AI Agent
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="test-operation/github-actions.html">
+<span class="md-ellipsis">
+    
+  
+    GitHub
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_6" type="checkbox"/>
+<label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Test Results
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_6_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_6">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Test Results
   
 
           </label>
@@ -419,7 +574,7 @@
 <span class="md-ellipsis">
     
   
-    Pytest
+    Pytest Results
   
 
     
@@ -431,7 +586,69 @@
 <span class="md-ellipsis">
     
   
-    Unittest
+    Unittest Results
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_7" type="checkbox"/>
+<label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Developer Guide
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_7_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_7">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Developer Guide
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="developer-guide/configuration.html">
+<span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="developer-guide/repository-structure.html">
+<span class="md-ellipsis">
+    
+  
+    Repository Structure
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="developer-guide/extension-guide.html">
+<span class="md-ellipsis">
+    
+  
+    Extension Guide
   
 
     
@@ -461,10 +678,10 @@
 <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
 <div class="md-sidebar__scrollwrap">
 <div class="md-sidebar__inner">
-<nav aria-label="목차" class="md-nav md-nav--secondary">
+<nav aria-label="Table of contents" class="md-nav md-nav--secondary">
 <label class="md-nav__title" for="__toc">
 <span class="md-nav__icon md-icon"></span>
-      목차
+      Table of contents
     </label>
 <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
 <li class="md-nav__item">
@@ -518,30 +735,15 @@
 </div>
 </div>
 <div class="md-content" data-md-component="content">
-<nav aria-label="네비게이션" class="md-path">
-<ol class="md-path__list">
-<li class="md-path__item">
-<a class="md-path__link" href="index.html">
-<span class="md-ellipsis">
-    Overview
-  </span>
-</a>
-</li>
-<li class="md-path__item">
-<a class="md-path__link" href="pytest_operation.html">
-<span class="md-ellipsis">
-    TEST Operation
-  </span>
-</a>
-</li>
-</ol>
-</nav>
 <article class="md-content__inner md-typeset">
 <h1 id="pytest-operation">Pytest Operation</h1>
 <p><br/></p>
-<p>Pytest executes Fixture-based CT Test Cases in <code>mock</code> or <code>hil</code> mode. After execution, the Report operation uses a Local LLM to analyze the result and generate Markdown.</p>
-<p><br/></p>
-<p>Framework structure and Fixture contracts are documented in <a href="pytest_framework.html">Pytest CT Framework</a>.</p>
+<div class="admonition abstract">
+<p class="admonition-title">Pytest Operation</p>
+<p>Pytest executes Fixture-based CT Test Cases in <strong><code>mock</code></strong> or <strong><code>hil</code></strong> mode.
+After execution, the Report operation uses a Local LLM to analyze the result and generate Markdown.
+Framework structure and Fixture contracts: <a href="pytest_framework.html">Pytest CT Framework</a></p>
+</div>
 <p><br/></p>
 <h2 id="operation-summary">Operation Summary</h2>
 <p><br/></p>
@@ -590,24 +792,22 @@
 <p><br/></p>
 <h2 id="execution-sequence">Execution Sequence</h2>
 <p><br/></p>
-<div class="highlight"><pre><span></span><code>Register Python CT markers in test_catalog.json
-        ↓
-Collect CT Test Cases
-        ↓
-Validate TEST ID, Fixture ID, marker, and Fixture metadata
-        ↓
-Apply optional --test-id selection
-        ↓
-Resolve mock or hil mode
-        ↓
-Connect Fixture interfaces and equipment
-        ↓
-Execute Test Case and record metrics/statistics
-        ↓
-Disconnect Fixture resources
-        ↓
-Write Result JSON and Test Log
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    REG["**Register** &lt;br/&gt; CT markers in test_catalog.json"] --&gt; COL["Collect &lt;br/&gt; CT Test Cases"]
+    COL --&gt; VAL["Validate TEST ID, Fixture ID, &lt;br/&gt; marker, and Fixture metadata"]
+    VAL --&gt; SEL["Apply optional &lt;br/&gt; --test-id selection"]
+    SEL --&gt; MODE["Resolve &lt;br/&gt; mock or hil mode"]
+    MODE --&gt; CON["Connect Fixture &lt;br/&gt; interfaces and equipment"]
+    CON --&gt; EXE["Execute Test Case &lt;br/&gt; record metrics/statistics"]
+    EXE --&gt; DIS["Disconnect &lt;br/&gt; Fixture resources"]
+    DIS --&gt; OUT["**Write Result JSON** &lt;br/&gt; and Test Log"]
+
+    classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
+    classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a
+    classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
+    class REG entry
+    class EXE result
+    class OUT focus</code></pre>
 <p><br/></p>
 <table>
 <thead>
@@ -656,31 +856,50 @@ Write Result JSON and Test Log
 </tbody>
 </table>
 <p><br/></p>
-<p><code>marker</code> is a mode-selection instruction, not a final execution mode. It resolves to the <code>mock</code> or <code>hil</code> value declared by <code>@pytest.mark.ct</code>.</p>
+<div class="admonition note">
+<p class="admonition-title"><code>marker</code> is not an execution mode</p>
+<p><code>marker</code> is a mode-selection instruction. It resolves to the <code>mock</code> or <code>hil</code> value declared by <code>@pytest.mark.ct</code>.</p>
+</div>
 <p><br/></p>
 <h2 id="run-pytest">Run Pytest</h2>
 <p><br/></p>
-<p>Run every configured test:</p>
+<table>
+<thead>
+<tr>
+<th>Goal</th>
+<th>Command</th>
+<th>VS Code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Every configured test</td>
+<td><code>.\.venv\Scripts\python.exe -m pytest</code></td>
+<td>Testing</td>
+</tr>
+<tr>
+<td>All CT cases with marker modes</td>
+<td><code>.\.venv\Scripts\python.exe -m pytest test_programs/pytest/test_cases --fixture-mode=marker</code></td>
+<td>Task <code>TEST CASE: ALL</code> → <code>marker</code></td>
+</tr>
+<tr>
+<td>Force Mock mode</td>
+<td><code>.\.venv\Scripts\python.exe -m pytest test_programs/pytest/test_cases --fixture-mode=mock</code></td>
+<td>Task <code>TEST CASE: ALL</code> → <code>mock</code></td>
+</tr>
+<tr>
+<td><strong>One TEST ID</strong></td>
+<td><code>.\.venv\Scripts\python.exe -m pytest test_programs/pytest/test_cases --test-id CT-UART-001 --fixture-mode=mock</code></td>
+<td>Task <code>TEST CASE: TEST ID</code></td>
+</tr>
+</tbody>
+</table>
 <p><br/></p>
-<div class="highlight"><pre><span></span><code><span class="p">.\.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">-m</span> <span class="n">pytest</span>
-</code></pre></div>
-<p><br/></p>
-<p>Run all CT Test Cases with their marker modes:</p>
-<p><br/></p>
-<div class="highlight"><pre><span></span><code><span class="p">.\.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">-m</span> <span class="n">pytest</span> <span class="n">test_programs</span><span class="p">/</span><span class="n">pytest</span><span class="p">/</span><span class="n">test_cases</span> <span class="p">-</span><span class="n">-fixture-mode</span><span class="p">=</span><span class="n">marker</span>
-</code></pre></div>
-<p><br/></p>
-<p>Force Mock mode:</p>
-<p><br/></p>
-<div class="highlight"><pre><span></span><code><span class="p">.\.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">-m</span> <span class="n">pytest</span> <span class="n">test_programs</span><span class="p">/</span><span class="n">pytest</span><span class="p">/</span><span class="n">test_cases</span> <span class="p">-</span><span class="n">-fixture-mode</span><span class="p">=</span><span class="n">mock</span>
-</code></pre></div>
-<p><br/></p>
-<p>Run one TEST ID:</p>
-<p><br/></p>
-<div class="highlight"><pre><span></span><code><span class="p">.\.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">-m</span> <span class="n">pytest</span> <span class="n">test_programs</span><span class="p">/</span><span class="n">pytest</span><span class="p">/</span><span class="n">test_cases</span> <span class="p">-</span><span class="n">-test-id</span> <span class="n">CT-UART</span><span class="p">-</span><span class="n">001</span> <span class="p">-</span><span class="n">-fixture-mode</span><span class="p">=</span><span class="n">mock</span>
-</code></pre></div>
-<p><br/></p>
-<p>The current executable CT Test Cases use Mock implementations. Selecting HIL fails explicitly where a physical Fixture implementation has not been completed.</p>
+<div class="admonition warning">
+<p class="admonition-title">HIL</p>
+<p>The current executable CT Test Cases use Mock implementations.
+Selecting HIL fails explicitly where a physical Fixture implementation has not been completed.</p>
+</div>
 <p><br/></p>
 <h2 id="test-coverage">Test Coverage</h2>
 <p><br/></p>
@@ -689,28 +908,35 @@ Write Result JSON and Test Log
 <div class="highlight"><pre><span></span><code><span class="p">.\.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">-m</span> <span class="n">pytest</span> <span class="n">test_programs</span><span class="p">/</span><span class="n">pytest</span><span class="p">/</span><span class="n">test_cases</span> <span class="p">-</span><span class="n">-fixture-mode</span><span class="p">=</span><span class="n">mock</span> <span class="p">-</span><span class="n">-cov</span><span class="p">=</span><span class="n">test_envs</span> <span class="p">-</span><span class="n">-cov-report</span><span class="p">=</span><span class="n">term-missing</span>
 </code></pre></div>
 <p><br/></p>
-<p><code>pytest-cov</code> stores coverage data in <code>.coverage</code>. Add <code>--cov-report=html</code> when an HTML report under <code>htmlcov/</code> is needed.</p>
-<p><br/></p>
-<p>In VS Code Testing, select a Pytest node and use <strong>Run Test with Coverage</strong>. Coverage measures executed Python code; it does not measure physical HIL signal or protocol coverage.</p>
+<div class="admonition tip">
+<p class="admonition-title">HTML coverage</p>
+<p><code>pytest-cov</code> stores coverage data in <code>.coverage</code>. Add <code>--cov-report=html</code> when an HTML report under <code>htmlcov/</code> is needed.
+In VS Code Testing, select a Pytest node and use <strong>Run Test with Coverage</strong>.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">What coverage measures</p>
+<p>Coverage measures executed Python code; it does not measure physical HIL signal or protocol coverage.</p>
+</div>
 <p><br/></p>
 <h2 id="result-and-report">Result and Report</h2>
 <p><br/></p>
 <p>Pytest execution and Report generation are separate operations.</p>
 <p><br/></p>
-<div class="highlight"><pre><span></span><code>Pytest execution
-      ↓
-Result JSON + Test Log
-      ↓
-test_envs.tools.test_result
-      ↓
-Local LLM analysis
-      ↓
-Conditional escalation decision
-      ↓
-Canonical Markdown
-      ├── MkDocs Results
-      └── Pandoc Report
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    RUN["**Pytest execution**"] --&gt; RES["Result JSON &lt;br/&gt; + Test Log"]
+    RES --&gt; TR["test_envs.tools.test_result"]
+    TR --&gt; LLM["Local LLM analysis"]
+    LLM --&gt; ESC["Conditional &lt;br/&gt; escalation decision"]
+    ESC --&gt; MD["**Canonical Markdown**"]
+    MD --&gt; SITE["**MkDocs Results**"]
+    MD --&gt; PAN["Pandoc Report"]
+
+    classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
+    classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a
+    classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
+    class RUN entry
+    class RES,MD,PAN result
+    class SITE focus</code></pre>
 <p><br/></p>
 <table>
 <thead>
@@ -751,14 +977,21 @@ Canonical Markdown
 </tbody>
 </table>
 <p><br/></p>
-<p>Generate every pending Markdown report and publish MkDocs result pages:</p>
+<p>Generate every pending Markdown report and publish MkDocs result pages
+(VS Code: <code>REPORT-Mkdocs: Generate Markdown to Pytest/Unittest</code>):</p>
 <p><br/></p>
 <div class="highlight"><pre><span></span><code><span class="p">.\.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">-m</span> <span class="n">test_envs</span><span class="p">.</span><span class="n">tools</span><span class="p">.</span><span class="n">test_result</span> <span class="p">-</span><span class="n">-pending</span> <span class="p">-</span><span class="n">-docs</span>
 </code></pre></div>
 <p><br/></p>
-<p>If Ollama is unavailable or returns invalid analysis, the reporter records the attempts and uses deterministic fallback analysis so Report generation can continue.</p>
-<p><br/></p>
-<p>See <a href="tests/pytest/index.html">Pytest Results</a> for published results.</p>
+<div class="admonition info">
+<p class="admonition-title">Ollama fallback</p>
+<p>If Ollama is unavailable or returns invalid analysis, the reporter records the attempts
+and uses deterministic fallback analysis so Report generation can continue.</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">Browse published test results</p>
+<p><a href="tests/pytest/index.html">Pytest Results</a></p>
+</div>
 <p><br/></p>
 </article>
 </div>
@@ -767,38 +1000,10 @@ Canonical Markdown
 </div>
 <button class="md-top md-icon" data-md-component="top" hidden="" type="button">
 <svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"></path></svg>
-  맨위로
+  Back to top
 </button>
 </main>
 <footer class="md-footer">
-<nav aria-label="하단/푸터" class="md-footer__inner md-grid">
-<a aria-label="이전: Unittest" class="md-footer__link md-footer__link--prev" href="unittest_framework.html">
-<div class="md-footer__button md-icon">
-<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
-</div>
-<div class="md-footer__title">
-<span class="md-footer__direction">
-                이전
-              </span>
-<div class="md-ellipsis">
-                Unittest
-              </div>
-</div>
-</a>
-<a aria-label="다음: Unittest" class="md-footer__link md-footer__link--next" href="unittest_operation.html">
-<div class="md-footer__title">
-<span class="md-footer__direction">
-                다음
-              </span>
-<div class="md-ellipsis">
-                Unittest
-              </div>
-</div>
-<div class="md-footer__button md-icon">
-<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"></path></svg>
-</div>
-</a>
-</nav>
 <div class="md-footer-meta md-typeset">
 <div class="md-footer-meta__inner md-grid">
 <div class="md-copyright">
@@ -821,8 +1026,8 @@ Canonical Markdown
 <div class="md-dialog__inner md-typeset"></div>
 </div>
 <div class="md-progress" data-md-component="progress" role="progressbar"></div>
-<script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["toc.follow", "navigation.instant", "navigation.instant.progress", "navigation.path", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.tooltips", "content.code.copy"], "search": "assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\ud074\ub9bd\ubcf4\ub4dc\uc5d0 \ubcf5\uc0ac\ub428", "clipboard.copy": "\ud074\ub9bd\ubcf4\ub4dc\ub85c \ubcf5\uc0ac", "search.result.more.one": "\uc774 \ubb38\uc11c\uc5d0\uc11c 1\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.more.other": "\uc774 \ubb38\uc11c\uc5d0\uc11c #\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.none": "\uac80\uc0c9\uc5b4\uc640 \uc77c\uce58\ud558\ub294 \ubb38\uc11c\uac00 \uc5c6\uc2b5\ub2c8\ub2e4", "search.result.one": "1\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.other": "#\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.placeholder": "\uac80\uc0c9\uc5b4\ub97c \uc785\ub825\ud558\uc138\uc694", "search.result.term.missing": "\ud3ec\ud568\ub418\uc9c0 \uc54a\uc740 \uac80\uc0c9\uc5b4", "select.version": "\ubc84\uc804 \uc120\ud0dd"}, "version": null}</script>
-<script src="assets/javascripts/bundle.c21346df.min.js"></script>
+<script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["toc.follow", "navigation.instant", "navigation.instant.progress", "navigation.path", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.tooltips", "content.code.copy"], "search": "assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+<script src="assets/javascripts/bundle.a5f9d56c.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-MML-AM_CHTML"></script>
 <script src="https://unpkg.com/mermaid@11.12.0/dist/mermaid.min.js"></script>
 <script src="javascripts/mermaid-init.js"></script>

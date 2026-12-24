@@ -1,15 +1,15 @@
 
 <!DOCTYPE html>
 
-<html class="no-js" lang="ko">
+<html class="no-js" lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
-<meta content="Test results and execution history" name="description"/>
-<link href="vscode_environment.html" rel="next"/>
+<meta content="AI-driven continuous testing, architecture, and execution history" name="description"/>
+<link href="overview/core-features.html" rel="next"/>
 <link href="imgs/logo.jpg" rel="icon"/>
-<meta content="mkdocs-1.6.1, mkdocs-material-9.8.0" name="generator"/>
-<title>AI-driven CI/CT</title>
+<meta content="mkdocs-1.6.1, mkdocs-material-9.8.3" name="generator"/>
+<title>Introduction - AI-driven CI/CT</title>
 <link href="assets/stylesheets/main.57a0d79d.min.css" rel="stylesheet"/>
 <link href="assets/stylesheets/palette.fb2fffe2.min.css" rel="stylesheet"/>
 <script src="https://unpkg.com/iframe-worker/shim"></script>
@@ -20,22 +20,22 @@
 <link href="stylesheets/2_toc.css" rel="stylesheet"/>
 <link href="stylesheets/3_admonition.css" rel="stylesheet"/>
 <link href="stylesheets/4_numbering.css" rel="stylesheet"/>
-<script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+<script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
 </head>
 <body data-md-color-accent="indigo" data-md-color-primary="indigo" data-md-color-scheme="default" dir="ltr">
 <input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
 <input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
 <label class="md-overlay" for="__drawer"></label>
 <div data-md-component="skip">
-<a class="md-skip" href="#ai-driven-continuous-testing">
-          콘텐츠로 이동
+<a class="md-skip" href="#introduction">
+          Skip to content
         </a>
 </div>
 <div data-md-component="announce">
 </div>
 <header class="md-header md-header--shadow" data-md-component="header">
-<nav aria-label="상단/헤더" class="md-header__inner md-grid">
-<a aria-label="AI-driven CI/CT" class="md-header__button md-logo" data-md-component="logo" href="index.html" title="AI-driven CI/CT">
+<nav aria-label="Header" class="md-header__inner md-grid">
+<a aria-label="AI-driven CI/CT" class="md-header__button md-logo" data-md-component="logo" href="." title="AI-driven CI/CT">
 <img alt="logo" src="imgs/logo.jpg"/>
 </a>
 <label class="md-header__button md-icon" for="__drawer">
@@ -51,7 +51,7 @@
 <div class="md-header__topic" data-md-component="header-topic">
 <span class="md-ellipsis">
             
-              Overview
+              Introduction
             
           </span>
 </div>
@@ -79,13 +79,13 @@
 <label class="md-search__overlay" for="__search"></label>
 <div class="md-search__inner" role="search">
 <form class="md-search__form" name="search">
-<input aria-label="검색" autocapitalize="off" autocomplete="off" autocorrect="off" class="md-search__input" data-md-component="search-query" name="query" placeholder="검색" required="" spellcheck="false" type="text"/>
+<input aria-label="Search" autocapitalize="off" autocomplete="off" autocorrect="off" class="md-search__input" data-md-component="search-query" name="query" placeholder="Search" required="" spellcheck="false" type="text"/>
 <label class="md-search__icon md-icon" for="__search">
 <svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
 <svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
 </label>
-<nav aria-label="검색" class="md-search__options">
-<button aria-label="지우기" class="md-search__icon md-icon" tabindex="-1" title="지우기" type="reset">
+<nav aria-label="Search" class="md-search__options">
+<button aria-label="Clear" class="md-search__icon md-icon" tabindex="-1" title="Clear" type="reset">
 <svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
 </button>
 </nav>
@@ -95,7 +95,7 @@
 <div class="md-search__scrollwrap" data-md-scrollfix="" tabindex="0">
 <div class="md-search-result" data-md-component="search-result">
 <div class="md-search-result__meta">
-            검색 초기화
+            Initializing search
           </div>
 <ol class="md-search-result__list" role="presentation"></ol>
 </div>
@@ -104,7 +104,7 @@
 </div>
 </div>
 <div class="md-header__source">
-<a class="md-source" data-md-component="source" href="https://github.com/JeonghunLee/AI-driven-CI-CT" title="저장소로 이동">
+<a class="md-source" data-md-component="source" href="https://github.com/JeonghunLee/AI-driven-CI-CT" title="Go to repository">
 <div class="md-source__icon md-icon">
 <svg viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
 </div>
@@ -121,15 +121,15 @@
 <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
 <div class="md-sidebar__scrollwrap">
 <div class="md-sidebar__inner">
-<nav aria-label="네비게이션" class="md-nav md-nav--primary" data-md-level="0">
+<nav aria-label="Navigation" class="md-nav md-nav--primary" data-md-level="0">
 <label class="md-nav__title" for="__drawer">
-<a aria-label="AI-driven CI/CT" class="md-nav__button md-logo" data-md-component="logo" href="index.html" title="AI-driven CI/CT">
+<a aria-label="AI-driven CI/CT" class="md-nav__button md-logo" data-md-component="logo" href="." title="AI-driven CI/CT">
 <img alt="logo" src="imgs/logo.jpg"/>
 </a>
     AI-driven CI/CT
   </label>
 <div class="md-nav__source">
-<a class="md-source" data-md-component="source" href="https://github.com/JeonghunLee/AI-driven-CI-CT" title="저장소로 이동">
+<a class="md-source" data-md-component="source" href="https://github.com/JeonghunLee/AI-driven-CI-CT" title="Go to repository">
 <div class="md-source__icon md-icon">
 <svg viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
 </div>
@@ -139,9 +139,9 @@
 </a>
 </div>
 <ul class="md-nav__list" data-md-scrollfix="">
-<li class="md-nav__item md-nav__item--active">
-<input class="md-nav__toggle md-toggle" id="__toc" type="checkbox"/>
-<label class="md-nav__link md-nav__link--active" for="__toc">
+<li class="md-nav__item md-nav__item--active md-nav__item--nested">
+<input checked="" class="md-nav__toggle md-toggle" id="__nav_1" type="checkbox"/>
+<label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="0">
 <span class="md-ellipsis">
     
   
@@ -152,117 +152,50 @@
   </span>
 <span class="md-nav__icon md-icon"></span>
 </label>
+<nav aria-expanded="true" aria-labelledby="__nav_1_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_1">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Overview
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item md-nav__item--active">
+<input class="md-nav__toggle md-toggle" id="__toc" type="checkbox"/>
+<label class="md-nav__link md-nav__link--active" for="__toc">
+<span class="md-ellipsis">
+    
+  
+    Introduction
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
 <a class="md-nav__link md-nav__link--active" href="index.html">
 <span class="md-ellipsis">
     
   
-    Overview
+    Introduction
   
 
     
   </span>
 </a>
-<nav aria-label="목차" class="md-nav md-nav--secondary">
+<nav aria-label="Table of contents" class="md-nav md-nav--secondary">
 <label class="md-nav__title" for="__toc">
 <span class="md-nav__icon md-icon"></span>
-      목차
+      Table of contents
     </label>
 <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
 <li class="md-nav__item">
-<a class="md-nav__link" href="#system-overview">
+<a class="md-nav__link" href="#where-to-start">
 <span class="md-ellipsis">
       
-        System Overview
-      
-    </span>
-</a>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="#mcp-server-role">
-<span class="md-ellipsis">
-      
-        MCP Server Role
-      
-    </span>
-</a>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="#documents">
-<span class="md-ellipsis">
-      
-        Documents
-      
-    </span>
-</a>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="#test-flow">
-<span class="md-ellipsis">
-      
-        TEST Flow
-      
-    </span>
-</a>
-<nav aria-label="TEST Flow" class="md-nav">
-<ul class="md-nav__list">
-<li class="md-nav__item">
-<a class="md-nav__link" href="#vs-code-based-flow">
-<span class="md-ellipsis">
-      
-        VS Code-based flow
-      
-    </span>
-</a>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="#ai-agent-based-mcp-flow">
-<span class="md-ellipsis">
-      
-        AI Agent-based MCP flow
-      
-    </span>
-</a>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="#github-actions-based-flow">
-<span class="md-ellipsis">
-      
-        GitHub Actions-based flow
-      
-    </span>
-</a>
-<nav aria-label="GitHub Actions-based flow" class="md-nav">
-<ul class="md-nav__list">
-<li class="md-nav__item">
-<a class="md-nav__link" href="#continuous-testyml">
-<span class="md-ellipsis">
-      
-        continuous-test.yml
-      
-    </span>
-</a>
-</li>
-</ul>
-</nav>
-</li>
-</ul>
-</nav>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="#test-system">
-<span class="md-ellipsis">
-      
-        Test System
-      
-    </span>
-</a>
-<nav aria-label="Test System" class="md-nav">
-<ul class="md-nav__list">
-<li class="md-nav__item">
-<a class="md-nav__link" href="#test-identifier">
-<span class="md-ellipsis">
-      
-        TEST Identifier
+        Where to start
       
     </span>
 </a>
@@ -271,35 +204,16 @@
 </nav>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#local-llm">
+<a class="md-nav__link" href="overview/core-features.html">
 <span class="md-ellipsis">
-      
-        Local LLM
-      
-    </span>
+    
+  
+    Core Features
+  
+
+    
+  </span>
 </a>
-<nav aria-label="Local LLM" class="md-nav">
-<ul class="md-nav__list">
-<li class="md-nav__item">
-<a class="md-nav__link" href="#local-llm-roles">
-<span class="md-ellipsis">
-      
-        Local LLM roles
-      
-    </span>
-</a>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="#pytest-analysis-flow">
-<span class="md-ellipsis">
-      
-        Pytest analysis flow
-      
-    </span>
-</a>
-</li>
-</ul>
-</nav>
 </li>
 </ul>
 </nav>
@@ -310,7 +224,7 @@
 <span class="md-ellipsis">
     
   
-    Getting Started
+    Architecture
   
 
     
@@ -322,17 +236,17 @@
 <span class="md-nav__icon md-icon"></span>
             
   
-    Getting Started
+    Architecture
   
 
           </label>
 <ul class="md-nav__list" data-md-scrollfix="">
 <li class="md-nav__item">
-<a class="md-nav__link" href="vscode_environment.html">
+<a class="md-nav__link" href="architecture/system-architecture.html">
 <span class="md-ellipsis">
     
   
-    Setup VSCode
+    System Architecture
   
 
     
@@ -340,11 +254,11 @@
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="python_environment.html">
+<a class="md-nav__link" href="architecture/ai-agent-mcp.html">
 <span class="md-ellipsis">
     
   
-    Setup Python
+    AI Agent &amp; MCP
   
 
     
@@ -352,11 +266,11 @@
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="local_llm_environment.html">
+<a class="md-nav__link" href="architecture/test-pipeline.html">
 <span class="md-ellipsis">
     
   
-    Setup Ollama LLM
+    Test Pipeline
   
 
     
@@ -364,11 +278,23 @@
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="mcp_environment.html">
+<a class="md-nav__link" href="architecture/mock-qemu-hil.html">
 <span class="md-ellipsis">
     
   
-    Setup MCP
+    Mock / QEMU / HIL
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="architecture/report-pipeline.html">
+<span class="md-ellipsis">
+    
+  
+    Report Pipeline
   
 
     
@@ -384,7 +310,7 @@
 <span class="md-ellipsis">
     
   
-    TEST Framework
+    Getting Started
   
 
     
@@ -396,17 +322,17 @@
 <span class="md-nav__icon md-icon"></span>
             
   
-    TEST Framework
+    Getting Started
   
 
           </label>
 <ul class="md-nav__list" data-md-scrollfix="">
 <li class="md-nav__item">
-<a class="md-nav__link" href="pytest_framework.html">
+<a class="md-nav__link" href="getting-started/quick-start.html">
 <span class="md-ellipsis">
     
   
-    Pytest (HIL or Mock)
+    Quick Start
   
 
     
@@ -414,11 +340,59 @@
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="unittest_framework.html">
+<a class="md-nav__link" href="python_environment.html">
 <span class="md-ellipsis">
     
   
-    Unittest
+    Python
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="vscode_environment.html">
+<span class="md-ellipsis">
+    
+  
+    VS Code
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="local_llm_environment.html">
+<span class="md-ellipsis">
+    
+  
+    Ollama
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="mcp_environment.html">
+<span class="md-ellipsis">
+    
+  
+    MCP
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="github_environment.html">
+<span class="md-ellipsis">
+    
+  
+    GitHub
   
 
     
@@ -434,7 +408,7 @@
 <span class="md-ellipsis">
     
   
-    TEST Operation
+    Test Framework
   
 
     
@@ -446,13 +420,14 @@
 <span class="md-nav__icon md-icon"></span>
             
   
-    TEST Operation
+    Test Framework
   
 
           </label>
 <ul class="md-nav__list" data-md-scrollfix="">
-<li class="md-nav__item">
-<a class="md-nav__link" href="pytest_operation.html">
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_4_1" type="checkbox"/>
+<label class="md-nav__link" for="__nav_4_1" id="__nav_4_1_label" tabindex="0">
 <span class="md-ellipsis">
     
   
@@ -461,10 +436,71 @@
 
     
   </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_4_1_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_4_1">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Pytest
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="pytest_framework.html">
+<span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="unittest_operation.html">
+<a class="md-nav__link" href="test-framework/test-interface.html">
+<span class="md-ellipsis">
+    
+  
+    Test Interface
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="test-framework/test-equipment.html">
+<span class="md-ellipsis">
+    
+  
+    Test Equipment
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="test-framework/fixtures.html">
+<span class="md-ellipsis">
+    
+  
+    Fixtures
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="unittest_framework.html">
 <span class="md-ellipsis">
     
   
@@ -484,7 +520,7 @@
 <span class="md-ellipsis">
     
   
-    TEST Results
+    Test Operation
   
 
     
@@ -496,7 +532,69 @@
 <span class="md-nav__icon md-icon"></span>
             
   
-    TEST Results
+    Test Operation
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="test-operation/vscode.html">
+<span class="md-ellipsis">
+    
+  
+    VS Code
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="test-operation/ai-agent.html">
+<span class="md-ellipsis">
+    
+  
+    AI Agent
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="test-operation/github-actions.html">
+<span class="md-ellipsis">
+    
+  
+    GitHub
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_6" type="checkbox"/>
+<label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Test Results
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_6_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_6">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Test Results
   
 
           </label>
@@ -506,7 +604,7 @@
 <span class="md-ellipsis">
     
   
-    Pytest
+    Pytest Results
   
 
     
@@ -518,7 +616,69 @@
 <span class="md-ellipsis">
     
   
-    Unittest
+    Unittest Results
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_7" type="checkbox"/>
+<label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Developer Guide
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_7_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_7">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Developer Guide
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="developer-guide/configuration.html">
+<span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="developer-guide/repository-structure.html">
+<span class="md-ellipsis">
+    
+  
+    Repository Structure
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="developer-guide/extension-guide.html">
+<span class="md-ellipsis">
+    
+  
+    Extension Guide
   
 
     
@@ -548,144 +708,20 @@
 <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
 <div class="md-sidebar__scrollwrap">
 <div class="md-sidebar__inner">
-<nav aria-label="목차" class="md-nav md-nav--secondary">
+<nav aria-label="Table of contents" class="md-nav md-nav--secondary">
 <label class="md-nav__title" for="__toc">
 <span class="md-nav__icon md-icon"></span>
-      목차
+      Table of contents
     </label>
 <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
 <li class="md-nav__item">
-<a class="md-nav__link" href="#system-overview">
+<a class="md-nav__link" href="#where-to-start">
 <span class="md-ellipsis">
       
-        System Overview
+        Where to start
       
     </span>
 </a>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="#mcp-server-role">
-<span class="md-ellipsis">
-      
-        MCP Server Role
-      
-    </span>
-</a>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="#documents">
-<span class="md-ellipsis">
-      
-        Documents
-      
-    </span>
-</a>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="#test-flow">
-<span class="md-ellipsis">
-      
-        TEST Flow
-      
-    </span>
-</a>
-<nav aria-label="TEST Flow" class="md-nav">
-<ul class="md-nav__list">
-<li class="md-nav__item">
-<a class="md-nav__link" href="#vs-code-based-flow">
-<span class="md-ellipsis">
-      
-        VS Code-based flow
-      
-    </span>
-</a>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="#ai-agent-based-mcp-flow">
-<span class="md-ellipsis">
-      
-        AI Agent-based MCP flow
-      
-    </span>
-</a>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="#github-actions-based-flow">
-<span class="md-ellipsis">
-      
-        GitHub Actions-based flow
-      
-    </span>
-</a>
-<nav aria-label="GitHub Actions-based flow" class="md-nav">
-<ul class="md-nav__list">
-<li class="md-nav__item">
-<a class="md-nav__link" href="#continuous-testyml">
-<span class="md-ellipsis">
-      
-        continuous-test.yml
-      
-    </span>
-</a>
-</li>
-</ul>
-</nav>
-</li>
-</ul>
-</nav>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="#test-system">
-<span class="md-ellipsis">
-      
-        Test System
-      
-    </span>
-</a>
-<nav aria-label="Test System" class="md-nav">
-<ul class="md-nav__list">
-<li class="md-nav__item">
-<a class="md-nav__link" href="#test-identifier">
-<span class="md-ellipsis">
-      
-        TEST Identifier
-      
-    </span>
-</a>
-</li>
-</ul>
-</nav>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="#local-llm">
-<span class="md-ellipsis">
-      
-        Local LLM
-      
-    </span>
-</a>
-<nav aria-label="Local LLM" class="md-nav">
-<ul class="md-nav__list">
-<li class="md-nav__item">
-<a class="md-nav__link" href="#local-llm-roles">
-<span class="md-ellipsis">
-      
-        Local LLM roles
-      
-    </span>
-</a>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="#pytest-analysis-flow">
-<span class="md-ellipsis">
-      
-        Pytest analysis flow
-      
-    </span>
-</a>
-</li>
-</ul>
-</nav>
 </li>
 </ul>
 </nav>
@@ -694,8 +730,28 @@
 </div>
 <div class="md-content" data-md-component="content">
 <article class="md-content__inner md-typeset">
-<h1 id="ai-driven-continuous-testing">AI-driven Continuous Testing</h1>
-<h2 id="system-overview">System Overview</h2>
+<h1 id="introduction">Introduction</h1>
+<p><br/></p>
+<div class="admonition abstract">
+<p class="admonition-title">AI-driven Continuous Testing</p>
+<p><strong>AI-driven Continuous Testing</strong> brings unit tests, integration tests, and hardware validation together for embedded software.
+Run tests from <strong>VS Code</strong>, a <strong>local MCP client</strong>, or <strong>GitHub Actions</strong>.
+Review reports and execution history based on the saved JSON results and logs.</p>
+</div>
+<pre class="mermaid"><code>flowchart LR
+    VS["**VS Code**"] --&gt; RUN["pytest CT &lt;br/&gt; Unittest"]
+    MCP["**AI Agent** &lt;br/&gt; Local MCP"] --&gt; RUN
+    GH["**GitHub** &lt;br/&gt; Issue / Actions"] --&gt; RUN
+    RUN --&gt; RES["Result JSON &lt;br/&gt; and log"]
+    RES --&gt; REP["Markdown report &lt;br/&gt; Ollama analysis"]
+    REP --&gt; SITE["**MkDocs** &lt;br/&gt; execution history"]
+
+    classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
+    classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a
+    classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
+    class VS,MCP,GH entry
+    class RES,REP result
+    class SITE focus</code></pre>
 <p><br/></p>
 <table>
 <thead>
@@ -740,867 +796,54 @@
 </tbody>
 </table>
 <p><br/></p>
-<p>Go to <a href="https://jeonghunlee.github.io/vscode_doc/#vscode-testing">VSCode Testing</a> </p>
+<div class="admonition info">
+<p class="admonition-title">VS Code Testing guide</p>
+<p><a href="https://jeonghunlee.github.io/vscode_doc/#vscode-testing">VS Code Testing</a></p>
+</div>
 <div class="admonition success">
 <p class="admonition-title">AI Agent workflow based on MCP</p>
 <p>Connect Codex, Ollama, and GitHub operations through MCP<br/>
-Support Local MCP execution, GitHub Issue based TEST automation, and documentation-first project flow  <br/>
+Support Local MCP execution, GitHub Issue based TEST automation,
+and documentation-first project flow<br/>
 <a href="https://jeonghunlee.github.io/local-ai-agent-mcp/index.html">https://jeonghunlee.github.io/local-ai-agent-mcp/index.html</a></p>
 </div>
-<p><br/></p>
-<h2 id="mcp-server-role">MCP Server Role</h2>
-<p><br/></p>
-<p><code>test_envs.mcp_server</code> is the local test-control boundary for an MCP-capable host such as Codex or VS Code. It runs through <code>stdio</code>; it does not open a network port or accept arbitrary shell commands.</p>
-<table>
-<thead>
-<tr>
-<th>Responsibility</th>
-<th>MCP server behavior</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Environment discovery</td>
-<td>Returns OS, Python/venv, Ollama model, Pandoc, and execution permission status before a test starts</td>
-</tr>
-<tr>
-<td>Allowlisted execution</td>
-<td>Lists and runs only cataloged Pytest TEST IDs and defined Unittest scopes; arbitrary paths and node IDs are rejected</td>
-</tr>
-<tr>
-<td>Test orchestration</td>
-<td>Serializes requests, runs the selected test process, then returns normalized status and artifact paths as structured MCP output</td>
-</tr>
-<tr>
-<td>Report operations</td>
-<td>Generates or refreshes Markdown/Pandoc reports; MkDocs publication is an explicit opt-in operation</td>
-</tr>
-<tr>
-<td>Safety boundary</td>
-<td>HIL requires <code>PYTEST_HIL_ALLOW=true</code>; documentation publication requires <code>MKDOC_UPDATE=true</code>; both are disabled by default</td>
-</tr>
-<tr>
-<td>CI separation</td>
-<td>Local MCP is a direct, local control path. GitHub Issue Forms continue to route only to GitHub-hosted or self-hosted runners</td>
-</tr>
-</tbody>
-</table>
-<pre class="mermaid"><code>flowchart TD
-    HOST[Codex / VS Code] --&gt;|stdio MCP| SERVER[test_envs.mcp_server]
-    SERVER --&gt;|allowlisted request| TEST[Pytest CT or Unittest]
-    TEST --&gt; RESULT[Normalized result and reports]
-    RESULT --&gt;|structured response| HOST</code></pre>
-<p>For the tool list, configuration, and transport details, see <a href="mcp_environment.html">MCP Environment</a>.</p>
-<p><br/></p>
-<h2 id="documents">Documents</h2>
+<h2 id="where-to-start">Where to start</h2>
 <p><br/></p>
 <table>
 <thead>
 <tr>
-<th>Scope</th>
-<th>Document</th>
-<th>Components</th>
+<th>Goal</th>
+<th>Documentation</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Python Environment</td>
-<td><a href="python_environment.html">python_environment.md</a></td>
-<td>OS, Python, venv, dependencies</td>
+<td>Run a first test without hardware</td>
+<td><a href="getting-started/quick-start.html">Quick Start</a></td>
 </tr>
 <tr>
-<td>Local LLM Environment</td>
-<td><a href="local_llm_environment.html">local_llm_environment.md</a></td>
-<td>Ollama, model, prompt, check</td>
+<td>Understand the components and data flow</td>
+<td><a href="architecture/system-architecture.html">System Architecture</a></td>
 </tr>
 <tr>
-<td>VS Code Environment</td>
-<td><a href="vscode_environment.html">vscode_environment.md</a></td>
-<td>Settings, Launch, Tasks, Testing</td>
+<td>Write a test or add equipment</td>
+<td><a href="pytest_framework.html">Pytest</a> · <a href="developer-guide/extension-guide.html">Extension Guide</a></td>
 </tr>
 <tr>
-<td>MCP Environment</td>
-<td><a href="mcp_environment.html">mcp_environment.md</a></td>
-<td>External <code>stdio</code> tools, execution controls, HIL safety</td>
+<td>Request a test in CI</td>
+<td><a href="test-operation/github-actions.html">GitHub</a></td>
 </tr>
 <tr>
-<td>Pytest Operation</td>
-<td><a href="pytest_operation.html">pytest_operation.md</a></td>
-<td>TEST ID, Fixture, Mock/HIL, Local LLM</td>
-</tr>
-<tr>
-<td>Unittest Operation</td>
-<td><a href="unittest_operation.html">unittest_operation.md</a></td>
-<td>Function, Execution ID, Result, Markdown</td>
-</tr>
-<tr>
-<td>Pytest / HIL / Mock</td>
-<td><a href="pytest_framework.html">pytest_framework.md</a></td>
-<td>Test cases, fixture mapping, mode selection, HIL gate</td>
-</tr>
-<tr>
-<td>Unittest</td>
-<td><a href="unittest_framework.html">unittest_framework.md</a></td>
-<td>Function result contract</td>
-</tr>
-<tr>
-<td>Pytest Results</td>
-<td><a href="tests/pytest/index.html">tests/pytest/index.md</a></td>
-<td>TEST ID, Execution history</td>
-</tr>
-<tr>
-<td>Unittest Results</td>
-<td><a href="tests/unittest/index.html">tests/unittest/index.md</a></td>
-<td>Function count, Execution history</td>
+<td>Review previous runs</td>
+<td><a href="tests/pytest/index.html">Pytest Results</a> · <a href="tests/unittest/index.html">Unittest Results</a></td>
 </tr>
 </tbody>
 </table>
-<p><br/></p>
-<h2 id="test-flow">TEST Flow</h2>
-<p><br/></p>
-<p>The project supports three test-entry forms. Each form runs the same allowlisted test pipeline and creates execution artifacts: normalized result JSON and log files, canonical Markdown, published test-history Markdown, and optional Pandoc HTML/DOCX files. Test source files are selected from the catalog or scope; execution creates result and report files rather than arbitrary new test source code.</p>
-<table>
-<thead>
-<tr>
-<th>Test-entry form</th>
-<th>Request and execution</th>
-<th>Generated documentation and files</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>VS Code</td>
-<td>Testing explorer, Run and Debug, or Tasks runs local Pytest CT and Unittest</td>
-<td>Result JSON/log → Markdown → optional HTML/DOCX; MkDocs history is updated when requested</td>
-</tr>
-<tr>
-<td>AI Agent MCP</td>
-<td>Codex calls <code>get_test_envs</code>, selects an allowlisted TEST ID or scope, then calls an MCP test tool</td>
-<td>Structured MCP result with result/log/Markdown paths; optional HTML/DOCX conversion uses the same report pipeline</td>
-</tr>
-<tr>
-<td>GitHub Issue and Actions</td>
-<td>A GitHub Issue Form or <code>workflow_dispatch</code> request is normalized, labeled, and run by a GitHub-hosted or self-hosted runner</td>
-<td>Workflow artifacts and canonical Markdown; selected HTML/DOCX reports are generated by the same Pandoc conversion path</td>
-</tr>
-</tbody>
-</table>
-<pre class="mermaid"><code>flowchart TD
-    VSCODE[VS Code]
-    AGENT[Codex AI Agent / MCP]
-    ISSUE[GitHub Issue Form or workflow_dispatch]
-    TEST[Allowlisted Pytest CT or Unittest]
-    RESULT[result JSON and log]
-    MARKDOWN[Canonical Markdown and test history]
-    PANDOC[Optional HTML / DOCX]
-
-    VSCODE --&gt; TEST
-    AGENT --&gt; TEST
-    ISSUE --&gt; TEST
-    TEST --&gt; RESULT --&gt; MARKDOWN --&gt; PANDOC</code></pre>
-<p><br/></p>
-<h3 id="vs-code-based-flow">VS Code-based flow</h3>
-<p><br/></p>
-<p>Go To <a href="https://jeonghunlee.github.io/vscode_doc/#settingjson">VS Code Testing Setup</a> <br/>
-Go To <a href="https://jeonghunlee.github.io/vscode_doc/#vscode-testing">VS Code Testing</a> </p>
-<p><br/></p>
-<pre class="mermaid"><code>flowchart TD
-    VSCODE[VS Code]
-    EXTENSION[VS Extension Testing]
-    TASK[VS Code Task]
-    ENV[TEST System Environment]
-    PYTEST[Pytest Operation]
-    UNITTEST[Unittest Operation]
-    PYTEST_RESULT[Pytest Result]
-    UNITTEST_RESULT[Unittest Result]
-    LLM[Local LLM]
-    REPORTER["**src:test_envs/tools/mkdocs_reporter**&lt;br/&gt;MarkdownReporter"]
-    MARKDOWN["Pytest / Unittest Markdown"]
-    MKDOCS["MkDocs (TEST Results)"]
-    PANDOC_REPORTER["**src:test_envs/tools/pandoc_reporter**&lt;br/&gt;convert"]
-    PANDOC[Pandoc Report - HTML / DOCX]
-
-    VSCODE --&gt; EXTENSION
-    VSCODE --&gt; TASK
-    TASK --&gt; ENV
-    ENV -. Runtime and configuration .-&gt; EXTENSION
-
-    EXTENSION --&gt; PYTEST
-    EXTENSION --&gt; UNITTEST
-    TASK --&gt; PYTEST
-
-    PYTEST --&gt; PYTEST_RESULT --&gt; LLM --&gt; REPORTER
-    UNITTEST --&gt; UNITTEST_RESULT --&gt; REPORTER
-
-    TASK --&gt; REPORTER
-    REPORTER --&gt; MARKDOWN
-    MARKDOWN -. Manual --docs .-&gt; MKDOCS
-    MARKDOWN --&gt; PANDOC_REPORTER --&gt; PANDOC
-    TASK --&gt; MKDOCS
-    TASK --&gt; PANDOC_REPORTER
-
-    classDef testResults fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
-    class MKDOCS testResults</code></pre>
-<p><br/></p>
-<table>
-<thead>
-<tr>
-<th>VS Code entry</th>
-<th>Execution scope</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>VS Extension Testing</td>
-<td>Discovers and runs both pytest CT and unittest through the pytest adapter</td>
-</tr>
-<tr>
-<td>VS Code Task</td>
-<td>Prepares the environment, runs pytest CT, generates MkDocs reports, and converts the latest Markdown to Pandoc HTML/DOCX</td>
-</tr>
-<tr>
-<td>Common Markdown reporter</td>
-<td><code>test_envs/tools/mkdocs_reporter</code> renders both pytest and unittest results through <code>MarkdownReporter</code></td>
-</tr>
-<tr>
-<td>Pandoc reporter</td>
-<td><code>test_envs/tools/pandoc_reporter</code> converts the latest common Markdown report to HTML or DOCX</td>
-</tr>
-</tbody>
-</table>
-<div class="admonition success">
-<p class="admonition-title">Automatically Generate Report</p>
-<p>Analyze Result.log and result.json using an LLM, 
-then automatically update the analysis report in the <strong>MkDocs documentation.</strong> </p>
-<ul>
-<li><strong>Left Menu TEST Results</strong> <ul>
-<li>Go To <a href="tests/pytest/index.html">TEST Results Pytest</a> </li>
-<li>Go To <a href="tests/unittest/index.html">TEST Results Unittest</a> </li>
-</ul>
-</li>
-</ul>
+<div class="admonition tip">
+<p class="admonition-title">More</p>
+<p>See <a href="overview/core-features.html">Core Features</a> for the full capabilities.
+<a href="https://jeonghunlee.github.io/project_ai.html#ai-driven-embedded-continuous-testing">Project overview</a></p>
 </div>
-<p><br/></p>
-<h3 id="ai-agent-based-mcp-flow">AI Agent-based MCP flow</h3>
-<p><br/></p>
-<p>Codex or an Ollama-powered AI Agent can use the local <code>ai-driven-ci-ct</code> MCP server as a direct test-control interface. The agent first inspects the environment and allowlisted inventory, selects an approved test or scope, then receives the normalized result and generated report paths as structured tool output. Ollama supplies the local model reasoning; the MCP server performs the allowlisted test execution.</p>
-<pre class="mermaid"><code>flowchart TD
-    AGENT[Codex or Ollama AI Agent]
-    ENV[get_test_envs]
-    INVENTORY[get_test_list_pytest / get_test_list_unittest]
-    SELECT[Select allowlisted TEST ID or Unittest scope]
-    MCP[test_envs.mcp_server]
-    PYTEST[run_test_pytest]
-    UNITTEST[run_test_unittest]
-    REPORT[Markdown / Pandoc reports]
-    RESPONSE[Structured MCP result]
-
-    AGENT --&gt; ENV --&gt; INVENTORY --&gt; SELECT --&gt; MCP
-    MCP --&gt; PYTEST --&gt; REPORT --&gt; RESPONSE --&gt; AGENT
-    MCP --&gt; UNITTEST --&gt; REPORT
-
-    classDef safety fill:#fff3bf,stroke:#f08c00,stroke-width:2px,color:#5f3d00
-    class SELECT safety</code></pre>
-<p><code>test_envs/configs/test_config.json</code> maps an AI Agent command to an allowlisted YAML rule under <code>test_envs/configs/test_rules/</code>. For example, <code>default</code>, <code>uart</code>, <code>usb</code>, <code>network</code>, and <code>all</code> select their registered rule; <code>selected</code> runs listed Pytest TEST IDs and Unittest scopes, while <code>all</code> runs the corresponding catalog or declared scope. Run <code>get_ollama_test_plan(command="usb")</code> to inspect a selection, then <code>run_ollama_test_workflow(command="usb")</code> to execute it.</p>
-<pre class="mermaid"><code>flowchart TD
-    CONFIG[test_config.json command map] --&gt; PLAN[test_rules/*.yaml]
-    PLAN --&gt; SELECT{1. Select test type and mode}
-    SELECT --&gt; PYTEST[Pytest: all or selected TEST IDs]
-    SELECT --&gt; UNITTEST[Unittest: all or selected scopes]
-    PYTEST --&gt; LOG[2. Test log and normalized result]
-    UNITTEST --&gt; LOG
-    LOG --&gt; MARKDOWN[Markdown report]
-    MARKDOWN --&gt; FORMAT{3. Pandoc output}
-    FORMAT --&gt; DOCX[DOCX]
-    FORMAT --&gt; HTML[HTML]
-    PYTEST --&gt; OLLAMA[Ollama result analysis]
-    OLLAMA --&gt; MARKDOWN</code></pre>
-<table>
-<thead>
-<tr>
-<th>AI Agent capability</th>
-<th>MCP boundary</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Inspect readiness</td>
-<td>Reads OS, venv, Ollama, Pandoc, and permission status before execution</td>
-</tr>
-<tr>
-<td>Automate with Ollama</td>
-<td>An Ollama-powered agent can inspect the catalog, choose an approved test, call the MCP test tool, and review the structured result</td>
-</tr>
-<tr>
-<td>Choose a test</td>
-<td>Uses only cataloged Pytest TEST IDs and declared Unittest scopes</td>
-</tr>
-<tr>
-<td>Run and review</td>
-<td>Starts an allowlisted operation and receives status, logs, and report paths without parsing terminal output</td>
-</tr>
-<tr>
-<td>Use Local LLM analysis</td>
-<td>Pytest report generation can invoke the configured local Ollama model; unittest does not invoke Local LLM analysis</td>
-</tr>
-<tr>
-<td>Keep safety controls</td>
-<td>HIL remains blocked until <code>PYTEST_HIL_ALLOW=true</code>; MkDocs publication remains blocked until <code>MKDOC_UPDATE=true</code></td>
-</tr>
-</tbody>
-</table>
-<p>This is a local MCP path, separate from GitHub Issue and GitHub Actions execution. Ollama does not receive unrestricted shell access: test execution remains limited to the MCP server's cataloged Pytest TEST IDs and declared Unittest scopes.</p>
-<p><br/></p>
-<h3 id="github-actions-based-flow">GitHub Actions-based flow</h3>
-<p><br/></p>
-<pre class="mermaid"><code>flowchart TD
-    PUSH["Push to main&lt;br/&gt;Issue Form or Workflow files"]
-    PYTEST_ISSUE["pytest_request.yml&lt;br/&gt;Issue opened / edited / reopened"]
-    UNITTEST_ISSUE["unittest_request.yml&lt;br/&gt;Issue opened / edited / reopened"]
-    CHECK_ISSUE["test_check.yml&lt;br/&gt;Issue opened / edited / reopened"]
-    MANUAL[workflow_dispatch]
-
-    subgraph LABEL_JOB["labels job · ubuntu-latest"]
-        LABELS["Create test-request-runner&lt;br/&gt;and test-check-runner labels"]
-    end
-
-    subgraph REQUEST_JOB["request job · ubuntu-latest"]
-        CHECKOUT_REQUEST[Checkout]
-        APPLY_LABEL[Ensure and apply matching Issue label]
-        PARSER[test_envs.tool_github.issue_parser]
-        OUTPUTS["Normalize request_kind, test settings,&lt;br/&gt;revision, reports, and runner_labels"]
-
-        CHECKOUT_REQUEST --&gt; APPLY_LABEL --&gt; PARSER --&gt; OUTPUTS
-    end
-
-    subgraph TEST_JOB["test job · runs-on: runner_labels"]
-        CHECKOUT_TEST[Checkout requested revision]
-        SETUP_PYTHON[Setup Python 3.12]
-        REQUEST_KIND{request_kind}
-        ENV_CHECK["TEST-CHECK&lt;br/&gt;Host / OS / Python / Ollama"]
-        TEST_TYPE{test_type}
-        PYTEST["Pytest CT&lt;br/&gt;TEST ID + marker / mock / hil"]
-        UNITTEST["Unittest through pytest&lt;br/&gt;All or CT Framework"]
-        PYTEST_RESULT[Pytest Result]
-        UNITTEST_RESULT[Unittest Result]
-        COVERAGE[Optional Coverage]
-        PIPELINE[test_envs.test_pipeline.pipeline]
-        LLM["Local LLM&lt;br/&gt;Pytest only"]
-        REPORTER["test_envs/tools/mkdocs_reporter&lt;br/&gt;Canonical Markdown"]
-        MKDOCS["MkDocs (TEST Results)&lt;br/&gt;when report_mkdocs is enabled"]
-        PANDOC["test_envs.tools.pandoc_reporter&lt;br/&gt;optional HTML / DOCX"]
-        GITHUB_REPORTER[test_envs.tool_github.github_reporter]
-        ISSUE[GitHub Issue Comment]
-        ARTIFACT["GitHub Artifact&lt;br/&gt;results / reports / coverage"]
-
-        CHECKOUT_TEST --&gt; SETUP_PYTHON --&gt; REQUEST_KIND
-        REQUEST_KIND --&gt;|environment-check| ENV_CHECK --&gt; GITHUB_REPORTER
-        REQUEST_KIND --&gt;|test| TEST_TYPE
-        TEST_TYPE --&gt;|Pytest| PYTEST --&gt; PYTEST_RESULT
-        TEST_TYPE --&gt;|Unittest| UNITTEST --&gt; UNITTEST_RESULT
-        PYTEST_RESULT --&gt; COVERAGE
-        UNITTEST_RESULT --&gt; COVERAGE
-        PYTEST_RESULT --&gt; PIPELINE
-        UNITTEST_RESULT --&gt; PIPELINE
-        PIPELINE --&gt;|Pytest analysis| LLM --&gt; REPORTER
-        PIPELINE --&gt;|Unittest · no LLM| REPORTER
-        REPORTER -. report_mkdocs .-&gt; MKDOCS
-        REPORTER -. report_html / report_docx .-&gt; PANDOC
-        PIPELINE --&gt; GITHUB_REPORTER --&gt; ISSUE
-        PYTEST_RESULT --&gt; ARTIFACT
-        UNITTEST_RESULT --&gt; ARTIFACT
-        COVERAGE --&gt; ARTIFACT
-        REPORTER --&gt; ARTIFACT
-        MKDOCS --&gt; ARTIFACT
-        PANDOC --&gt; ARTIFACT
-    end
-
-    PUSH --&gt; LABELS
-    PYTEST_ISSUE --&gt; CHECKOUT_REQUEST
-    UNITTEST_ISSUE --&gt; CHECKOUT_REQUEST
-    CHECK_ISSUE --&gt; CHECKOUT_REQUEST
-    MANUAL --&gt; CHECKOUT_REQUEST
-    OUTPUTS --&gt;|GitHub-hosted or Self-hosted Runner| CHECKOUT_TEST
-
-    classDef testResults fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
-    class MKDOCS testResults</code></pre>
-<p><br/></p>
-<table>
-<thead>
-<tr>
-<th>GitHub Actions entry</th>
-<th>Execution scope</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>pytest_request.yml</code></td>
-<td>Pytest-only form: TEST ID, Fixture mode, Test Environment, OS, revision, Coverage, and optional Pandoc</td>
-</tr>
-<tr>
-<td><code>unittest_request.yml</code></td>
-<td>Unittest-only form: scope, Test Environment, OS, revision, Coverage, and optional Pandoc; no TEST ID or Fixture mode</td>
-</tr>
-<tr>
-<td><code>test_check.yml</code></td>
-<td>Selects Test Environment and OS; the workflow detects Python and Ollama state and comments on the Issue</td>
-</tr>
-<tr>
-<td><code>continuous-test.yml</code></td>
-<td>Routes GitHub Issue requests to GitHub-hosted or GitHub Self-hosted runners</td>
-</tr>
-<tr>
-<td>Pytest TEST ID catalog</td>
-<td><code>test_catalog.json</code> is generated from Python CT markers; Setup 4 synchronizes the VS Code, Issue Form, and workflow-dispatch choices</td>
-</tr>
-<tr>
-<td>Common Markdown reporter</td>
-<td><code>test_envs/tools/mkdocs_reporter</code> always renders the canonical Markdown; MkDocs publication is enabled separately and the generated reports are uploaded as artifacts</td>
-</tr>
-</tbody>
-</table>
-<p><br/></p>
-<div class="admonition success">
-<p class="admonition-title">Github Issues and Automatically Generate Report</p>
-<ul>
-<li>Request <a href="https://github.com/JeonghunLee/AI-driven-CI-CT/issues">Github Issue and Github Actions</a> </li>
-</ul>
-</div>
-<p><br/></p>
-<p><br/></p>
-<h4 id="continuous-testyml"><code>continuous-test.yml</code></h4>
-<p><br/></p>
-<table>
-<thead>
-<tr>
-<th>Workflow</th>
-<th>Primary role</th>
-<th>Local LLM rule</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>continuous-test.yml</code></td>
-<td>Unified hosted, Windows, and self-hosted HIL test-request automation</td>
-<td>Pytest uses Local LLM with deterministic fallback; Unittest bypasses Local LLM</td>
-</tr>
-</tbody>
-</table>
-<table>
-<thead>
-<tr>
-<th>Item</th>
-<th>Current behavior</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Workflow name</td>
-<td><code>Test Request</code></td>
-</tr>
-<tr>
-<td>Trigger</td>
-<td>Request Issue <code>opened</code>, <code>edited</code>, or <code>reopened</code>; or manual <code>workflow_dispatch</code></td>
-</tr>
-<tr>
-<td>Duplicate prevention</td>
-<td>The workflow does not subscribe to <code>labeled</code>; automatic label attachment therefore does not create a second run</td>
-</tr>
-<tr>
-<td>Request Job</td>
-<td>Detects Pytest, Unittest, or TEST-CHECK from the form title and emits normalized execution settings</td>
-</tr>
-<tr>
-<td>Issue labels</td>
-<td>A relevant default-branch push creates both labels; the request job also creates and applies the matching label as a first-Issue fallback</td>
-</tr>
-<tr>
-<td>Runner routing</td>
-<td>GitHub Issue requests select GitHub-hosted or Self-hosted Runner plus Ubuntu/Windows; Local MCP is not an Issue option</td>
-</tr>
-<tr>
-<td>Timeout</td>
-<td>60 minutes</td>
-</tr>
-<tr>
-<td>Permissions</td>
-<td>Repository contents read; issues write</td>
-</tr>
-<tr>
-<td>Python</td>
-<td><code>actions/setup-python@v5</code>, Python 3.12, pip cache</td>
-</tr>
-<tr>
-<td>Environment</td>
-<td>Test requests create <code>.venv</code> and install <code>requirements.txt</code>; TEST-CHECK inspects the selected runner directly</td>
-</tr>
-<tr>
-<td>Unittest</td>
-<td>Runs All Unittest or CT Framework Python through pytest without Local LLM analysis</td>
-</tr>
-<tr>
-<td>Pytest CT</td>
-<td>GitHub-hosted Ubuntu/Windows supports Mock only; physical HIL requires the selected GitHub Self-hosted hardware runner</td>
-</tr>
-<tr>
-<td>Coverage</td>
-<td>Optional terminal or HTML <code>pytest-cov</code> report</td>
-</tr>
-<tr>
-<td>Report</td>
-<td>Issue Forms normalize Log, canonical Markdown, Pandoc DOCX, and Pandoc HTML separately</td>
-</tr>
-<tr>
-<td>MkDocs publication</td>
-<td><code>report_mkdocs</code> copies the generated Markdown into <code>docs/tests</code>; Markdown generation itself is represented by <code>report_markdown</code></td>
-</tr>
-<tr>
-<td>Issue output</td>
-<td><code>github_reporter</code> posts the existing canonical Test Report Markdown, including its Result JSON-based <code>test_envs</code> table</td>
-</tr>
-<tr>
-<td>Artifact</td>
-<td>Uploads results, MkDocs pages, <code>.coverage</code>, and <code>htmlcov/</code></td>
-</tr>
-<tr>
-<td>Node.js</td>
-<td>No project Node.js setup or command; official GitHub Actions manage their own embedded runtime</td>
-</tr>
-</tbody>
-</table>
-<p><br/></p>
-<h2 id="test-system">Test System</h2>
-<p><br/></p>
-<p><div class="highlight"><pre><span></span><code>.
-├── .github/
-│   ├── ISSUE_TEMPLATE/
-│   │   ├── pytest_request.yml
-│   │   ├── unittest_request.yml
-│   │   └── test_check.yml
-│   ├── workflows/
-│   │   ├── continuous-test.yml
-│   │   └── github_pages.yaml
-│   └── pull_request_template.md
-├── .vscode/
-│   ├── launch.json
-│   ├── mcp.json
-│   ├── settings.json
-│   └── tasks.json
-├── docs/
-│   ├── index.md
-│   ├── mcp_environment.md
-│   ├── vscode_environment.md
-│   ├── python_environment.md
-│   ├── local_llm_environment.md
-│   ├── pytest_{framework,operation}.md
-│   ├── unittest_{framework,operation}.md
-│   └── tests/{pytest,unittest}/
-├── docx/
-│   ├── imgs/
-│   ├── lua/
-│   ├── reference/reference.docx
-│   └── setup_reference.json
-├── test_envs/
-│   ├── configs/{config_env.json,config_ollama.json,check_envs.json,check_ollama.json,test_config.json,test_rules/}
-│   ├── mcp_server/{__main__.py,server.py,runner.py}
-│   ├── test_pipeline/{environment_setup.py,pipeline.py}
-│   ├── tool_github/{issue_parser.py,github_reporter/}
-│   ├── tools/
-│   │   ├── configuration/
-│   │   ├── test_catalog/
-│   │   ├── result_normalizer/
-│   │   ├── mkdocs_reporter/
-│   │   ├── pandoc_reporter/
-│   │   ├── local_llm/
-│   │   └── test_result/
-│   └── tests/
-│       ├── pytest/{fixtures,test_cases,test_equipments,test_interfaces}/
-│       └── unittest/{ct_framework,python,c_cpp,firmware,common}/
-├── test_reports/
-│   ├── results/{pytest/test_cases,unittest}/
-│   ├── markdown/{pytest/test_cases,unittest}/
-│   ├── pandocs/{pytest/test_cases,unittest}/
-│   └── local_llm/
-├── DESIGN.md
-├── README.md
-├── mkdocs.yml
-├── pytest.ini
-└── requirements.txt
-</code></pre></div>
-<br/></p>
-<table>
-<thead>
-<tr>
-<th>GitHub path</th>
-<th>Role</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>.github/ISSUE_TEMPLATE/*.yml</code></td>
-<td>Collects Pytest, Unittest, and environment-check requests from GitHub Issues</td>
-</tr>
-<tr>
-<td><code>.github/workflows/continuous-test.yml</code></td>
-<td>Normalizes an Issue or manual request, selects a runner, executes the test pipeline, and uploads artifacts/comments</td>
-</tr>
-<tr>
-<td><code>.github/workflows/github_pages.yaml</code></td>
-<td>Builds and publishes the MkDocs site</td>
-</tr>
-<tr>
-<td><code>.github/pull_request_template.md</code></td>
-<td>Provides the pull-request review template</td>
-</tr>
-</tbody>
-</table>
-<p><br/></p>
-<table>
-<thead>
-<tr>
-<th>VS Code path</th>
-<th>Role</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>.vscode/mcp.json</code></td>
-<td>Registers the local <code>ai-driven-ci-ct</code> stdio MCP server</td>
-</tr>
-<tr>
-<td><code>.vscode/settings.json</code></td>
-<td>Selects the project Python interpreter and editor/test settings</td>
-</tr>
-<tr>
-<td><code>.vscode/launch.json</code></td>
-<td>Provides setup, check, report, and debug launch profiles</td>
-</tr>
-<tr>
-<td><code>.vscode/tasks.json</code></td>
-<td>Provides setup, test, report, MkDocs, and Git tasks</td>
-</tr>
-</tbody>
-</table>
-<p><br/></p>
-<table>
-<thead>
-<tr>
-<th>Scope</th>
-<th>Path</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Project configuration</td>
-<td><code>test_envs/configs/config_env.json</code>, <code>test_envs/configs/config_ollama.json</code></td>
-</tr>
-<tr>
-<td>Environment checks</td>
-<td><code>test_envs/configs/check_envs.json</code>, <code>test_envs/configs/check_ollama.json</code></td>
-</tr>
-<tr>
-<td>pytest</td>
-<td><code>test_programs/pytest</code></td>
-</tr>
-<tr>
-<td>unittest</td>
-<td><code>test_programs/unittest</code></td>
-</tr>
-<tr>
-<td>Results</td>
-<td><code>test_reports/results</code></td>
-</tr>
-<tr>
-<td>Local LLM logs</td>
-<td><code>test_reports/local_llm</code></td>
-</tr>
-<tr>
-<td>Markdown</td>
-<td><code>test_reports/markdown/pytest/test_cases</code>, <code>test_reports/markdown/unittest</code></td>
-</tr>
-<tr>
-<td>Pandoc</td>
-<td><code>test_reports/pandocs/pytest/test_cases</code>, <code>test_reports/pandocs/unittest</code>; DOCX reference: <code>docx/reference/reference.docx</code></td>
-</tr>
-</tbody>
-</table>
-<p><br/></p>
-<h3 id="test-identifier">TEST Identifier</h3>
-<p><br/></p>
-<ul>
-<li>TEST     <ul>
-<li>Pytest   </li>
-<li>Unittest  </li>
-</ul>
-</li>
-</ul>
-<table>
-<thead>
-<tr>
-<th>Identifier</th>
-<th style="text-align: right;">pytest</th>
-<th style="text-align: right;">unittest</th>
-<th>Format</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>TEST ID</td>
-<td style="text-align: right;">O</td>
-<td style="text-align: right;">X</td>
-<td><code>CT-&lt;TARGET&gt;-&lt;NNN&gt;</code></td>
-</tr>
-<tr>
-<td>Execution ID</td>
-<td style="text-align: right;">O</td>
-<td style="text-align: right;">O</td>
-<td><code>YYYYMMDD_HHMMSS_ffffff</code></td>
-</tr>
-</tbody>
-</table>
-<p><br/></p>
-<h2 id="local-llm">Local LLM</h2>
-<p><br/></p>
-<p>The Local LLM is part of the pytest report branch only. A unittest result is converted directly to Markdown without an Ollama request, Local LLM log, analysis payload, or escalation decision.</p>
-<p><br/></p>
-<table>
-<thead>
-<tr>
-<th>Runner</th>
-<th style="text-align: right;">Local LLM</th>
-<th>Processing rule</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>pytest CT</td>
-<td style="text-align: right;">O</td>
-<td>Analyze result, logs, warnings, and optional source diff before Markdown generation</td>
-</tr>
-<tr>
-<td>unittest</td>
-<td style="text-align: right;">X</td>
-<td>Generate execution summary and function results directly from normalized data</td>
-</tr>
-</tbody>
-</table>
-<p><br/></p>
-<h3 id="local-llm-roles">Local LLM roles</h3>
-<p><br/></p>
-<table>
-<thead>
-<tr>
-<th>Role</th>
-<th>Input</th>
-<th>Output / decision</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Evidence collection</td>
-<td>Pytest result JSON, errors, warnings, important log lines</td>
-<td>Bounded evidence payload; no invented evidence</td>
-</tr>
-<tr>
-<td>Prompt selection</td>
-<td>Non-empty CT marker <code>test_prompt</code>; otherwise configured <code>ollama.default_prompt</code></td>
-<td>Effective analysis instruction</td>
-</tr>
-<tr>
-<td>Result summary</td>
-<td>Status, duration, metrics, statistics, and logs</td>
-<td>Human-readable <code>summary</code></td>
-</tr>
-<tr>
-<td>Failure classification</td>
-<td>Result status and captured failure evidence</td>
-<td><code>classification</code> and <code>failure_analysis</code></td>
-</tr>
-<tr>
-<td>Confidence estimation</td>
-<td>Available test and log evidence</td>
-<td><code>confidence</code> from <code>0.0</code> to <code>1.0</code></td>
-</tr>
-<tr>
-<td>Warning analysis</td>
-<td>Captured warning lines</td>
-<td>Structured warnings with <code>Critical</code>, <code>Important</code>, or <code>Low</code> severity</td>
-</tr>
-<tr>
-<td>Source review</td>
-<td>Optional local Git diff from <code>--source-review</code></td>
-<td><code>source_review</code>; otherwise <code>Not requested</code></td>
-</tr>
-<tr>
-<td>Recommendation</td>
-<td>Analysis findings</td>
-<td>Actionable <code>recommendations</code></td>
-</tr>
-<tr>
-<td>Escalation judgment</td>
-<td>LLM escalation flag, confidence, failure classification, and repeated failures</td>
-<td><code>needs_escalation</code> plus Codex escalation reasons</td>
-</tr>
-<tr>
-<td>Offline fallback</td>
-<td>Ollama request failure or invalid response</td>
-<td>Deterministic summary, classification, warnings, and recommendation</td>
-</tr>
-</tbody>
-</table>
-<p><br/></p>
-<h3 id="pytest-analysis-flow">Pytest analysis flow</h3>
-<p><br/></p>
-<div class="highlight"><pre><span></span><code>Pytest Result JSON + Test Log
-             +
-Optional Source Diff
-             ↓
-Prompt selection
-├── @pytest.mark.ct(test_prompt="...")
-└── ollama.default_prompt
-             ↓
-Local LLM / Deterministic Fallback
-             ↓
-Test analysis + Escalation decision
-             ↓
-Pytest Markdown + MkDocs
-</code></pre></div>
-<p><br/></p>
-<table>
-<thead>
-<tr>
-<th>Item</th>
-<th>Path / rule</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Runtime</td>
-<td>Ollama</td>
-</tr>
-<tr>
-<td>Configuration</td>
-<td><code>test_envs/configs/config_ollama.json</code></td>
-</tr>
-<tr>
-<td>Analysis payload</td>
-<td>Pytest result JSON → <code>test_analysis</code></td>
-</tr>
-<tr>
-<td>Diagnostic log</td>
-<td><code>test_reports/local_llm/&lt;execution-id&gt;_local_llm.log</code></td>
-</tr>
-<tr>
-<td>Unittest Local LLM log</td>
-<td>Not generated</td>
-</tr>
-<tr>
-<td>Detailed setup</td>
-<td><a href="local_llm_environment.html">local_llm_environment.md</a></td>
-</tr>
-</tbody>
-</table>
-<p><br/></p>
 </article>
 </div>
 <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
@@ -1608,18 +851,18 @@ Pytest Markdown + MkDocs
 </div>
 <button class="md-top md-icon" data-md-component="top" hidden="" type="button">
 <svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"></path></svg>
-  맨위로
+  Back to top
 </button>
 </main>
 <footer class="md-footer">
-<nav aria-label="하단/푸터" class="md-footer__inner md-grid">
-<a aria-label="다음: Setup VSCode" class="md-footer__link md-footer__link--next" href="vscode_environment.html">
+<nav aria-label="Footer" class="md-footer__inner md-grid">
+<a aria-label="Next: Core Features" class="md-footer__link md-footer__link--next" href="overview/core-features.html">
 <div class="md-footer__title">
 <span class="md-footer__direction">
-                다음
+                Next
               </span>
 <div class="md-ellipsis">
-                Setup VSCode
+                Core Features
               </div>
 </div>
 <div class="md-footer__button md-icon">
@@ -1649,8 +892,8 @@ Pytest Markdown + MkDocs
 <div class="md-dialog__inner md-typeset"></div>
 </div>
 <div class="md-progress" data-md-component="progress" role="progressbar"></div>
-<script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["toc.follow", "navigation.instant", "navigation.instant.progress", "navigation.path", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.tooltips", "content.code.copy"], "search": "assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\ud074\ub9bd\ubcf4\ub4dc\uc5d0 \ubcf5\uc0ac\ub428", "clipboard.copy": "\ud074\ub9bd\ubcf4\ub4dc\ub85c \ubcf5\uc0ac", "search.result.more.one": "\uc774 \ubb38\uc11c\uc5d0\uc11c 1\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.more.other": "\uc774 \ubb38\uc11c\uc5d0\uc11c #\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.none": "\uac80\uc0c9\uc5b4\uc640 \uc77c\uce58\ud558\ub294 \ubb38\uc11c\uac00 \uc5c6\uc2b5\ub2c8\ub2e4", "search.result.one": "1\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.other": "#\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.placeholder": "\uac80\uc0c9\uc5b4\ub97c \uc785\ub825\ud558\uc138\uc694", "search.result.term.missing": "\ud3ec\ud568\ub418\uc9c0 \uc54a\uc740 \uac80\uc0c9\uc5b4", "select.version": "\ubc84\uc804 \uc120\ud0dd"}, "version": null}</script>
-<script src="assets/javascripts/bundle.c21346df.min.js"></script>
+<script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["toc.follow", "navigation.instant", "navigation.instant.progress", "navigation.path", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.tooltips", "content.code.copy"], "search": "assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+<script src="assets/javascripts/bundle.a5f9d56c.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-MML-AM_CHTML"></script>
 <script src="https://unpkg.com/mermaid@11.12.0/dist/mermaid.min.js"></script>
 <script src="javascripts/mermaid-init.js"></script>
