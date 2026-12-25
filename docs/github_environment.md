@@ -120,9 +120,13 @@ Register each machine that should accept remote tests.
 
 1. Open **Settings → Actions → Runners → New self-hosted runner** and follow the steps for the machine's OS.
 2. Add the custom label `hw-test`. The `self-hosted` and OS labels are added automatically.
-3. Install PowerShell (`pwsh`).
+3. Install PowerShell 7 (`pwsh`). Windows includes only Windows PowerShell 5.1.
 4. Keep the runner application online. A job stays queued until a runner with all the labels is available.
 5. Open a **Test Environment Check** issue to confirm the runner's OS, Python, and Ollama status.
+
+!!! tip "Where to install the runner"
+    Install it outside any Git repository, for example `D:\actions-runner\AI-driven-CI-CT`, and run it as a service.
+    A runner inside a repository folder is lost when the repository is cloned again, and GitHub removes a runner that stays offline for more than 14 days.
 
 !!! warning "PowerShell on Ubuntu"
     Every test step uses `shell: pwsh`, so an Ubuntu self-hosted runner also needs PowerShell.

@@ -117,13 +117,16 @@ jobs:
             --force
 
   request:
+    # The repository is public: anyone can open an Issue, and a request runs code on the runner.
     if: >-
       github.event_name == 'workflow_dispatch' ||
-      contains(github.event.issue.labels.*.name, 'test-request-runner') ||
+      (github.event_name == 'issues' &&
+      contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.issue.author_association) &&
+      (contains(github.event.issue.labels.*.name, 'test-request-runner') ||
       contains(github.event.issue.labels.*.name, 'test-check-runner') ||
       startsWith(github.event.issue.title, '[PYTEST-REQUEST]') ||
       startsWith(github.event.issue.title, '[UNITTEST-REQUEST]') ||
-      startsWith(github.event.issue.title, '[TEST-CHECK]')
+      startsWith(github.event.issue.title, '[TEST-CHECK]')))
     runs-on: ubuntu-latest
     outputs:
       request_kind: ${{ steps.request.outputs.request_kind }}

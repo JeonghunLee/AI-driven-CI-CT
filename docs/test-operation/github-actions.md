@@ -120,6 +120,10 @@ GitHub selects any available runner with all the listed labels. Assign `hw-test`
 The **Ubuntu** option matches `linux`, so assign `hw-test` to the intended Ubuntu hosts if your runner pool includes other Linux distributions.
 [Self-hosted runner requirements and routing](https://docs.github.com/en/actions/reference/runners/self-hosted-runners)
 
+!!! danger "Only trusted authors can start a test"
+    The repository is public, and a request runs code on the runner machine.
+    The workflow ignores an Issue unless its author is the owner, a member, or a collaborator of the repository.
+
 !!! warning "HIL"
     HIL requires a self-hosted runner with access to the hardware and a fixture that implements `hil`.
     The workflow passes the repository variable `PYTEST_HIL_ALLOW` to the runner; a HIL request fails unless it is `true`.
