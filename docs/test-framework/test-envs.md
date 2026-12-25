@@ -1,12 +1,50 @@
-# Configuration
+# Test Envs
 
 <br/>
 
-!!! abstract "Configuration"
-    Project configuration lives under **`test_envs/configs/`**.
-    The environment, Ollama workflow rules, and firmware and hardware profiles have separate files.
+!!! abstract "Test Envs"
+    `test_envs/` runs the tests, and **`test_envs/configs/`** holds all of its settings.
+    Change a setting here, and the next test uses it.
+    [Test Equipment](test-equipment.md) · [Test Interface](test-interface.md) · [AI Agent](../test-operation/ai-agent.md)
+
+```mermaid
+flowchart LR
+    YOU["**You** <br/> Edit the settings"] --> EQ["test_equipments.toml"]
+    YOU --> IF["test_interface.toml"]
+    YOU --> RULE["test_rules/ <br/> uart.toml, all.toml"]
+    YOU --> ENV["config_env.json <br/> config_ollama.json"]
+    EQ --> HIL["HIL equipment check <br/> Digilent, FTDI"]
+    IF --> MOCK["Mock interfaces <br/> UART, USB, Network"]
+    RULE --> AGENT["AI Agent <br/> VS Code Task, MCP"]
+    ENV --> AGENT
+    ENV --> REPORT["Time zone, Ollama analysis"]
+    HIL --> RESULT["**Test result**"]
+    MOCK --> RESULT
+    AGENT --> RESULT
+    REPORT --> RESULT
+
+    classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
+    classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a
+    classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
+    class YOU entry
+    class EQ,IF,RULE,ENV,HIL,MOCK,AGENT,REPORT result
+    class RESULT focus
+```
+
+## Settings files
 
 <br/>
+
+```text
+test_envs/configs/
+├── test_equipments.toml     # Test equipment and USB IDs
+├── test_interface.toml      # UART, USB, Network
+├── test_rules/              # AI Agent rules
+│   ├── uart.toml            # Default rule
+│   └── all.toml             # Every test
+├── config_env.json          # OS and time zone
+└── config_ollama.json       # Ollama and model
+```
 
 | Format | Role | Who changes it |
 | --- | --- | --- |
@@ -78,6 +116,10 @@ ftdi: FT2232H (0403:6010), connected: 1
 ## Ollama test rules
 
 <br/>
+
+A rule selects the tests, the reports, and the limits of one AI Agent run.
+Only `TEST AI Agent: Ollama MCP Workflow` in VS Code and the MCP tool `run_ollama_test_workflow` use the rules.
+GitHub Issues and the other VS Code Tasks select a TEST ID directly.
 
 Each file in `test_rules/` is one rule. **The file name is the command**, so a new file needs no registration.
 

@@ -27,6 +27,7 @@ nav:
     - MCP: mcp_environment.md
     - GitHub: github_environment.md
   - Test Framework:
+    - Test Envs: test-framework/test-envs.md
     - Pytest:
       - Overview: pytest_framework.md
       - Test Interface: test-framework/test-interface.md
@@ -41,7 +42,6 @@ nav:
     - Pytest Results: tests/pytest/index.md
     - Unittest Results: tests/unittest/index.md
   - Developer Guide:
-    - Configuration: developer-guide/configuration.md
     - Repository Structure: developer-guide/repository-structure.md
     - Extension Guide: developer-guide/extension-guide.md
   - Go To My Profile Page: https://jeonghunlee.github.io/project_ai.html#ai-driven-embedded-continuous-testing
