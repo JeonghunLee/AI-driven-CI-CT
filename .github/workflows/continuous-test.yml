@@ -345,13 +345,14 @@ jobs:
             exit 0
           }
           $markerTime = (Get-Item $env:TEST_START_MARKER).LastWriteTimeUtc
-          $root = if ($env:TEST_TYPE -eq "Unittest") {
-            "test_reports/results/unittest"
-          } else {
-            "test_reports/results/pytest/test_cases/$env:TEST_ID"
-          }
           # A group such as CT-FTDI-* matches the result folders of all its tests.
-          $results = @(Get-ChildItem $root -Filter "*_result.json" -File -Recurse -ErrorAction SilentlyContinue |
+          $folders = if ($env:TEST_TYPE -eq "Unittest") {
+            Get-Item "test_reports/results/unittest" -ErrorAction SilentlyContinue
+          } else {
+            Get-ChildItem "test_reports/results/pytest/test_cases" -Directory -ErrorAction SilentlyContinue |
+              Where-Object { $_.Name -like $env:TEST_ID }
+          }
+          $results = @($folders | Get-ChildItem -Filter "*_result.json" -File |
             Where-Object { $_.LastWriteTimeUtc -ge $markerTime } |
             Sort-Object LastWriteTimeUtc)
           if ($results.Count -eq 0) {
