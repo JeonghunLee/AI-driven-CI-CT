@@ -21,6 +21,8 @@ from test_envs.tool_github.github_reporter import (
     page_name,
     site_url,
 )
+from test_envs.tool_github.group_page import group_page_name, render_group_page, write_group_index
+from test_envs.tool_github.latency import LATENCY_FILE
 from test_envs.tools.mkdocs_reporter import MarkdownReporter
 from test_envs.tools.result_normalizer import ResultRecord
 
@@ -51,6 +53,21 @@ def copy_report(result: ResultRecord, reports_root: Path, docs_root: Path) -> Pa
     return target
 
 
+def write_group_page(results: list[ResultRecord], reports_root: Path, docs_root: Path) -> Path:
+    """Write the page of one group request."""
+    latency = reports_root / LATENCY_FILE
+    target = docs_root / "tests" / group_page_name(results)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    page = render_group_page(
+        results,
+        os.getenv("GITHUB_REPOSITORY", "owner/repository"),
+        os.getenv("ISSUE_NUMBER", ""),
+        latency.read_text(encoding="utf-8") if latency.is_file() else "",
+    )
+    target.write_text(page, encoding="utf-8")
+    return target
+
+
 def publish(reports_root: Path) -> str:
     """Commit the reports of this request to the results branch and return the commit."""
     results = load_reported(reports_root)
@@ -68,6 +85,8 @@ def publish(reports_root: Path) -> str:
                     _git("rm", "-rfq", ".", cwd=tree)
                 for result in results:
                     copy_report(result, reports_root, tree / "docs")
+                if len(results) > 1:
+                    write_group_page(results, reports_root, tree / "docs")
                 _git("add", "docs", cwd=tree)
                 _git("commit", "--quiet", "-m", f"result: {names}", cwd=tree)
                 commit = _git("rev-parse", "HEAD", cwd=tree).stdout.strip()
@@ -87,6 +106,7 @@ def add_results() -> str:
     if commit:
         _git("checkout", commit, "--", "docs/tests")
     MarkdownReporter().refresh()
+    write_group_index(Path("docs"))
     return commit
 
 

@@ -12,7 +12,8 @@
     | Link | Purpose |
     |---|---|
     | [All Pytest Request issues](https://github.com/JeonghunLee/AI-driven-CI-CT/issues?q=is%3Aissue+in%3Atitle+%22%5BPYTEST-REQUEST%5D%22) | Each request and its result comment |
-    | [Example #22](https://github.com/JeonghunLee/AI-driven-CI-CT/issues/22) | A completed request |
+    | [Example #52](https://github.com/JeonghunLee/AI-driven-CI-CT/issues/52) | `CT-DIGILENT-*`: 15 of 15 checks of the Analog Discovery 2 passed |
+    | [Example #47](https://github.com/JeonghunLee/AI-driven-CI-CT/issues/47) | `CT-FTDI-008`: throughput of the FT2232H, with captures |
     | [New request](https://github.com/JeonghunLee/AI-driven-CI-CT/issues/new/choose) | Open a new Pytest Request |
 
 

@@ -895,6 +895,7 @@ Excluded from GitHub Issue:
 | `test_envs/tool_github/issue_parser.py` | Issue Form and manual input normalization |
 | `test_envs/tool_github/github_reporter/` | Result and workflow-error Issue comments |
 | `test_envs/tool_github/latency.py` | Request latency and its reason, from the workflow run times |
+| `test_envs/tool_github/group_page.py` | MkDocs page and index of the group requests |
 | `test_envs/tool_github/result_site.py` | Issue results on the `ct-results` branch and the site |
 | `test_envs/mcp_server/` | Local `stdio` MCP tools for allowlisted execution, result lookup, and GitHub MCP request payload processing |
 

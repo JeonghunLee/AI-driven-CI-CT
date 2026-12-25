@@ -14,9 +14,12 @@ from .site_limits import RECENT_EXECUTION_LIMIT, RECENT_EXECUTION_NOTE, executio
 GITHUB_ISSUES_URL = "https://github.com/JeonghunLee/AI-driven-CI-CT/issues"
 
 
-def _github_issue_note(form_name: str, title_prefix: str, example_issue: int) -> str:
+def _github_issue_note(form_name: str, title_prefix: str, examples: dict[int, str]) -> str:
     """Admonition that links the GitHub Issue requests whose results are posted on each issue."""
     query = f'is%3Aissue+in%3Atitle+%22{title_prefix.replace("[", "%5B").replace("]", "%5D")}%22'
+    example_rows = "\n".join(
+        f"    | [Example #{issue}]({GITHUB_ISSUES_URL}/{issue}) | {purpose} |" for issue, purpose in examples.items()
+    )
     return f"""## Remote Test
 
 <br/>
@@ -29,13 +32,20 @@ def _github_issue_note(form_name: str, title_prefix: str, example_issue: int) ->
     | Link | Purpose |
     |---|---|
     | [All {form_name} issues]({GITHUB_ISSUES_URL}?q={query}) | Each request and its result comment |
-    | [Example #{example_issue}]({GITHUB_ISSUES_URL}/{example_issue}) | A completed request |
+{example_rows}
     | [New request]({GITHUB_ISSUES_URL}/new/choose) | Open a new {form_name} |
 """
 
 
-PYTEST_ISSUE_NOTE = _github_issue_note("Pytest Request", "[PYTEST-REQUEST]", 22)
-UNITTEST_ISSUE_NOTE = _github_issue_note("Unittest Request", "[UNITTEST-REQUEST]", 18)
+PYTEST_ISSUE_NOTE = _github_issue_note(
+    "Pytest Request",
+    "[PYTEST-REQUEST]",
+    {
+        52: "`CT-DIGILENT-*`: 15 of 15 checks of the Analog Discovery 2 passed",
+        47: "`CT-FTDI-008`: throughput of the FT2232H, with captures",
+    },
+)
+UNITTEST_ISSUE_NOTE = _github_issue_note("Unittest Request", "[UNITTEST-REQUEST]", {18: "A completed request"})
 
 
 def _safe(value: Any) -> str:

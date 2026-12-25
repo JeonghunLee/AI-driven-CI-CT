@@ -70,7 +70,7 @@ Track requests and read their result comments in the live issue list. [Open issu
 
 | Issue form | Use it to | Existing request |
 | --- | --- | --- |
-| Pytest Request | Run a CT case by **Test ID** and **Fixture Mode**. | [Pytest #22](https://github.com/JeonghunLee/AI-driven-CI-CT/issues/22) |
+| Pytest Request | Run a CT case by **Test ID** and **Fixture Mode**. | [Digilent #52](https://github.com/JeonghunLee/AI-driven-CI-CT/issues/52), [FTDI #47](https://github.com/JeonghunLee/AI-driven-CI-CT/issues/47) |
 | Unittest Request | Run **All Unittest** or **CT Framework Python**. | [Unittest #18](https://github.com/JeonghunLee/AI-driven-CI-CT/issues/18) |
 | Test Environment Check | Inspect a runner’s OS, Python, and Ollama status. | [Environment check #17](https://github.com/JeonghunLee/AI-driven-CI-CT/issues/17) |
 
@@ -196,6 +196,8 @@ The comment shows the measured waveforms and links to the full result page on th
 | Test run | The test itself |
 | Analysis and report | Local LLM and Markdown |
 | Reason | Why the longest stage took its time |
+
+A group request such as `CT-FTDI-*` also gets one page with all of its results in [Group Results](../tests/groups/index.md).
 
 | Place | Contents | Kept |
 |---|---|---|

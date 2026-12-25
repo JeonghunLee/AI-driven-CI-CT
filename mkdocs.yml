@@ -38,6 +38,7 @@ nav:
     - AI Agent: test-operation/ai-agent.md
     - GitHub: test-operation/github-actions.md
   - Test Results:
+    - Group Results: tests/groups/index.md
     - Pytest Results: tests/pytest/index.md
     - Unittest Results: tests/unittest/index.md
   - Developer Guide:

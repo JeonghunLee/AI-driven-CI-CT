@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Any
 from urllib.request import Request, urlopen
 
+from test_envs.tool_github.group_page import group_page_name
 from test_envs.tools.local_llm import Analysis
 from test_envs.tools.result_normalizer import ResultRecord, ResultStore, reported_test_envs
 from test_envs.tools.test_catalog import catalog_by_id
@@ -80,9 +81,13 @@ def render_group_comment(
             state = " open" if item in failed else ""
             captures.append(f"<details{state}><summary>{item.test_id}: {item.status}</summary>\n\n{images}\n\n</details>")
     table = "\n".join(rows)
+    page = ""
+    if results_commit:
+        url = f"{base}/{group_page_name(results).removesuffix('.md')}.html"
+        page = f"**[Open this result on the documentation site]({url})**\n\n"
     return f"""# Test Result: {len(results) - len(failed)} of {len(results)} passed
 
-Go to the [Pytest TEST All Index]({base}/pytest/index.html)
+{page}Go to the [Pytest TEST All Index]({base}/pytest/index.html)
 
 {latency}
 ## Test Summary
