@@ -25,6 +25,19 @@ def _time(value: str) -> datetime:
     return datetime.fromisoformat(value.replace("Z", "+00:00"))
 
 
+def _local(value: datetime) -> datetime:
+    return value.astimezone(configured_now().tzinfo)
+
+
+def _clock(value: datetime) -> str:
+    return _local(value).strftime("%H:%M:%S")
+
+
+def _date_time(value: datetime) -> str:
+    offset = _local(value).strftime("%z")
+    return f"{_local(value):%Y-%m-%d %H:%M:%S} (UTC{offset[:3]}:{offset[3:]})"
+
+
 def _duration(value: timedelta) -> str:
     seconds = max(0, round(value.total_seconds()))
     minutes, seconds = divmod(seconds, 60)
@@ -80,12 +93,21 @@ class Latency:
         return "GitHub took the most time to check the request."
 
     def render(self) -> str:
-        requested = self.requested.astimezone(configured_now().tzinfo).strftime("%Y-%m-%d %H:%M:%S")
-        rows = [("Requested", requested)]
-        rows += [(name, _duration(value)) for name, value in self.stages.items()]
-        rows += [("**Total latency**", f"**{_duration(self.ended - self.requested)}**"), ("Reason", self.reason())]
-        table = "\n".join(f"| {name} | {value} |" for name, value in rows)
-        return f"## Request Latency\n\n<br/>\n\n| Stage | Time |\n|---|---|\n{table}\n\n<br/>\n"
+        starts = (self.requested, self.queued, self.started, self.test_started, self.test_ended)
+        rows = [
+            (name, _clock(start), _duration(value))
+            for start, (name, value) in zip(starts, self.stages.items(), strict=True)
+        ]
+        rows.append(("**Total latency**", "", f"**{_duration(self.ended - self.requested)}**"))
+        table = "\n".join(f"| {name} | {start} | {value} |" for name, start, value in rows)
+        return (
+            "## Request Latency\n\n<br/>\n\n"
+            "| Item | Value |\n|---|---|\n"
+            f"| **Request received** | **{_date_time(self.requested)}** |\n"
+            f"| Completed | {_date_time(self.ended)} |\n"
+            f"| Reason | {self.reason()} |\n\n"
+            f"| Stage | Start | Duration |\n|---|---|---|\n{table}\n\n<br/>\n"
+        )
 
 
 def from_api(run: dict[str, Any], jobs: list[dict[str, Any]], runs: list[dict[str, Any]]) -> Latency:

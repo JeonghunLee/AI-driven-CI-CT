@@ -45,9 +45,9 @@ class LatencyTests(unittest.TestCase):
 
     def test_section_shows_each_stage(self) -> None:
         section = latency(2400, 90, others=1).render()
-        self.assertIn("| Requested | 2026-12-25 18:00:00 |", section)
-        self.assertIn("| Waiting for the runner | 40 min 0 s |", section)
-        self.assertIn("| Test run | 4 s |", section)
+        self.assertIn("| **Request received** | **2026-12-25 18:00:00 (UTC+09:00)** |", section)
+        self.assertIn("| Waiting for the runner | 18:00:10 | 40 min 0 s |", section)
+        self.assertIn("| Test run | 18:41:45 | 4 s |", section)
 
     def test_section_is_above_the_test_summary_once(self) -> None:
         root = Path("test_programs/.tmp/ct_framework/latency")

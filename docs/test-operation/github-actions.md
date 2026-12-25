@@ -184,10 +184,12 @@ A group uses Ollama only for failed tests; passed tests get the rule-based analy
 Read the result in the issue comments.
 The comment shows the measured waveforms and links to the full result page on this site.
 
-**Request Latency** above the Test Summary shows how long each stage took:
+**Request Latency** above the Test Summary shows when GitHub received the request, when it was completed, and how long each stage took:
 
-| Stage | Meaning |
+| Item | Meaning |
 |---|---|
+| Request received | Date and time when GitHub received the Issue request |
+| Completed | Date and time when the runner finished the request |
 | Request check | GitHub reads the request |
 | Waiting for the runner | The runner is busy, offline, or starting |
 | Setup | Source and Python environment |
