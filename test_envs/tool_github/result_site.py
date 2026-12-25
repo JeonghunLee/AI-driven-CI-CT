@@ -1,6 +1,6 @@
 """Publish the result of a GitHub request to the MkDocs site.
 
-The reports are kept on the `ct-results` branch. The site is built from a documentation
+The reports are kept on the `ct-result_00` branch. The site is built from a documentation
 revision plus the reports of that branch, so a result page needs no commit on `main`.
 """
 
@@ -26,7 +26,7 @@ from test_envs.tool_github.latency import LATENCY_FILE
 from test_envs.tools.mkdocs_reporter import MarkdownReporter
 from test_envs.tools.result_normalizer import ResultRecord
 
-BRANCH = "ct-results"
+BRANCH = "ct-result_00"
 PUSH_ATTEMPTS = 5
 
 

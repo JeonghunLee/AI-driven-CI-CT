@@ -247,7 +247,7 @@ flowchart TD
 | HIL Bench and DUT (HIL) | Equipment checks reach the instruments only; Tier 2 of the Tiered Runner also measures the real target board; both need explicit HIL permission | [Equipment and Interface Separation](docs/architecture/detailed-design.md#equipment-and-interface-separation) |
 | Report Pipeline | Convert the result JSON and log to canonical Markdown | [Execution Data](docs/architecture/detailed-design.md#test-execution-data), [Result Generation](docs/architecture/detailed-design.md#test-result-generation), [Report Schema](docs/architecture/detailed-design.md#markdown-report-schema) |
 | Ollama and Codex | Analyze pytest results; rule-based fallback without Ollama; flag complex failures for Codex | [Local LLM](docs/architecture/detailed-design.md#local-llm-analysis), [Codex](docs/architecture/detailed-design.md#codex-escalation) |
-| Documentation and Reports | Publish or convert the canonical Markdown; GitHub Pages shows the committed `docs/tests/` results and the Issue results from the `ct-results` branch | [Documentation Outputs](docs/architecture/detailed-design.md#documentation-outputs) |
+| Documentation and Reports | Publish or convert the canonical Markdown; GitHub Pages shows the committed `docs/tests/` results and the Issue results from the `ct-result_00` branch | [Documentation Outputs](docs/architecture/detailed-design.md#documentation-outputs) |
 
 ## Key Contracts
 

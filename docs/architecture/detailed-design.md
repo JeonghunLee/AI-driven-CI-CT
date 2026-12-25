@@ -811,7 +811,7 @@ flowchart TD
     PIPE --> DOCS["mkdocs_reporter <br/> MkDocs Markdown"]
     PIPE --> PANDOC["pandoc_reporter <br/> HTML, DOCX"]
     PIPE --> ART["upload-artifact <br/> Test evidence, Coverage"]
-    ART --> PUB["publish job, result_site <br/> ct-results branch, GitHub Pages"]
+    ART --> PUB["publish job, result_site <br/> ct-result_00 branch, GitHub Pages"]
     PUB --> ISSUE["github_reporter <br/> Issue comment"]
     ENV --> ISSUE
 
@@ -831,7 +831,7 @@ flowchart TD
 | Unittest request | `.github/ISSUE_TEMPLATE/unittest_request.yml`; Unittest scope is present only here |
 | Environment check request | `.github/ISSUE_TEMPLATE/test_check.yml`; user selects Test Environment and OS separately |
 | Environment check result | Workflow detects host type, OS, Python, and Ollama and posts them through `github_reporter` |
-| Result publication | The `publish` job on `ubuntu-latest` alone has `contents: write`; it commits the report to `ct-results`, deploys the latest `v*` tag with all results, waits for the page, then posts the comment |
+| Result publication | The `publish` job on `ubuntu-latest` alone has `contents: write`; it commits the report to `ct-result_00`, deploys the latest `v*` tag with all results, waits for the page, then posts the comment |
 | Unified workflow | `.github/workflows/continuous-test.yml` (`Test Request`) |
 | Automatic trigger | Request Issue opened, edited, or reopened |
 | Duplicate-run rule | `labeled` is not subscribed; workflow-applied labels do not start another run |
@@ -896,7 +896,7 @@ Excluded from GitHub Issue:
 | `test_envs/tool_github/github_reporter/` | Result and workflow-error Issue comments |
 | `test_envs/tool_github/latency.py` | Request latency and its reason, from the workflow run times |
 | `test_envs/tool_github/group_page.py` | MkDocs page and index of the group requests |
-| `test_envs/tool_github/result_site.py` | Issue results on the `ct-results` branch and the site |
+| `test_envs/tool_github/result_site.py` | Issue results on the `ct-result_00` branch and the site |
 | `test_envs/mcp_server/` | Local `stdio` MCP tools for allowlisted execution, result lookup, and GitHub MCP request payload processing |
 
 ```text
