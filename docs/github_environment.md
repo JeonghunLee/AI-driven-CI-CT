@@ -162,6 +162,8 @@ Register each machine that should accept remote tests.
     | USB equipment | [usbipd-win](https://learn.microsoft.com/windows/wsl/connect-usb): `usbipd bind` once as administrator, then `usbipd attach --wsl` |
     | Analog Discovery 2 | Install the Linux packages of Adept Runtime and WaveForms |
 
+    **Do not use `usbipd` on a PC with USBPcap** (installed with Wireshark). `usbipd` reports the two as incompatible,
+    and the bench PC stopped with a blue screen (`0x139`) around a `usbipd detach`.
     An attached device is not available in Windows until `usbipd detach`. WSL must be running for the runner to be online.
 
 !!! warning "PowerShell on Ubuntu"

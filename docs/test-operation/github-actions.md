@@ -115,7 +115,7 @@ Either OS supports Mock CT, Unittest, and the **Test Environment Check** issue.
 
     | Limit in WSL | Effect |
     | --- | --- |
-    | No direct USB access | A device must first be attached with `usbipd`, and is then missing in Windows |
+    | No direct USB access | A device needs `usbipd`, which is not safe on this PC because USBPcap is installed |
     | Analog Discovery 2 | Not set up on Linux |
     | No GPU on this PC | Ollama uses the small `qwen2.5:3b` model |
     | WSL must be running | The runner is offline after a restart until WSL starts |
