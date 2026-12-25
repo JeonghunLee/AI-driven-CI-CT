@@ -224,6 +224,7 @@ flowchart TD
 | `fixture_id` | Yes | Test case | Fixture metadata mapping |
 | `fixture_mode` | Yes | Test case | Default `mock` or `hil` mode |
 | `test_prompt` | No | Test case | Local LLM prompt override; an empty value uses the configured default |
+| `wiring` | No | Test case | Wires that the `hil` mode needs; a group such as `CT-FTDI-*` leaves the test out |
 | `description` | No | Test case | Result description; the function name is the fallback |
 
 !!! warning "Collection validation"

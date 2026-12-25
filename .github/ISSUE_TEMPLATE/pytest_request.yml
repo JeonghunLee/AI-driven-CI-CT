@@ -66,6 +66,8 @@ body:
         - CT-FTDI-014
         - CT-FTDI-015
         - CT-FTDI-016
+        - CT-DIGILENT-*
+        - CT-FTDI-*
       default: 0
     validations:
       required: true

@@ -22,7 +22,7 @@ on:
         description: Pytest TEST ID
         required: true
         type: choice
-        options: [CT-UART-001, CT-USB-001, CT-NETWORK-001, CT-FPGA-001, CT-BRIDGE-001, CT-GATEWAY-001, CT-SOFTCORE-001, CT-SYSTEM-001, CT-DIGILENT-001, CT-DIGILENT-002, CT-DIGILENT-003, CT-DIGILENT-004, CT-DIGILENT-005, CT-DIGILENT-006, CT-DIGILENT-007, CT-DIGILENT-008, CT-DIGILENT-009, CT-DIGILENT-010, CT-DIGILENT-011, CT-DIGILENT-012, CT-DIGILENT-013, CT-DIGILENT-014, CT-DIGILENT-015, CT-DIGILENT-016, CT-DIGILENT-017, CT-DIGILENT-018, CT-DIGILENT-019, CT-DIGILENT-020, CT-DIGILENT-021, CT-DIGILENT-022, CT-DIGILENT-023, CT-DIGILENT-024, CT-DIGILENT-025, CT-DIGILENT-026, CT-DIGILENT-027, CT-DIGILENT-028, CT-FTDI-001, CT-FTDI-002, CT-FTDI-003, CT-FTDI-004, CT-FTDI-005, CT-FTDI-006, CT-FTDI-007, CT-FTDI-008, CT-FTDI-009, CT-FTDI-010, CT-FTDI-011, CT-FTDI-012, CT-FTDI-013, CT-FTDI-014, CT-FTDI-015, CT-FTDI-016]
+        options: [CT-UART-001, CT-USB-001, CT-NETWORK-001, CT-FPGA-001, CT-BRIDGE-001, CT-GATEWAY-001, CT-SOFTCORE-001, CT-SYSTEM-001, CT-DIGILENT-001, CT-DIGILENT-002, CT-DIGILENT-003, CT-DIGILENT-004, CT-DIGILENT-005, CT-DIGILENT-006, CT-DIGILENT-007, CT-DIGILENT-008, CT-DIGILENT-009, CT-DIGILENT-010, CT-DIGILENT-011, CT-DIGILENT-012, CT-DIGILENT-013, CT-DIGILENT-014, CT-DIGILENT-015, CT-DIGILENT-016, CT-DIGILENT-017, CT-DIGILENT-018, CT-DIGILENT-019, CT-DIGILENT-020, CT-DIGILENT-021, CT-DIGILENT-022, CT-DIGILENT-023, CT-DIGILENT-024, CT-DIGILENT-025, CT-DIGILENT-026, CT-DIGILENT-027, CT-DIGILENT-028, CT-FTDI-001, CT-FTDI-002, CT-FTDI-003, CT-FTDI-004, CT-FTDI-005, CT-FTDI-006, CT-FTDI-007, CT-FTDI-008, CT-FTDI-009, CT-FTDI-010, CT-FTDI-011, CT-FTDI-012, CT-FTDI-013, CT-FTDI-014, CT-FTDI-015, CT-FTDI-016, CT-DIGILENT-*, CT-FTDI-*]
         default: CT-UART-001
       fixture_mode:
         description: Pytest Fixture mode
@@ -349,15 +349,17 @@ jobs:
           } else {
             "test_reports/results/pytest/test_cases/$env:TEST_ID"
           }
-          $result = Get-ChildItem $root -Filter "*_result.json" -File -Recurse -ErrorAction SilentlyContinue |
+          # A group such as CT-FTDI-* matches the result folders of all its tests.
+          $results = @(Get-ChildItem $root -Filter "*_result.json" -File -Recurse -ErrorAction SilentlyContinue |
             Where-Object { $_.LastWriteTimeUtc -ge $markerTime } |
-            Sort-Object LastWriteTimeUtc |
-            Select-Object -Last 1
-          if ($null -eq $result) {
+            Sort-Object LastWriteTimeUtc)
+          if ($results.Count -eq 0) {
             "found=false" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
           } else {
             "found=true" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
-            "path=$($result.FullName)" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+            $list = Join-Path $env:RUNNER_TEMP "test-results-${{ github.run_id }}.txt"
+            $results.FullName | Set-Content -Path $list -Encoding utf8
+            "list=$list" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
           }
 
       - name: Analyze and generate Markdown
@@ -366,9 +368,9 @@ jobs:
         continue-on-error: true
         shell: pwsh
         env:
-          RESULT_PATH: ${{ steps.result.outputs.path }}
+          RESULT_LIST: ${{ steps.result.outputs.list }}
         run: |
-          $arguments = @("-m", "test_envs.test_pipeline.pipeline", "--result-path", $env:RESULT_PATH)
+          $arguments = @("-m", "test_envs.test_pipeline.pipeline", "--result-list", $env:RESULT_LIST)
           if ($env:REPORT_MKDOCS -eq "true") {
             $arguments += "--docs"
           }
@@ -510,7 +512,7 @@ jobs:
           RESULTS_COMMIT: ${{ steps.publish.outputs.commit }}
         run: |
           if [ "${{ steps.evidence.outcome }}" = "success" ]; then
-            python -m test_envs.tool_github.github_reporter --latest \
+            python -m test_envs.tool_github.github_reporter --all \
               --reports-root evidence/test_reports \
               --results-commit "$RESULTS_COMMIT" \
               --issue "$ISSUE_NUMBER"

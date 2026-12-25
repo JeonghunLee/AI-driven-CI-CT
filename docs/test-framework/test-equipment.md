@@ -133,6 +133,13 @@ $env:PYTEST_HIL_ALLOW = "true"
 python -m pytest test_programs/pytest/test_cases --test-id CT-DIGILENT-001 --fixture-mode=hil -m ct
 ```
 
+To check one equipment completely, use a group. In `hil` mode it runs only the tests without wires:
+
+```powershell
+$env:EQUIPMENT_OUTPUT_ALLOW = "true"
+python -m pytest test_programs/pytest/test_cases --test-id "CT-FTDI-*" --fixture-mode=hil -m ct
+```
+
 !!! tip "Change only the 2+ wire"
     Keep `W1` to `1+`, `GND` to `1-` and `2-`, and `DIO 1` to `DIO 2`. Then move only the wire on `2+`.
 

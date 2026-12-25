@@ -17,6 +17,7 @@ def run(
     review_source: bool = False,
     model: str | None = None,
     result_path: str | Path | None = None,
+    skip_llm_for_pass: bool = False,
 ) -> dict[str, object]:
     store = ResultStore()
     result_path = Path(result_path) if result_path else store.latest()
@@ -32,7 +33,10 @@ def run(
     else:
         source_diff = _source_diff() if review_source else ""
         analyzer = LocalLLMAnalyzer(model=model)
-        analysis = analyzer.analyze(result, logs, source_diff)
+        if skip_llm_for_pass and result.status == "PASS":
+            analysis = analyzer.analyze_without_llm(result, logs)
+        else:
+            analysis = analyzer.analyze(result, logs, source_diff)
         decision = evaluate(result, analysis, repeated_failures=_consecutive_failures(store, result.test_id))
         local_llm_model = analyzer.model
         payload["test_analysis"] = {
@@ -87,10 +91,19 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Analyze the latest test and create a Markdown-first report")
     parser.add_argument("--latest", action="store_true", help="Compatibility flag; latest is always processed")
     parser.add_argument("--result-path", help="Process one explicit normalized result JSON")
+    parser.add_argument("--result-list", type=Path, help="Process every result JSON named in this file, one per line")
     parser.add_argument("--docs", action="store_true", help="Also publish the canonical Markdown into docs/tests")
     parser.add_argument("--source-review", action="store_true", help="Include the local git diff in Local LLM analysis")
     parser.add_argument("--model", help="Override test_envs/configs/config_ollama.json for this analysis")
     args = parser.parse_args()
+    if args.result_list:
+        paths = args.result_list.read_text(encoding="utf-8-sig").split("\n")
+        paths = [path.strip() for path in paths if path.strip()]
+        for path in paths:
+            # The Local LLM needs about 30 seconds for each result, so a group analyzes only the failures.
+            run(args.docs, args.source_review, args.model, path, skip_llm_for_pass=len(paths) > 1)
+            print(f"Report created: {path}")
+        return
     print(
         json.dumps(
             run(

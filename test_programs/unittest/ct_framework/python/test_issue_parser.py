@@ -114,6 +114,13 @@ Windows
         with self.assertRaisesRegex(ValueError, "unsupported TEST ID"):
             request_configuration({"test_type": "Pytest", "test_id": "CT-UNKNOWN-999"})
 
+    def test_group_is_accepted_and_keeps_the_hil_rules(self) -> None:
+        request = {"test_id": "CT-FTDI-*", "fixture_mode": "hil", "host_os": "Windows"}
+        value = request_configuration({**request, "test_environment": "Self-hosted Runner"})
+        self.assertEqual(value["test_id"], "CT-FTDI-*")
+        with self.assertRaisesRegex(ValueError, "does not support Pytest HIL"):
+            request_configuration({**request, "test_environment": "GitHub-hosted Runner"})
+
     def test_every_issue_result_is_published(self) -> None:
         value = issue_configuration({"title": "[PYTEST-REQUEST] CT-UART-001", "body": "### Report Outputs\n\n- [ ] Log\n"})
         self.assertEqual(value["report_mkdocs"], "true")
@@ -165,12 +172,7 @@ Windows
             "test_id": "CT-HIL-001",
             "default_fixture_mode": "hil",
         }
-        with patch(
-            "test_envs.tool_github.issue_parser.catalog_tests", return_value=[entry]
-        ), patch(
-            "test_envs.tool_github.issue_parser.catalog_by_id",
-            return_value={"CT-HIL-001": entry},
-        ):
+        with patch("test_envs.tool_github.issue_parser.catalog_tests", return_value=[entry]):
             with self.assertRaisesRegex(ValueError, "does not support Pytest HIL"):
                 request_configuration(
                     {

@@ -8,7 +8,7 @@ from typing import Any
 from urllib.request import Request, urlopen
 
 from test_envs.tools.local_llm import Analysis
-from test_envs.tools.result_normalizer import ResultRecord, reported_test_envs
+from test_envs.tools.result_normalizer import ResultRecord, ResultStore, reported_test_envs
 from test_envs.tools.test_catalog import catalog_by_id
 
 
@@ -47,6 +47,53 @@ def page_name(result: ResultRecord) -> str:
 def site_url(repository: str) -> str:
     owner, _, name = repository.partition("/")
     return f"https://{owner.lower()}.github.io/{name}"
+
+
+def load_reported(reports_root: str | Path) -> list[ResultRecord]:
+    """Return the results that have a Markdown report, ordered by TEST ID and execution."""
+    store = ResultStore(reports_root)
+    results = [store.load(path) for path in store.result_paths()]
+    reported = [item for item in results if markdown_report_path(item, Path(reports_root) / "markdown").is_file()]
+    return sorted(reported, key=lambda item: (item.test_id, item.execution_id))
+
+
+def render_group_comment(results: list[ResultRecord], repository: str, results_commit: str = "") -> str:
+    """Summarize the results of one group request; the captures are folded for each test."""
+    failed = [item for item in results if item.status != "PASS"]
+    base = f"{site_url(repository)}/tests"
+    rows, captures = [], []
+    for item in results:
+        name = item.test_id
+        if results_commit:
+            name = f"[{name}]({base}/{page_name(item).removesuffix('.md')}.html)"
+        rows.append(f"| {name} | {item.description} | **{item.status}** | {item.duration:.2f} |")
+        images = "\n\n".join(
+            f"**{entry['name']}: {entry['status']}**\n\n"
+            f"![{entry['name']}](https://raw.githubusercontent.com/{repository}/{results_commit}/docs/tests/pytest/"
+            f"{Path(str(entry['capture'])).name})"
+            for entry in item.sub_results
+            if entry.get("capture")
+        )
+        if images and results_commit:
+            state = " open" if item in failed else ""
+            captures.append(f"<details{state}><summary>{item.test_id}: {item.status}</summary>\n\n{images}\n\n</details>")
+    table = "\n".join(rows)
+    return f"""# Test Result: {len(results) - len(failed)} of {len(results)} passed
+
+Go to the [Pytest TEST All Index]({base}/pytest/index.html)
+
+| Test ID | Description | Result | Time (s) |
+|---|---|---|---:|
+{table}
+
+### Test envs
+
+{_test_envs_table(dict(results[0].test_envs))}
+
+### Captures
+
+{chr(10).join(captures) or "None"}
+"""
 
 
 def with_absolute_links(report: str, result: ResultRecord, repository: str, results_commit: str = "") -> str:
@@ -222,6 +269,8 @@ def post_comment(issue: int, body: str, repository: str | None = None, token: st
 
 __all__ = [
     "capture_names",
+    "load_reported",
+    "render_group_comment",
     "page_name",
     "site_url",
     "with_absolute_links",

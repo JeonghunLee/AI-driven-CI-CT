@@ -275,6 +275,9 @@ class LocalLLMAnalyzer:
         path.write_text("\n".join(entries) + "\n", encoding="utf-8")
         return path
 
+    def analyze_without_llm(self, result: ResultRecord, logs: ParsedLog) -> Analysis:
+        return self._fallback(result, logs)
+
     @staticmethod
     def _fallback(result: ResultRecord, logs: ParsedLog) -> Analysis:
         warnings = [{"severity": "Important", "message": line} for line in logs.warnings]

@@ -213,7 +213,7 @@ Source: `.vscode/tasks.json`
 | Static consumers | VS Code Task picker, Pytest Issue Form, GitHub workflow dispatch |
 | Runtime consumers | MCP, GitHub request parser, GitHub reporter |
 | Required fields | `test_id`, `category`, `fixture_id`, `fixture_mode` |
-| Optional field | `test_prompt` |
+| Optional fields | `test_prompt`, `wiring` |
 | Interface / Equipment owner | Fixture `FIXTURE_META` |
 | Mode support owner | Fixture `FIXTURE_META.modes` |
 | Mapping validation | Filename + Fixture ID + fixture argument |

@@ -2,7 +2,7 @@ import json
 import unittest
 from pathlib import Path
 
-from test_envs.tools.test_catalog import CATALOG_PATH, catalog_tests, discover_tests
+from test_envs.tools.test_catalog import CATALOG_PATH, catalog_tests, discover_tests, test_groups as groups_of
 
 
 class TestCatalogTests(unittest.TestCase):
@@ -27,6 +27,8 @@ class TestCatalogTests(unittest.TestCase):
 
     def test_static_consumers_match_catalog_test_ids(self) -> None:
         test_ids = [test["test_id"] for test in catalog_tests()]
+        self.assertEqual(groups_of(catalog_tests()), ["CT-DIGILENT-*", "CT-FTDI-*"])
+        test_ids += groups_of(catalog_tests())
         tasks = Path(".vscode/tasks.json").read_text(encoding="utf-8")
         issue_template = Path(".github/ISSUE_TEMPLATE/pytest_request.yml").read_text(encoding="utf-8")
         workflow = Path(".github/workflows/continuous-test.yml").read_text(encoding="utf-8")

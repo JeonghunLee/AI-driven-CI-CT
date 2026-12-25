@@ -4,7 +4,12 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 from unittest.mock import patch
 
-from test_envs.tool_github.github_reporter import load_markdown_report, with_absolute_links
+from test_envs.tool_github.github_reporter import (
+    load_markdown_report,
+    load_reported,
+    render_group_comment,
+    with_absolute_links,
+)
 from test_envs.tool_github.result_site import copy_report
 from test_envs.tools.capture_svg import line_chart, logic_chart
 from test_envs.tools.local_llm import Analysis
@@ -79,6 +84,22 @@ class CaptureTests(unittest.TestCase):
         self.assertIn(f"`{CAPTURE}` is in the workflow artifact.", unpublished)
         for comment in (published, unpublished):
             self.assertNotIn("](./", comment)
+
+    def test_group_comment_lists_every_test(self) -> None:
+        self._report()
+        store = ResultStore(self.root / "reports")
+        second = ResultRecord("CT-DIGILENT-004", "PASS", "timing", 0.1, execution_id="20261225_180001_000001")
+        store.save(second)
+        MarkdownReporter(self.root / "reports", self.root / "unused").generate(
+            second, Analysis("Summary", "timing", 0.9, "test")
+        )
+        results = load_reported(self.root / "reports")
+        self.assertEqual([item.test_id for item in results], ["CT-DIGILENT-004", "CT-DIGILENT-005"])
+        comment = render_group_comment(results, "Owner/Repo", "abc123")
+        self.assertIn("1 of 2 passed", comment)
+        self.assertIn(f"CT-DIGILENT-005__{EXECUTION_ID}.html", comment)
+        self.assertIn("<details open><summary>CT-DIGILENT-005: FAIL</summary>", comment)
+        self.assertIn(f"/abc123/docs/tests/pytest/{CAPTURE}", comment)
 
     def test_indexes_work_without_the_result_json(self) -> None:
         result, reports = self._report()

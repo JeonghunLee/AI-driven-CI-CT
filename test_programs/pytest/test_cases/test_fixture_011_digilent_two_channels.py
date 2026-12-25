@@ -12,6 +12,7 @@ from test_programs.pytest.test_equipments.digilent.captures import scope_svg
     fixture_mode="mock",
     description="Generate two sine waves with a 90 degree phase and measure both channels",
     test_prompt="",
+    wiring="W1 to 1+, W2 to 2+, GND to 1- and 2-",
 )
 def test_digilent_two_channels(fixture_011: Fixture011, ct_result: CTResultRecorder) -> None:
     fixture_011.digilent.start_wave_pair(frequency=1_000, amplitude=1.0, phase_degrees=90)

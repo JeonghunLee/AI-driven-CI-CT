@@ -90,6 +90,12 @@ def discover_tests(test_case_root: Path = TEST_CASE_ROOT) -> list[dict[str, Any]
     return sorted(tests, key=lambda test: (test["fixture_id"], test["test_id"]))
 
 
+def test_groups(tests: list[dict[str, Any]]) -> list[str]:
+    """Return a pattern such as CT-FTDI-* for every target with more than one test."""
+    targets = [test["test_id"].rpartition("-")[0] for test in tests]
+    return [f"{target}-*" for target in dict.fromkeys(targets) if targets.count(target) > 1]
+
+
 def _replace(pattern: str, replacement: str, text: str, path: Path) -> str:
     updated, count = re.subn(pattern, replacement, text, count=1, flags=re.DOTALL)
     if count != 1:
@@ -138,9 +144,10 @@ def synchronize_consumers(tests: list[dict[str, Any]]) -> None:
     test_ids = [test["test_id"] for test in tests]
     if not test_ids:
         raise ValueError("No Pytest CT markers were discovered")
-    _sync_tasks(test_ids)
-    _sync_issue_template(test_ids)
-    _sync_workflow(test_ids)
+    choices = test_ids + test_groups(tests)
+    _sync_tasks(choices)
+    _sync_issue_template(choices)
+    _sync_workflow(choices)
 
 
 def generate_catalog(*, sync_consumers: bool = True) -> dict[str, Any]:
@@ -185,4 +192,5 @@ __all__ = [
     "generate_catalog",
     "load_catalog",
     "synchronize_consumers",
+    "test_groups",
 ]

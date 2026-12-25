@@ -11,6 +11,7 @@ from test_programs.pytest.fixtures.fixture_012_ftdi import Fixture012, fixture_0
     fixture_mode="mock",
     description="Send UART data from TXD to RXD at five baud rates",
     test_prompt="",
+    wiring="ADBUS0 (TXD) to ADBUS1 (RXD)",
 )
 def test_ftdi_uart(fixture_012: Fixture012, ct_result: CTResultRecorder) -> None:
     ftdi = fixture_012.ftdi

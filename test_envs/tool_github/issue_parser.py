@@ -6,7 +6,7 @@ import os
 import re
 from pathlib import Path
 
-from test_envs.tools.test_catalog import catalog_by_id, catalog_tests
+from test_envs.tools.test_catalog import catalog_tests, test_groups
 
 
 RUNNER_LABELS = {
@@ -121,17 +121,18 @@ def request_configuration(values: dict[str, str]) -> dict[str, str]:
         raise ValueError(f"unsupported test type: {test_type!r}")
     test_id = ""
     if test_type == "Pytest":
-        catalog = catalog_by_id()
         tests = catalog_tests()
         if not tests:
             raise ValueError("Pytest test catalog is empty")
         default_test_id = str(tests[0]["test_id"])
         test_id = values.get("Test ID", values.get("test_id", default_test_id))
-        if test_id not in catalog:
-            raise ValueError(f"unsupported TEST ID {test_id!r}; select one of: {', '.join(catalog)}")
+        choices = {test["test_id"]: test["default_fixture_mode"] for test in tests}
+        choices |= {group: "mock" for group in test_groups(tests)}
+        if test_id not in choices:
+            raise ValueError(f"unsupported TEST ID {test_id!r}; select one of: {', '.join(choices)}")
         fixture_mode = values.get("Fixture Mode", values.get("fixture_mode", "marker"))
         effective_fixture_mode = (
-            str(catalog[test_id]["default_fixture_mode"])
+            str(choices[test_id])
             if fixture_mode == "marker"
             else fixture_mode
         )

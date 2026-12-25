@@ -11,6 +11,7 @@ from test_programs.pytest.fixtures.fixture_011_digilent import Fixture011, fixtu
     fixture_mode="mock",
     description="Send SPI data at 1 MHz and read it back on MISO",
     test_prompt="",
+    wiring="DIO 1 to DIO 2",
 )
 def test_digilent_spi(fixture_011: Fixture011, ct_result: CTResultRecorder) -> None:
     payload = bytes(range(256))

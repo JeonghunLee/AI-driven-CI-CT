@@ -11,9 +11,11 @@ from test_envs.tools.result_normalizer import ResultStore
 
 from . import (
     load_markdown_report,
+    load_reported,
     post_comment,
     render_comment,
     render_environment_comment,
+    render_group_comment,
     with_absolute_links,
 )
 
@@ -21,6 +23,7 @@ from . import (
 def main() -> None:
     parser = argparse.ArgumentParser(description="Post a normalized result to a GitHub issue")
     parser.add_argument("--latest", action="store_true", help="Use the newest result under test_reports")
+    parser.add_argument("--all", action="store_true", help="Summarize all results when there is more than one")
     parser.add_argument("--result-path", help="Use one explicit normalized result JSON")
     parser.add_argument("--reports-root", default="test_reports", help="Folder with the results and reports")
     parser.add_argument("--results-commit", default="", help="Commit on the ct-results branch with this report")
@@ -38,6 +41,16 @@ def main() -> None:
         return
     if args.message:
         comment = f"## Test Result\n\n**Result: ERROR**\n\n{args.message}"
+        if args.dry_run:
+            print(comment)
+        else:
+            post_comment(args.issue, comment)
+        return
+    reported = load_reported(args.reports_root) if args.all else []
+    if len(reported) > 1:
+        comment = render_group_comment(
+            reported, os.getenv("GITHUB_REPOSITORY", "owner/repository"), args.results_commit
+        )
         if args.dry_run:
             print(comment)
         else:

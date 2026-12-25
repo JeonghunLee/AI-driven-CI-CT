@@ -454,7 +454,9 @@ Connected VS Code feature: [Run Tasks](#run-tasks) ·
                     "CT-FTDI-013",
                     "CT-FTDI-014",
                     "CT-FTDI-015",
-                    "CT-FTDI-016"
+                    "CT-FTDI-016",
+                    "CT-DIGILENT-*",
+                    "CT-FTDI-*"
                 ],
                 "default": "CT-UART-001"
             },

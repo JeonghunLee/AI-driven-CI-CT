@@ -14,9 +14,15 @@ import sys
 import tempfile
 from pathlib import Path
 
-from test_envs.tool_github.github_reporter import capture_names, markdown_report_path, page_name, site_url
+from test_envs.tool_github.github_reporter import (
+    capture_names,
+    load_reported,
+    markdown_report_path,
+    page_name,
+    site_url,
+)
 from test_envs.tools.mkdocs_reporter import MarkdownReporter
-from test_envs.tools.result_normalizer import ResultRecord, ResultStore
+from test_envs.tools.result_normalizer import ResultRecord
 
 BRANCH = "ct-results"
 PUSH_ATTEMPTS = 5
@@ -46,8 +52,11 @@ def copy_report(result: ResultRecord, reports_root: Path, docs_root: Path) -> Pa
 
 
 def publish(reports_root: Path) -> str:
-    """Commit the newest report to the results branch and return the commit."""
-    result = ResultStore(reports_root).load()
+    """Commit the reports of this request to the results branch and return the commit."""
+    results = load_reported(reports_root)
+    if not results:
+        raise FileNotFoundError(f"No report exists under {reports_root}")
+    names = ", ".join(f"{result.test_id} {result.execution_id}" for result in results)
     for _ in range(PUSH_ATTEMPTS):
         current = _fetch_results()
         with tempfile.TemporaryDirectory() as temporary:
@@ -57,9 +66,10 @@ def publish(reports_root: Path) -> str:
                 if not current:
                     _git("checkout", "--quiet", "--orphan", BRANCH, cwd=tree)
                     _git("rm", "-rfq", ".", cwd=tree)
-                copy_report(result, reports_root, tree / "docs")
+                for result in results:
+                    copy_report(result, reports_root, tree / "docs")
                 _git("add", "docs", cwd=tree)
-                _git("commit", "--quiet", "-m", f"result: {result.test_id} {result.execution_id}", cwd=tree)
+                _git("commit", "--quiet", "-m", f"result: {names}", cwd=tree)
                 commit = _git("rev-parse", "HEAD", cwd=tree).stdout.strip()
                 # Another request can push first; then start again from its commit.
                 if _git("push", "--quiet", "origin", f"HEAD:refs/heads/{BRANCH}", cwd=tree, check=False).returncode == 0:
@@ -95,7 +105,7 @@ def deploy(docs_ref: str) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Publish GitHub request results to the MkDocs site")
     commands = parser.add_subparsers(dest="command", required=True)
-    publish_command = commands.add_parser("publish", help="Commit the newest report to the results branch")
+    publish_command = commands.add_parser("publish", help="Commit the reports to the results branch")
     publish_command.add_argument("--reports-root", type=Path, default=Path("test_reports"))
     commands.add_parser("add-results", help="Add the published results to docs/")
     deploy_command = commands.add_parser("deploy", help="Build and deploy the site (CI only, replaces docs/)")
@@ -107,7 +117,7 @@ def main() -> None:
         if os.getenv("GITHUB_OUTPUT"):
             with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
                 output.write(f"commit={commit}\n")
-                page = page_name(ResultStore(args.reports_root).load()).removesuffix(".md")
+                page = page_name(load_reported(args.reports_root)[-1]).removesuffix(".md")
                 output.write(f"page_url={site_url(os.environ['GITHUB_REPOSITORY'])}/tests/{page}.html\n")
     elif args.command == "add-results":
         add_results()
