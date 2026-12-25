@@ -8,7 +8,7 @@
 <meta content="AI-driven continuous testing, architecture, and execution history" name="description"/>
 <link href="../../imgs/logo.jpg" rel="icon"/>
 <meta content="mkdocs-1.6.1, mkdocs-material-9.8.3" name="generator"/>
-<title>CT-USB-001 Test Result - AI-driven CI/CT</title>
+<title>CT-DIGILENT-024 Test Result - AI-driven CI/CT</title>
 <link href="../../assets/stylesheets/main.57a0d79d.min.css" rel="stylesheet"/>
 <link href="../../assets/stylesheets/palette.fb2fffe2.min.css" rel="stylesheet"/>
 <script src="https://unpkg.com/iframe-worker/shim"></script>
@@ -27,7 +27,7 @@
 <input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
 <label class="md-overlay" for="__drawer"></label>
 <div data-md-component="skip">
-<a class="md-skip" href="#ct-usb-001-test-result">
+<a class="md-skip" href="#ct-digilent-024-test-result">
           Skip to content
         </a>
 </div>
@@ -51,7 +51,7 @@
 <div class="md-header__topic" data-md-component="header-topic">
 <span class="md-ellipsis">
             
-              CT-USB-001 Test Result
+              CT-DIGILENT-024 Test Result
             
           </span>
 </div>
@@ -744,6 +744,15 @@
 </a>
 </li>
 <li class="md-nav__item">
+<a class="md-nav__link" href="#sub-test-result">
+<span class="md-ellipsis">
+      
+        Sub Test Result
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="#logs">
 <span class="md-ellipsis">
       
@@ -802,7 +811,7 @@
 </div>
 <div class="md-content" data-md-component="content">
 <article class="md-content__inner md-typeset">
-<h1 id="ct-usb-001-test-result">CT-USB-001 Test Result</h1>
+<h1 id="ct-digilent-024-test-result">CT-DIGILENT-024 Test Result</h1>
 <p>Go Back to the <a href="index.html">Pytest TEST All Index</a> </p>
 <p><br/> </p>
 <h2 id="test-summary">Test Summary</h2>
@@ -817,15 +826,23 @@
 <tbody>
 <tr>
 <td>Description</td>
-<td>test_usb_bulk_loopback</td>
+<td>Generate 100 Hz and sample it at 50 kHz</td>
 </tr>
 <tr>
 <td>Category</td>
-<td>communication</td>
+<td>timing</td>
 </tr>
 <tr>
 <td>Environment</td>
-<td>local</td>
+<td>Self-hosted Runner</td>
+</tr>
+<tr>
+<td>Host OS</td>
+<td>Windows</td>
+</tr>
+<tr>
+<td>Test OS</td>
+<td>Windows</td>
 </tr>
 <tr>
 <td>Result</td>
@@ -833,15 +850,15 @@
 </tr>
 <tr>
 <td>Execution time</td>
-<td>0.002 seconds</td>
+<td>0.089 seconds</td>
 </tr>
 <tr>
 <td>Execution date</td>
-<td>2026-10-25T00:48:33.616268+09:00</td>
+<td>2026-12-25T18:33:03.545726+09:00</td>
 </tr>
 <tr>
 <td>Execution ID</td>
-<td>20261025_004833_615965</td>
+<td>20261225_183303_545726</td>
 </tr>
 </tbody>
 </table>
@@ -855,20 +872,24 @@
 </thead>
 <tbody>
 <tr>
+<td>host_os</td>
+<td>windows</td>
+</tr>
+<tr>
 <td>test_os</td>
 <td>windows</td>
 </tr>
 <tr>
 <td>test_name</td>
-<td>local_01</td>
+<td>jhlee-hw-01</td>
 </tr>
 <tr>
 <td>test_environment</td>
-<td>local</td>
+<td>self_hosted_runner</td>
 </tr>
 <tr>
 <td>test_request</td>
-<td>local_vscode</td>
+<td>github_issue</td>
 </tr>
 </tbody>
 </table>
@@ -885,19 +906,19 @@
 <tbody>
 <tr>
 <td>Test ID</td>
-<td>CT-USB-001</td>
+<td>CT-DIGILENT-024</td>
 </tr>
 <tr>
 <td>Category</td>
-<td>communication</td>
+<td>timing</td>
 </tr>
 <tr>
 <td>Fixture ID</td>
-<td>FIXTURE-002</td>
+<td>FIXTURE-011</td>
 </tr>
 <tr>
 <td>Fixture mode</td>
-<td>mock</td>
+<td>hil</td>
 </tr>
 </tbody>
 </table>
@@ -905,14 +926,14 @@
 <table>
 <thead>
 <tr>
-<th>FIXTURE-002</th>
+<th>FIXTURE-011</th>
 <th>Value</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Interface</td>
-<td>USB</td>
+<td>None</td>
 </tr>
 <tr>
 <td>Equipment</td>
@@ -920,11 +941,11 @@
 </tr>
 <tr>
 <td>Equipment mode</td>
-<td>mock</td>
+<td>hil</td>
 </tr>
 <tr>
 <td>Interface mode</td>
-<td>mock</td>
+<td>hil</td>
 </tr>
 </tbody>
 </table>
@@ -940,7 +961,7 @@
 <tbody>
 <tr>
 <td>Commit</td>
-<td>024a39a1b5ac8fc9e2655b0e216ae999de1aede9</td>
+<td>c06da902506b9da7500073903097a2b8eb39eba9</td>
 </tr>
 <tr>
 <td>Branch</td>
@@ -960,24 +981,12 @@
 </thead>
 <tbody>
 <tr>
-<td>bytes_transferred</td>
-<td>256</td>
+<td>frequency_hz</td>
+<td>100.0</td>
 </tr>
 <tr>
-<td>packet_count</td>
-<td>4</td>
-</tr>
-<tr>
-<td>max_packet_size</td>
-<td>64</td>
-</tr>
-<tr>
-<td>bus_voltage</td>
-<td>5.0</td>
-</tr>
-<tr>
-<td>integrity_error</td>
-<td>0.0</td>
+<td>duty</td>
+<td>0.5</td>
 </tr>
 </tbody>
 </table>
@@ -993,21 +1002,36 @@
 </thead>
 <tbody>
 <tr>
-<td>endpoint</td>
-<td>1</td>
-</tr>
-<tr>
-<td>transfer_count</td>
-<td>1</td>
+<td>sample_rate</td>
+<td>50000.0</td>
 </tr>
 </tbody>
 </table>
+<p><br/></p>
+<h3 id="sub-test-result">Sub Test Result</h3>
+<p><br/></p>
+<table>
+<thead>
+<tr>
+<th>Sub test</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>100 Hz</td>
+<td>PASS</td>
+</tr>
+</tbody>
+</table>
+<p><strong>100 Hz</strong></p>
+<p><img alt="100 Hz" src="20261225_183303_545726_100_hz.svg"/></p>
 <p><br/></p>
 <h3 id="logs">Logs</h3>
 <p><br/></p>
 <ul>
 <li>Path:  <br/>
-  test_reports/results/pytest/test_cases/CT-USB-001</li>
+  test_reports/results/pytest/test_cases/CT-DIGILENT-024</li>
 </ul>
 <p><br/></p>
 <table>
@@ -1020,11 +1044,11 @@
 <tbody>
 <tr>
 <td>Test log</td>
-<td>20261025_004833_615965_test.log</td>
+<td>20261225_183303_545726_test.log</td>
 </tr>
 <tr>
 <td>Test Result</td>
-<td>20261025_004833_615965_result.json</td>
+<td>20261225_183303_545726_result.json</td>
 </tr>
 </tbody>
 </table>
@@ -1104,15 +1128,15 @@
 <tbody>
 <tr>
 <td>Summary</td>
-<td>The test case executed successfully without any errors or warnings. The communication test transferred 256 bytes over USB with no integrity issues.</td>
+<td>The test was executed successfully with no errors or warnings. The test case generated a 100 Hz signal and sampled it at 50 kHz, which is within the expected parameters. The test execution metrics, logs, and sub_results indicate that everything ran as expected.</td>
 </tr>
 <tr>
 <td>Failure Analysis</td>
-<td>Test passed successfully with no errors or warnings.</td>
+<td>No failures were reported during the test execution.</td>
 </tr>
 <tr>
 <td>Source Review</td>
-<td>Test code matched fixture, no changes made. Logs and metrics indicate successful operation.</td>
+<td>The test source code appears to be clean and up-to-date.</td>
 </tr>
 <tr>
 <td>Warnings</td>
@@ -1120,7 +1144,7 @@
 </tr>
 <tr>
 <td>Recommendations</td>
-<td>Continue monitoring for potential performance issues in USB transfers. Consider increasing packet size or adding error recovery checks for enhanced robustness.</td>
+<td>Rerun the test with a higher sample rate to avoid potential aliasing effects. Ensure that the test setup is appropriate for the desired signal characteristics.</td>
 </tr>
 </tbody>
 </table>
