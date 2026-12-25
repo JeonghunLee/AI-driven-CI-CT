@@ -203,7 +203,7 @@ A group request such as `CT-FTDI-*` also gets one page with all of its results i
 |---|---|---|
 | Issue comment | Report, Sub Test Results, SVG captures | With the Issue |
 | Result page on this site | The same report, history of the TEST ID | Yes |
-| `ct-results` branch | Markdown reports and SVG captures | Yes |
+| [`ct-results` branch](#site-branches) | Markdown reports and SVG captures | Yes |
 | Workflow artifact | Result JSON, logs, all reports | 1 day |
 
 An Issue request always creates the result page. For a manual run, clear `report_mkdocs` to skip it.
@@ -212,6 +212,42 @@ The comment then has no waveforms; they are only in the artifact.
 Open the run in **Actions** to see the step logs and the `test-request-<run-id>` artifact.
 The artifact contains the outputs generated for the request, such as result JSON, test logs, reports, and HTML coverage.
 [Report Pipeline](../architecture/report-pipeline.md)
+
+### Site branches
+
+The site shows the files of two branches as one. MkDocs reads only the `docs/` folder, so GitHub Actions puts the files of both branches there before the build.
+
+```mermaid
+flowchart LR
+    MAIN["**main** <br/> Latest version tag"] -->|Documentation, committed results| DOCS["docs/ <br/> in GitHub Actions"]
+    RESULTS["**ct-results** <br/> Issue results"] -->|docs/tests| DOCS
+    DOCS --> INDEX["Refresh the <br/> result indexes"] --> BUILD["mkdocs build <br/> strict"]
+    BUILD --> PAGES["gh-pages"] --> SITE["**GitHub Pages**"]
+
+    classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
+    classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a
+    classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
+    class MAIN,RESULTS entry
+    class DOCS,INDEX,BUILD,PAGES result
+    class SITE focus
+```
+
+| Branch | Contents | Updated by |
+|---|---|---|
+| `main` | Source, documentation, committed results | You |
+| `ct-results` | Reports and SVG captures of the Issue requests | GitHub Actions, after each request with a result |
+| `gh-pages` | The built site | GitHub Actions, at each deployment |
+
+| Change | Appears on the site |
+|---|---|
+| New Issue result | Automatically, when the request ends |
+| Documentation on `main` | With the next `v*` tag |
+
+!!! warning "Keep `ct-results` and `gh-pages`"
+    Do not merge, edit, or delete these branches. `ct-results` holds the only permanent copy of the Issue results, and the captures in the Issue comments link to it.
+
+!!! note "Local preview"
+    `mkdocs serve` shows only the files of your working folder. The Issue results are on this site.
 
 ### Deploy the documentation
 

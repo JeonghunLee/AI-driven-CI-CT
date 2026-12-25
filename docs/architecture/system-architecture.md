@@ -363,7 +363,7 @@ flowchart LR
     style Host fill:#ffffff00,stroke:#343a40,stroke-width:3px
 ```
 
-A version tag deploys the documentation site in a separate workflow. The site shows the results committed to `docs/tests/` and the results of the Issue requests. An Issue request deploys the documentation of the latest version tag again with its new result, so unreleased documentation stays off the site.
+A version tag deploys the documentation site in a separate workflow. The site shows the results committed to `docs/tests/` and the results of the Issue requests. An Issue request deploys the documentation of the latest version tag again with its new result, so unreleased documentation stays off the site. See [Site branches](../test-operation/github-actions.md#site-branches).
 
 ```mermaid
 ---
