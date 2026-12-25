@@ -103,13 +103,13 @@ The Issue Form and the manual workflow run use the same three fields.
 
 GitHub sends the test job to the selected runner, where the workflow checks out the requested revision and runs the tests.
 
-| Test environment | Host | Runner OS | Runner labels | HIL |
-| --- | --- | --- | --- | --- |
-| GitHub-hosted Runner | Ubuntu | Same as Host | `ubuntu-latest` | No |
-| GitHub-hosted Runner | Windows | Same as Host | `windows-latest` | No |
-| Self-hosted Runner | Ubuntu | Same as Host | `self-hosted`, `linux`, `hw-test` | Yes |
-| Self-hosted Runner | Windows | Same as Host | `self-hosted`, `windows`, `hw-test` | Yes |
-| Self-hosted Runner | Windows | Ubuntu (WSL, limited) | `self-hosted`, `linux`, `wsl` | **No** |
+| Test environment | Host | Runner OS | Runner labels | Mock, Unittest | Analysis | Real equipment (HIL) |
+| --- | --- | --- | --- | --- | --- | --- |
+| GitHub-hosted Runner | Ubuntu | Same as Host | `ubuntu-latest` | Yes | Rule-based | No |
+| GitHub-hosted Runner | Windows | Same as Host | `windows-latest` | Yes | Rule-based | No |
+| Self-hosted Runner | Windows | Same as Host | `self-hosted`, `windows`, `hw-test` | Yes | Ollama | **Yes** |
+| Self-hosted Runner | Windows | Ubuntu (WSL, limited) | `self-hosted`, `linux`, `wsl` | Yes | Ollama, small model | **No**, rejected |
+| Self-hosted Runner | Ubuntu | Same as Host | `self-hosted`, `linux`, `hw-test` | Not registered | Not registered | Not registered |
 
 #### GitHub-hosted runners
 
@@ -128,6 +128,10 @@ Either OS supports Mock CT, Unittest, and the **Test Environment Check** issue.
     | Analog Discovery 2 | Not set up on Linux |
     | No GPU on this PC | Ollama uses the small `qwen2.5:3b` model |
     | WSL must be running | The runner is offline after a restart until WSL starts |
+
+!!! tip "Real equipment on Linux"
+    Register a separate Linux PC with the `hw-test` label, then select the **Ubuntu** host with **Same as Host**.
+    The Issue Form needs no change. Install WaveForms for Linux on that PC before a Digilent test.
 
 !!! success "Self-hosted Runner = Remote Test"
     The request from a GitHub Issue or a manual workflow run runs on a registered Ubuntu or Windows machine,

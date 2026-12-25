@@ -46,6 +46,23 @@ body:
     validations:
       required: true
 
+  - type: markdown
+    attributes:
+      value: |
+        **Which runner can I select?**
+
+        | Test Environment | Host Operating System | Self-hosted Runner OS | Mock | Analysis | Real equipment (HIL) |
+        | --- | --- | --- | --- | --- | --- |
+        | GitHub-hosted Runner | Ubuntu or Windows | Same as Host | Yes | Rule-based | **No** |
+        | Self-hosted Runner | Windows | Same as Host | Yes | Ollama | **Yes** |
+        | Self-hosted Runner | Windows | Ubuntu (WSL, limited) | Yes | Ollama, small model | **No**, the request is rejected |
+
+        **Caution**
+
+        - **Ubuntu (WSL, limited)** is Linux inside the Windows PC, not a separate Linux machine. It cannot use USB equipment, so it does not run HIL.
+        - It is offline after a PC restart until WSL starts. A request then waits in the queue.
+        - No self-hosted PC with an Ubuntu host is registered now.
+
   - type: dropdown
     id: test_environment
     attributes:
