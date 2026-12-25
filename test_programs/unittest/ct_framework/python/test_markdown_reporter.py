@@ -32,6 +32,7 @@ class MarkdownReporterTests(unittest.TestCase):
             equipment="Saleae",
             test_mode="hil",
             equipment_mode="mock",
+            usb_ids={"saleae": "21a9:1006"},
             interface="UART",
             interface_mode="mock",
             metrics={"jitter": 0.001},
@@ -77,6 +78,7 @@ class MarkdownReporterTests(unittest.TestCase):
         self.assertIn("| FIXTURE-001 | Value |", text)
         self.assertIn("| Interface | UART |", text)
         self.assertIn("| Equipment | Saleae |", text)
+        self.assertIn("| USB ID | 21a9:1006 |", text)
         self.assertIn("| Equipment mode | mock |", text)
         self.assertIn("| Interface mode | mock |", text)
         self.assertIn("| Status | enabled |", text)

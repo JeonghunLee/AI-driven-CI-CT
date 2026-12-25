@@ -10,8 +10,8 @@ from typing import Any
 import usb.core
 import usb.util
 
-_VENDOR = 0x0403
-_FT2232H = 0x6010
+from ...usb_id import configured_numbers
+
 _VENDOR_OUT = 0x40
 _RESET, _SET_LATENCY, _SET_BIT_MODE = 0x00, 0x09, 0x0B
 _PACKET = 512
@@ -53,7 +53,8 @@ class LinuxChannel:
 
 
 def list_channels() -> dict[str, tuple[Any, int]]:
-    devices = list(usb.core.find(find_all=True, idVendor=_VENDOR, idProduct=_FT2232H))
+    vendor, product = configured_numbers("ftdi")
+    devices = list(usb.core.find(find_all=True, idVendor=vendor, idProduct=product))
     return {
         f"FT2232H {device.bus}-{device.address} {name}": (device, interface)
         for device in devices

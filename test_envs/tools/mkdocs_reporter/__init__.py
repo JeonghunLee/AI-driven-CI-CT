@@ -492,6 +492,7 @@ Go Back to the [Pytest TEST All Index](./index.md)
             {
                 "Interface": result.interface,
                 "Equipment": result.equipment,
+                **({"USB ID": ", ".join(result.usb_ids.values())} if result.usb_ids else {}),
                 "Equipment mode": result.equipment_mode,
                 "Interface mode": result.interface_mode,
             },

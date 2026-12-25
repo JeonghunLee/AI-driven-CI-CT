@@ -117,7 +117,7 @@ These tests check the connected equipment itself. **No target board is needed.**
 | `CT-FTDI-009` | Measure the round trip time of one byte | None. All pins stay inputs |
 | `CT-FTDI-010` | Use channels A and B at the same time with different data | None. All pins stay inputs |
 | `CT-FTDI-011` | Open and close each channel 10 times | None. All pins stay inputs |
-| `CT-FTDI-012` | GPIO: check that no pin is held low from outside, then drive all 16 pins of each channel and read them back | Output. Leave all pins open |
+| `CT-FTDI-012` | GPIO: check that no open pin is low, then drive all 16 pins of each channel and read them back | Output. Leave all pins open |
 | `CT-FTDI-013` | SPI: transfers from 100 kHz to 30 MHz, with the loopback inside the chip | Output. Leave ADBUS0 to 3 open |
 | `CT-FTDI-014` | I2C: line levels and device scan | Output. Leave the pins open, or connect 3.3 V I2C devices to ADBUS0 (SCL) and ADBUS1 (SDA) |
 | `CT-FTDI-015` | JTAG: data through the TAP states, with the loopback inside the chip | Output. Leave ADBUS0 to 3 open |
@@ -153,6 +153,19 @@ python -m pytest test_programs/pytest/test_cases --test-id "CT-FTDI-*" --fixture
 
 !!! warning "Before an output test"
     Disconnect everything except the listed wires. A wrong connection can damage the equipment or a board.
+
+The name and USB ID of each device are in `test_envs/configs/equipment.toml`, for Windows and Linux.
+The report shows the USB ID of the device that the test used.
+
+```toml
+[digilent]
+name = "Analog Discovery 2"
+usb_id = "0403:6014"
+
+[ftdi]
+name = "FT2232H"
+usb_id = "0403:6010"
+```
 
 !!! note "Two devices with an FTDI chip"
     Analog Discovery 2 also contains an FTDI chip. The FTDI check opens only the FT2232H (`0403:6010`).

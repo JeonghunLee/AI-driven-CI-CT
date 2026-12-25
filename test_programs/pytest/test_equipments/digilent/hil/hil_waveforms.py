@@ -6,6 +6,7 @@ import sys
 import time
 
 from ...output_permission import require_output_permission
+from ...usb_id import configured, usb_id_of
 from ..waveform_math import Impedance, LogicCapture, ScopeCapture
 
 _DONE = 2
@@ -29,9 +30,10 @@ def _load_library() -> ctypes.CDLL:
 class HILWaveFormsController:
     """Analog Discovery 2 through the WaveForms SDK."""
 
-    def __init__(self, device_name: str = "Analog Discovery 2") -> None:
-        self.device_name = device_name
+    def __init__(self) -> None:
+        self.device_name = configured("digilent")["name"]
         self.connected = False
+        self.usb_id = ""
         self._handle = ctypes.c_int(0)
 
     def _call(self, name: str, *arguments: object) -> None:
@@ -48,6 +50,12 @@ class HILWaveFormsController:
             name = ctypes.create_string_buffer(32)
             self._call("FDwfEnumDeviceName", index, name)
             if name.value.decode() == self.device_name:
+                serial = ctypes.create_string_buffer(32)
+                self._call("FDwfEnumSN", index, serial)
+                self.usb_id = usb_id_of(serial.value.decode().removeprefix("SN:"))
+                expected = configured("digilent")["usb_id"]
+                if self.usb_id and self.usb_id != expected:
+                    raise RuntimeError(f"{self.device_name} has USB ID {self.usb_id}, but equipment.toml has {expected}")
                 self._call("FDwfDeviceOpen", index, ctypes.byref(self._handle))
                 self.connected = True
                 return

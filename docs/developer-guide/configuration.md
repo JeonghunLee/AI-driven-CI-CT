@@ -11,6 +11,7 @@
 | File | Settings |
 | --- | --- |
 | `config_env.json` | Execution OS and result time zone. Repository defaults are `auto` and `Asia/Seoul`. |
+| `equipment.toml` | Name and USB ID of the test equipment, for Windows and Linux |
 | `config_ollama.json` | Ollama URL, model, default analysis prompt, timeout, and retries |
 | `test_config.json` | Maps commands such as `default`, `all`, `uart`, `usb`, and `network` to Ollama rule files |
 | `test_rules/*.yaml` | Tests and reports to include in an Ollama workflow |

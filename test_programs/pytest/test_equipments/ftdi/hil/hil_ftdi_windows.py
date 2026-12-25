@@ -7,7 +7,8 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 from typing import Any
 
-_FT2232H = 0x04036010
+from ...usb_id import configured_numbers
+
 _OPENED = 1
 _OPEN_BY_DESCRIPTION = 2
 _PURGE_ALL = 3
@@ -63,6 +64,7 @@ class WindowsChannel:
 
 def list_channels() -> dict[str, None]:
     library = _library()
+    vendor, product = configured_numbers("ftdi")
     count = ctypes.c_uint32()
     _check(library, "FT_CreateDeviceInfoList", ctypes.byref(count))
     channels: dict[str, None] = {}
@@ -76,7 +78,7 @@ def list_channels() -> dict[str, None]:
             ctypes.byref(device), ctypes.byref(location), serial, description, ctypes.byref(handle),
         )
         # Other instruments, such as Analog Discovery 2, also contain an FTDI chip.
-        if device.value == _FT2232H:
+        if device.value == vendor << 16 | product:
             channels[description.value.decode()] = None
         elif flags.value & _OPENED:
             busy += 1

@@ -6,6 +6,7 @@ from contextlib import contextmanager
 from typing import Any
 
 from ...output_permission import require_output_permission
+from ...usb_id import configured
 from ..buses import FTDIBuses
 from ..mpsse import Channel, MPSSESession
 
@@ -15,6 +16,7 @@ class HILFTDIController(FTDIBuses):
 
     def __init__(self) -> None:
         self.connected = False
+        self.usb_id = ""
         self.channels: tuple[str, ...] = ()
         self._channels: dict[str, Any] = {}
 
@@ -29,6 +31,7 @@ class HILFTDIController(FTDIBuses):
         if not self._channels:
             raise RuntimeError("No FT2232H was found: connect the adapter")
         self.channels = tuple(self._channels)
+        self.usb_id = configured("ftdi")["usb_id"]  # Only devices with this ID are listed.
         self.connected = True
 
     def disconnect(self) -> None:

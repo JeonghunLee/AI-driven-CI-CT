@@ -142,6 +142,7 @@ class ResultRecord:
     equipments: tuple[str, ...] = ()
     equipment_mode: str = "none"
     modes: Mapping[str, Any] = field(default_factory=dict)
+    usb_ids: Mapping[str, str] = field(default_factory=dict)
     commit: str = field(default_factory=_commit)
     branch: str = field(default_factory=_branch)
     runner: str = "local"
@@ -216,6 +217,7 @@ class ResultRecord:
                 "interfaces": list(self.interfaces),
                 "equipments": list(self.equipments),
                 "modes": dict(self.modes),
+                "usb_ids": dict(self.usb_ids),
             },
             "test_src": {
                 "commit": self.commit,

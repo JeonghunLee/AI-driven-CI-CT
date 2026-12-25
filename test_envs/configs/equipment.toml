@@ -1,0 +1,10 @@
+# USB test equipment. The HIL checks use only the devices listed here.
+# usb_id is "vendor:product" in hexadecimal, as Windows and Linux (lsusb) show it.
+
+[digilent]
+name = "Analog Discovery 2"
+usb_id = "0403:6014"
+
+[ftdi]
+name = "FT2232H"
+usb_id = "0403:6010"

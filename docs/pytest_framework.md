@@ -460,6 +460,7 @@ pytest CT
 | `equipment_mode` | Effective fixture mode, or `none` when the equipment list is empty |
 | `interfaces` / `equipments` | `FIXTURE_META` snapshot |
 | `modes` | `FIXTURE_META.modes` snapshot |
+| `usb_ids` | USB ID (`vendor:product`) read from the real equipment; empty in Mock mode |
 
 ### Mock behavior
 

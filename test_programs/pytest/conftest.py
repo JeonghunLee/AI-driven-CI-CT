@@ -179,6 +179,13 @@ def pytest_runtest_makereport(item: pytest.Item, call: pytest.CallInfo[object]):
     setattr(item, f"rep_{call.when}", outcome.get_result())
 
 
+def _usb_ids(request: pytest.FixtureRequest, fixture_id: str) -> dict[str, str]:
+    """Return the USB ID of each real equipment that the CT fixture connected."""
+    fixture = request.node.funcargs.get(f"fixture_{fixture_id.rsplit('-', 1)[-1]}")
+    found = {name: getattr(value, "usb_id", "") for name, value in getattr(fixture, "__dict__", {}).items()}
+    return {name: usb_id for name, usb_id in found.items() if usb_id}
+
+
 @pytest.fixture
 def ct_result(request: pytest.FixtureRequest) -> CTResultRecorder:
     marker = request.node.get_closest_marker("ct")
@@ -212,6 +219,7 @@ def ct_result(request: pytest.FixtureRequest) -> CTResultRecorder:
         equipments=equipments,
         equipment_mode=test_mode if equipments else "none",
         modes=meta["modes"],
+        usb_ids=_usb_ids(request, str(meta["fixture_id"])),
         runner=os.getenv("RUNNER_NAME", "local"),
         metrics=recorder.metrics,
         statistics=recorder.statistics,
