@@ -31,78 +31,74 @@ flowchart LR
     class RESULT focus
 ```
 
-## Settings files
+## File structure
 
 <br/>
 
 ```text
-test_envs/configs/
-├── test_equipments.toml     # Test equipment and USB IDs
-├── test_interface.toml      # UART, USB, Network
-├── test_rules/              # AI Agent rules
-│   ├── uart.toml            # Default rule
-│   └── all.toml             # Every test
-├── config_env.json          # OS and time zone
-└── config_ollama.json       # Ollama and model
+AI-driven-CI-CT/
+├── test_envs/
+│   ├── configs/                     # All settings. Edit these files
+│   │   ├── test_equipments.toml     # Test equipment: name and USB ID
+│   │   ├── test_interface.toml      # Interfaces: UART, USB, Network
+│   │   ├── test_rules/              # Test lists for the AI Agent
+│   │   │   ├── uart.toml            # UART test and the framework unit tests
+│   │   │   └── all.toml             # Every test
+│   │   ├── config_env.json          # Operating system and time zone
+│   │   └── config_ollama.json       # Local LLM: address, model, prompt
+│   └── test_pipeline/
+│       ├── ct.example.json          # Example: firmware, QEMU, bench
+│       └── ct.local.json            # Your copy. Git ignores it
+└── test_reports/
+    └── checks/                      # Written by CHECK 1. Git ignores it
+        ├── check_envs.json          # Detected operating system and Python
+        └── check_ollama.json        # Detected Ollama and models
 ```
 
-| Format | Role | Who changes it |
-| --- | --- | --- |
-| **TOML** | Settings of the tests | You. A change is used in the next run |
-| JSON | Settings and results that the programs read and write | The Setup and Check tasks, or you |
+| File | What it is for | Who changes it | Read by |
+| --- | --- | --- | --- |
+| [`test_equipments.toml`](#test_equipmentstoml) | Which USB equipment to use | You | HIL equipment checks |
+| [`test_interface.toml`](#test_interfacetoml) | Interface values of the tests | You | Fixtures in Mock mode |
+| [`test_rules/*.toml`](#test_rules) | Which tests the AI Agent runs | You | AI Agent (MCP) and its VS Code Task |
+| [`config_env.json`](#config_envjson) | Operating system and time zone | `SETUP 1`, or you | Setup and all reports |
+| [`config_ollama.json`](#config_ollamajson) | Local LLM | You | Analysis of the test results |
+| `check_envs.json`, `check_ollama.json` | What was found on this PC | `CHECK 1` only | You, to find a problem |
+| [`ct.example.json`](#firmware-and-bench-profile) | Example for firmware tests | Copy it to `ct.local.json` | Tiered Runner |
 
-| File | Settings |
-| --- | --- |
-| **`test_equipments.toml`** | [Name and USB ID of the test equipment](#test-equipment-and-interfaces) |
-| **`test_interface.toml`** | [UART, USB, and Network settings](#test-equipment-and-interfaces) |
-| **`test_rules/*.toml`** | [Tests and reports of an Ollama workflow](#ollama-test-rules) |
-| `config_env.json` | Execution OS and result time zone. Repository defaults are `auto` and `Asia/Seoul` |
-| `config_ollama.json` | Ollama URL, model, default analysis prompt, timeout, and retries |
+!!! info "TOML and JSON"
+    **TOML** files are for you: they allow comments, and the next test uses your change.
+    **JSON** files are also read or written by programs.
 
-| Other place | Contents |
-| --- | --- |
-| `test_reports/checks/` | Results of the environment and Ollama checks. Git ignores them; do not edit |
-| `test_envs/test_pipeline/ct.example.json` | Example profile for firmware staging, QEMU boot, flashing, and physical measurements |
-
-## Test equipment and interfaces
+## Settings files
 
 <br/>
 
-The pytest fixtures read `test_equipments.toml` and `test_interface.toml`:
+### test_equipments.toml
 
-| File | Settings | Used by |
-| --- | --- | --- |
-| `test_equipments.toml` | Name and USB ID of the Digilent and FTDI devices, for Windows and Linux | HIL equipment checks |
-| `test_interface.toml` | UART baud rate, USB endpoint and packet size, Network host and port | Mock interfaces. The HIL interfaces need a target board |
+<br/>
 
-=== "test_equipments.toml"
+The USB equipment on the bench. Windows and Linux use the same file.
 
-    ```toml
-    [digilent]
-    name = "Analog Discovery 2"
-    usb_id = "0403:6014"
+```toml
+# USB test equipment. The HIL checks use only the devices listed here.
+# usb_id is "vendor:product" in hexadecimal, as Windows and Linux (lsusb) show it.
 
-    [ftdi]
-    name = "FT2232H"
-    usb_id = "0403:6010"
-    ```
+[digilent]
+name = "Analog Discovery 2"
+usb_id = "0403:6014"
 
-=== "test_interface.toml"
+[ftdi]
+name = "FT2232H"
+usb_id = "0403:6010"
+```
 
-    ```toml
-    [uart]
-    baudrate = 921600
+| Key | Meaning |
+| --- | --- |
+| `[digilent]`, `[ftdi]` | One section for each equipment |
+| `name` | Name of the device. For Digilent, the check opens the device with this name |
+| `usb_id` | `vendor:product`. For FTDI, the check opens the device with this ID. For Digilent, a different ID stops the test |
 
-    [usb]
-    endpoint = 1
-    max_packet_size = 64
-
-    [network]
-    host = "127.0.0.1"
-    port = 9000
-    ```
-
-Find out which equipment of the file is connected now:
+The report shows this ID as **USB ID**. Find out what is connected now:
 
 ```powershell
 python -m test_envs.tools.configuration.devices
@@ -113,17 +109,71 @@ digilent: Analog Discovery 2 (0403:6014), connected: 1
 ftdi: FT2232H (0403:6010), connected: 1
 ```
 
-## Ollama test rules
+### test_interface.toml
 
 <br/>
 
-A rule selects the tests, the reports, and the limits of one AI Agent run.
-Only `TEST AI Agent: Ollama MCP Workflow` in VS Code and the MCP tool `run_ollama_test_workflow` use the rules.
-GitHub Issues and the other VS Code Tasks select a TEST ID directly.
-
-Each file in `test_rules/` is one rule. **The file name is the command**, so a new file needs no registration.
+The values that the fixtures give to the interfaces between the test and the DUT.
 
 ```toml
+# Interfaces between the test and the DUT. The fixtures read these values.
+# Only Mock uses them now: the HIL interfaces need a target board.
+# JTAG has no setting.
+
+[uart]
+baudrate = 921600
+
+[usb]
+endpoint = 1
+max_packet_size = 64
+
+[network]
+host = "127.0.0.1"
+port = 9000
+```
+
+| Key | Meaning |
+| --- | --- |
+| `[uart]` `baudrate` | UART speed |
+| `[usb]` `endpoint`, `max_packet_size` | USB endpoint number and bytes in one packet |
+| `[network]` `host`, `port` | Address of the DUT |
+
+!!! note "Mock only for now"
+    The HIL interfaces need a target board, so only the Mock interfaces use these values.
+
+### test_rules
+
+<br/>
+
+A rule is a **test list for the AI Agent**: which tests to run, and which reports to make.
+You select one name, and the AI Agent runs the tests, analyzes the results with Ollama, and writes the reports.
+
+```mermaid
+flowchart LR
+    CMD["**Select a rule** <br/> uart"] --> FILE["test_rules/uart.toml"]
+    FILE --> T1["Pytest <br/> CT-UART-001"]
+    FILE --> T2["Unittest <br/> ct_framework_python"]
+    T1 --> LLM["Ollama analysis"]
+    LLM --> REP["**Reports** <br/> Markdown, DOCX, HTML"]
+    T2 --> REP
+
+    classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
+    classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a
+    classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
+    class CMD entry
+    class FILE,T1,T2,LLM result
+    class REP focus
+```
+
+| File | Runs |
+| --- | --- |
+| `uart.toml` | `CT-UART-001` in Mock mode and the unit tests of the CT framework. This is also `default` |
+| `all.toml` | Every Pytest CT in Mock mode and all unit tests |
+
+```toml
+# UART test. This is also the default rule.
+# Run: python -m test_envs.mcp_server.ollama_workflow --command uart
+
 [selection.pytest]
 mode = "selected"  # all, selected
 test_ids = ["CT-UART-001"]
@@ -142,12 +192,66 @@ coverage = "none"  # none, terminal, html
 timeout_seconds = 3600
 ```
 
+| Key | Meaning |
+| --- | --- |
+| `[selection.pytest]` | `all` tests, or the `selected` TEST IDs, and the fixture mode |
+| `[selection.unittest]` | `all` unit tests, or the `selected` scopes |
+| `[reports]` | Markdown, and the Pandoc formats |
+| `[execution]` | Coverage and the time limit of each test |
+
 | Goal | How |
 | --- | --- |
-| Run a rule | `python -m test_envs.mcp_server.ollama_workflow --command uart` |
-| Add a rule | Copy `uart.toml` to `fpga.toml`, change `test_ids`, and run `--command fpga` |
-| Show it in the VS Code Task | Run `python -m test_envs.tools.test_catalog` |
-| Change the model | `selected_model` in `config_ollama.json`, for all rules |
+| Run a rule in VS Code | Task `TEST AI Agent: Ollama MCP Workflow` |
+| Run a rule in a terminal | `python -m test_envs.mcp_server.ollama_workflow --command uart` |
+| Add a rule | Copy `uart.toml` to `fpga.toml` and change `test_ids`. The file name is the command: `--command fpga` |
+| Show a new rule in the VS Code Task | `python -m test_envs.tools.test_catalog` |
+
+!!! note "You do not need a rule for one test"
+    GitHub Issues, VS Code Testing, and the Task `TEST CASE: TEST ID` select a TEST ID directly and do not read `test_rules/`.
+
+### config_env.json
+
+<br/>
+
+```json
+{
+  "version": 1,
+  "os": "auto",
+  "time": {
+    "timezone": "Asia/Seoul",
+    "utc_offset_hours": 9
+  }
+}
+```
+
+| Key | Meaning |
+| --- | --- |
+| `version` | Version of the file format |
+| `os` | `auto`, `windows`, `linux`, or `macos`. The Task `SETUP 1: Select Operating System` writes it |
+| `time.timezone`, `time.utc_offset_hours` | Name and offset of the time zone in the results |
+
+### config_ollama.json
+
+<br/>
+
+```json
+{
+  "version": 1,
+  "url": "http://127.0.0.1:11434",
+  "selected_model": "deepseek-r1:7b",
+  "default_prompt": "analyze the test result and provide a detailed report with recommendations for improvement.",
+  "max_timeout_s": 120,
+  "max_retry": 1
+}
+```
+
+| Key | Meaning |
+| --- | --- |
+| `version` | Version of the file format |
+| `url` | Address of the Ollama server |
+| `selected_model` | Model for every analysis and every rule |
+| `default_prompt` | Question to the model when the test has no `test_prompt` |
+| `max_timeout_s`, `max_retry` | Seconds for one answer, and how often to try again |
 
 ## Inspect the current settings
 
@@ -168,7 +272,7 @@ Run these commands from the repository root with the Python virtual environment 
 | `LOCAL_LLM_CONFIG` | Override the Ollama analysis configuration path |
 | `OLLAMA_URL`, `OLLAMA_MODEL` | Override the Ollama URL and model |
 | `PYTEST_HIL_ALLOW=true` | Enable HIL for every entry point: pytest CT (CLI, VS Code, GitHub), MCP requests, and the tiered pipeline's physical bench |
-| `EQUIPMENT_OUTPUT_ALLOW=true` | Let the Digilent output checks drive pins or the V+ supply. HIL permission is also needed |
+| `EQUIPMENT_OUTPUT_ALLOW=true` | Let the Digilent and FTDI checks drive pins or a supply. HIL permission is also needed |
 | `MKDOC_UPDATE=true` | Allow MCP to update result documents under `docs/tests/` |
 
 !!! warning "Permission flags"
@@ -181,7 +285,7 @@ Run these commands from the repository root with the Python virtual environment 
 
 <br/>
 
-Copy `ct.example.json` to `ct.local.json` and set the target firmware, QEMU machine, instrument addresses, and measurement limits.
+Copy `test_envs/test_pipeline/ct.example.json` to `ct.local.json` in the same folder and set the target firmware, QEMU machine, instrument addresses, and measurement limits.
 
 !!! note "`ct.local.json` is local"
     Git ignores `ct.local.json`, so bench addresses and limits stay on each machine.
