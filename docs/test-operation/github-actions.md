@@ -77,7 +77,7 @@ Track requests and read their result comments in the live issue list. [Open issu
 ### Request a test
 
 1. Open the issue form chooser and select the form for your request. [New issue](https://github.com/JeonghunLee/AI-driven-CI-CT/issues/new/choose)
-2. Choose the runner and operating system. For a test run, also specify **Branch / Tag / Commit**, coverage, and report formats.
+2. Choose the runner, the host operating system, and the self-hosted runner OS. For a test run, also specify **Branch / Tag / Commit**, coverage, and report formats.
 3. Submit the issue and check its comments for the outcome.
 
 ## GitHub Actions
@@ -93,14 +93,23 @@ To leave results on an existing issue, enter `issue_number`.
 
 ### Select a runner
 
-All four combinations support remote requests through a GitHub Issue or a manual workflow run.
-Choose **Test Environment** and **Operating System** independently.
+The Issue Form and the manual workflow run use the same three fields.
+
+| Field | Meaning | Options |
+| --- | --- | --- |
+| Test Environment | Who provides the machine | GitHub-hosted Runner, Self-hosted Runner |
+| **Host Operating System** | OS of the machine itself | Ubuntu, Windows |
+| **Self-hosted Runner OS** | OS in which the runner works on that machine. Keep **Same as Host** for GitHub-hosted Runner | Same as Host, Ubuntu (WSL, limited) |
+
 GitHub sends the test job to the selected runner, where the workflow checks out the requested revision and runs the tests.
 
-| Test environment | Ubuntu | Windows |
-| --- | --- | --- |
-| GitHub-hosted Runner | `ubuntu-latest` | `windows-latest` |
-| Self-hosted Runner | `self-hosted`, `linux`, `hw-test` | `self-hosted`, `windows`, `hw-test` |
+| Test environment | Host | Runner OS | Runner labels | HIL |
+| --- | --- | --- | --- | --- |
+| GitHub-hosted Runner | Ubuntu | Same as Host | `ubuntu-latest` | No |
+| GitHub-hosted Runner | Windows | Same as Host | `windows-latest` | No |
+| Self-hosted Runner | Ubuntu | Same as Host | `self-hosted`, `linux`, `hw-test` | Yes |
+| Self-hosted Runner | Windows | Same as Host | `self-hosted`, `windows`, `hw-test` | Yes |
+| Self-hosted Runner | Windows | Ubuntu (WSL, limited) | `self-hosted`, `linux`, `wsl` | **No** |
 
 #### GitHub-hosted runners
 
@@ -111,7 +120,7 @@ Either OS supports Mock CT, Unittest, and the **Test Environment Check** issue.
 #### Self-hosted runners
 
 !!! warning "Linux (WSL) is limited"
-    The current Ubuntu self-hosted runner runs in WSL on the Windows bench PC. Use the **Windows** runner to test real equipment.
+    The WSL runner shares the Windows bench PC. The workflow rejects a HIL request for it. Select **Same as Host** to test real equipment.
 
     | Limit in WSL | Effect |
     | --- | --- |
@@ -126,8 +135,7 @@ Either OS supports Mock CT, Unittest, and the **Test Environment Check** issue.
 
 The job can use that machine’s installed drivers, reachable devices, and attached equipment.
 Keep the runner application online and make the machine available to this repository.
-GitHub selects any available runner with all the listed labels. Assign `hw-test` even for Mock CT, Unittest, and environment checks.
-The **Ubuntu** option matches `linux`, so assign `hw-test` to the intended Ubuntu hosts if your runner pool includes other Linux distributions.
+GitHub selects any available runner with all the listed labels. Assign `hw-test` to a runner that works directly on its host, even for Mock CT, Unittest, and environment checks. Assign `wsl` instead to a WSL runner.
 [Self-hosted runner requirements and routing](https://docs.github.com/en/actions/reference/runners/self-hosted-runners)
 
 !!! danger "Only trusted authors can start a test"

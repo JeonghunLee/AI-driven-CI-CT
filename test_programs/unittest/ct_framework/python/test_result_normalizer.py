@@ -11,6 +11,7 @@ class ResultNormalizerTests(unittest.TestCase):
     def test_test_envs_is_the_first_json_section(self) -> None:
         test_root = Path("test_programs/.tmp/ct_framework/test-envs-result")
         environment = {
+            "TEST_HOST_OS": "windows",
             "TEST_OS": "ubuntu",
             "TEST_NAME": "github_runner_01",
             "TEST_ENVIRONMENT": "github_hosted_runner",
@@ -24,6 +25,7 @@ class ResultNormalizerTests(unittest.TestCase):
         self.assertEqual(
             payload["test_envs"],
             {
+                "host_os": "windows",
                 "test_os": "ubuntu",
                 "test_name": "github_runner_01",
                 "test_environment": "github_hosted_runner",

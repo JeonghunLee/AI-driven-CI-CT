@@ -74,6 +74,36 @@ HTML coverage report
                 )
                 self.assertEqual(value["runner_labels"], labels)
 
+    def test_host_and_runner_os_are_separate(self) -> None:
+        body = """### Test Environment
+
+Self-hosted Runner
+
+### Host Operating System
+
+Windows
+
+### Self-hosted Runner OS
+
+{runner_os}
+"""
+        same = request_configuration(parse_issue_body(body.format(runner_os="Same as Host")))
+        self.assertEqual((same["host_os"], same["test_os"]), ("windows", "windows"))
+        self.assertEqual(same["runner_labels"], '["self-hosted","windows","hw-test"]')
+        wsl = request_configuration(parse_issue_body(body.format(runner_os="Ubuntu (WSL, limited)")))
+        self.assertEqual((wsl["host_os"], wsl["test_os"]), ("windows", "ubuntu"))
+        self.assertEqual(wsl["runner_labels"], '["self-hosted","linux","wsl"]')
+
+    def test_wsl_runner_needs_self_hosted_windows_without_hil(self) -> None:
+        wsl = {"runner_os": "Ubuntu (WSL, limited)"}
+        for environment, host_os in (("GitHub-hosted Runner", "Windows"), ("Self-hosted Runner", "Ubuntu")):
+            with self.subTest(environment), self.assertRaisesRegex(ValueError, "needs Self-hosted Runner"):
+                request_configuration({"test_environment": environment, "host_os": host_os, **wsl})
+        with self.assertRaisesRegex(ValueError, "WSL runner does not support Pytest HIL"):
+            request_configuration(
+                {"test_environment": "Self-hosted Runner", "host_os": "Windows", "fixture_mode": "hil", **wsl}
+            )
+
     def test_legacy_combined_runner_is_still_readable(self) -> None:
         value = request_configuration({"runner": "GitHub-hosted Windows"})
         self.assertEqual(value["execution_host"], "GitHub-hosted Runner")

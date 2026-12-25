@@ -22,12 +22,12 @@ body:
         - CT-GATEWAY-001
         - CT-SOFTCORE-001
         - CT-SYSTEM-001
-        - CT-DIGILENT-003
         - CT-DIGILENT-001
-        - CT-DIGILENT-004
         - CT-DIGILENT-002
-        - CT-DIGILENT-006
+        - CT-DIGILENT-003
+        - CT-DIGILENT-004
         - CT-DIGILENT-005
+        - CT-DIGILENT-006
         - CT-FTDI-001
       default: 0
     validations:
@@ -59,13 +59,25 @@ body:
       required: true
 
   - type: dropdown
-    id: test_os
+    id: host_os
     attributes:
-      label: Operating System
-      description: "Caution: Self-hosted Ubuntu runs in WSL and is limited. Select Windows to test real equipment (HIL)."
+      label: Host Operating System
+      description: "OS of the machine: the GitHub virtual machine or the self-hosted PC. The registered self-hosted PC uses Windows."
       options:
         - Ubuntu
         - Windows
+      default: 0
+    validations:
+      required: true
+
+  - type: dropdown
+    id: runner_os
+    attributes:
+      label: Self-hosted Runner OS
+      description: "Used only with Self-hosted Runner. Caution: Linux in WSL is limited. It needs the Windows host and does not support real equipment (HIL)."
+      options:
+        - Same as Host
+        - Ubuntu (WSL, limited)
       default: 0
     validations:
       required: true

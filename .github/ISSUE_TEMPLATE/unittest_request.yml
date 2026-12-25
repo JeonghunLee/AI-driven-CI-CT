@@ -33,13 +33,25 @@ body:
       required: true
 
   - type: dropdown
-    id: test_os
+    id: host_os
     attributes:
-      label: Operating System
-      description: "Caution: Self-hosted Ubuntu runs in WSL and is limited."
+      label: Host Operating System
+      description: "OS of the machine: the GitHub virtual machine or the self-hosted PC. The registered self-hosted PC uses Windows."
       options:
         - Ubuntu
         - Windows
+      default: 0
+    validations:
+      required: true
+
+  - type: dropdown
+    id: runner_os
+    attributes:
+      label: Self-hosted Runner OS
+      description: "Used only with Self-hosted Runner. Caution: Linux in WSL is limited. It needs the Windows host."
+      options:
+        - Same as Host
+        - Ubuntu (WSL, limited)
       default: 0
     validations:
       required: true

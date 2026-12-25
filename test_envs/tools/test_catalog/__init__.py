@@ -87,7 +87,7 @@ def discover_tests(test_case_root: Path = TEST_CASE_ROOT) -> list[dict[str, Any]
         if test_id in seen:
             raise ValueError(f"Duplicate TEST ID {test_id}: {seen[test_id]} and {test['test_path']}")
         seen[test_id] = test["test_path"]
-    return tests
+    return sorted(tests, key=lambda test: (test["fixture_id"], test["test_id"]))
 
 
 def _replace(pattern: str, replacement: str, text: str, path: Path) -> str:

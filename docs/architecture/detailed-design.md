@@ -406,6 +406,7 @@ Execution ID
 Test Execution
 ├── <execution-id>_result.json
 │   ├── test_envs
+│   │   ├── host_os
 │   │   ├── test_os
 │   │   ├── test_name
 │   │   ├── test_environment
@@ -482,6 +483,7 @@ flowchart TD
 # <Test ID> Test Result
 ├── Test summary
 │   ├── Test envs
+│   │   ├── host_os
 │   │   ├── test_os
 │   │   ├── test_name
 │   │   ├── test_environment
@@ -785,11 +787,13 @@ flowchart TD
 | Rerun trigger | Edit or reopen the Issue, or use manual `workflow_dispatch` |
 | Local/manual trigger | `workflow_dispatch`; replaces the former local request workflow |
 | GitHub Issue execution environments | GitHub-hosted Runner or Self-hosted Runner; Local MCP is excluded |
-| Operating systems | Ubuntu or Windows |
+| Host Operating System | Ubuntu or Windows |
+| Self-hosted Runner OS | Same as Host, or Ubuntu (WSL, limited) on the Windows host; WSL rejects HIL |
 | Default combination | GitHub-hosted Runner + Ubuntu (`ubuntu-latest`) |
 | Hosted compatibility | Mock CT and Unittest run on GitHub-hosted Ubuntu or Windows |
-| Self-hosted Ubuntu | `[self-hosted, linux, hw-test]` |
-| Self-hosted Windows | `[self-hosted, windows, hw-test]` |
+| Self-hosted Ubuntu host | `[self-hosted, linux, hw-test]` |
+| Self-hosted Windows host, WSL runner | `[self-hosted, linux, wsl]` |
+| Self-hosted Windows host | `[self-hosted, windows, hw-test]` |
 | HIL constraint | GitHub-hosted Runner rejects explicit HIL and marker-resolved HIL; GitHub Issue HIL requires a matching Self-hosted Runner and never falls back to Mock |
 | Pytest selection | A TEST ID generated in `test_catalog.json` plus `marker`, `mock`, or `hil` Fixture mode |
 | Pytest-only fields | TEST ID and Fixture Mode; Test Category is not requested |

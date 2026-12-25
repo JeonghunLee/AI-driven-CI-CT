@@ -33,6 +33,12 @@ def _test_os() -> str:
     return sys.platform
 
 
+def _host_os() -> str:
+    if configured := os.getenv("TEST_HOST_OS"):
+        return configured
+    return "windows" if os.getenv("WSL_DISTRO_NAME") else _test_os()
+
+
 def _test_environment() -> str:
     if configured := os.getenv("TEST_ENVIRONMENT"):
         return configured
@@ -54,6 +60,7 @@ def _test_envs() -> dict[str, str]:
     environment = _test_environment()
     default_name = os.getenv("RUNNER_NAME") if environment != "local" else "local_01"
     return {
+        "host_os": _host_os(),
         "test_os": _test_os(),
         "test_name": os.getenv("TEST_NAME", default_name or "local_01"),
         "test_environment": environment,

@@ -14,7 +14,7 @@ from test_envs.tools.test_catalog import catalog_by_id
 def _test_envs_table(values: dict[str, Any]) -> str:
     rows = "\n".join(
         f"| {key} | {values.get(key, 'unknown')} |"
-        for key in ("test_os", "test_name", "test_environment", "test_request")
+        for key in ("host_os", "test_os", "test_name", "test_environment", "test_request")
     )
     return f"""| Test envs | Value |
 |---|---|
@@ -58,6 +58,7 @@ def render_environment_comment(
     runner_os = os.getenv("RUNNER_OS", str(check.get("os", {}).get("detected", "unknown")))
     runner_arch = os.getenv("RUNNER_ARCH", "unknown")
     test_envs = {
+        "host_os": os.getenv("TEST_HOST_OS", requested_os.lower()),
         "test_os": os.getenv("TEST_OS", requested_os.lower()),
         "test_name": runner_name,
         "test_environment": runner_environment,

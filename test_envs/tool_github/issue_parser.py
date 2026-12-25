@@ -16,6 +16,11 @@ RUNNER_LABELS = {
     ("Self-hosted Runner", "windows"): ["self-hosted", "windows", "hw-test"],
 }
 
+SAME_AS_HOST = "Same as Host"
+WSL_RUNNER = "Ubuntu (WSL, limited)"
+# A WSL runner has no "hw-test" label, so a request for real equipment never reaches it.
+WSL_RUNNER_LABELS = ["self-hosted", "linux", "wsl"]
+
 ENVIRONMENT_VALUES = {
     "GitHub-hosted Runner": "github_hosted_runner",
     "Self-hosted Runner": "self_hosted_runner",
@@ -79,7 +84,7 @@ def request_configuration(values: dict[str, str]) -> dict[str, str]:
     legacy_runner = values.get("Runner", values.get("runner", ""))
     if legacy_runner:
         try:
-            execution_host, test_os = LEGACY_RUNNERS[legacy_runner]
+            execution_host, host_os = LEGACY_RUNNERS[legacy_runner]
         except KeyError as error:
             raise ValueError(f"unsupported legacy runner: {legacy_runner!r}") from error
     else:
@@ -88,13 +93,27 @@ def request_configuration(values: dict[str, str]) -> dict[str, str]:
             values.get("test_environment", "GitHub-hosted Runner"),
         )
         execution_host = ENVIRONMENT_ALIASES.get(execution_host, execution_host)
-        raw_os = values.get("Operating System", values.get("test_os", "Ubuntu"))
-        test_os = OS_ALIASES.get(raw_os, raw_os.lower())
+        raw_os = values.get(
+            "Host Operating System",
+            values.get("Operating System", values.get("host_os", values.get("test_os", "Ubuntu"))),
+        )
+        host_os = OS_ALIASES.get(raw_os, raw_os.lower())
     if execution_host not in ENVIRONMENT_VALUES:
         raise ValueError(f"unsupported test environment: {execution_host!r}")
-    runner_key = (execution_host, test_os)
+    runner_key = (execution_host, host_os)
     if runner_key not in RUNNER_LABELS:
         raise ValueError(f"unsupported test environment and OS combination: {runner_key!r}")
+    runner_os = values.get("Self-hosted Runner OS", values.get("runner_os", SAME_AS_HOST))
+    if runner_os == SAME_AS_HOST:
+        test_os = host_os
+        runner_labels = RUNNER_LABELS[runner_key]
+    elif runner_os == WSL_RUNNER:
+        if runner_key != ("Self-hosted Runner", "windows"):
+            raise ValueError("The WSL runner needs Self-hosted Runner and the Windows host")
+        test_os = "ubuntu"
+        runner_labels = WSL_RUNNER_LABELS
+    else:
+        raise ValueError(f"unsupported Self-hosted Runner OS: {runner_os!r}")
     reports = values.get("Report Outputs", values.get("reports", ""))
     test_type = values.get("Test Type", values.get("test_type", "Pytest"))
     test_type = TEST_TYPE_ALIASES.get(test_type, test_type)
@@ -118,6 +137,8 @@ def request_configuration(values: dict[str, str]) -> dict[str, str]:
         )
         if execution_host == "GitHub-hosted Runner" and effective_fixture_mode == "hil":
             raise ValueError("GitHub-hosted Runner does not support Pytest HIL; select Self-hosted Runner")
+        if runner_os == WSL_RUNNER and effective_fixture_mode == "hil":
+            raise ValueError(f"The WSL runner does not support Pytest HIL; select {SAME_AS_HOST!r}")
     unittest_target = _first_line(
         values.get("Unittest Target", values.get("unittest_target", "")),
         "test_programs/unittest",
@@ -132,8 +153,9 @@ def request_configuration(values: dict[str, str]) -> dict[str, str]:
         "unittest_target": unittest_target,
         "execution_host": execution_host,
         "test_environment": ENVIRONMENT_VALUES[execution_host],
+        "host_os": host_os,
         "test_os": test_os,
-        "runner_labels": json.dumps(RUNNER_LABELS[runner_key], separators=(",", ":")),
+        "runner_labels": json.dumps(runner_labels, separators=(",", ":")),
         "request_ref": values.get("Branch / Tag / Commit", values.get("request_ref", "main")),
         "coverage": values.get("Test Coverage", values.get("coverage", "No coverage")),
         "report_log": _checked(reports, "Log"),

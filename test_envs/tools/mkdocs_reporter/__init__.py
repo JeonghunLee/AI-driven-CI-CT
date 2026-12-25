@@ -373,7 +373,7 @@ Go Back to the [Pytest TEST All Index](./index.md)
             "Test envs",
             {
                 key: result.test_envs.get(key, "unknown")
-                for key in ("test_os", "test_name", "test_environment", "test_request")
+                for key in ("host_os", "test_os", "test_name", "test_environment", "test_request")
             },
         )
         fixture_id = result.configuration.get("fixture_id", result.fixture_id or "None")
@@ -575,7 +575,7 @@ Go Back to the [Pytest TEST All Index](./index.md)
             "Test envs",
             {
                 key: result.test_envs.get(key, "unknown")
-                for key in ("test_os", "test_name", "test_environment", "test_request")
+                for key in ("host_os", "test_os", "test_name", "test_environment", "test_request")
             },
         )
         return f"""# unittest Result

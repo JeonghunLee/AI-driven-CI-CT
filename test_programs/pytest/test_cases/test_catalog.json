@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_date": "2026-12-25T17:17:42+09:00",
+  "generated_date": "2026-12-25T17:42:56+09:00",
   "tests": [
     {
       "test_id": "CT-UART-001",
@@ -67,28 +67,12 @@
       "test_path": "test_programs/pytest/test_cases/test_fixture_010_system_loopback.py"
     },
     {
-      "test_id": "CT-DIGILENT-003",
-      "category": "functional",
-      "fixture_id": "FIXTURE-011",
-      "default_fixture_mode": "mock",
-      "test_prompt": "",
-      "test_path": "test_programs/pytest/test_cases/test_fixture_011_digilent_logic.py"
-    },
-    {
       "test_id": "CT-DIGILENT-001",
       "category": "functional",
       "fixture_id": "FIXTURE-011",
       "default_fixture_mode": "mock",
       "test_prompt": "",
       "test_path": "test_programs/pytest/test_cases/test_fixture_011_digilent_monitor.py"
-    },
-    {
-      "test_id": "CT-DIGILENT-004",
-      "category": "timing",
-      "fixture_id": "FIXTURE-011",
-      "default_fixture_mode": "mock",
-      "test_prompt": "",
-      "test_path": "test_programs/pytest/test_cases/test_fixture_011_digilent_pattern.py"
     },
     {
       "test_id": "CT-DIGILENT-002",
@@ -99,12 +83,20 @@
       "test_path": "test_programs/pytest/test_cases/test_fixture_011_digilent_scope.py"
     },
     {
-      "test_id": "CT-DIGILENT-006",
+      "test_id": "CT-DIGILENT-003",
       "category": "functional",
       "fixture_id": "FIXTURE-011",
       "default_fixture_mode": "mock",
       "test_prompt": "",
-      "test_path": "test_programs/pytest/test_cases/test_fixture_011_digilent_supply.py"
+      "test_path": "test_programs/pytest/test_cases/test_fixture_011_digilent_logic.py"
+    },
+    {
+      "test_id": "CT-DIGILENT-004",
+      "category": "timing",
+      "fixture_id": "FIXTURE-011",
+      "default_fixture_mode": "mock",
+      "test_prompt": "",
+      "test_path": "test_programs/pytest/test_cases/test_fixture_011_digilent_pattern.py"
     },
     {
       "test_id": "CT-DIGILENT-005",
@@ -113,6 +105,14 @@
       "default_fixture_mode": "mock",
       "test_prompt": "",
       "test_path": "test_programs/pytest/test_cases/test_fixture_011_digilent_wavegen.py"
+    },
+    {
+      "test_id": "CT-DIGILENT-006",
+      "category": "functional",
+      "fixture_id": "FIXTURE-011",
+      "default_fixture_mode": "mock",
+      "test_prompt": "",
+      "test_path": "test_programs/pytest/test_cases/test_fixture_011_digilent_supply.py"
     },
     {
       "test_id": "CT-FTDI-001",

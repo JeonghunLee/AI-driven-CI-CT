@@ -153,7 +153,7 @@ Register each machine that should accept remote tests.
     to `_work\_tool\Python\<version>\x64`, and create an empty file `x64.complete` next to that folder.
 
 !!! example "Linux runner in WSL"
-    One Windows PC can also host a Linux runner in WSL 2. Give it the same `hw-test` label.
+    One Windows PC can also host a Linux runner in WSL 2. Give it the `wsl` label, **not** `hw-test`: it does not test real equipment.
 
     | Part | Setup |
     | --- | --- |
