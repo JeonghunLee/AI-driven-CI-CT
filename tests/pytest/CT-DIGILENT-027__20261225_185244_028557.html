@@ -8,7 +8,7 @@
 <meta content="AI-driven continuous testing, architecture, and execution history" name="description"/>
 <link href="../../imgs/logo.jpg" rel="icon"/>
 <meta content="mkdocs-1.6.1, mkdocs-material-9.8.3" name="generator"/>
-<title>CT-UART-001 Test Result - AI-driven CI/CT</title>
+<title>CT-DIGILENT-027 Test Result - AI-driven CI/CT</title>
 <link href="../../assets/stylesheets/main.57a0d79d.min.css" rel="stylesheet"/>
 <link href="../../assets/stylesheets/palette.fb2fffe2.min.css" rel="stylesheet"/>
 <script src="https://unpkg.com/iframe-worker/shim"></script>
@@ -27,7 +27,7 @@
 <input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
 <label class="md-overlay" for="__drawer"></label>
 <div data-md-component="skip">
-<a class="md-skip" href="#ct-uart-001-test-result">
+<a class="md-skip" href="#ct-digilent-027-test-result">
           Skip to content
         </a>
 </div>
@@ -51,7 +51,7 @@
 <div class="md-header__topic" data-md-component="header-topic">
 <span class="md-ellipsis">
             
-              CT-UART-001 Test Result
+              CT-DIGILENT-027 Test Result
             
           </span>
 </div>
@@ -744,6 +744,15 @@
 </a>
 </li>
 <li class="md-nav__item">
+<a class="md-nav__link" href="#sub-test-result">
+<span class="md-ellipsis">
+      
+        Sub Test Result
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="#logs">
 <span class="md-ellipsis">
       
@@ -802,7 +811,7 @@
 </div>
 <div class="md-content" data-md-component="content">
 <article class="md-content__inner md-typeset">
-<h1 id="ct-uart-001-test-result">CT-UART-001 Test Result</h1>
+<h1 id="ct-digilent-027-test-result">CT-DIGILENT-027 Test Result</h1>
 <p>Go Back to the <a href="index.html">Pytest TEST All Index</a> </p>
 <p><br/> </p>
 <h2 id="test-summary">Test Summary</h2>
@@ -817,7 +826,7 @@
 <tbody>
 <tr>
 <td>Description</td>
-<td>test_uart_timing</td>
+<td>Capture both open oscilloscope channels at four sample rates</td>
 </tr>
 <tr>
 <td>Category</td>
@@ -825,7 +834,15 @@
 </tr>
 <tr>
 <td>Environment</td>
-<td>local</td>
+<td>Self-hosted Runner</td>
+</tr>
+<tr>
+<td>Host OS</td>
+<td>Windows</td>
+</tr>
+<tr>
+<td>Test OS</td>
+<td>Windows</td>
 </tr>
 <tr>
 <td>Result</td>
@@ -833,15 +850,15 @@
 </tr>
 <tr>
 <td>Execution time</td>
-<td>0.001 seconds</td>
+<td>2.099 seconds</td>
 </tr>
 <tr>
 <td>Execution date</td>
-<td>2026-10-25T01:00:14.652083+09:00</td>
+<td>2026-12-25T18:52:44.028557+09:00</td>
 </tr>
 <tr>
 <td>Execution ID</td>
-<td>20261025_010014_651893</td>
+<td>20261225_185244_028557</td>
 </tr>
 </tbody>
 </table>
@@ -855,20 +872,24 @@
 </thead>
 <tbody>
 <tr>
+<td>host_os</td>
+<td>windows</td>
+</tr>
+<tr>
 <td>test_os</td>
 <td>windows</td>
 </tr>
 <tr>
 <td>test_name</td>
-<td>local_01</td>
+<td>jhlee-hw-01</td>
 </tr>
 <tr>
 <td>test_environment</td>
-<td>local</td>
+<td>self_hosted_runner</td>
 </tr>
 <tr>
 <td>test_request</td>
-<td>local_vscode</td>
+<td>github_issue</td>
 </tr>
 </tbody>
 </table>
@@ -885,7 +906,7 @@
 <tbody>
 <tr>
 <td>Test ID</td>
-<td>CT-UART-001</td>
+<td>CT-DIGILENT-027</td>
 </tr>
 <tr>
 <td>Category</td>
@@ -893,11 +914,11 @@
 </tr>
 <tr>
 <td>Fixture ID</td>
-<td>FIXTURE-001</td>
+<td>FIXTURE-011</td>
 </tr>
 <tr>
 <td>Fixture mode</td>
-<td>mock</td>
+<td>hil</td>
 </tr>
 </tbody>
 </table>
@@ -905,26 +926,26 @@
 <table>
 <thead>
 <tr>
-<th>FIXTURE-001</th>
+<th>FIXTURE-011</th>
 <th>Value</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Interface</td>
-<td>UART</td>
+<td>None</td>
 </tr>
 <tr>
 <td>Equipment</td>
-<td>Saleae</td>
+<td>Digilent</td>
 </tr>
 <tr>
 <td>Equipment mode</td>
-<td>mock</td>
+<td>hil</td>
 </tr>
 <tr>
 <td>Interface mode</td>
-<td>mock</td>
+<td>hil</td>
 </tr>
 </tbody>
 </table>
@@ -940,7 +961,7 @@
 <tbody>
 <tr>
 <td>Commit</td>
-<td>57be0862ad17a39e2cb7ef877cc67bd82d6546ac</td>
+<td>c06da902506b9da7500073903097a2b8eb39eba9</td>
 </tr>
 <tr>
 <td>Branch</td>
@@ -960,20 +981,20 @@
 </thead>
 <tbody>
 <tr>
-<td>expected_baudrate</td>
-<td>921600</td>
+<td>rate_100000</td>
+<td>100000.0</td>
 </tr>
 <tr>
-<td>measured_baudrate</td>
-<td>921596.667</td>
+<td>rate_1000000</td>
+<td>1000000.0</td>
 </tr>
 <tr>
-<td>error</td>
-<td>3.6168981481902543e-06</td>
+<td>rate_10000000</td>
+<td>10000000.0</td>
 </tr>
 <tr>
-<td>jitter</td>
-<td>0.00021701388888888888</td>
+<td>rate_100000000</td>
+<td>100000000.0</td>
 </tr>
 </tbody>
 </table>
@@ -989,33 +1010,54 @@
 </thead>
 <tbody>
 <tr>
-<td>mean</td>
-<td>921596.6666666666</td>
-</tr>
-<tr>
-<td>median</td>
-<td>921602.5</td>
-</tr>
-<tr>
-<td>min</td>
-<td>921490.0</td>
-</tr>
-<tr>
-<td>max</td>
-<td>921690.0</td>
-</tr>
-<tr>
-<td>stddev</td>
-<td>67.55656066503748</td>
+<td>-</td>
+<td>None</td>
 </tr>
 </tbody>
 </table>
+<p><br/></p>
+<h3 id="sub-test-result">Sub Test Result</h3>
+<p><br/></p>
+<table>
+<thead>
+<tr>
+<th>Sub test</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.1 MHz</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>1 MHz</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>10 MHz</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>100 MHz</td>
+<td>PASS</td>
+</tr>
+</tbody>
+</table>
+<p><strong>0.1 MHz</strong></p>
+<p><img alt="0.1 MHz" src="20261225_185244_028557_0_1_mhz.svg"/></p>
+<p><strong>1 MHz</strong></p>
+<p><img alt="1 MHz" src="20261225_185244_028557_1_mhz.svg"/></p>
+<p><strong>10 MHz</strong></p>
+<p><img alt="10 MHz" src="20261225_185244_028557_10_mhz.svg"/></p>
+<p><strong>100 MHz</strong></p>
+<p><img alt="100 MHz" src="20261225_185244_028557_100_mhz.svg"/></p>
 <p><br/></p>
 <h3 id="logs">Logs</h3>
 <p><br/></p>
 <ul>
 <li>Path:  <br/>
-  test_reports/results/pytest/test_cases/CT-UART-001</li>
+  test_reports/results/pytest/test_cases/CT-DIGILENT-027</li>
 </ul>
 <p><br/></p>
 <table>
@@ -1028,11 +1070,11 @@
 <tbody>
 <tr>
 <td>Test log</td>
-<td>20261025_010014_651893_test.log</td>
+<td>20261225_185244_028557_test.log</td>
 </tr>
 <tr>
 <td>Test Result</td>
-<td>20261025_010014_651893_result.json</td>
+<td>20261225_185244_028557_result.json</td>
 </tr>
 </tbody>
 </table>
@@ -1049,19 +1091,19 @@
 <tbody>
 <tr>
 <td>Classification</td>
-<td>passed</td>
+<td>timing</td>
 </tr>
 <tr>
 <td>Confidence</td>
-<td>1.00</td>
+<td>0.95</td>
 </tr>
 <tr>
 <td>Analyzer</td>
-<td>deterministic-fallback</td>
+<td>ollama/deepseek-r1:7b</td>
 </tr>
 <tr>
 <td>Status</td>
-<td>disabled</td>
+<td>enabled</td>
 </tr>
 </tbody>
 </table>
@@ -1112,15 +1154,15 @@
 <tbody>
 <tr>
 <td>Summary</td>
-<td>CT-UART-001 passed in 0.001s.</td>
+<td>The test case CT-DIGILENT-027 in the timing category with ID FIXTURE-011 was executed successfully, passing with a duration of approximately 2.099 seconds.</td>
 </tr>
 <tr>
 <td>Failure Analysis</td>
-<td>Not applicable</td>
+<td>The test execution was successful, as indicated by the 'status' field being 'PASS' in the test_result. However, without specific error or warning information, it is unclear if there were any underlying issues that could have affected the test outcome.</td>
 </tr>
 <tr>
 <td>Source Review</td>
-<td>Not requested</td>
+<td>The fixture configuration (FIXTURE-011) was set up with the test prompts, mode, and interfaces specified. The test source is provided, but no issues were observed during execution. Further review may be needed if additional issues are suspected.</td>
 </tr>
 <tr>
 <td>Warnings</td>
@@ -1128,7 +1170,7 @@
 </tr>
 <tr>
 <td>Recommendations</td>
-<td>No action required.</td>
+<td>1. Verify the fixture configuration for correct oscilloscope channel settings and data rates. 2. Add logging to capture any unexpected behavior during the test execution. 3. Consider running the test in debug mode to gain detailed insight into the execution environment.</td>
 </tr>
 </tbody>
 </table>
