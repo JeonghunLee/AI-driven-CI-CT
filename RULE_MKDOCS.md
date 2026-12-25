@@ -157,6 +157,7 @@ Use the general diagram by default. Use the functional diagram only when the gro
 | Do not use `<`, `>`, or `*` patterns inside labels, except `<br/>` and `**…**` | `{execution-id}` instead of `<execution-id>` |
 | Color nodes with the shared classes below, not with new colors | `class START entry` |
 | Do not use `layout: elk`; this site does not load ELK | — |
+| Dark mode draws diagrams on a light panel, so the shared colors stay readable; do not add dark variants | `docs/stylesheets/5_mermaid.css` |
 
 | Class | Color | Use for | Type |
 |---|---|---|---|

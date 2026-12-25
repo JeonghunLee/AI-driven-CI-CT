@@ -137,6 +137,7 @@ extra_css:
   - stylesheets/2_toc.css  
   - stylesheets/3_admonition.css  
   - stylesheets/4_numbering.css   
+  - stylesheets/5_mermaid.css
 
 
 copyright: >
