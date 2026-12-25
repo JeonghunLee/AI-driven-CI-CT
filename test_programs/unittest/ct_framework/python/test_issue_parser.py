@@ -2,7 +2,7 @@ import json
 import unittest
 from unittest.mock import patch
 
-from test_envs.tool_github.issue_parser import event_configuration, parse_issue_body, request_configuration
+from test_envs.tool_github.issue_parser import issue_configuration, event_configuration, parse_issue_body, request_configuration
 
 
 class IssueParserTests(unittest.TestCase):
@@ -113,6 +113,10 @@ Windows
     def test_unknown_pytest_id_is_rejected_by_catalog(self) -> None:
         with self.assertRaisesRegex(ValueError, "unsupported TEST ID"):
             request_configuration({"test_type": "Pytest", "test_id": "CT-UNKNOWN-999"})
+
+    def test_every_issue_result_is_published(self) -> None:
+        value = issue_configuration({"title": "[PYTEST-REQUEST] CT-UART-001", "body": "### Report Outputs\n\n- [ ] Log\n"})
+        self.assertEqual(value["report_mkdocs"], "true")
 
     def test_markdown_and_mkdocs_publication_are_separate_outputs(self) -> None:
         markdown = request_configuration({"reports": "- [x] Markdown"})

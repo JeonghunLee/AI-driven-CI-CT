@@ -174,7 +174,7 @@ The comment shows the measured waveforms and links to the full result page on th
 | `ct-results` branch | Markdown reports and SVG captures | Yes |
 | Workflow artifact | Result JSON, logs, all reports | 1 day |
 
-Clear **MkDocs Markdown** in the request to skip the result page.
+An Issue request always creates the result page. For a manual run, clear `report_mkdocs` to skip it.
 The comment then has no waveforms; they are only in the artifact.
 
 Open the run in **Actions** to see the step logs and the `test-request-<run-id>` artifact.

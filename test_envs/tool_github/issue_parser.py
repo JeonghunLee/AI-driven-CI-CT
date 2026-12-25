@@ -183,6 +183,8 @@ def issue_configuration(issue: dict[str, object]) -> dict[str, str]:
         values["Test Type"] = "Unittest"
     config = request_configuration(values)
     config["request_kind"] = "environment-check" if is_environment_check else "test"
+    # The Issue comment links to the result page, so every Issue result is published.
+    config["report_mkdocs"] = "true"
     return config
 
 
