@@ -7,8 +7,10 @@ import tomllib
 from pathlib import Path
 from typing import Any
 
-EQUIPMENTS_PATH = Path(__file__).with_name("test_equipments.toml")
-INTERFACE_PATH = Path(__file__).with_name("test_interface.toml")
+from test_envs.tools.configuration import CONFIG_DIR
+
+EQUIPMENTS_PATH = CONFIG_DIR / "test_equipments.toml"
+INTERFACE_PATH = CONFIG_DIR / "test_interface.toml"
 
 
 def _section(path: Path, name: str) -> dict[str, Any]:

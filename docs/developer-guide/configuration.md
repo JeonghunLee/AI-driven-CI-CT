@@ -13,6 +13,8 @@
 | `config_env.json` | Execution OS and result time zone. Repository defaults are `auto` and `Asia/Seoul`. |
 | `config_ollama.json` | Ollama URL, model, default analysis prompt, timeout, and retries |
 | `test_config.json` | Maps commands such as `default`, `all`, `uart`, `usb`, and `network` to Ollama rule files |
+| `test_equipments.toml` | [Name and USB ID of the test equipment](#test-equipment-and-interfaces) |
+| `test_interface.toml` | [UART, USB, and Network settings](#test-equipment-and-interfaces) |
 | `test_rules/*.yaml` | Tests and reports to include in an Ollama workflow |
 | `ct.example.json` | Example profile for firmware staging, QEMU boot, flashing, and physical measurements |
 | `check_envs.json`, `check_ollama.json` | Environment and Ollama check results |
@@ -21,7 +23,7 @@
 
 <br/>
 
-The pytest fixtures read two files in **`test_programs/pytest/config/`**:
+The pytest fixtures read `test_equipments.toml` and `test_interface.toml`:
 
 | File | Settings | Used by |
 | --- | --- | --- |

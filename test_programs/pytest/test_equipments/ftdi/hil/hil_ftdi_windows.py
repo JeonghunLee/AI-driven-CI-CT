@@ -7,7 +7,7 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 from typing import Any
 
-from test_programs.pytest.config import equipment_usb_numbers
+from test_envs.tools.configuration.devices import equipment_usb_numbers
 
 _OPENED = 1
 _OPEN_BY_DESCRIPTION = 2

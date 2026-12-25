@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from test_programs.pytest import config
+from test_envs.tools.configuration import devices
 from test_programs.pytest.test_equipments import usb_id
 from test_programs.pytest.test_interfaces.network import MockNetworkInterface
 from test_programs.pytest.test_interfaces.uart import MockUARTInterface
@@ -19,23 +19,23 @@ class UsbIdTests(unittest.TestCase):
 
     def test_equipment_configuration(self) -> None:
         self.assertEqual(
-            config.equipment_config("digilent"), {"name": "Analog Discovery 2", "usb_id": "0403:6014"}
+            devices.equipment_config("digilent"), {"name": "Analog Discovery 2", "usb_id": "0403:6014"}
         )
-        self.assertEqual(config.equipment_usb_numbers("ftdi"), (0x0403, 0x6010))
+        self.assertEqual(devices.equipment_usb_numbers("ftdi"), (0x0403, 0x6010))
 
     def test_interface_configuration_fits_the_interfaces(self) -> None:
-        self.assertEqual(MockUARTInterface(**config.interface_config("uart")).baudrate, 921_600)
-        self.assertEqual(MockUSBInterface(**config.interface_config("usb")).max_packet_size, 64)
-        self.assertEqual(MockNetworkInterface(**config.interface_config("network")).port, 9000)
+        self.assertEqual(MockUARTInterface(**devices.interface_config("uart")).baudrate, 921_600)
+        self.assertEqual(MockUSBInterface(**devices.interface_config("usb")).max_packet_size, 64)
+        self.assertEqual(MockNetworkInterface(**devices.interface_config("network")).port, 9000)
 
     def test_wrong_configuration_is_rejected(self) -> None:
         path = ROOT / "test_equipments.toml"
         path.write_text('[ftdi]\nname = "FT2232H"\nusb_id = "6010"\n', encoding="utf-8")
-        with patch.object(config, "EQUIPMENTS_PATH", path):
+        with patch.object(devices, "EQUIPMENTS_PATH", path):
             with self.assertRaisesRegex(RuntimeError, "such as 0403:6010"):
-                config.equipment_config("ftdi")
+                devices.equipment_config("ftdi")
             with self.assertRaisesRegex(RuntimeError, "digilent"):
-                config.equipment_config("digilent")
+                devices.equipment_config("digilent")
 
     def test_linux_device_is_found_by_its_serial_number(self) -> None:
         device = ROOT / "1-2"

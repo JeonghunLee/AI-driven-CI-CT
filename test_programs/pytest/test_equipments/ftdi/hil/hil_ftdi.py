@@ -5,7 +5,7 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 from typing import Any
 
-from test_programs.pytest.config import equipment_config
+from test_envs.tools.configuration.devices import equipment_config
 
 from ...output_permission import require_output_permission
 from ..buses import FTDIBuses

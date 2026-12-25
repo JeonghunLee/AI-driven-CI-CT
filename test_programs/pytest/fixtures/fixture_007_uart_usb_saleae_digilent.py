@@ -3,13 +3,13 @@ from dataclasses import dataclass
 
 import pytest
 
+from test_envs.tools.configuration.devices import interface_config
 from test_programs.pytest.conftest import effective_fixture_mode
 from test_programs.pytest.fixtures.compose import connected
 from test_programs.pytest.test_equipments.digilent.mock import MockDigilentController
 from test_programs.pytest.test_equipments.saleae.mock import MockSaleaeController
 from test_programs.pytest.test_interfaces.uart.mock import MockUARTInterface
 from test_programs.pytest.test_interfaces.usb.mock import MockUSBInterface
-from test_programs.pytest.config import interface_config
 
 FIXTURE_META = {
     "fixture_id": "FIXTURE-007",

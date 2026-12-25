@@ -5,7 +5,7 @@ import math
 import sys
 import time
 
-from test_programs.pytest.config import equipment_config
+from test_envs.tools.configuration.devices import equipment_config
 
 from ...output_permission import require_output_permission
 from ...usb_id import usb_id_of

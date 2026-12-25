@@ -302,6 +302,8 @@ Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process
 ├── test_envs/
 │   ├── configs/
 │   │   ├── config_env.json
+│   │   ├── test_equipments.toml
+│   │   ├── test_interface.toml
 │   │   ├── config_ollama.json
 │   │   ├── check_envs.json
 │   │   └── check_ollama.json
@@ -414,6 +416,8 @@ python -m test_envs.test_pipeline.environment_setup python --platform config
 ```text
 test_envs/configs/
 ├── config_env.json
+├── test_equipments.toml
+├── test_interface.toml
 ├── config_ollama.json
 ├── check_envs.json
 └── check_ollama.json

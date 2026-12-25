@@ -10,7 +10,7 @@ from typing import Any
 import usb.core
 import usb.util
 
-from test_programs.pytest.config import equipment_usb_numbers
+from test_envs.tools.configuration.devices import equipment_usb_numbers
 
 _VENDOR_OUT = 0x40
 _RESET, _SET_LATENCY, _SET_BIT_MODE = 0x00, 0x09, 0x0B

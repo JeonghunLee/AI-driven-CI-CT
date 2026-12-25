@@ -289,9 +289,6 @@ test_programs/
 │   │   ├── uart/{mock,hil}/
 │   │   ├── jtag/{mock,hil}/
 │   │   └── network/{mock,hil}/
-│   ├── config/
-│   │   ├── test_equipments.toml
-│   │   └── test_interface.toml
 │   └── conftest.py
 └── unittest/
     ├──ct_framework
@@ -939,6 +936,8 @@ Excluded from GitHub Issue:
 ├── test_envs/
 │   ├── configs/
 │   │   ├── config_env.json
+│   │   ├── test_equipments.toml
+│   │   ├── test_interface.toml
 │   │   ├── config_ollama.json
 │   │   ├── check_envs.json
 │   │   └── check_ollama.json
