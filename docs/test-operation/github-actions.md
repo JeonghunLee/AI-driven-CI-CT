@@ -43,18 +43,18 @@ flowchart TD
     CHECK --> COMMENT["**Issue comment**"]
     RUN --> RESULT["Result JSON, log, <br/> and optional coverage"]
     RESULT -->|Result available| REPORT["Generate Markdown <br/> and requested Pandoc reports"]
-    REPORT -->|Issue linked| COMMENT
-    REPORT -->|MkDocs output <br/> selected| MKDOCS["**Copy reports** <br/> to docs/tests"]
+    REPORT --> MKDOCS[("**DB Branch** <br/> ct-result_NNNN")]
+    MKDOCS --> SITE["**GitHub Pages** <br/> Result page"]
+    SITE -->|Issue linked| COMMENT
     RESULT --> ARTIFACT["**test-request** <br/> artifact"]
     REPORT --> ARTIFACT
-    MKDOCS --> ARTIFACT
 
     classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
     classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a
     classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
     class ISSUE,MANUAL entry
     class RESULT,REPORT result
-    class COMMENT,MKDOCS,ARTIFACT focus
+    class COMMENT,SITE,ARTIFACT focus
 ```
 
 | Stage | GitHub operation |
@@ -62,7 +62,7 @@ flowchart TD
 | **Submit a request** | Open a Pytest Request, Unittest Request, or Test Environment Check Issue. Use `workflow_dispatch` to start a test manually. |
 | **Route to a runner** | The `request` job reads the inputs and selects hosted or self-hosted Ubuntu or Windows runner labels. |
 | **Review the run** | Open Actions for step logs and the `test-request-<run-id>` artifact. Read the result in the Issue comments when an Issue is linked. |
-| **Publish docs** | Select MkDocs output to copy reports into the run’s `docs/tests/` and include them in the artifact. The separate GitHub Pages workflow deploys the site. |
+| **Publish the result** | GitHub Actions saves the report in the [DB Branch](../test-results/overview.md#db-branches), deploys the site again, and then writes the Issue comment. |
 
 ## GitHub Issues
 
@@ -261,5 +261,5 @@ An Issue request deploys the latest `v*` tag again with the new result. It does 
 [Blog: Github Pages/Mkdocs/ReadMe 정리2](https://ahyuo79.blogspot.com/2026/01/github-pagesmkdocsreadme-2.html) · [Blog: Github Action 기본사용법](https://ahyuo79.blogspot.com/2023/11/github-action.html)
 
 !!! success "Browse published test results"
-    The website includes the latest 20 executions per test type and all results of GitHub requests.
-    [Pytest Results](../tests/pytest/index.md) · [Unittest Results](../tests/unittest/index.md)
+    The website includes the latest 20 executions of `main` per test type and all results of GitHub requests.
+    [Overview](../test-results/overview.md) · [Pytest Results](../tests/pytest/index.md) · [Unittest Results](../tests/unittest/index.md)

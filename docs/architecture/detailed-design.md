@@ -376,7 +376,7 @@ test_programs/
 
 | Layer | Meaning | Examples |
 |---|---|---|
-| Test Equipment | Measurement/control device | FPGA, Saleae, Digilent |
+| Test Equipment | Measurement/control device | FPGA, Saleae, Digilent, FTDI |
 | Test Interface | DUT communication transport | USB, UART, JTAG, Network |
 | Test Case | Scenario and assertions | Timing, throughput, stability |
 
@@ -827,7 +827,7 @@ flowchart TD
 
 | Automation item | Design rule |
 |---|---|
-| Pytest request | `.github/ISSUE_TEMPLATE/pytest_request.yml`; TEST ID and Fixture mode are present only here |
+| Pytest request | `.github/ISSUE_TEMPLATE/pytest_request.yml`; TEST ID, or a group such as `CT-FTDI-*`, and Fixture mode are present only here |
 | Unittest request | `.github/ISSUE_TEMPLATE/unittest_request.yml`; Unittest scope is present only here |
 | Environment check request | `.github/ISSUE_TEMPLATE/test_check.yml`; user selects Test Environment and OS separately |
 | Environment check result | Workflow detects host type, OS, Python, and Ollama and posts them through `github_reporter` |
@@ -846,8 +846,8 @@ flowchart TD
 | Self-hosted Ubuntu host | `[self-hosted, linux, hw-test]` |
 | Self-hosted Windows host, WSL runner | `[self-hosted, linux, wsl]` |
 | Self-hosted Windows host | `[self-hosted, windows, hw-test]` |
-| HIL constraint | GitHub-hosted Runner rejects explicit HIL and marker-resolved HIL; GitHub Issue HIL requires a matching Self-hosted Runner and never falls back to Mock |
-| Pytest selection | A TEST ID generated in `test_catalog.json` plus `mock` or `hil` Fixture mode |
+| HIL constraint | GitHub-hosted Runner rejects HIL; GitHub Issue HIL requires a matching Self-hosted Runner and never falls back to Mock |
+| Pytest selection | A TEST ID generated in `test_catalog.json`, or a group such as `CT-FTDI-*`, plus `mock` or `hil` Fixture mode |
 | Pytest-only fields | TEST ID and Fixture Mode; Test Category is not requested |
 | Unittest selection | All Unittest or CT Framework Python |
 | Unittest excluded fields | TEST ID, Fixture Mode, Unittest Target, Additional Evidence, Expected Result, and MkDocs selection |
@@ -892,6 +892,8 @@ Excluded from GitHub Issue:
 | `.github/ISSUE_TEMPLATE/unittest_request.yml` | Unittest-only request form |
 | `.github/ISSUE_TEMPLATE/test_check.yml` | Test Environment + OS request for automatic host type, Python, and Ollama detection |
 | `.github/workflows/continuous-test.yml` | Unified request parsing, runner routing, test, report, Issue update, and artifact workflow |
+| `.github/workflows/github_pages.yaml` | Site deployment for a `v*` tag or a manual run |
+| `.github/workflows/result_branch.yml` | Creates the next DB Branch `ct-result_NNNN` |
 | `test_envs/tool_github/issue_parser.py` | Issue Form and manual input normalization |
 | `test_envs/tool_github/github_reporter/` | Result and workflow-error Issue comments |
 | `test_envs/tool_github/latency.py` | Request latency and its reason, from the workflow run times |
@@ -932,8 +934,10 @@ Excluded from GitHub Issue:
 │   ├── unittest_operation.md        # Unittest operation
 │   ├── test-operation/              # VS Code, AI Agent, GitHub Actions operation
 │   ├── developer-guide/             # Configuration, repository structure, extension
+│   ├── test-results/                # Test Results overview and DB Branches
 │   └── tests/
-│       ├── pytest/                  # Markdown only
+│       ├── groups/                  # Index of the group requests
+│       ├── pytest/                  # Markdown and SVG captures
 │       └── unittest/                # Markdown only
 ├── test_envs/
 │   ├── configs/
@@ -942,31 +946,45 @@ Excluded from GitHub Issue:
 │   │   ├── test_interface.toml
 │   │   ├── config_ollama.json
 │   │   └── test_rules/
-│   ├── tests/
-│   │   ├── pytest/
-│   │   └── unittest/
-│   │       ├── ct_framework/python/
-│   │       ├── python/
-│   │       ├── c_cpp/
-│   │       ├── firmware/
-│   │       └── common/
 │   ├── tool_github/
 │   │   ├── github_reporter/
 │   │   ├── issue_parser.py
+│   │   ├── latency.py
+│   │   ├── group_page.py
 │   │   └── result_site.py
 │   ├── mcp_server/
+│   │   ├── ollama_workflow.py
 │   │   ├── runner.py
 │   │   └── server.py
 │   ├── test_pipeline/
 │   │   ├── environment_setup.py
-│   │   └── pipeline.py
+│   │   ├── pipeline.py
+│   │   ├── tiered.py
+│   │   └── tiered_analysis.py
 │   └── tools/
+│       ├── capture_svg/
+│       ├── codex_escalation/
 │       ├── configuration/
+│       ├── extensions/
 │       ├── local_llm/
+│       ├── log_parser/
 │       ├── mkdocs_reporter/
 │       ├── pandoc_reporter/
 │       ├── result_normalizer/
+│       ├── test_catalog/
 │       └── test_result/
+├── test_programs/
+│   ├── pytest/
+│   │   ├── fixtures/
+│   │   ├── test_cases/
+│   │   ├── test_equipments/
+│   │   └── test_interfaces/
+│   └── unittest/
+│       ├── ct_framework/python/
+│       ├── python/
+│       ├── c_cpp/
+│       ├── firmware/
+│       └── common/
 ├── test_reports/
 │   ├── results/{pytest/test_cases,unittest}/
 │   ├── markdown/{pytest/test_cases,unittest}/

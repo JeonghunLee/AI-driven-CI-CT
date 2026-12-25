@@ -16,7 +16,7 @@
 |---|---|
 | Communication | USB, JTAG, Network, and UART transport |
 | Timing | UART baudrate error and jitter |
-| Available tool implementations | USB, UART, JTAG, Network; FPGA, Saleae, Digilent |
+| Available tool implementations | USB, UART, JTAG, Network; FPGA, Saleae, Digilent, FTDI |
 | Result capture | Status, duration, configuration, metrics, statistics, source revision, logs |
 | Runner | pytest only; unittest does not use the fixture-mode contract |
 

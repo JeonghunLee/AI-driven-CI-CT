@@ -29,7 +29,7 @@ flowchart LR
 | Area | Role |
 |---|---|
 | VS Code | Common entry point for Testing, Tasks, debugging, and environment setup |
-| GitHub Actions | CI entry point for hosted Mock/unit tests and optional self-hosted hardware tests |
+| GitHub Actions | CI entry point for hosted Mock/unit tests and for equipment checks on a self-hosted runner |
 | pytest CT | Runs TEST ID scenarios using a final `mock` or `hil` fixture mode |
 | unittest | Runs function-level framework and extension tests without TEST ID or fixture mode |
 | Result pipeline | Normalizes execution data and generates Markdown reports |
@@ -58,7 +58,7 @@ flowchart LR
 | Understand the components and data flow | [System Architecture](architecture/system-architecture.md) |
 | Write a test or add equipment | [Pytest](pytest_framework.md) · [Extension Guide](developer-guide/extension-guide.md) |
 | Request a test in CI | [GitHub](test-operation/github-actions.md) |
-| Review previous runs | [Pytest Results](tests/pytest/index.md) · [Unittest Results](tests/unittest/index.md) |
+| Review previous runs | [Test Results Overview](test-results/overview.md) · [Pytest Results](tests/pytest/index.md) · [Unittest Results](tests/unittest/index.md) |
 
 !!! tip "More"
     See [Core Features](overview/core-features.md) for the full capabilities.

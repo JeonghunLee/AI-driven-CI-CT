@@ -13,13 +13,16 @@ flowchart LR
     ACTIONS --> SELF["**Self-hosted Runner** <br/> Remote Test"]
     HOSTED --> COMMENT["**Issue comment** <br/> and artifact"]
     SELF --> COMMENT
+    HOSTED --> DB[("DB Branch <br/> ct-result_NNNN")]
+    SELF --> DB
+    DB --> PAGES
     TAG["v* tag <br/> or manual run"] --> PAGES["**GitHub Pages** <br/> MkDocs site"]
 
     classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
     classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a
     classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
     class ISSUE,TAG entry
-    class HOSTED,SELF result
+    class HOSTED,SELF,DB result
     class COMMENT,PAGES focus
 ```
 
@@ -45,10 +48,10 @@ flowchart LR
 
 | File | Responsibility | How to use |
 |---|---|---|
-| `ISSUE_TEMPLATE/pytest_request.yml` | Issue form for one Pytest CT case by Test ID and Fixture Mode. Title prefix `[PYTEST-REQUEST]` | [GitHub Issues](test-operation/github-actions.md#github-issues) |
+| `ISSUE_TEMPLATE/pytest_request.yml` | Issue form for one Pytest CT case, or a group such as `CT-FTDI-*`, by Test ID and Fixture Mode. Title prefix `[PYTEST-REQUEST]` | [GitHub Issues](test-operation/github-actions.md#github-issues) |
 | `ISSUE_TEMPLATE/unittest_request.yml` | Issue form for a Unittest scope. Title prefix `[UNITTEST-REQUEST]` | [GitHub Issues](test-operation/github-actions.md#github-issues) |
 | `ISSUE_TEMPLATE/test_check.yml` | Issue form for a runner environment check. Title prefix `[TEST-ENV-CHECK]` | [Check the remote environment](test-operation/github-actions.md#check-the-remote-environment) |
-| `workflows/continuous-test.yml` | Parses the issue or manual input, runs the test on the selected runner, comments the result, and uploads artifacts | [GitHub Actions](test-operation/github-actions.md#github-actions) |
+| `workflows/continuous-test.yml` | Parses the issue or manual input, runs the test on the selected runner, saves the result in the DB Branch, deploys the site, comments the result, and uploads artifacts | [GitHub Actions](test-operation/github-actions.md#github-actions) |
 | `workflows/github_pages.yaml` | Builds MkDocs with `--strict`, deploys to GitHub Pages, and attaches the site ZIP to a tag release | [Deploy the documentation](test-operation/github-actions.md#deploy-the-documentation) |
 | `workflows/result_branch.yml` | Creates the next DB Branch (`ct-result_NNNN`) for the Test Results. Started by hand | [Test Results Overview](test-results/overview.md#add-a-db-branch) |
 
@@ -77,8 +80,10 @@ flowchart LR
 
 | Workflow | `GITHUB_TOKEN` permissions | Used for |
 |---|---|---|
-| Test Request | `contents: read`, `issues: write` | Creating labels, labeling issues, and writing result comments |
+| Test Request | `contents: read`, `issues: write` | Creating labels, labeling issues, and running the test |
+| Test Request, `publish` job only | `contents: write`, `issues: write`, `actions: read` | Saving the result in the DB Branch, deploying the site, and writing the result comment |
 | Deploy (mkdocs) to GitHub Pages | `contents: write` | Pushing the `gh-pages` branch and creating the release |
+| Add a DB Branch | `contents: write` | Creating the next `ct-result_NNNN` branch |
 
 <br/>
 

@@ -56,7 +56,7 @@ flowchart TD
 | 1 | Setup 4 reads Python CT markers and generates `test_catalog.json` plus static TEST ID choices |
 | 2 | Pytest collects `test_programs/pytest/test_cases` |
 | 3 | `conftest.py` validates the CT marker and numbered Fixture contract |
-| 4 | `--test-id` keeps one TEST ID when provided |
+| 4 | `--test-id` keeps one TEST ID, or a group such as `CT-FTDI-*`, when provided |
 | 5 | `--fixture-mode` overrides the marker or uses its default mode |
 | 6 | The Fixture connects its interface and equipment before `yield` |
 | 7 | The Test Case executes assertions and updates `ct_result` |
@@ -83,8 +83,8 @@ flowchart TD
 <br/>
 
 !!! warning "HIL"
-    The current executable CT Test Cases use Mock implementations.
-    Selecting HIL fails explicitly where a physical Fixture implementation has not been completed.
+    The equipment checks `CT-DIGILENT-*` and `CT-FTDI-*` run on the real equipment with `PYTEST_HIL_ALLOW=true`.
+    All other CT Test Cases have only a Mock implementation, so they fail in `hil` mode. [Test Equipment](test-framework/test-equipment.md#equipment-check)
 
 <br/>
 
@@ -167,6 +167,6 @@ Generate every pending Markdown report and publish MkDocs result pages
     and uses deterministic fallback analysis so Report generation can continue.
 
 !!! success "Browse published test results"
-    [Pytest Results](tests/pytest/index.md)
+    [Overview](test-results/overview.md) · [Pytest Results](tests/pytest/index.md)
 
 <br/>

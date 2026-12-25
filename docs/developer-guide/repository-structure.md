@@ -51,7 +51,8 @@ flowchart LR
 | `.github/` | Test request forms and workflows for execution and Pages deployment |
 | `test_reports/` | JSON, logs, Markdown, Pandoc conversions, and tiered test evidence |
 | `docs/`, `mkdocs.yml` | Site content, navigation, and build settings |
-| `docs/tests/` | Test results and execution history published through MkDocs |
+| `docs/tests/` | Older test results on `main`, and the generated result indexes |
+| `ct-result_NNNN` branches | Test results of the GitHub requests: [DB Branches](../test-results/overview.md#db-branches) |
 | `docx/reference/` | Reference document for Pandoc DOCX conversion |
 
 !!! tip "Next"
