@@ -347,29 +347,26 @@ with ftdi.jtag(ftdi.channels[0]) as jtag:
 ```
 
 ```mermaid
----
-config:
-  flowchart:
-    curve: step
----
 flowchart LR
-    TEST["**Test case** <br/> CT-FTDI-012 to 016"] --> FTDI["FTDI equipment <br/> buses.py, mpsse.py"]
-    FTDI --> GPIO["GPIO <br/> Reset, boot, status"]
-    FTDI --> SPI["SPI <br/> Register, flash"]
-    FTDI --> I2C["I2C <br/> Sensor, EEPROM"]
-    FTDI --> JTAG["JTAG <br/> IDCODE"]
-    FTDI --> UART["UART <br/> Console"]
-    GPIO --> REC["**ct_result** <br/> Sub Test Result"]
-    SPI --> REC
-    I2C --> REC
-    JTAG --> REC
-    UART --> REC
+    TEST["**Test case** <br/> CT-FTDI-001 to 016"] --> MODE{"Fixture mode"}
+    MODE -->|mock| MOCK["Simulated FT2232H <br/> mock/"]
+    MODE -->|hil| DRV["USB driver <br/> D2XX, pyusb"]
+    DRV --> MPSSE["MPSSE engine <br/> mpsse.py, buses.py"]
+    DRV --> UART["UART <br/> 016"]
+    DRV -.->|Planned| FIFO["FIFO <br/> FPGA, CPLD"]
+    MPSSE --> LOOP["Loopback inside the chip <br/> 001 to 011 <br/> SPI 013, JTAG 015"]
+    MPSSE --> PINS["Real pins <br/> GPIO 012, I2C 014"]
+    UART --> WIRE["Wire <br/> ADBUS0 to ADBUS1"]
+    MOCK --> REC["**ct_result** <br/> Metrics, Sub Test Result"]
+    LOOP --> REC
+    PINS --> REC
+    WIRE --> REC
 
     classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
     classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a
     classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
     class TEST entry
-    class FTDI,GPIO,SPI,I2C,JTAG,UART result
+    class MODE,MOCK,DRV,MPSSE,UART,FIFO,LOOP,PINS,WIRE result
     class REC focus
 ```
 
