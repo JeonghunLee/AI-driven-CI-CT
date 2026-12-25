@@ -4,8 +4,8 @@ from types import SimpleNamespace
 from test_envs.tools.mkdocs_reporter.result_tabs import render_tabs
 from test_envs.tools.mkdocs_reporter.site_limits import RECENT_EXECUTION_LIMIT, on_files
 
-LOCAL = "| Result | PASS |\n| Fixture mode | mock |\n| test_request | local_vscode |\n"
-REMOTE = "| Result | FAIL |\n| Fixture mode | hil |\n| test_request | github_issue |\n"
+LOCAL = "| Result | PASS |\n| Fixture mode | mock |\n| test_environment | local |\n| test_request | local_vscode |\n"
+REMOTE = "| Result | FAIL |\n| Fixture mode | hil |\n| test_name | jhlee-hw-01 |\n| test_environment | self_hosted_runner |\n| test_request | github_issue |\n"
 
 
 def _file(uri: str, content: str) -> SimpleNamespace:
@@ -23,17 +23,18 @@ def _pages(month: str, content: str, count: int) -> list[SimpleNamespace]:
 class ResultTabTests(unittest.TestCase):
     def test_each_branch_has_a_tab_with_its_own_results(self) -> None:
         local, remote = _pages("08", LOCAL, 1), _pages("12", REMOTE, 1)
-        group = _file("tests/groups/CT-FTDI__20261201_000000_000001.md", "| Passed | 15 of 15 |\n| Fixture mode | hil |\n")
+        group = _file("tests/groups/CT-FTDI__20261201_000000_000001.md", "| Passed | 15 of 15 |\n| Fixture mode | hil |\n| test_environment | self_hosted_runner |\n")
         branches = {"ct-result_0001": set(), "ct-result_0000": {remote[0].src_uri, group.src_uri}}
         text = render_tabs([*local, *remote, group], branches)
         newest, _, rest = text.partition('=== "ct-result_0000"')
         first, _, main = rest.partition('=== "main"')
         self.assertIn('=== "ct-result_0001"', newest)
         self.assertIn("Open this page on the website", newest)
-        self.assertIn("| **FAIL** | hil |", first)
-        self.assertIn("[`CT-FTDI-*`](../tests/groups/CT-FTDI__20261201_000000_000001.md) | **15 of 15** | hil |", first)
+        self.assertIn("| **FAIL** | hil | **Remote** | Self-hosted Runner `jhlee-hw-01` |", first)
+        self.assertIn("[`CT-FTDI-*`](../tests/groups/CT-FTDI__20261201_000000_000001.md) | **15 of 15** | hil | **Remote** |", first)
         self.assertIn("| 2026-08-01 00:00 | [`CT-FTDI-001`]", main)
-        self.assertNotIn("hil", main)
+        self.assertIn("| **PASS** | mock | Local | - |", main)
+        self.assertNotIn("Remote**", main)
 
     def test_github_results_do_not_push_the_local_results_off_the_site(self) -> None:
         files = [*_pages("08", LOCAL, RECENT_EXECUTION_LIMIT + 5), *_pages("12", REMOTE, RECENT_EXECUTION_LIMIT + 5)]

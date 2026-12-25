@@ -18,6 +18,12 @@ _REF = "refs/remotes/origin/ct-result_*"
 _EXECUTION_ID = re.compile(r"(?:^|__)(\d{8}[-_]\d{6}(?:_\d{6})*)$")
 _ROW = re.compile(r"^\| ([^|]+) \| ([^|]*) \|$", re.MULTILINE)
 _PAGES = {"groups": "Group Results", "pytest": "Pytest Results", "unittest": "Unittest Results"}
+_RUNNERS = {
+    "local": ("Local", "-"),
+    "self_hosted_runner": ("**Remote**", "Self-hosted Runner"),
+    "github_local_runner": ("**Remote**", "Self-hosted Runner"),  # Name in older results.
+    "github_hosted_runner": ("**Remote**", "GitHub-hosted Runner"),
+}
 
 
 def _git(*arguments: str) -> list[str]:
@@ -49,7 +55,10 @@ def _row(file: File, execution_id: str) -> str:
         test = "Unittest"
     result = values.get("Passed" if folder == "groups" else "Pass" if folder == "unittest" else "Result", "-")
     mode = values.get("Fixture mode", "-")
-    return f"| {date} | [`{test}`](../tests/{folder}/{name}) | **{result.strip('*')}** | {mode} |"
+    place, runner = _RUNNERS.get(values.get("test_environment", "local"), ("-", "-"))
+    if runner == "Self-hosted Runner" and values.get("test_name"):
+        runner += f" `{values['test_name']}`"
+    return f"| {date} | [`{test}`](../tests/{folder}/{name}) | **{result.strip('*')}** | {mode} | {place} | {runner} |"
 
 
 def _tab(name: str, files: list[tuple[str, File]]) -> str:
@@ -65,7 +74,7 @@ def _tab(name: str, files: list[tuple[str, File]]) -> str:
             rows = "\n".join(_row(file, execution_id) for execution_id, file in entries[:ROWS])
             parts.append(
                 f"**[{title}](../tests/{folder}/index.md)**: {count}\n\n"
-                f"| Date | Test | Result | Fixture mode |\n|---|---|---|---|\n{rows}"
+                f"| Date | Test | Result | Fixture mode | Remote / Local | Runner |\n|---|---|---|---|---|---|\n{rows}"
             )
     text = "\n\n".join(parts) or "The working folder does not contain these results. Open this page on the website."
     return f'=== "{name}"\n\n' + "\n".join(f"    {line}" if line else "" for line in text.split("\n"))
