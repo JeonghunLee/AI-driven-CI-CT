@@ -2,6 +2,9 @@ import importlib
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
+from unittest.mock import patch
+
+import pytest
 
 from test_programs.pytest.conftest import effective_fixture_mode, fixture_registry
 from test_envs.tools.test_catalog import catalog_tests
@@ -13,22 +16,33 @@ TEST_MODULES = tuple(
 )
 
 
+def _fixture_request(option: str, marker_mode: str = "mock") -> SimpleNamespace:
+    marker = SimpleNamespace(kwargs={"fixture_id": "FIXTURE-001", "fixture_mode": marker_mode})
+    return SimpleNamespace(
+        config=SimpleNamespace(getoption=lambda name: option),
+        node=SimpleNamespace(get_closest_marker=lambda name: marker),
+    )
+
+
 class FixtureContractTests(unittest.TestCase):
     def test_cli_fixture_mode_overrides_marker(self) -> None:
-        marker = SimpleNamespace(kwargs={"fixture_id": "FIXTURE-001", "fixture_mode": "mock"})
-        request = SimpleNamespace(
-            config=SimpleNamespace(getoption=lambda name: "hil"),
-            node=SimpleNamespace(get_closest_marker=lambda name: marker),
-        )
-        self.assertEqual(effective_fixture_mode(request), "hil")
+        with patch.dict("os.environ", {"PYTEST_HIL_ALLOW": "true"}):
+            self.assertEqual(effective_fixture_mode(_fixture_request("hil")), "hil")
+
+    def test_hil_requires_permission_from_cli_and_marker(self) -> None:
+        for option, marker_mode in (("hil", "mock"), ("marker", "hil")):
+            for value in ("", "false"):
+                with self.subTest(option=option, value=value), patch.dict(
+                    "os.environ", {"PYTEST_HIL_ALLOW": value}
+                ), self.assertRaisesRegex(pytest.fail.Exception, "PYTEST_HIL_ALLOW=true"):
+                    effective_fixture_mode(_fixture_request(option, marker_mode))
+
+    def test_mock_does_not_require_hil_permission(self) -> None:
+        with patch.dict("os.environ", {"PYTEST_HIL_ALLOW": "false"}):
+            self.assertEqual(effective_fixture_mode(_fixture_request("mock", "hil")), "mock")
 
     def test_marker_fixture_mode_is_default(self) -> None:
-        marker = SimpleNamespace(kwargs={"fixture_id": "FIXTURE-001", "fixture_mode": "mock"})
-        request = SimpleNamespace(
-            config=SimpleNamespace(getoption=lambda name: "marker"),
-            node=SimpleNamespace(get_closest_marker=lambda name: marker),
-        )
-        self.assertEqual(effective_fixture_mode(request), "mock")
+        self.assertEqual(effective_fixture_mode(_fixture_request("marker")), "mock")
 
     def test_ct_markers_define_fixture_selection(self) -> None:
         test_ids: set[str] = set()

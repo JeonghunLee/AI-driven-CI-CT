@@ -91,6 +91,7 @@ class MarkdownReporter:
         analysis: Analysis,
         important_logs: list[str] | None = None,
         publish_docs: bool = False,
+        escalation_required: bool = False,
     ) -> Path:
         markdown_group = (
             Path("unittest")
@@ -99,7 +100,9 @@ class MarkdownReporter:
         )
         destination = self.store.root / "markdown" / markdown_group / f"{result.execution_id}_result.md"
         destination.parent.mkdir(parents=True, exist_ok=True)
-        destination.write_text(self.render(result, analysis, important_logs), encoding="utf-8")
+        destination.write_text(
+            self.render(result, analysis, important_logs, escalation_required), encoding="utf-8"
+        )
         if publish_docs:
             self.publish(destination, result)
         return destination
@@ -342,7 +345,13 @@ Go Back to the [Pytest TEST All Index](./index.md)
 |---|---|---|---|---|---|---:|---|
 {rendered_rows}"""
 
-    def render(self, result: ResultRecord, analysis: Analysis, important_logs: list[str] | None = None) -> str:
+    def render(
+        self,
+        result: ResultRecord,
+        analysis: Analysis,
+        important_logs: list[str] | None = None,
+        escalation_required: bool = False,
+    ) -> str:
         if result.category.lower() == "unit":
             return self._render_unittest(result, analysis, important_logs)
         logs = "<br>".join(_safe(line) for line in (important_logs or [])) or "None"
@@ -403,7 +412,7 @@ Go Back to the [Pytest TEST All Index](./index.md)
                 "**Status**": result.status,
                 "**Severity**": severity,
                 "**Warnings**": warning_count,
-                "**Needs Escalation**": "ON" if analysis.needs_escalation else "OFF",
+                "**Needs Escalation**": "ON" if escalation_required or analysis.needs_escalation else "OFF",
             }
         )
         analysis_summary = _table(

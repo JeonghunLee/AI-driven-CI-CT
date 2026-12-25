@@ -41,7 +41,7 @@ def run(
         }
     result_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
     markdown = MarkdownReporter(reports_root=store.root).generate(
-        result, analysis, logs.important, publish_docs=publish_docs
+        result, analysis, logs.important, publish_docs=publish_docs, escalation_required=decision.required
     )
     return {
         "result_data": str(result_path),

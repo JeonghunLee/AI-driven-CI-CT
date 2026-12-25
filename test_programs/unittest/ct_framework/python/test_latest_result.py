@@ -2,9 +2,11 @@ import io
 import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 from test_envs.test_pipeline.pipeline import run
+from test_envs.tools.local_llm import Analysis
 from test_envs.tools.result_normalizer import ResultRecord, ResultStore
 from test_envs.tools.test_result import _run_with_progress, pending_result_paths, publish_latest
 
@@ -66,6 +68,33 @@ class LatestResultTests(unittest.TestCase):
         self.assertEqual(result, {"status": "ok"})
         self.assertIn("[2/3] RUNNING 000s", output.getvalue())
         self.assertIn("[2/3] COMPLETE 000s", output.getvalue())
+
+    def test_repeated_failure_is_reported_as_escalation(self) -> None:
+        analysis = Analysis("Threshold exceeded", "timing", 0.9, "ollama/test", needs_escalation=False)
+        for failures, expected in ((1, "OFF"), (2, "ON")):
+            with self.subTest(failures=failures), TemporaryDirectory() as directory:
+                store = ResultStore(directory)
+                for index in range(failures):
+                    path = store.save(
+                        ResultRecord(
+                            "CT-REPEAT-001",
+                            "FAIL",
+                            "timing",
+                            0.1,
+                            timestamp=f"2026-01-01T00:00:0{index}+00:00",
+                            execution_id=f"20260101_00000{index}_000001",
+                        )
+                    )
+                    (path.parent / store.load(path).logs["main"]).write_text("[TEST]\n", encoding="utf-8")
+                with patch("test_envs.test_pipeline.pipeline.ResultStore", return_value=store), patch(
+                    "test_envs.test_pipeline.pipeline.LocalLLMAnalyzer"
+                ) as analyzer:
+                    analyzer.return_value.analyze.return_value = analysis
+                    analyzer.return_value.model = "test"
+                    output = run(result_path=path)
+                text = Path(output["markdown"]).read_text(encoding="utf-8")
+                self.assertEqual(output["codex_escalation"], expected == "ON")
+                self.assertIn(f"| **Needs Escalation** | {expected} |", text)
 
     def test_unittest_report_does_not_call_local_llm(self) -> None:
         root = Path("test_programs/.tmp/ct_framework/unit-no-llm")

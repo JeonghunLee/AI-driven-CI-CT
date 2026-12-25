@@ -79,6 +79,8 @@ def effective_fixture_mode(request: pytest.FixtureRequest) -> str:
         raise RuntimeError(f"Invalid fixture metadata for {fixture_id}: {error}") from error
     if not enabled:
         raise RuntimeError(f"{fixture_id} does not enable {mode} mode")
+    if mode == "hil" and os.getenv("PYTEST_HIL_ALLOW", "").strip().lower() != "true":
+        pytest.fail("Pytest HIL execution requires PYTEST_HIL_ALLOW=true", pytrace=False)
     return mode
 
 
