@@ -1185,7 +1185,7 @@ source review, recommendations, and escalation status.</p>
 </table>
 <div class="admonition note">
 <p class="admonition-title">Attempts</p>
-<p>With the current <code>max_retry: 3</code>, the analyzer can make up to four total attempts.</p>
+<p>With the current <code>max_retry: 1</code>, the analyzer can make up to two total attempts.</p>
 </div>
 <p><br/></p>
 <h2 id="configuration-and-status">Configuration and Status</h2>
@@ -1198,8 +1198,8 @@ source review, recommendations, and escalation status.</p>
 <span class="w">    </span><span class="nt">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://127.0.0.1:11434"</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">"selected_model"</span><span class="p">:</span><span class="w"> </span><span class="s2">"deepseek-r1:7b"</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">"default_prompt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"analyze the test result and provide a detailed report with recommendations for improvement."</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"max_timeout_s"</span><span class="p">:</span><span class="w"> </span><span class="mi">20</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"max_retry"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span>
+<span class="w">    </span><span class="nt">"max_timeout_s"</span><span class="p">:</span><span class="w"> </span><span class="mi">120</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"max_retry"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span>
 <span class="w">  </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
