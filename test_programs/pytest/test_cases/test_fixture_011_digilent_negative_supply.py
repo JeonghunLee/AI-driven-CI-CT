@@ -1,0 +1,20 @@
+import pytest
+
+from test_programs.pytest.conftest import CTResultRecorder
+from test_programs.pytest.fixtures.fixture_011_digilent import Fixture011, fixture_011
+
+
+@pytest.mark.ct(
+    test_id="CT-DIGILENT-018",
+    category="functional",
+    fixture_id="FIXTURE-011",
+    fixture_mode="mock",
+    description="Set the V- supply to -3.3 V and measure it on oscilloscope channel 2",
+    test_prompt="",
+)
+def test_digilent_negative_supply(fixture_011: Fixture011, ct_result: CTResultRecorder) -> None:
+    fixture_011.digilent.start_supply(-3.3)
+    capture = fixture_011.digilent.capture_scope()
+    ct_result.metrics.update({"supply_v": capture.mean(1), "noise_v": capture.noise(1)})
+    ct_result.statistics.update({"wiring": "V- to 2+, GND to 2-"})
+    assert capture.mean(1) == pytest.approx(-3.3, abs=0.15)

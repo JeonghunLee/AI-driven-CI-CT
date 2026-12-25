@@ -417,6 +417,18 @@ Connected VS Code feature: [Run Tasks](#run-tasks) ·
                     "CT-DIGILENT-004",
                     "CT-DIGILENT-005",
                     "CT-DIGILENT-006",
+                    "CT-DIGILENT-007",
+                    "CT-DIGILENT-008",
+                    "CT-DIGILENT-009",
+                    "CT-DIGILENT-010",
+                    "CT-DIGILENT-011",
+                    "CT-DIGILENT-012",
+                    "CT-DIGILENT-013",
+                    "CT-DIGILENT-014",
+                    "CT-DIGILENT-015",
+                    "CT-DIGILENT-016",
+                    "CT-DIGILENT-017",
+                    "CT-DIGILENT-018",
                     "CT-FTDI-001"
                 ],
                 "default": "CT-UART-001"

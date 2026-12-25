@@ -13,7 +13,7 @@ from test_programs.pytest.fixtures.fixture_011_digilent import Fixture011, fixtu
     test_prompt="",
 )
 def test_digilent_pattern(fixture_011: Fixture011, ct_result: CTResultRecorder) -> None:
-    fixture_011.digilent.start_pattern(pin=0, frequency=10_000)
+    fixture_011.digilent.start_patterns({0: 10_000})
     capture = fixture_011.digilent.capture_logic()
     frequency = capture.frequency(0)
     ct_result.metrics.update({"frequency_hz": frequency, "duty": capture.duty(0)})

@@ -77,6 +77,18 @@ flowchart TD
     │   │   ├── test_fixture_011_digilent_pattern.py
     │   │   ├── test_fixture_011_digilent_wavegen.py
     │   │   ├── test_fixture_011_digilent_supply.py
+    │   │   ├── test_fixture_011_digilent_voltmeter.py
+    │   │   ├── test_fixture_011_digilent_spectrum.py
+    │   │   ├── test_fixture_011_digilent_trigger.py
+    │   │   ├── test_fixture_011_digilent_uart.py
+    │   │   ├── test_fixture_011_digilent_impedance.py
+    │   │   ├── test_fixture_011_digilent_pattern_bus.py
+    │   │   ├── test_fixture_011_digilent_shapes.py
+    │   │   ├── test_fixture_011_digilent_two_channels.py
+    │   │   ├── test_fixture_011_digilent_network.py
+    │   │   ├── test_fixture_011_digilent_spi.py
+    │   │   ├── test_fixture_011_digilent_i2c.py
+    │   │   ├── test_fixture_011_digilent_negative_supply.py
     │   │   └── test_fixture_012_ftdi_loopback.py
     │   ├── fixtures/
     │   │   ├── fixture_001_uart_saleae.py
@@ -147,6 +159,18 @@ flowchart TD
 | `FIXTURE-011` | Digilent | `test_fixture_011_digilent_pattern.py` | `CT-DIGILENT-004` | `timing` | `mock` |
 | `FIXTURE-011` | Digilent | `test_fixture_011_digilent_wavegen.py` | `CT-DIGILENT-005` | `timing` | `mock` |
 | `FIXTURE-011` | Digilent | `test_fixture_011_digilent_supply.py` | `CT-DIGILENT-006` | `functional` | `mock` |
+| `FIXTURE-011` | Digilent | `test_fixture_011_digilent_voltmeter.py` | `CT-DIGILENT-007` | `functional` | `mock` |
+| `FIXTURE-011` | Digilent | `test_fixture_011_digilent_spectrum.py` | `CT-DIGILENT-008` | `functional` | `mock` |
+| `FIXTURE-011` | Digilent | `test_fixture_011_digilent_trigger.py` | `CT-DIGILENT-009` | `timing` | `mock` |
+| `FIXTURE-011` | Digilent | `test_fixture_011_digilent_uart.py` | `CT-DIGILENT-010` | `communication` | `mock` |
+| `FIXTURE-011` | Digilent | `test_fixture_011_digilent_impedance.py` | `CT-DIGILENT-011` | `functional` | `mock` |
+| `FIXTURE-011` | Digilent | `test_fixture_011_digilent_pattern_bus.py` | `CT-DIGILENT-012` | `timing` | `mock` |
+| `FIXTURE-011` | Digilent | `test_fixture_011_digilent_shapes.py` | `CT-DIGILENT-013` | `functional` | `mock` |
+| `FIXTURE-011` | Digilent | `test_fixture_011_digilent_two_channels.py` | `CT-DIGILENT-014` | `timing` | `mock` |
+| `FIXTURE-011` | Digilent | `test_fixture_011_digilent_network.py` | `CT-DIGILENT-015` | `functional` | `mock` |
+| `FIXTURE-011` | Digilent | `test_fixture_011_digilent_spi.py` | `CT-DIGILENT-016` | `communication` | `mock` |
+| `FIXTURE-011` | Digilent | `test_fixture_011_digilent_i2c.py` | `CT-DIGILENT-017` | `communication` | `mock` |
+| `FIXTURE-011` | Digilent | `test_fixture_011_digilent_negative_supply.py` | `CT-DIGILENT-018` | `functional` | `mock` |
 | `FIXTURE-012` | FTDI | `test_fixture_012_ftdi_loopback.py` | `CT-FTDI-001` | `communication` | `mock` |
 
 !!! note "Extension fixtures"
@@ -321,7 +345,7 @@ flowchart LR
 | `FIXTURE-008` | Executable as `CT-GATEWAY-001` | Eight USB messages are forwarded to the network | Digilent measures the last USB transfer | Messages, bytes, latency, and bus voltage |
 | `FIXTURE-009` | Executable as `CT-SOFTCORE-001` | UART carries the soft-core console | FPGA records the image; Saleae measures UART | Baudrate error, jitter, and image name |
 | `FIXTURE-010` | Executable as `CT-SYSTEM-001` | UART, USB, Network, and JTAG loopback | FPGA, Saleae, and Digilent | Link count, UART timing, voltage, and latency |
-| `FIXTURE-011` | Executable as `CT-DIGILENT-001` to `006` | No interface | One Digilent function per test | Voltage, noise, frequency, and amplitude |
+| `FIXTURE-011` | Executable as `CT-DIGILENT-001` to `018` | No interface | One Digilent function per test | Voltage, frequency, distortion, UART data, and impedance |
 | `FIXTURE-012` | Executable as `CT-FTDI-001` | No interface | FTDI loopback inside the chip | Channels, bytes, and integrity |
 
 <br/>

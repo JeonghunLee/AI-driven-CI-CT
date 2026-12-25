@@ -608,6 +608,18 @@ test_reports/
 | Digilent | `test_fixture_011_digilent_pattern.py` | `CT-DIGILENT-004` |
 | Digilent | `test_fixture_011_digilent_wavegen.py` | `CT-DIGILENT-005` |
 | Digilent | `test_fixture_011_digilent_supply.py` | `CT-DIGILENT-006` |
+| Digilent | `test_fixture_011_digilent_voltmeter.py` | `CT-DIGILENT-007` |
+| Digilent | `test_fixture_011_digilent_spectrum.py` | `CT-DIGILENT-008` |
+| Digilent | `test_fixture_011_digilent_trigger.py` | `CT-DIGILENT-009` |
+| Digilent | `test_fixture_011_digilent_uart.py` | `CT-DIGILENT-010` |
+| Digilent | `test_fixture_011_digilent_impedance.py` | `CT-DIGILENT-011` |
+| Digilent | `test_fixture_011_digilent_pattern_bus.py` | `CT-DIGILENT-012` |
+| Digilent | `test_fixture_011_digilent_shapes.py` | `CT-DIGILENT-013` |
+| Digilent | `test_fixture_011_digilent_two_channels.py` | `CT-DIGILENT-014` |
+| Digilent | `test_fixture_011_digilent_network.py` | `CT-DIGILENT-015` |
+| Digilent | `test_fixture_011_digilent_spi.py` | `CT-DIGILENT-016` |
+| Digilent | `test_fixture_011_digilent_i2c.py` | `CT-DIGILENT-017` |
+| Digilent | `test_fixture_011_digilent_negative_supply.py` | `CT-DIGILENT-018` |
 | FTDI | `test_fixture_012_ftdi_loopback.py` | `CT-FTDI-001` |
 
 | Interface | Mock implementation | unittest | CT |
@@ -678,7 +690,7 @@ test_reports/
 | `CT-GATEWAY-001` | `usb`, `network` | `digilent` |
 | `CT-SOFTCORE-001` | `uart` | `fpga`, `saleae` |
 | `CT-SYSTEM-001` | `uart`, `usb`, `network`, `jtag` | `fpga`, `saleae`, `digilent` |
-| `CT-DIGILENT-001` ~ `006` | None | `digilent` |
+| `CT-DIGILENT-001` ~ `018` | None | `digilent` |
 | `CT-FTDI-001` | None | `ftdi` |
 
 ## GitHub 자동화

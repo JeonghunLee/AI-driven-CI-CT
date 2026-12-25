@@ -253,6 +253,18 @@ test_programs/
 │   │   ├── test_fixture_011_digilent_pattern.py
 │   │   ├── test_fixture_011_digilent_wavegen.py
 │   │   ├── test_fixture_011_digilent_supply.py
+│   │   ├── test_fixture_011_digilent_voltmeter.py
+│   │   ├── test_fixture_011_digilent_spectrum.py
+│   │   ├── test_fixture_011_digilent_trigger.py
+│   │   ├── test_fixture_011_digilent_uart.py
+│   │   ├── test_fixture_011_digilent_impedance.py
+│   │   ├── test_fixture_011_digilent_pattern_bus.py
+│   │   ├── test_fixture_011_digilent_shapes.py
+│   │   ├── test_fixture_011_digilent_two_channels.py
+│   │   ├── test_fixture_011_digilent_network.py
+│   │   ├── test_fixture_011_digilent_spi.py
+│   │   ├── test_fixture_011_digilent_i2c.py
+│   │   ├── test_fixture_011_digilent_negative_supply.py
 │   │   └── test_fixture_012_ftdi_loopback.py
 │   ├── fixtures/
 │   │   ├── fixture_001_uart_saleae.py
@@ -316,7 +328,19 @@ test_programs/
 | 12 | `fixture_011_digilent.py` | `test_fixture_011_digilent_pattern.py` | `CT-DIGILENT-004` |
 | 13 | `fixture_011_digilent.py` | `test_fixture_011_digilent_wavegen.py` | `CT-DIGILENT-005` |
 | 14 | `fixture_011_digilent.py` | `test_fixture_011_digilent_supply.py` | `CT-DIGILENT-006` |
-| 15 | `fixture_012_ftdi.py` | `test_fixture_012_ftdi_loopback.py` | `CT-FTDI-001` |
+| 15 | `fixture_011_digilent.py` | `test_fixture_011_digilent_voltmeter.py` | `CT-DIGILENT-007` |
+| 16 | `fixture_011_digilent.py` | `test_fixture_011_digilent_spectrum.py` | `CT-DIGILENT-008` |
+| 17 | `fixture_011_digilent.py` | `test_fixture_011_digilent_trigger.py` | `CT-DIGILENT-009` |
+| 18 | `fixture_011_digilent.py` | `test_fixture_011_digilent_uart.py` | `CT-DIGILENT-010` |
+| 19 | `fixture_011_digilent.py` | `test_fixture_011_digilent_impedance.py` | `CT-DIGILENT-011` |
+| 20 | `fixture_011_digilent.py` | `test_fixture_011_digilent_pattern_bus.py` | `CT-DIGILENT-012` |
+| 21 | `fixture_011_digilent.py` | `test_fixture_011_digilent_shapes.py` | `CT-DIGILENT-013` |
+| 22 | `fixture_011_digilent.py` | `test_fixture_011_digilent_two_channels.py` | `CT-DIGILENT-014` |
+| 23 | `fixture_011_digilent.py` | `test_fixture_011_digilent_network.py` | `CT-DIGILENT-015` |
+| 24 | `fixture_011_digilent.py` | `test_fixture_011_digilent_spi.py` | `CT-DIGILENT-016` |
+| 25 | `fixture_011_digilent.py` | `test_fixture_011_digilent_i2c.py` | `CT-DIGILENT-017` |
+| 26 | `fixture_011_digilent.py` | `test_fixture_011_digilent_negative_supply.py` | `CT-DIGILENT-018` |
+| 27 | `fixture_012_ftdi.py` | `test_fixture_012_ftdi_loopback.py` | `CT-FTDI-001` |
 
 | Fixture mode source | Priority |
 |---|---:|

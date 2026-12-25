@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import cmath
+import math
 from collections.abc import Sequence
 from dataclasses import dataclass
 from statistics import fmean, pstdev
@@ -11,6 +13,19 @@ def _frequency(rising: list[int], sample_rate: float) -> float:
     if len(rising) < 2:
         return 0.0
     return sample_rate * (len(rising) - 1) / (rising[-1] - rising[0])
+
+
+@dataclass(frozen=True)
+class Voltage:
+    dc: float
+    ac_rms: float
+    true_rms: float
+
+
+@dataclass(frozen=True)
+class Impedance:
+    magnitude: float
+    phase_degrees: float
 
 
 @dataclass(frozen=True)
@@ -26,6 +41,34 @@ class ScopeCapture:
 
     def amplitude(self, channel: int) -> float:
         return (max(self.channels[channel]) - min(self.channels[channel])) / 2
+
+    def voltage(self, channel: int) -> Voltage:
+        dc, ac_rms = self.mean(channel), self.noise(channel)
+        return Voltage(dc, ac_rms, math.hypot(dc, ac_rms))
+
+    def phasor(self, channel: int, frequency: float) -> complex:
+        """Return the amplitude and phase at one frequency with a Hann window."""
+        samples = self.channels[channel]
+        count = len(samples)
+        middle = self.mean(channel)
+        turn = -2j * math.pi * frequency / self.sample_rate
+        total = sum(
+            (value - middle) * (0.5 - 0.5 * math.cos(2 * math.pi * index / count)) * cmath.exp(turn * index)
+            for index, value in enumerate(samples)
+        )
+        return 4 * total / count
+
+    def level(self, channel: int, frequency: float) -> float:
+        return abs(self.phasor(channel, frequency))
+
+    def phase_degrees(self, frequency: float) -> float:
+        """Return how far channel 2 leads channel 1."""
+        return math.degrees(cmath.phase(self.phasor(1, frequency) / self.phasor(0, frequency)))
+
+    def distortion(self, channel: int, frequency: float, harmonics: int = 5) -> float:
+        """Return the total harmonic distortion as a ratio of the fundamental."""
+        others = (self.level(channel, frequency * order) for order in range(2, harmonics + 1))
+        return math.hypot(*others) / self.level(channel, frequency)
 
     def frequency(self, channel: int) -> float:
         samples = self.channels[channel]

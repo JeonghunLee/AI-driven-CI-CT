@@ -84,17 +84,40 @@ These tests check the connected equipment itself. **No target board is needed.**
 | `CT-DIGILENT-004` | 10 kHz pattern on DIO 0, read back on the same pin | Output. Leave DIO 0 open |
 | `CT-DIGILENT-005` | 1 kHz sine wave on W1, measured on channel 1 | Output. W1 to 1+, GND to 1- |
 | `CT-DIGILENT-006` | V+ at 3.3 V, measured on channel 2 | Output. V+ to 2+, GND to 2- |
+| `CT-DIGILENT-007` | DC, AC RMS, and true RMS of a known signal | Output. W1 to 1+, GND to 1- |
+| `CT-DIGILENT-008` | Level and harmonic distortion of a 1 kHz sine wave | Output. W1 to 1+, GND to 1- |
+| `CT-DIGILENT-009` | Capture that starts on a rising edge at 0.5 V | Output. W1 to 1+, GND to 1- |
+| `CT-DIGILENT-010` | UART at 115200 baud | Output. DIO 1 to DIO 2 |
+| `CT-DIGILENT-011` | Impedance of a 1 kOhm resistor | Output. W1 and 1+ → 1 kOhm DUT → 2+ → 1 kOhm reference → GND; GND to 1- and 2-. Remove V+ from 2+ first |
+| `CT-DIGILENT-012` | 8-pin pattern on DIO 8 to 15, read back on the same pins | Output. Leave DIO 8 to 15 open |
+| `CT-DIGILENT-013` | Sine, square, and triangle waves on W1 | Output. W1 to 1+, GND to 1- |
+| `CT-DIGILENT-014` | W1 and W2 with a 90 degree phase | Output. W1 to 1+, W2 to 2+, GND to 1- and 2- |
+| `CT-DIGILENT-015` | Frequency response from 100 Hz to 100 kHz | Output. W1 to 1+ and 2+, GND to 1- and 2- |
+| `CT-DIGILENT-016` | SPI at 1 MHz | Output. DIO 1 to DIO 2. DIO 3 and 4 are outputs |
+| `CT-DIGILENT-017` | I2C bus state and device scan | Output. DIO 5 and DIO 6, each with 4.7 kOhm to V+ |
+| `CT-DIGILENT-018` | V- at -3.3 V, measured on channel 2 | Output. V- to 2+, GND to 2- |
 | `CT-FTDI-001` | Both FT2232H channels, with the loopback inside the chip | None. All pins stay inputs |
 
 | Permission | Allows |
 | --- | --- |
 | `PYTEST_HIL_ALLOW=true` | Opening the real equipment |
-| `EQUIPMENT_OUTPUT_ALLOW=true` | Driving a pin or the V+ supply: `CT-DIGILENT-004`, `005`, `006` |
+| `EQUIPMENT_OUTPUT_ALLOW=true` | Driving a pin or the V+ supply: `CT-DIGILENT-004` to `018` |
 
 ```powershell
 $env:PYTEST_HIL_ALLOW = "true"
 python -m pytest test_programs/pytest/test_cases --test-id CT-DIGILENT-001 --fixture-mode=hil -m ct
 ```
+
+!!! tip "Change only the 2+ wire"
+    Keep `W1` to `1+`, `GND` to `1-` and `2-`, and `DIO 1` to `DIO 2`. Then move only the wire on `2+`.
+
+    | Wire on 2+ | TEST ID |
+    | --- | --- |
+    | `V+` | `CT-DIGILENT-005` to `010`, `013`, `016` |
+    | `V-` | `CT-DIGILENT-018` |
+    | `W2` | `CT-DIGILENT-014` |
+    | `W1` | `CT-DIGILENT-015` |
+    | Resistor circuit | `CT-DIGILENT-011` |
 
 !!! warning "Before an output test"
     Disconnect everything except the listed wires. A wrong connection can damage the equipment or a board.
