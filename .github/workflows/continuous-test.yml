@@ -22,7 +22,7 @@ on:
         description: Pytest TEST ID
         required: true
         type: choice
-        options: [CT-UART-001, CT-USB-001, CT-NETWORK-001]
+        options: [CT-UART-001, CT-USB-001, CT-NETWORK-001, CT-FPGA-001, CT-BRIDGE-001, CT-GATEWAY-001, CT-SOFTCORE-001, CT-SYSTEM-001]
         default: CT-UART-001
       fixture_mode:
         description: Pytest Fixture mode

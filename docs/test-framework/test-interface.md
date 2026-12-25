@@ -47,7 +47,7 @@ flowchart LR
 | UART | Records transmissions and provides loopback responses. | Timing probe in `CT-UART-001` |
 | USB | Records transfers using the endpoint and packet size. | USB loopback in `CT-USB-001` |
 | Network | Exchanges packets with address, port, and latency data in memory. | Packet loopback in `CT-NETWORK-001` |
-| JTAG | Tracks connection state and transferred data in memory. | Extension fixture paired with an FPGA |
+| JTAG | Tracks connection state and transferred data in memory. | FPGA data path in `CT-FPGA-001` |
 
 Each interface keeps `mock/` and `hil/` implementations under `test_programs/pytest/test_interfaces/<interface>/`.
 

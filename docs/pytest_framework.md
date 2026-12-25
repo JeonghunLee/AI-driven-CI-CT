@@ -65,13 +65,23 @@ flowchart TD
     │   ├── test_cases/
     │   │   ├── test_fixture_001_uart_timing.py
     │   │   ├── test_fixture_002_usb_loopback.py
-    │   │   └── test_fixture_003_network_loopback.py
+    │   │   ├── test_fixture_003_network_loopback.py
+    │   │   ├── test_fixture_004_fpga_program.py
+    │   │   ├── test_fixture_007_usb_uart_bridge.py
+    │   │   ├── test_fixture_008_usb_network_gateway.py
+    │   │   ├── test_fixture_009_fpga_console_timing.py
+    │   │   └── test_fixture_010_system_loopback.py
     │   ├── fixtures/
     │   │   ├── fixture_001_uart_saleae.py
     │   │   ├── fixture_002_usb_digilent.py
     │   │   ├── fixture_003_network.py
     │   │   ├── fixture_004_jtag_fpga.py
-    │   │   └── fixture_005_full_hil.py
+    │   │   ├── fixture_005_full_hil.py
+    │   │   ├── fixture_007_uart_usb_saleae_digilent.py
+    │   │   ├── fixture_008_usb_network_digilent.py
+    │   │   ├── fixture_009_uart_fpga_saleae.py
+    │   │   ├── fixture_010_full_system.py
+    │   │   └── compose.py
     │   ├── test_equipments/
     │   │   ├── hil_base.py
     │   │   ├── fpga/{mock,hil}/
@@ -116,10 +126,14 @@ flowchart TD
 | `FIXTURE-001` | UART + Saleae | `test_fixture_001_uart_timing.py` | `CT-UART-001` | `timing` | `mock` |
 | `FIXTURE-002` | USB + Digilent | `test_fixture_002_usb_loopback.py` | `CT-USB-001` | `communication` | `mock` |
 | `FIXTURE-003` | Network | `test_fixture_003_network_loopback.py` | `CT-NETWORK-001` | `communication` | `mock` |
+| `FIXTURE-004` | JTAG + FPGA | `test_fixture_004_fpga_program.py` | `CT-FPGA-001` | `functional` | `mock` |
+| `FIXTURE-007` | UART + USB + Saleae + Digilent | `test_fixture_007_usb_uart_bridge.py` | `CT-BRIDGE-001` | `communication` | `mock` |
+| `FIXTURE-008` | USB + Network + Digilent | `test_fixture_008_usb_network_gateway.py` | `CT-GATEWAY-001` | `communication` | `mock` |
+| `FIXTURE-009` | UART + FPGA + Saleae | `test_fixture_009_fpga_console_timing.py` | `CT-SOFTCORE-001` | `timing` | `mock` |
+| `FIXTURE-010` | UART + USB + Network + JTAG + FPGA + Saleae + Digilent | `test_fixture_010_system_loopback.py` | `CT-SYSTEM-001` | `functional` | `mock` |
 
 !!! note "Extension fixtures"
-    `FIXTURE-004` and `FIXTURE-005` are registered metadata/fixture scaffolds,
-    but there are no matching `test_fixture_004_*.py` or `test_fixture_005_*.py` CT test cases.
+    `FIXTURE-005` is a registered HIL gate scaffold without a CT test case. `FIXTURE-006` is reserved for the planned Wireshark fixture.
 
 <br/>
 
@@ -220,8 +234,12 @@ FIXTURE_META = {
 | `FIXTURE-001` | UART | Saleae | Yes | Yes | Mock executable; HIL fixture explicitly fails |
 | `FIXTURE-002` | USB | Digilent | Yes | Yes | Mock executable; HIL fixture explicitly fails |
 | `FIXTURE-003` | Network | None | Yes | Yes | Mock executable; HIL fixture explicitly fails |
-| `FIXTURE-004` | JTAG | FPGA | Yes | No | Mock component fixtures only; no CT test case |
+| `FIXTURE-004` | JTAG | FPGA | Yes | No | Mock executable |
 | `FIXTURE-005` | None | None | No | Yes | `CICT_HIL=1` gate scaffold; no CT test case |
+| `FIXTURE-007` | UART, USB | Saleae, Digilent | Yes | No | Mock executable |
+| `FIXTURE-008` | USB, Network | Digilent | Yes | No | Mock executable |
+| `FIXTURE-009` | UART | FPGA, Saleae | Yes | No | Mock executable |
+| `FIXTURE-010` | UART, USB, Network, JTAG | FPGA, Saleae, Digilent | Yes | No | Mock executable |
 
 !!! warning "`enabled: true` is not a hardware connection"
     `enabled: true` declares that a mode may be selected. It does not prove that the fixture has been wired to physical hardware.
@@ -278,8 +296,12 @@ flowchart LR
 | `FIXTURE-001` | Executable as `CT-UART-001` | UART writes and reads a timing probe | Saleae measures UART timing | Baudrate error and jitter metrics; Saleae statistics |
 | `FIXTURE-002` | Executable as `CT-USB-001` | USB performs a 256-byte loopback | Digilent measures the USB transfer | Bytes, packets, endpoint, voltage, and integrity data |
 | `FIXTURE-003` | Executable as `CT-NETWORK-001` | Network performs a packet loopback | No equipment is currently composed | Bytes, packet count, latency, host, and port |
-| `FIXTURE-004` | Extension fixture; no CT Test Case | JTAG mock connection and transfer | FPGA connection and programmed-image tracking | Available for a future FPGA/JTAG Test Case |
+| `FIXTURE-004` | Executable as `CT-FPGA-001` | JTAG writes and reads a pattern | FPGA records the programmed image | JTAG bytes, integrity, and image name |
 | `FIXTURE-005` | HIL gate; no CT Test Case | No interface | No equipment | Skips unless `CICT_HIL=1` |
+| `FIXTURE-007` | Executable as `CT-BRIDGE-001` | USB data is forwarded to UART | Saleae measures UART; Digilent measures USB | `uart_*` timing and `usb_*` transfer metrics |
+| `FIXTURE-008` | Executable as `CT-GATEWAY-001` | Eight USB messages are forwarded to the network | Digilent measures the last USB transfer | Messages, bytes, latency, and bus voltage |
+| `FIXTURE-009` | Executable as `CT-SOFTCORE-001` | UART carries the soft-core console | FPGA records the image; Saleae measures UART | Baudrate error, jitter, and image name |
+| `FIXTURE-010` | Executable as `CT-SYSTEM-001` | UART, USB, Network, and JTAG loopback | FPGA, Saleae, and Digilent | Link count, UART timing, voltage, and latency |
 
 <br/>
 
@@ -480,7 +502,7 @@ Run from the repository root with the project `.venv` (PowerShell):
 <br/>
 
 !!! warning "HIL is not implemented for the current cases"
-    For the current three CT test cases, forcing `--fixture-mode=hil` fails with an explicit “HIL implementation is required” message.
+    No current CT test case runs in `hil` mode. Forcing `--fixture-mode=hil` always fails and never falls back to Mock.
 
 <br/>
 

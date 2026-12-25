@@ -32,7 +32,7 @@ Equipment implementations live in the `mock/` and `hil/` folders under
 | --- | --- | --- | --- | --- |
 | [Saleae](#saleae) | Calculates baud-rate error and jitter from a UART transmission. | `FIXTURE-001` | [`saleae/`](https://github.com/JeonghunLee/AI-driven-CI-CT/tree/main/test_programs/pytest/test_equipments/saleae) | [Logic 2 Automation](https://docs.saleae.com/automation/guides/getting-started) |
 | [Digilent](#digilent) | Provides USB byte and packet counts, voltage, and integrity data. | `FIXTURE-002` | [`digilent/`](https://github.com/JeonghunLee/AI-driven-CI-CT/tree/main/test_programs/pytest/test_equipments/digilent) | [WaveForms SDK Manual](https://digilent.com/reference/_media/waveforms_sdk_reference_manual.pdf) |
-| [FPGA](#fpga) | Records connection state and the programmed image name. | `FIXTURE-004` extension | [`fpga/`](https://github.com/JeonghunLee/AI-driven-CI-CT/tree/main/test_programs/pytest/test_equipments/fpga) | No vendor SDK connected yet |
+| [FPGA](#fpga) | Records connection state and the programmed image name. | `FIXTURE-004`, `009`, `010` | [`fpga/`](https://github.com/JeonghunLee/AI-driven-CI-CT/tree/main/test_programs/pytest/test_equipments/fpga) | No vendor SDK connected yet |
 | [FTDI](#ftdi-planned) (Planned) | Records SPI, I2C, GPIO, and JTAG transactions in memory. | To be assigned | `ftdi/` planned | [PyFtdi](https://eblot.github.io/pyftdi/) · [Blog: FT2232 OpenOCD](https://ahyuo79.blogspot.com/2020/02/openocd-ftdi-jtag.html) |
 | [Wireshark](#wireshark-planned) (Planned) | Replays a saved Network or USB capture file and reports packet statistics. | `FIXTURE-006` planned | `wireshark/` planned | [tshark](https://www.wireshark.org/docs/man-pages/tshark.html) · [tcpdump](https://www.tcpdump.org/manpages/tcpdump.1.html) |
 
@@ -75,7 +75,7 @@ Equipment implementations live in the `mock/` and `hil/` folders under
 <br/>
 
 !!! note "FPGA target"
-    Tracks the connection and programmed image for the `FIXTURE-004` extension (JTAG + FPGA). No CT case uses it yet.
+    Tracks the connection and programmed image for `CT-FPGA-001` (`FIXTURE-004`), `CT-SOFTCORE-001` (`FIXTURE-009`), and `CT-SYSTEM-001` (`FIXTURE-010`).
     The `hil/` class is a generic `HILEquipmentController`; no vendor SDK is connected.
 
     | Link | Purpose |
@@ -137,7 +137,7 @@ The whole FPGA flow can stay in Python:
     `matplotlib` with the non-GUI `Agg` backend saves a PNG of the key signals without a display,
     so the waveform can appear in the Markdown report even on headless runners.
 
-Planned layout. It reuses `FIXTURE-004` (JTAG + FPGA), which has no CT case yet,
+Planned layout. It reuses `FIXTURE-004` (JTAG + FPGA),
 and follows the [Equipment Extension](../pytest_framework.md#equipment-extension) rules:
 
 ```text

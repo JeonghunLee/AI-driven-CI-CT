@@ -57,6 +57,10 @@ class RepositoryStructureTests(unittest.TestCase):
             "fixture_003_network.py",
             "fixture_004_jtag_fpga.py",
             "fixture_005_full_hil.py",
+            "fixture_007_uart_usb_saleae_digilent.py",
+            "fixture_008_usb_network_digilent.py",
+            "fixture_009_uart_fpga_saleae.py",
+            "fixture_010_full_system.py",
         ):
             self.assertTrue((root / name).is_file())
 

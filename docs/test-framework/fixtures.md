@@ -146,13 +146,16 @@ The fixture runs these steps around the test:
 | `FIXTURE-001` | UART + Saleae | `uart`, `saleae`, `mode` | `CT-UART-001` | Loopback data, baud rate error, jitter |
 | `FIXTURE-002` | USB + Digilent | `usb`, `digilent`, `mode` | `CT-USB-001` | 256-byte loopback, packet count, bus voltage |
 | `FIXTURE-003` | Network only | `network`, `mode` | `CT-NETWORK-001` | Packet loopback, latency |
+| `FIXTURE-004` | JTAG + FPGA | `jtag`, `fpga`, `mode` | `CT-FPGA-001` | FPGA image, JTAG data path |
+| `FIXTURE-007` | UART + USB + Saleae + Digilent | `uart`, `usb`, `saleae`, `digilent`, `mode` | `CT-BRIDGE-001` | USB to UART forwarding, UART timing, USB transfer |
+| `FIXTURE-008` | USB + Network + Digilent | `usb`, `network`, `digilent`, `mode` | `CT-GATEWAY-001` | USB to Network forwarding, latency, bus voltage |
+| `FIXTURE-009` | UART + FPGA + Saleae | `uart`, `fpga`, `saleae`, `mode` | `CT-SOFTCORE-001` | FPGA image, UART console timing |
+| `FIXTURE-010` | UART + USB + Network + JTAG + FPGA + Saleae + Digilent | all seven parts, `mode` | `CT-SYSTEM-001` | Loopback on every link, UART timing, USB voltage |
 
-These three tests default to `mock`.
+All eight tests default to `mock`. Select any of them by TEST ID in VS Code, in the GitHub Issue Form, or through MCP.
 
-!!! note "Extension fixtures"
-    `FIXTURE-004` supplies mock JTAG and FPGA components. `FIXTURE-005` checks HIL enablement.
-    Both extension fixtures are currently unassigned to CT cases.
-    `FIXTURE-004` does not combine its parts yet: `jtag` and `fpga` are two separate fixtures.
+!!! note "Numbers without a test"
+    `FIXTURE-005` only checks HIL enablement. `FIXTURE-006` is reserved for the planned Wireshark fixture.
 
 ## Combine more parts
 
@@ -160,26 +163,26 @@ These three tests default to `mock`.
 
 **One fixture may hold several interfaces and several instruments.** `interfaces` and `equipments` in `FIXTURE_META` are lists, and the result records every name in them.
 
-| Combination | `interfaces` | `equipments` | Status |
+| Combination | `interfaces` | `equipments` | Fixture |
 | --- | --- | --- | --- |
 | One interface | `["Network"]` | `[]` | `FIXTURE-003` |
 | One interface, one instrument | `["UART"]` | `["Saleae"]` | `FIXTURE-001` |
-| One interface, several instruments | `["UART"]` | `["Saleae", "Digilent"]` | Allowed, not used yet |
-| Several interfaces, one instrument | `["UART", "USB"]` | `["Saleae"]` | Allowed, not used yet |
-| **Several interfaces, several instruments** | `["UART", "USB"]` | `["Saleae", "Digilent"]` | Allowed, example below |
+| One interface, several instruments | `["UART"]` | `["FPGA", "Saleae"]` | `FIXTURE-009` |
+| Several interfaces, one instrument | `["USB", "Network"]` | `["Digilent"]` | `FIXTURE-008` |
+| **Several interfaces, several instruments** | `["UART", "USB"]` | `["Saleae", "Digilent"]` | `FIXTURE-007`, `FIXTURE-010` |
 
 !!! warning "The mode applies to the whole fixture"
     All parts run in `mock` or all parts run in `hil`. One fixture cannot mix the two.
 
-The example checks two links of one DUT in the same test: UART with Saleae, and USB with Digilent.
+`FIXTURE-007` checks a USB-to-UART bridge. One test sends data over USB, forwards it to UART, and measures both links.
 
 ```mermaid
 flowchart LR
-    subgraph Set["fixture_010"]
+    subgraph Set["fixture_007"]
         UART["uart"] --> SAL["saleae"]
         USB["usb"] --> DIG["digilent"]
     end
-    TEST["**One test case**"] --> UART
+    TEST["**CT-BRIDGE-001**"] --> UART
     TEST --> USB
     SAL --> REC["**One result**"]
     DIG --> REC
@@ -193,32 +196,34 @@ flowchart LR
     style Set fill:#868e9611,stroke:#868e96,stroke-dasharray:5 5
 ```
 
-!!! note "Example only"
-    `FIXTURE-010` is not in the repository. Use the next free number for a real fixture.
+The complete source of `fixture_007_uart_usb_saleae_digilent.py`:
 
 ```python
 from collections.abc import Iterator
-from contextlib import ExitStack
 from dataclasses import dataclass
 
 import pytest
 
 from test_programs.pytest.conftest import effective_fixture_mode
+from test_programs.pytest.fixtures.compose import connected
 from test_programs.pytest.test_equipments.digilent.mock import MockDigilentController
 from test_programs.pytest.test_equipments.saleae.mock import MockSaleaeController
 from test_programs.pytest.test_interfaces.uart.mock import MockUARTInterface
 from test_programs.pytest.test_interfaces.usb.mock import MockUSBInterface
 
 FIXTURE_META = {
-    "fixture_id": "FIXTURE-010",
+    "fixture_id": "FIXTURE-007",
     "interfaces": ["UART", "USB"],
     "equipments": ["Saleae", "Digilent"],
-    "modes": {"mock": {"enabled": True}, "hil": {"enabled": False}},
+    "modes": {
+        "mock": {"enabled": True},
+        "hil": {"enabled": False},
+    },
 }
 
 
 @dataclass(frozen=True)
-class Fixture010:
+class Fixture007:
     uart: MockUARTInterface
     usb: MockUSBInterface
     saleae: MockSaleaeController
@@ -227,22 +232,21 @@ class Fixture010:
 
 
 @pytest.fixture
-def fixture_010(request: pytest.FixtureRequest) -> Iterator[Fixture010]:
+def fixture_007(request: pytest.FixtureRequest) -> Iterator[Fixture007]:
     mode = effective_fixture_mode(request)
-    uart, usb = MockUARTInterface(), MockUSBInterface()
-    saleae, digilent = MockSaleaeController(uart), MockDigilentController(usb)
-    with ExitStack() as stack:
-        for part in (uart, usb, saleae, digilent):
-            part.connect()
-            stack.callback(part.disconnect)
-        yield Fixture010(uart=uart, usb=usb, saleae=saleae, digilent=digilent, mode=mode)
+    uart = MockUARTInterface()
+    usb = MockUSBInterface()
+    saleae = MockSaleaeController(uart)
+    digilent = MockDigilentController(usb)
+    with connected(uart, usb, saleae, digilent):
+        yield Fixture007(uart=uart, usb=usb, saleae=saleae, digilent=digilent, mode=mode)
 ```
 
 | Rule | Reason |
 | --- | --- |
 | List every part in `FIXTURE_META` | The result JSON and the report take the interface and equipment names from it |
 | Connect interfaces before instruments | The instrument measures the traffic of the interface |
-| Register each cleanup right after `connect()` | If a later part fails to connect, `ExitStack` still releases the earlier parts in reverse order |
+| Connect the parts with `connected()` from `fixtures/compose.py` | It releases them in reverse order, also when a later part fails to connect |
 | Create a new fixture for a new combination | Tests that use the existing set do not change |
 
 ## Mode selection
@@ -258,7 +262,7 @@ def fixture_010(request: pytest.FixtureRequest) -> Iterator[Fixture010]:
 | `hil` | Overrides the default with the hardware implementation |
 
 !!! warning "HIL is not wired yet"
-    The `hil` branches of the three registered CT cases raise an error until the individual hardware connections are implemented.
+    No CT case runs in `hil` mode yet. `FIXTURE-001` to `003` stop with a failure, and the other fixtures declare `hil` as not enabled.
     Run physical bench tests through `--hil` in the tiered pipeline.
     [Mock / QEMU / HIL](../architecture/mock-qemu-hil.md)
 

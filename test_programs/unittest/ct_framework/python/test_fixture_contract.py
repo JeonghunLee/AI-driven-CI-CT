@@ -7,6 +7,7 @@ from unittest.mock import patch
 import pytest
 
 from test_programs.pytest.conftest import effective_fixture_mode, fixture_registry
+from test_programs.pytest.fixtures.compose import connected
 from test_envs.tools.test_catalog import catalog_tests
 
 
@@ -58,7 +59,7 @@ class FixtureContractTests(unittest.TestCase):
             markers = getattr(test_functions[0], "pytestmark", [])
             marker = next(item for item in markers if item.name == "ct")
             self.assertEqual(marker.kwargs["fixture_mode"], "mock")
-            self.assertIn(marker.kwargs["category"], {"communication", "timing"})
+            self.assertIn(marker.kwargs["category"], {"communication", "functional", "timing"})
             self.assertNotIn("interface", marker.kwargs)
             self.assertNotIn("equipment", marker.kwargs)
             self.assertIn("test_prompt", marker.kwargs)
@@ -79,6 +80,33 @@ class FixtureContractTests(unittest.TestCase):
         for meta in registry.values():
             self.assertIsInstance(meta["modes"]["mock"]["enabled"], bool)
             self.assertIsInstance(meta["modes"]["hil"]["enabled"], bool)
+
+    def test_catalog_covers_single_and_combined_fixtures(self) -> None:
+        registry = fixture_registry()
+        sizes = {
+            (min(len(meta["interfaces"]), 2), min(len(meta["equipments"]), 2))
+            for meta in (registry[test["fixture_id"]] for test in catalog_tests())
+        }
+        self.assertEqual(sizes, {(1, 0), (1, 1), (1, 2), (2, 1), (2, 2)})
+
+    def test_connected_releases_parts_in_reverse_order(self) -> None:
+        events: list[str] = []
+
+        def part(name: str, fails: bool = False) -> SimpleNamespace:
+            def connect() -> None:
+                if fails:
+                    raise RuntimeError(name)
+                events.append(f"+{name}")
+
+            return SimpleNamespace(connect=connect, disconnect=lambda: events.append(f"-{name}"))
+
+        with connected(part("a"), part("b")):
+            events.append("test")
+        self.assertEqual(events, ["+a", "+b", "test", "-b", "-a"])
+        events.clear()
+        with self.assertRaisesRegex(RuntimeError, "c"), connected(part("a"), part("b"), part("c", fails=True)):
+            self.fail("The test must not start")
+        self.assertEqual(events, ["+a", "+b", "-b", "-a"])
 
     def test_test_cases_import_pytest_fixtures(self) -> None:
         expected = {

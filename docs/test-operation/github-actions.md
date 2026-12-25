@@ -127,7 +127,7 @@ The **Ubuntu** option matches `linux`, so assign `hw-test` to the intended Ubunt
 !!! warning "HIL"
     HIL requires a self-hosted runner with access to the hardware and a fixture that implements `hil`.
     The workflow passes the repository variable `PYTEST_HIL_ALLOW` to the runner; a HIL request fails unless it is `true`.
-    The three current CT cases use Mock implementations. Use the separate tiered pipeline on the bench machine for physical testing.
+    The current CT cases use Mock implementations. Use the separate tiered pipeline on the bench machine for physical testing.
 
 [Mock / QEMU / HIL](../architecture/mock-qemu-hil.md) · [Fixtures](../test-framework/fixtures.md)
 

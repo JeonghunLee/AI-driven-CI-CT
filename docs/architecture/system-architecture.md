@@ -102,11 +102,16 @@ flowchart TD
             F1["Fixture 001 <br/> UART, Saleae"]
             F2["Fixture 002 <br/> USB, Digilent"]
             F3["Fixture 003 <br/> Network"]
-            F4["Fixture 004, 005 <br/> JTAG and FPGA, Full HIL <br/> Planned, no test case"]
+            C4["CT-FPGA-001 <br/> functional"]
+            C5["Combined CT <br/> BRIDGE, GATEWAY <br/> SOFTCORE, SYSTEM"]
+            F4["Fixture 004 <br/> JTAG, FPGA"]
+            F5["Fixture 007 to 010 <br/> Several Interfaces <br/> Several Equipment"]
             UNIT["unittest <br/> CT framework <br/> Python, C/C++, Firmware: Planned"]
             CATALOG --> C1 --> F1
             CATALOG --> C2 --> F2
             CATALOG --> C3 --> F3
+            CATALOG --> C4 --> F4
+            CATALOG --> C5 --> F5
         end
 
         subgraph Tiered["Tiered Runner"]
@@ -375,7 +380,7 @@ How to use: [Test Operation: GitHub](../test-operation/github-actions.md)
 
 ### Mock and HIL
 
-The three CT cases run in Mock mode. Only Tier 2 of the Tiered Runner reaches a real board today.
+All CT cases run in Mock mode. Only Tier 2 of the Tiered Runner reaches a real board today.
 
 ```mermaid
 ---

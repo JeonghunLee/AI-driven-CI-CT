@@ -128,6 +128,29 @@ Register each machine that should accept remote tests.
     Install it outside any Git repository, for example `D:\actions-runner\AI-driven-CI-CT`, and run it as a service.
     A runner inside a repository folder is lost when the repository is cloned again, and GitHub removes a runner that stays offline for more than 14 days.
 
+!!! warning "Windows service: administrator rights"
+    Windows shows a UAC prompt for the steps marked **Yes**. Tests never ask for administrator rights.
+
+    | Step | UAC prompt | Reason |
+    | --- | --- | --- |
+    | Install the runner as a service | **Yes** | Registers a Windows service |
+    | Restart the service after a change to `.env` | **Yes** | The runner reads `.env` only at startup |
+    | Add Python to the runner tool cache | No | Copies files into `_work\_tool` |
+    | Run a test on the runner | No | Runs as `NETWORK SERVICE` |
+
+!!! tip "Windows service: PowerShell and Python"
+    The service account does not see programs installed for one user, such as PowerShell 7 from the Microsoft Store.
+    Set these lines in `.env` in the runner folder, then restart the service:
+
+    ```text
+    PSExecutionPolicyPreference=RemoteSigned
+    PATH=<PowerShell 7 folder>;<machine PATH>
+    ```
+
+    `actions/setup-python` cannot run the Python installer under this account.
+    Copy the `tools` folder of the official [NuGet `python` package](https://www.nuget.org/packages/python)
+    to `_work\_tool\Python\<version>\x64`, and create an empty file `x64.complete` next to that folder.
+
 !!! warning "PowerShell on Ubuntu"
     Every test step uses `shell: pwsh`, so an Ubuntu self-hosted runner also needs PowerShell.
 

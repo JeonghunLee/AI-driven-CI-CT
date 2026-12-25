@@ -72,11 +72,16 @@ flowchart TD
             F1["Fixture 001 <br/> UART, Saleae"]
             F2["Fixture 002 <br/> USB, Digilent"]
             F3["Fixture 003 <br/> Network"]
-            F4["Fixture 004, 005 <br/> JTAG and FPGA, Full HIL <br/> Planned, no test case"]
+            C4["CT-FPGA-001 <br/> functional"]
+            C5["Combined CT <br/> BRIDGE, GATEWAY <br/> SOFTCORE, SYSTEM"]
+            F4["Fixture 004 <br/> JTAG, FPGA"]
+            F5["Fixture 007 to 010 <br/> Several Interfaces <br/> Several Equipment"]
             UNIT["unittest <br/> CT framework <br/> Python, C/C++, Firmware: Planned"]
             CATALOG --> C1 --> F1
             CATALOG --> C2 --> F2
             CATALOG --> C3 --> F3
+            CATALOG --> C4 --> F4
+            CATALOG --> C5 --> F5
         end
 
         subgraph Tiered["Tiered Runner"]
@@ -587,6 +592,11 @@ test_reports/
 | UART + Saleae | `test_fixture_001_uart_timing.py` | `CT-UART-001` |
 | USB + Digilent | `test_fixture_002_usb_loopback.py` | `CT-USB-001` |
 | Network | `test_fixture_003_network_loopback.py` | `CT-NETWORK-001` |
+| JTAG + FPGA | `test_fixture_004_fpga_program.py` | `CT-FPGA-001` |
+| UART + USB + Saleae + Digilent | `test_fixture_007_usb_uart_bridge.py` | `CT-BRIDGE-001` |
+| USB + Network + Digilent | `test_fixture_008_usb_network_gateway.py` | `CT-GATEWAY-001` |
+| UART + FPGA + Saleae | `test_fixture_009_fpga_console_timing.py` | `CT-SOFTCORE-001` |
+| UART + USB + Network + JTAG + FPGA + Saleae + Digilent | `test_fixture_010_system_loopback.py` | `CT-SYSTEM-001` |
 
 | Interface | Mock implementation | unittest | CT |
 |---|---|---|---|
@@ -632,8 +642,12 @@ test_reports/
 | `fixture_001_uart_saleae.py` | UART + Saleae |
 | `fixture_002_usb_digilent.py` | USB + Digilent |
 | `fixture_003_network.py` | Network |
-| `fixture_004_jtag_fpga.py` | JTAG mock + FPGA mock |
+| `fixture_004_jtag_fpga.py` | JTAG + FPGA |
 | `fixture_005_full_hil.py` | Full HIL gate |
+| `fixture_007_uart_usb_saleae_digilent.py` | UART + USB + Saleae + Digilent |
+| `fixture_008_usb_network_digilent.py` | USB + Network + Digilent |
+| `fixture_009_uart_fpga_saleae.py` | UART + FPGA + Saleae |
+| `fixture_010_full_system.py` | UART + USB + Network + JTAG + FPGA + Saleae + Digilent |
 
 | Mode source | Priority |
 |---|---:|
@@ -645,6 +659,11 @@ test_reports/
 | `CT-UART-001` | `uart` | `saleae` |
 | `CT-USB-001` | `usb` | `digilent` |
 | `CT-NETWORK-001` | `network` | None |
+| `CT-FPGA-001` | `jtag` | `fpga` |
+| `CT-BRIDGE-001` | `uart`, `usb` | `saleae`, `digilent` |
+| `CT-GATEWAY-001` | `usb`, `network` | `digilent` |
+| `CT-SOFTCORE-001` | `uart` | `fpga`, `saleae` |
+| `CT-SYSTEM-001` | `uart`, `usb`, `network`, `jtag` | `fpga`, `saleae`, `digilent` |
 
 ## GitHub 자동화
 

@@ -202,6 +202,7 @@ Source: `.vscode/tasks.json`
 | UART | `MockUARTInterface` | `CT-UART-001` | timing |
 | USB | `MockUSBInterface` | `CT-USB-001` | communication |
 | Network | `MockNetworkInterface` | `CT-NETWORK-001` | communication |
+| JTAG | `MockJTAGInterface` | `CT-FPGA-001` | functional |
 
 | Test case registration | Value |
 |---|---|
@@ -240,13 +241,23 @@ test_programs/
 │   ├── test_cases/
 │   │   ├── test_fixture_001_uart_timing.py
 │   │   ├── test_fixture_002_usb_loopback.py
-│   │   └── test_fixture_003_network_loopback.py
+│   │   ├── test_fixture_003_network_loopback.py
+│   │   ├── test_fixture_004_fpga_program.py
+│   │   ├── test_fixture_007_usb_uart_bridge.py
+│   │   ├── test_fixture_008_usb_network_gateway.py
+│   │   ├── test_fixture_009_fpga_console_timing.py
+│   │   └── test_fixture_010_system_loopback.py
 │   ├── fixtures/
 │   │   ├── fixture_001_uart_saleae.py
 │   │   ├── fixture_002_usb_digilent.py
 │   │   ├── fixture_003_network.py
 │   │   ├── fixture_004_jtag_fpga.py
-│   │   └── fixture_005_full_hil.py
+│   │   ├── fixture_005_full_hil.py
+│   │   ├── fixture_007_uart_usb_saleae_digilent.py
+│   │   ├── fixture_008_usb_network_digilent.py
+│   │   ├── fixture_009_uart_fpga_saleae.py
+│   │   ├── fixture_010_full_system.py
+│   │   └── compose.py
 │   ├── test_equipments/
 │   │   ├── fpga/{mock,hil}/
 │   │   ├── saleae/{mock,hil}/
@@ -284,6 +295,11 @@ test_programs/
 | 1 | `fixture_001_uart_saleae.py` | `test_fixture_001_uart_timing.py` | `CT-UART-001` |
 | 2 | `fixture_002_usb_digilent.py` | `test_fixture_002_usb_loopback.py` | `CT-USB-001` |
 | 3 | `fixture_003_network.py` | `test_fixture_003_network_loopback.py` | `CT-NETWORK-001` |
+| 4 | `fixture_004_jtag_fpga.py` | `test_fixture_004_fpga_program.py` | `CT-FPGA-001` |
+| 5 | `fixture_007_uart_usb_saleae_digilent.py` | `test_fixture_007_usb_uart_bridge.py` | `CT-BRIDGE-001` |
+| 6 | `fixture_008_usb_network_digilent.py` | `test_fixture_008_usb_network_gateway.py` | `CT-GATEWAY-001` |
+| 7 | `fixture_009_uart_fpga_saleae.py` | `test_fixture_009_fpga_console_timing.py` | `CT-SOFTCORE-001` |
+| 8 | `fixture_010_full_system.py` | `test_fixture_010_system_loopback.py` | `CT-SYSTEM-001` |
 
 | Fixture mode source | Priority |
 |---|---:|
