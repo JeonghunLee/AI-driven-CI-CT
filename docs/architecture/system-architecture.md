@@ -6,6 +6,38 @@
     AI-driven CI/CT connects **test execution**, **result analysis**, and **documentation**.
     Every entry point uses the same repository tests and result format. The TEST ID lets you compare runs of the same scenario.
 
+## Introduction
+
+<br/>
+
+Every entry point runs the same tests, and one report pipeline turns the results into documents.
+
+```mermaid
+flowchart LR
+    VS["**VS Code** <br/> CLI"] --> RUN["pytest <br/> Unittest"]
+    MCP["**AI Agent** <br/> Local MCP"] --> RUN
+    GHA["**GitHub** <br/> Actions"] --> RUN
+    RUN --> REC["Result JSON <br/> Test Log"]
+    REC --> PIPE["Report <br/> Pipeline"]
+    PIPE --> MD["**Markdown**"]
+    MD --> DOCS["**MkDocs**"]
+    MD --> PANDOC["Pandoc"]
+    MD --> ISSUE["**GitHub Issue** <br/> comment"]
+
+    classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
+    classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a
+    classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
+    class VS,MCP,GHA entry
+    class REC,MD,PANDOC result
+    class DOCS,ISSUE focus
+```
+
+## Overall Architecture
+
+<br/>
+
+The full diagram shows the parts of each group and how they connect.
+
 ```mermaid
 ---
 config:
@@ -166,6 +198,8 @@ flowchart TD
     style Pipeline fill:#f08c0011,stroke:#f08c00,stroke-dasharray:5 5
     style Outputs fill:#2f9e4411,stroke:#2f9e44,stroke-dasharray:5 5
 ```
+
+## Components
 
 <br/>
 
