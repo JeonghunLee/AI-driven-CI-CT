@@ -70,7 +70,14 @@ flowchart TD
     │   │   ├── test_fixture_007_usb_uart_bridge.py
     │   │   ├── test_fixture_008_usb_network_gateway.py
     │   │   ├── test_fixture_009_fpga_console_timing.py
-    │   │   └── test_fixture_010_system_loopback.py
+    │   │   ├── test_fixture_010_system_loopback.py
+    │   │   ├── test_fixture_011_digilent_monitor.py
+    │   │   ├── test_fixture_011_digilent_scope.py
+    │   │   ├── test_fixture_011_digilent_logic.py
+    │   │   ├── test_fixture_011_digilent_pattern.py
+    │   │   ├── test_fixture_011_digilent_wavegen.py
+    │   │   ├── test_fixture_011_digilent_supply.py
+    │   │   └── test_fixture_012_ftdi_loopback.py
     │   ├── fixtures/
     │   │   ├── fixture_001_uart_saleae.py
     │   │   ├── fixture_002_usb_digilent.py
@@ -81,12 +88,15 @@ flowchart TD
     │   │   ├── fixture_008_usb_network_digilent.py
     │   │   ├── fixture_009_uart_fpga_saleae.py
     │   │   ├── fixture_010_full_system.py
+    │   │   ├── fixture_011_digilent.py
+    │   │   ├── fixture_012_ftdi.py
     │   │   └── compose.py
     │   ├── test_equipments/
     │   │   ├── hil_base.py
     │   │   ├── fpga/{mock,hil}/
     │   │   ├── saleae/{mock,hil}/
-    │   │   └── digilent/{mock,hil}/
+    │   │   ├── digilent/{mock,hil}/
+    │   │   └── ftdi/{mock,hil}/
     │   ├── test_interfaces/
     │   │   ├── base.py
     │   │   ├── hil_base.py
@@ -131,6 +141,13 @@ flowchart TD
 | `FIXTURE-008` | USB + Network + Digilent | `test_fixture_008_usb_network_gateway.py` | `CT-GATEWAY-001` | `communication` | `mock` |
 | `FIXTURE-009` | UART + FPGA + Saleae | `test_fixture_009_fpga_console_timing.py` | `CT-SOFTCORE-001` | `timing` | `mock` |
 | `FIXTURE-010` | UART + USB + Network + JTAG + FPGA + Saleae + Digilent | `test_fixture_010_system_loopback.py` | `CT-SYSTEM-001` | `functional` | `mock` |
+| `FIXTURE-011` | Digilent | `test_fixture_011_digilent_monitor.py` | `CT-DIGILENT-001` | `functional` | `mock` |
+| `FIXTURE-011` | Digilent | `test_fixture_011_digilent_scope.py` | `CT-DIGILENT-002` | `functional` | `mock` |
+| `FIXTURE-011` | Digilent | `test_fixture_011_digilent_logic.py` | `CT-DIGILENT-003` | `functional` | `mock` |
+| `FIXTURE-011` | Digilent | `test_fixture_011_digilent_pattern.py` | `CT-DIGILENT-004` | `timing` | `mock` |
+| `FIXTURE-011` | Digilent | `test_fixture_011_digilent_wavegen.py` | `CT-DIGILENT-005` | `timing` | `mock` |
+| `FIXTURE-011` | Digilent | `test_fixture_011_digilent_supply.py` | `CT-DIGILENT-006` | `functional` | `mock` |
+| `FIXTURE-012` | FTDI | `test_fixture_012_ftdi_loopback.py` | `CT-FTDI-001` | `communication` | `mock` |
 
 !!! note "Extension fixtures"
     `FIXTURE-005` is a registered HIL gate scaffold without a CT test case. `FIXTURE-006` is reserved for the planned Wireshark fixture.
@@ -240,10 +257,12 @@ FIXTURE_META = {
 | `FIXTURE-008` | USB, Network | Digilent | Yes | No | Mock executable |
 | `FIXTURE-009` | UART | FPGA, Saleae | Yes | No | Mock executable |
 | `FIXTURE-010` | UART, USB, Network, JTAG | FPGA, Saleae, Digilent | Yes | No | Mock executable |
+| `FIXTURE-011` | None | Digilent | Yes | Yes | Mock and HIL executable |
+| `FIXTURE-012` | None | FTDI | Yes | Yes | Mock and HIL executable |
 
 !!! warning "`enabled: true` is not a hardware connection"
     `enabled: true` declares that a mode may be selected. It does not prove that the fixture has been wired to physical hardware.
-    The current repository has no end-to-end executable HIL CT test case.
+    `FIXTURE-011` and `FIXTURE-012` check real equipment. No CT test case measures a real target yet.
 
 <br/>
 
@@ -302,6 +321,8 @@ flowchart LR
 | `FIXTURE-008` | Executable as `CT-GATEWAY-001` | Eight USB messages are forwarded to the network | Digilent measures the last USB transfer | Messages, bytes, latency, and bus voltage |
 | `FIXTURE-009` | Executable as `CT-SOFTCORE-001` | UART carries the soft-core console | FPGA records the image; Saleae measures UART | Baudrate error, jitter, and image name |
 | `FIXTURE-010` | Executable as `CT-SYSTEM-001` | UART, USB, Network, and JTAG loopback | FPGA, Saleae, and Digilent | Link count, UART timing, voltage, and latency |
+| `FIXTURE-011` | Executable as `CT-DIGILENT-001` to `006` | No interface | One Digilent function per test | Voltage, noise, frequency, and amplitude |
+| `FIXTURE-012` | Executable as `CT-FTDI-001` | No interface | FTDI loopback inside the chip | Channels, bytes, and integrity |
 
 <br/>
 
@@ -502,7 +523,7 @@ Run from the repository root with the project `.venv` (PowerShell):
 <br/>
 
 !!! warning "HIL is not implemented for the current cases"
-    No current CT test case runs in `hil` mode. Forcing `--fixture-mode=hil` always fails and never falls back to Mock.
+    Only `FIXTURE-011` (Digilent) and `FIXTURE-012` (FTDI) run in `hil` mode. For the other fixtures `--fixture-mode=hil` fails and never falls back to Mock.
 
 <br/>
 

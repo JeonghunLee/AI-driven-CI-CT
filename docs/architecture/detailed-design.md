@@ -246,7 +246,14 @@ test_programs/
 │   │   ├── test_fixture_007_usb_uart_bridge.py
 │   │   ├── test_fixture_008_usb_network_gateway.py
 │   │   ├── test_fixture_009_fpga_console_timing.py
-│   │   └── test_fixture_010_system_loopback.py
+│   │   ├── test_fixture_010_system_loopback.py
+│   │   ├── test_fixture_011_digilent_monitor.py
+│   │   ├── test_fixture_011_digilent_scope.py
+│   │   ├── test_fixture_011_digilent_logic.py
+│   │   ├── test_fixture_011_digilent_pattern.py
+│   │   ├── test_fixture_011_digilent_wavegen.py
+│   │   ├── test_fixture_011_digilent_supply.py
+│   │   └── test_fixture_012_ftdi_loopback.py
 │   ├── fixtures/
 │   │   ├── fixture_001_uart_saleae.py
 │   │   ├── fixture_002_usb_digilent.py
@@ -257,11 +264,14 @@ test_programs/
 │   │   ├── fixture_008_usb_network_digilent.py
 │   │   ├── fixture_009_uart_fpga_saleae.py
 │   │   ├── fixture_010_full_system.py
+│   │   ├── fixture_011_digilent.py
+│   │   ├── fixture_012_ftdi.py
 │   │   └── compose.py
 │   ├── test_equipments/
 │   │   ├── fpga/{mock,hil}/
 │   │   ├── saleae/{mock,hil}/
-│   │   └── digilent/{mock,hil}/
+│   │   ├── digilent/{mock,hil}/
+│   │   └── ftdi/{mock,hil}/
 │   ├── test_interfaces/
 │   │   ├── usb/{mock,hil}/
 │   │   ├── uart/{mock,hil}/
@@ -300,6 +310,13 @@ test_programs/
 | 6 | `fixture_008_usb_network_digilent.py` | `test_fixture_008_usb_network_gateway.py` | `CT-GATEWAY-001` |
 | 7 | `fixture_009_uart_fpga_saleae.py` | `test_fixture_009_fpga_console_timing.py` | `CT-SOFTCORE-001` |
 | 8 | `fixture_010_full_system.py` | `test_fixture_010_system_loopback.py` | `CT-SYSTEM-001` |
+| 9 | `fixture_011_digilent.py` | `test_fixture_011_digilent_monitor.py` | `CT-DIGILENT-001` |
+| 10 | `fixture_011_digilent.py` | `test_fixture_011_digilent_scope.py` | `CT-DIGILENT-002` |
+| 11 | `fixture_011_digilent.py` | `test_fixture_011_digilent_logic.py` | `CT-DIGILENT-003` |
+| 12 | `fixture_011_digilent.py` | `test_fixture_011_digilent_pattern.py` | `CT-DIGILENT-004` |
+| 13 | `fixture_011_digilent.py` | `test_fixture_011_digilent_wavegen.py` | `CT-DIGILENT-005` |
+| 14 | `fixture_011_digilent.py` | `test_fixture_011_digilent_supply.py` | `CT-DIGILENT-006` |
+| 15 | `fixture_012_ftdi.py` | `test_fixture_012_ftdi_loopback.py` | `CT-FTDI-001` |
 
 | Fixture mode source | Priority |
 |---|---:|
@@ -764,7 +781,7 @@ flowchart TD
 | Unified workflow | `.github/workflows/continuous-test.yml` (`Test Request`) |
 | Automatic trigger | Request Issue opened, edited, or reopened |
 | Duplicate-run rule | `labeled` is not subscribed; workflow-applied labels do not start another run |
-| Label provisioning | A relevant default-branch push creates both labels; the request job also recognizes `[PYTEST-REQUEST]`, `[UNITTEST-REQUEST]`, and `[TEST-CHECK]` |
+| Label provisioning | A relevant default-branch push creates both labels; the request job also recognizes `[PYTEST-REQUEST]`, `[UNITTEST-REQUEST]`, and `[TEST-ENV-CHECK]` |
 | Rerun trigger | Edit or reopen the Issue, or use manual `workflow_dispatch` |
 | Local/manual trigger | `workflow_dispatch`; replaces the former local request workflow |
 | GitHub Issue execution environments | GitHub-hosted Runner or Self-hosted Runner; Local MCP is excluded |

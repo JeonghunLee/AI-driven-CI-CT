@@ -151,8 +151,10 @@ The fixture runs these steps around the test:
 | `FIXTURE-008` | USB + Network + Digilent | `usb`, `network`, `digilent`, `mode` | `CT-GATEWAY-001` | USB to Network forwarding, latency, bus voltage |
 | `FIXTURE-009` | UART + FPGA + Saleae | `uart`, `fpga`, `saleae`, `mode` | `CT-SOFTCORE-001` | FPGA image, UART console timing |
 | `FIXTURE-010` | UART + USB + Network + JTAG + FPGA + Saleae + Digilent | all seven parts, `mode` | `CT-SYSTEM-001` | Loopback on every link, UART timing, USB voltage |
+| `FIXTURE-011` | Digilent only | `digilent`, `mode` | `CT-DIGILENT-001` to `006` | One instrument function per test |
+| `FIXTURE-012` | FTDI only | `ftdi`, `mode` | `CT-FTDI-001` | Loopback inside the chip, both channels |
 
-All eight tests default to `mock`. Select any of them by TEST ID in VS Code, in the GitHub Issue Form, or through MCP.
+All tests default to `mock`. Select any of them by TEST ID in VS Code, in the GitHub Issue Form, or through MCP.
 
 !!! note "Numbers without a test"
     `FIXTURE-005` only checks HIL enablement. `FIXTURE-006` is reserved for the planned Wireshark fixture.
@@ -166,6 +168,7 @@ All eight tests default to `mock`. Select any of them by TEST ID in VS Code, in 
 | Combination | `interfaces` | `equipments` | Fixture |
 | --- | --- | --- | --- |
 | One interface | `["Network"]` | `[]` | `FIXTURE-003` |
+| One instrument, no interface | `[]` | `["Digilent"]` | `FIXTURE-011`, `FIXTURE-012` |
 | One interface, one instrument | `["UART"]` | `["Saleae"]` | `FIXTURE-001` |
 | One interface, several instruments | `["UART"]` | `["FPGA", "Saleae"]` | `FIXTURE-009` |
 | Several interfaces, one instrument | `["USB", "Network"]` | `["Digilent"]` | `FIXTURE-008` |
@@ -261,8 +264,9 @@ def fixture_007(request: pytest.FixtureRequest) -> Iterator[Fixture007]:
 | `mock` | Overrides the default with the mock implementation |
 | `hil` | Overrides the default with the hardware implementation |
 
-!!! warning "HIL is not wired yet"
-    No CT case runs in `hil` mode yet. `FIXTURE-001` to `003` stop with a failure, and the other fixtures declare `hil` as not enabled.
+!!! warning "HIL works for the equipment checks only"
+    `FIXTURE-011` and `FIXTURE-012` run in `hil` mode with `PYTEST_HIL_ALLOW=true`. All other fixtures fail in that mode.
+    [Equipment check](test-equipment.md#equipment-check)
     Run physical bench tests through `--hil` in the tiered pipeline.
     [Mock / QEMU / HIL](../architecture/mock-qemu-hil.md)
 

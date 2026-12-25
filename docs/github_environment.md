@@ -46,7 +46,7 @@ flowchart LR
 |---|---|---|
 | `ISSUE_TEMPLATE/pytest_request.yml` | Issue form for one Pytest CT case by Test ID and Fixture Mode. Title prefix `[PYTEST-REQUEST]` | [GitHub Issues](test-operation/github-actions.md#github-issues) |
 | `ISSUE_TEMPLATE/unittest_request.yml` | Issue form for a Unittest scope. Title prefix `[UNITTEST-REQUEST]` | [GitHub Issues](test-operation/github-actions.md#github-issues) |
-| `ISSUE_TEMPLATE/test_check.yml` | Issue form for a runner environment check. Title prefix `[TEST-CHECK]` | [Check the remote environment](test-operation/github-actions.md#check-the-remote-environment) |
+| `ISSUE_TEMPLATE/test_check.yml` | Issue form for a runner environment check. Title prefix `[TEST-ENV-CHECK]` | [Check the remote environment](test-operation/github-actions.md#check-the-remote-environment) |
 | `workflows/continuous-test.yml` | Parses the issue or manual input, runs the test on the selected runner, comments the result, and uploads artifacts | [GitHub Actions](test-operation/github-actions.md#github-actions) |
 | `workflows/github_pages.yaml` | Builds MkDocs with `--strict`, deploys to GitHub Pages, and attaches the site ZIP to a tag release | [Deploy the documentation](test-operation/github-actions.md#deploy-the-documentation) |
 
@@ -62,6 +62,7 @@ flowchart LR
 | Issues | **Settings → General → Features** | Enable Issues so the issue forms appear |
 | Pages source | **Settings → Pages** | Deploy from a branch: `gh-pages`, `/ (root)` |
 | `PYTEST_HIL_ALLOW` | **Settings → Secrets and variables → Actions → Variables** | `true` only when a self-hosted runner may run HIL. Unset means `false` |
+| `EQUIPMENT_OUTPUT_ALLOW` | **Settings → Secrets and variables → Actions → Variables** | `true` only when an equipment check may drive pins or a supply. Unset means `false` |
 
 !!! warning "Pages source"
     The deploy workflow runs `mkdocs gh-deploy`, which pushes the site to the `gh-pages` branch.

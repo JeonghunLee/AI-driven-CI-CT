@@ -37,6 +37,7 @@ Run these commands from the repository root with the Python virtual environment 
 | `OLLAMA_URL`, `OLLAMA_MODEL` | Override the Ollama URL and model |
 | `OLLAMA_TEST_CONFIG` | Override the Ollama workflow command map path |
 | `PYTEST_HIL_ALLOW=true` | Enable HIL for every entry point: pytest CT (CLI, VS Code, GitHub), MCP requests, and the tiered pipeline's physical bench |
+| `EQUIPMENT_OUTPUT_ALLOW=true` | Let the Digilent output checks drive pins or the V+ supply. HIL permission is also needed |
 | `MKDOC_UPDATE=true` | Allow MCP to update result documents under `docs/tests/` |
 
 !!! warning "Permission flags"

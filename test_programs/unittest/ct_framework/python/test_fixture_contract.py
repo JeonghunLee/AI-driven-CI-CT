@@ -87,7 +87,7 @@ class FixtureContractTests(unittest.TestCase):
             (min(len(meta["interfaces"]), 2), min(len(meta["equipments"]), 2))
             for meta in (registry[test["fixture_id"]] for test in catalog_tests())
         }
-        self.assertEqual(sizes, {(1, 0), (1, 1), (1, 2), (2, 1), (2, 2)})
+        self.assertEqual(sizes, {(0, 1), (1, 0), (1, 1), (1, 2), (2, 1), (2, 2)})
 
     def test_connected_releases_parts_in_reverse_order(self) -> None:
         events: list[str] = []

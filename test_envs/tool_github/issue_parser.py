@@ -152,7 +152,7 @@ def issue_configuration(issue: dict[str, object]) -> dict[str, str]:
         for item in issue.get("labels", [])
         if isinstance(item, dict)
     }
-    is_environment_check = "test-check-runner" in labels or title.startswith("[TEST-CHECK]")
+    is_environment_check = "test-check-runner" in labels or title.startswith("[TEST-ENV-CHECK]")
     if title.startswith("[UNITTEST-REQUEST]"):
         values["Test Type"] = "Unittest"
     elif title.startswith("[PYTEST-REQUEST]"):

@@ -83,7 +83,7 @@ flowchart TD
     subgraph Host["Execution Host"]
         LOCAL["Local PC <br/> Windows, Linux, macOS <br/> Mock, HIL"]
         HOSTED["GitHub-hosted Runner <br/> Windows, Ubuntu <br/> Mock only"]
-        SELF["Self-hosted Runner <br/> Windows, Ubuntu <br/> Mock, HIL: Planned"]
+        SELF["Self-hosted Runner <br/> Windows, Ubuntu <br/> Mock, HIL"]
 
         subgraph Env["Test Environment"]
             direction LR
@@ -106,12 +106,15 @@ flowchart TD
             C5["Combined CT <br/> BRIDGE, GATEWAY <br/> SOFTCORE, SYSTEM"]
             F4["Fixture 004 <br/> JTAG, FPGA"]
             F5["Fixture 007 to 010 <br/> Several Interfaces <br/> Several Equipment"]
+            C6["Equipment check <br/> DIGILENT, FTDI"]
+            F6["Fixture 011, 012 <br/> Digilent, FTDI <br/> Mock, HIL"]
             UNIT["unittest <br/> CT framework <br/> Python, C/C++, Firmware: Planned"]
             CATALOG --> C1 --> F1
             CATALOG --> C2 --> F2
             CATALOG --> C3 --> F3
             CATALOG --> C4 --> F4
             CATALOG --> C5 --> F5
+            CATALOG --> C6 --> F6
         end
 
         subgraph Tiered["Tiered Runner"]
@@ -147,6 +150,7 @@ flowchart TD
             direction TB
             EQUIP["Test Equipment <br/> Saleae Logic 2 <br/> Digilent WaveForms"]
             VISA["VISA instrument <br/> PyVISA, Power"]
+            ADAPT["USB devices <br/> Analog Discovery 2 <br/> FTDI FT2232H"]
             IFACE["HIL fixtures: Planned <br/> UART, USB, JTAG, Network <br/> FPGA"]
         end
 
@@ -199,6 +203,7 @@ flowchart TD
     Env -->|Task or CLI| Tiered
     Tests --> Results
     Tests -->|mock| MockBench
+    Tests -->|hil, equipment check| Hardware
     Hardware -.-|signal, measure, power| Target
     Tiered -->|Tier 2| Hardware
     Tiered --> TREP
@@ -214,7 +219,7 @@ flowchart TD
     class RD,TESTING,TTEST,TREPORT,HOST,RULES,MCP,MRUN,FORM,PARSER,LOCAL,HOSTED,SELF entry
     class PJSON,UJSON,LOG,TREP,DOCS,PAGES,PANDOC,COMMENT,ARTIFACT result
     class LLM,MD focus
-    class EQUIP,VISA,BOARD target
+    class EQUIP,VISA,ADAPT,BOARD target
     style VSCode fill:#1c7ed611,stroke:#1c7ed6,stroke-dasharray:5 5
     style Agent fill:#1c7ed611,stroke:#1c7ed6,stroke-dasharray:5 5
     style GitHub fill:#1c7ed611,stroke:#1c7ed6,stroke-dasharray:5 5
@@ -331,7 +336,7 @@ flowchart LR
     PARSER["Request job <br/> issue_parser"]
     subgraph Host["Selected Runner"]
         HOSTED["GitHub-hosted <br/> Mock only"]
-        SELF["Self-hosted <br/> Mock, HIL: Planned"]
+        SELF["Self-hosted <br/> Mock, HIL"]
         TEST["Run test <br/> or check environment"]
         PIPE["Report Pipeline <br/> HTML, DOCX"]
         HOSTED --> TEST
@@ -380,7 +385,7 @@ How to use: [Test Operation: GitHub](../test-operation/github-actions.md)
 
 ### Mock and HIL
 
-All CT cases run in Mock mode. Only Tier 2 of the Tiered Runner reaches a real board today.
+All CT cases run in Mock mode. In `hil` mode, `FIXTURE-011` and `FIXTURE-012` check the connected equipment without a target. Only Tier 2 of the Tiered Runner reaches a real board today.
 
 ```mermaid
 ---
@@ -392,7 +397,7 @@ flowchart LR
     subgraph Host["Execution Host"]
         CASE["**Test case** <br/> TEST ID"] --> FIX["Fixture <br/> fixture_mode"]
         FIX -->|mock| MTOOL["Mock Interface <br/> Mock Equipment"]
-        FIX -.->|hil| PLAN["HIL fixture: Planned <br/> Stops with a failure"]
+        FIX -->|hil| PLAN["Fixture 011, 012 <br/> Digilent, FTDI check <br/> Others: Planned"]
         MTOOL --- MDUT["DUT (Mock) <br/> Simulated in software"]
         TIER["**Tiered Runner** <br/> Tier 2"] --> HTOOL["Saleae, Digilent <br/> VISA, Power"]
     end

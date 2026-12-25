@@ -1,6 +1,6 @@
 name: Test Environment Check
 description: Detect the selected runner's host type, OS, Python, and Ollama status
-title: "[TEST-CHECK] "
+title: "[TEST-ENV-CHECK] "
 labels:
   - test-check-runner
 body:

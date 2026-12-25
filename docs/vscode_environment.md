@@ -410,7 +410,14 @@ Connected VS Code feature: [Run Tasks](#run-tasks) ·
                     "CT-BRIDGE-001",
                     "CT-GATEWAY-001",
                     "CT-SOFTCORE-001",
-                    "CT-SYSTEM-001"
+                    "CT-SYSTEM-001",
+                    "CT-DIGILENT-001",
+                    "CT-DIGILENT-002",
+                    "CT-DIGILENT-003",
+                    "CT-DIGILENT-004",
+                    "CT-DIGILENT-005",
+                    "CT-DIGILENT-006",
+                    "CT-FTDI-001"
                 ],
                 "default": "CT-UART-001"
             },

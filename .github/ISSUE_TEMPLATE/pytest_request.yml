@@ -22,6 +22,13 @@ body:
         - CT-GATEWAY-001
         - CT-SOFTCORE-001
         - CT-SYSTEM-001
+        - CT-DIGILENT-003
+        - CT-DIGILENT-001
+        - CT-DIGILENT-004
+        - CT-DIGILENT-002
+        - CT-DIGILENT-006
+        - CT-DIGILENT-005
+        - CT-FTDI-001
       default: 0
     validations:
       required: true

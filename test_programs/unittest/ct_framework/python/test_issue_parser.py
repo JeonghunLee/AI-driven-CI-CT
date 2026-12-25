@@ -151,7 +151,7 @@ HTML coverage report
     def test_environment_check_is_detected_from_issue_title(self) -> None:
         event = {
             "issue": {
-                "title": "[TEST-CHECK] hosted Linux",
+                "title": "[TEST-ENV-CHECK] hosted Linux",
                 "body": "### Test Environment\n\nGitHub-hosted Runner\n\n### Operating System\n\nUbuntu",
                 "labels": [],
             }

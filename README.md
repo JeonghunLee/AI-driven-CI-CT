@@ -53,7 +53,7 @@ flowchart TD
     subgraph Host["Execution Host"]
         LOCAL["Local PC <br/> Windows, Linux, macOS <br/> Mock, HIL"]
         HOSTED["GitHub-hosted Runner <br/> Windows, Ubuntu <br/> Mock only"]
-        SELF["Self-hosted Runner <br/> Windows, Ubuntu <br/> Mock, HIL: Planned"]
+        SELF["Self-hosted Runner <br/> Windows, Ubuntu <br/> Mock, HIL"]
 
         subgraph Env["Test Environment"]
             direction LR
@@ -76,12 +76,15 @@ flowchart TD
             C5["Combined CT <br/> BRIDGE, GATEWAY <br/> SOFTCORE, SYSTEM"]
             F4["Fixture 004 <br/> JTAG, FPGA"]
             F5["Fixture 007 to 010 <br/> Several Interfaces <br/> Several Equipment"]
+            C6["Equipment check <br/> DIGILENT, FTDI"]
+            F6["Fixture 011, 012 <br/> Digilent, FTDI <br/> Mock, HIL"]
             UNIT["unittest <br/> CT framework <br/> Python, C/C++, Firmware: Planned"]
             CATALOG --> C1 --> F1
             CATALOG --> C2 --> F2
             CATALOG --> C3 --> F3
             CATALOG --> C4 --> F4
             CATALOG --> C5 --> F5
+            CATALOG --> C6 --> F6
         end
 
         subgraph Tiered["Tiered Runner"]
@@ -117,6 +120,7 @@ flowchart TD
             direction TB
             EQUIP["Test Equipment <br/> Saleae Logic 2 <br/> Digilent WaveForms"]
             VISA["VISA instrument <br/> PyVISA, Power"]
+            ADAPT["USB devices <br/> Analog Discovery 2 <br/> FTDI FT2232H"]
             IFACE["HIL fixtures: Planned <br/> UART, USB, JTAG, Network <br/> FPGA"]
         end
 
@@ -169,6 +173,7 @@ flowchart TD
     Env -->|Task or CLI| Tiered
     Tests --> Results
     Tests -->|mock| MockBench
+    Tests -->|hil, equipment check| Hardware
     Hardware -.-|signal, measure, power| Target
     Tiered -->|Tier 2| Hardware
     Tiered --> TREP
@@ -184,7 +189,7 @@ flowchart TD
     class RD,TESTING,TTEST,TREPORT,HOST,RULES,MCP,MRUN,FORM,PARSER,LOCAL,HOSTED,SELF entry
     class PJSON,UJSON,LOG,TREP,DOCS,PAGES,PANDOC,COMMENT,ARTIFACT result
     class LLM,MD focus
-    class EQUIP,VISA,BOARD target
+    class EQUIP,VISA,ADAPT,BOARD target
     style VSCode fill:#1c7ed611,stroke:#1c7ed6,stroke-dasharray:5 5
     style Agent fill:#1c7ed611,stroke:#1c7ed6,stroke-dasharray:5 5
     style GitHub fill:#1c7ed611,stroke:#1c7ed6,stroke-dasharray:5 5
@@ -597,6 +602,13 @@ test_reports/
 | USB + Network + Digilent | `test_fixture_008_usb_network_gateway.py` | `CT-GATEWAY-001` |
 | UART + FPGA + Saleae | `test_fixture_009_fpga_console_timing.py` | `CT-SOFTCORE-001` |
 | UART + USB + Network + JTAG + FPGA + Saleae + Digilent | `test_fixture_010_system_loopback.py` | `CT-SYSTEM-001` |
+| Digilent | `test_fixture_011_digilent_monitor.py` | `CT-DIGILENT-001` |
+| Digilent | `test_fixture_011_digilent_scope.py` | `CT-DIGILENT-002` |
+| Digilent | `test_fixture_011_digilent_logic.py` | `CT-DIGILENT-003` |
+| Digilent | `test_fixture_011_digilent_pattern.py` | `CT-DIGILENT-004` |
+| Digilent | `test_fixture_011_digilent_wavegen.py` | `CT-DIGILENT-005` |
+| Digilent | `test_fixture_011_digilent_supply.py` | `CT-DIGILENT-006` |
+| FTDI | `test_fixture_012_ftdi_loopback.py` | `CT-FTDI-001` |
 
 | Interface | Mock implementation | unittest | CT |
 |---|---|---|---|
@@ -648,6 +660,8 @@ test_reports/
 | `fixture_008_usb_network_digilent.py` | USB + Network + Digilent |
 | `fixture_009_uart_fpga_saleae.py` | UART + FPGA + Saleae |
 | `fixture_010_full_system.py` | UART + USB + Network + JTAG + FPGA + Saleae + Digilent |
+| `fixture_011_digilent.py` | Digilent (Mock, HIL) |
+| `fixture_012_ftdi.py` | FTDI (Mock, HIL) |
 
 | Mode source | Priority |
 |---|---:|
@@ -664,6 +678,8 @@ test_reports/
 | `CT-GATEWAY-001` | `usb`, `network` | `digilent` |
 | `CT-SOFTCORE-001` | `uart` | `fpga`, `saleae` |
 | `CT-SYSTEM-001` | `uart`, `usb`, `network`, `jtag` | `fpga`, `saleae`, `digilent` |
+| `CT-DIGILENT-001` ~ `006` | None | `digilent` |
+| `CT-FTDI-001` | None | `ftdi` |
 
 ## GitHub 자동화
 
@@ -675,8 +691,8 @@ test_reports/
 | 환경 확인 | `test_check.yml`: Test Environment와 OS를 선택하고 Host, OS, Python, Ollama 결과를 Issue에 자동 기록 |
 | 통합 Workflow | `.github/workflows/continuous-test.yml` (`Test Request`) |
 | Issue Trigger | `opened`, `edited`, `reopened`; `labeled` 이벤트는 중복 실행 방지를 위해 제외 |
-| GitHub-hosted Runner + Ubuntu | `ubuntu-latest`: Mock CT, Unittest, TEST-CHECK |
-| GitHub-hosted Runner + Windows | `windows-latest`: Mock CT, Unittest, TEST-CHECK |
+| GitHub-hosted Runner + Ubuntu | `ubuntu-latest`: Mock CT, Unittest, TEST-ENV-CHECK |
+| GitHub-hosted Runner + Windows | `windows-latest`: Mock CT, Unittest, TEST-ENV-CHECK |
 | Self-hosted Runner + Ubuntu | `[self-hosted, linux, hw-test]` |
 | Self-hosted Runner + Windows | `[self-hosted, windows, hw-test]` |
 | Pytest HIL | GitHub-hosted Runner에서는 금지하며 Self-hosted Runner에서만 실행 |

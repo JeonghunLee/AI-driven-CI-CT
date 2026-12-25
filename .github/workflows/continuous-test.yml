@@ -22,7 +22,7 @@ on:
         description: Pytest TEST ID
         required: true
         type: choice
-        options: [CT-UART-001, CT-USB-001, CT-NETWORK-001, CT-FPGA-001, CT-BRIDGE-001, CT-GATEWAY-001, CT-SOFTCORE-001, CT-SYSTEM-001]
+        options: [CT-UART-001, CT-USB-001, CT-NETWORK-001, CT-FPGA-001, CT-BRIDGE-001, CT-GATEWAY-001, CT-SOFTCORE-001, CT-SYSTEM-001, CT-DIGILENT-003, CT-DIGILENT-001, CT-DIGILENT-004, CT-DIGILENT-002, CT-DIGILENT-006, CT-DIGILENT-005, CT-FTDI-001]
         default: CT-UART-001
       fixture_mode:
         description: Pytest Fixture mode
@@ -126,7 +126,7 @@ jobs:
       contains(github.event.issue.labels.*.name, 'test-check-runner') ||
       startsWith(github.event.issue.title, '[PYTEST-REQUEST]') ||
       startsWith(github.event.issue.title, '[UNITTEST-REQUEST]') ||
-      startsWith(github.event.issue.title, '[TEST-CHECK]')))
+      startsWith(github.event.issue.title, '[TEST-ENV-CHECK]')))
     runs-on: ubuntu-latest
     outputs:
       request_kind: ${{ steps.request.outputs.request_kind }}
@@ -166,7 +166,7 @@ jobs:
           ISSUE_NUMBER: ${{ github.event.issue.number }}
           ISSUE_TITLE: ${{ github.event.issue.title }}
         run: |
-          if ($env:ISSUE_TITLE.StartsWith("[TEST-CHECK]")) {
+          if ($env:ISSUE_TITLE.StartsWith("[TEST-ENV-CHECK]")) {
             $label = "test-check-runner"
             $color = "1D76DB"
             $description = "Run an automatic test environment check"
@@ -205,6 +205,7 @@ jobs:
       TEST_OS: ${{ needs.request.outputs.test_os }}
       TEST_REQUEST: github_issue
       PYTEST_HIL_ALLOW: ${{ vars.PYTEST_HIL_ALLOW || 'false' }}
+      EQUIPMENT_OUTPUT_ALLOW: ${{ vars.EQUIPMENT_OUTPUT_ALLOW || 'false' }}
       TEST_TYPE: ${{ needs.request.outputs.test_type }}
       TEST_ID: ${{ needs.request.outputs.test_id }}
       FIXTURE_MODE: ${{ needs.request.outputs.fixture_mode }}

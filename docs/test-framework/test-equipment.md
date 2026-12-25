@@ -31,9 +31,9 @@ Equipment implementations live in the `mock/` and `hil/` folders under
 | Equipment | Mock behavior | Fixture | Source | Reference |
 | --- | --- | --- | --- | --- |
 | [Saleae](#saleae) | Calculates baud-rate error and jitter from a UART transmission. | `FIXTURE-001` | [`saleae/`](https://github.com/JeonghunLee/AI-driven-CI-CT/tree/main/test_programs/pytest/test_equipments/saleae) | [Logic 2 Automation](https://docs.saleae.com/automation/guides/getting-started) |
-| [Digilent](#digilent) | Provides USB byte and packet counts, voltage, and integrity data. | `FIXTURE-002` | [`digilent/`](https://github.com/JeonghunLee/AI-driven-CI-CT/tree/main/test_programs/pytest/test_equipments/digilent) | [WaveForms SDK Manual](https://digilent.com/reference/_media/waveforms_sdk_reference_manual.pdf) |
+| [Digilent](#digilent) | Provides USB byte and packet counts, voltage, and integrity data. | `FIXTURE-002`, `007`, `008`, `010`, `011` | [`digilent/`](https://github.com/JeonghunLee/AI-driven-CI-CT/tree/main/test_programs/pytest/test_equipments/digilent) | [WaveForms SDK Manual](https://digilent.com/reference/_media/waveforms_sdk_reference_manual.pdf) |
 | [FPGA](#fpga) | Records connection state and the programmed image name. | `FIXTURE-004`, `009`, `010` | [`fpga/`](https://github.com/JeonghunLee/AI-driven-CI-CT/tree/main/test_programs/pytest/test_equipments/fpga) | No vendor SDK connected yet |
-| [FTDI](#ftdi-planned) (Planned) | Records SPI, I2C, GPIO, and JTAG transactions in memory. | To be assigned | `ftdi/` planned | [PyFtdi](https://eblot.github.io/pyftdi/) · [Blog: FT2232 OpenOCD](https://ahyuo79.blogspot.com/2020/02/openocd-ftdi-jtag.html) |
+| [FTDI](#ftdi-planned) | Returns loopback data. The bus functions are planned. | `FIXTURE-012` | [`ftdi/`](https://github.com/JeonghunLee/AI-driven-CI-CT/tree/main/test_programs/pytest/test_equipments/ftdi) | [PyFtdi](https://eblot.github.io/pyftdi/) · [Blog: FT2232 OpenOCD](https://ahyuo79.blogspot.com/2020/02/openocd-ftdi-jtag.html) |
 | [Wireshark](#wireshark-planned) (Planned) | Replays a saved Network or USB capture file and reports packet statistics. | `FIXTURE-006` planned | `wireshark/` planned | [tshark](https://www.wireshark.org/docs/man-pages/tshark.html) · [tcpdump](https://www.tcpdump.org/manpages/tcpdump.1.html) |
 
 !!! info "Where measurements go"
@@ -69,6 +69,39 @@ Equipment implementations live in the `mock/` and `hil/` folders under
     | [Blog: Analog Discovery 2 기본 기능 확인](https://ahyuo79.blogspot.com/2022/07/analog-discovery-2.html) | Analog Discovery 2 functions |
     | [Blog: Analog Discovery2 - 기본 Scope 사용법](https://ahyuo79.blogspot.com/2023/01/analog-discovery2-scope.html) | Oscilloscope use |
     | [Blog: Analog Discovery Studio - Logic Analyzer 사용후기](https://ahyuo79.blogspot.com/2023/01/analog-discovery-studio-logic-analyzer.html) | Logic analyzer use |
+
+### Equipment check
+
+<br/>
+
+These tests check the connected equipment itself. **No target board is needed.**
+
+| TEST ID | Checks | Output and wiring |
+| --- | --- | --- |
+| `CT-DIGILENT-001` | USB voltage, current, and temperature | None |
+| `CT-DIGILENT-002` | Offset and noise of both oscilloscope channels | Leave the inputs open |
+| `CT-DIGILENT-003` | Capture of the 16 digital inputs | None |
+| `CT-DIGILENT-004` | 10 kHz pattern on DIO 0, read back on the same pin | Output. Leave DIO 0 open |
+| `CT-DIGILENT-005` | 1 kHz sine wave on W1, measured on channel 1 | Output. W1 to 1+, GND to 1- |
+| `CT-DIGILENT-006` | V+ at 3.3 V, measured on channel 2 | Output. V+ to 2+, GND to 2- |
+| `CT-FTDI-001` | Both FT2232H channels, with the loopback inside the chip | None. All pins stay inputs |
+
+| Permission | Allows |
+| --- | --- |
+| `PYTEST_HIL_ALLOW=true` | Opening the real equipment |
+| `EQUIPMENT_OUTPUT_ALLOW=true` | Driving a pin or the V+ supply: `CT-DIGILENT-004`, `005`, `006` |
+
+```powershell
+$env:PYTEST_HIL_ALLOW = "true"
+python -m pytest test_programs/pytest/test_cases --test-id CT-DIGILENT-001 --fixture-mode=hil -m ct
+```
+
+!!! warning "Before an output test"
+    Disconnect everything except the listed wires. A wrong connection can damage the equipment or a board.
+
+!!! note "Two devices with an FTDI chip"
+    Analog Discovery 2 also contains an FTDI chip. The FTDI check opens only the FT2232H (`0403:6010`).
+    Close WaveForms and serial terminals first, because only one program can open a device.
 
 ### FPGA
 
@@ -149,12 +182,12 @@ test_programs/pytest/
 └── test_cases/test_fixture_004_fpga_waveform.py   # planned CT case
 ```
 
-### FTDI (Planned)
+### FTDI bus adapter (Planned) { #ftdi-planned }
 
 <br/>
 
 !!! tip "Planned: FTDI bus adapter"
-    Not implemented yet. An FTDI USB adapter with the MPSSE engine (FT232H, FT2232H, FT4232H) gives Python direct control of
+    Only the [equipment check](#equipment-check) `CT-FTDI-001` exists. The bus functions are not implemented yet. An FTDI USB adapter with the MPSSE engine (FT232H, FT2232H, FT4232H) gives Python direct control of
     **SPI**, **I2C**, **GPIO**, **UART**, and **JTAG** on the DUT or FPGA board.
     It acts as control equipment: it drives reset and boot pins, reads registers, programs the FPGA, and checks bus responses.
 

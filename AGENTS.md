@@ -85,7 +85,7 @@ flowchart TD
     subgraph Host["Execution Host"]
         LOCAL["Local PC <br/> Windows, Linux, macOS <br/> Mock, HIL"]
         HOSTED["GitHub-hosted Runner <br/> Windows, Ubuntu <br/> Mock only"]
-        SELF["Self-hosted Runner <br/> Windows, Ubuntu <br/> Mock, HIL: Planned"]
+        SELF["Self-hosted Runner <br/> Windows, Ubuntu <br/> Mock, HIL"]
 
         subgraph Env["Test Environment"]
             direction LR
@@ -108,12 +108,15 @@ flowchart TD
             C5["Combined CT <br/> BRIDGE, GATEWAY <br/> SOFTCORE, SYSTEM"]
             F4["Fixture 004 <br/> JTAG, FPGA"]
             F5["Fixture 007 to 010 <br/> Several Interfaces <br/> Several Equipment"]
+            C6["Equipment check <br/> DIGILENT, FTDI"]
+            F6["Fixture 011, 012 <br/> Digilent, FTDI <br/> Mock, HIL"]
             UNIT["unittest <br/> CT framework <br/> Python, C/C++, Firmware: Planned"]
             CATALOG --> C1 --> F1
             CATALOG --> C2 --> F2
             CATALOG --> C3 --> F3
             CATALOG --> C4 --> F4
             CATALOG --> C5 --> F5
+            CATALOG --> C6 --> F6
         end
 
         subgraph Tiered["Tiered Runner"]
@@ -149,6 +152,7 @@ flowchart TD
             direction TB
             EQUIP["Test Equipment <br/> Saleae Logic 2 <br/> Digilent WaveForms"]
             VISA["VISA instrument <br/> PyVISA, Power"]
+            ADAPT["USB devices <br/> Analog Discovery 2 <br/> FTDI FT2232H"]
             IFACE["HIL fixtures: Planned <br/> UART, USB, JTAG, Network <br/> FPGA"]
         end
 
@@ -201,6 +205,7 @@ flowchart TD
     Env -->|Task or CLI| Tiered
     Tests --> Results
     Tests -->|mock| MockBench
+    Tests -->|hil, equipment check| Hardware
     Hardware -.-|signal, measure, power| Target
     Tiered -->|Tier 2| Hardware
     Tiered --> TREP
@@ -216,7 +221,7 @@ flowchart TD
     class RD,TESTING,TTEST,TREPORT,HOST,RULES,MCP,MRUN,FORM,PARSER,LOCAL,HOSTED,SELF entry
     class PJSON,UJSON,LOG,TREP,DOCS,PAGES,PANDOC,COMMENT,ARTIFACT result
     class LLM,MD focus
-    class EQUIP,VISA,BOARD target
+    class EQUIP,VISA,ADAPT,BOARD target
     style VSCode fill:#1c7ed611,stroke:#1c7ed6,stroke-dasharray:5 5
     style Agent fill:#1c7ed611,stroke:#1c7ed6,stroke-dasharray:5 5
     style GitHub fill:#1c7ed611,stroke:#1c7ed6,stroke-dasharray:5 5
@@ -236,10 +241,10 @@ flowchart TD
 | Layer | Role | Detail |
 |---|---|---|
 | VS Code, AI Agent, GitHub | Select the test and environment | [Run and Debug](docs/architecture/detailed-design.md#vs-code-run-and-debug), [Testing](docs/architecture/detailed-design.md#vs-code-testing), [Tasks](docs/architecture/detailed-design.md#vs-code-tasks), [GitHub](docs/architecture/detailed-design.md#github-automation) |
-| Test Execution | Run pytest CT (Mock) and unittest in the project `.venv`; the `hil` mode of the CT fixtures is planned and fails now | [Test Architecture](docs/architecture/detailed-design.md#test-architecture) |
+| Test Execution | Run pytest CT and unittest in the project `.venv`; only the equipment checks (`FIXTURE-011`, `012`) implement `hil`, the other CT fixtures fail in that mode | [Test Architecture](docs/architecture/detailed-design.md#test-architecture) |
 | Tiered Runner | Run host tests, QEMU boot, then HIL with the same firmware image; writes its own report | [Mock / QEMU / HIL](docs/architecture/mock-qemu-hil.md) |
 | Mock Bench | Simulate the interface, equipment, and DUT in software | [Mock / QEMU / HIL](docs/architecture/mock-qemu-hil.md) |
-| HIL Bench and DUT (HIL) | Connect to and measure the real target board outside the host; reached only from Tier 2 of the Tiered Runner, with explicit HIL permission | [Equipment and Interface Separation](docs/architecture/detailed-design.md#equipment-and-interface-separation) |
+| HIL Bench and DUT (HIL) | Equipment checks reach the instruments only; Tier 2 of the Tiered Runner also measures the real target board; both need explicit HIL permission | [Equipment and Interface Separation](docs/architecture/detailed-design.md#equipment-and-interface-separation) |
 | Report Pipeline | Convert the result JSON and log to canonical Markdown | [Execution Data](docs/architecture/detailed-design.md#test-execution-data), [Result Generation](docs/architecture/detailed-design.md#test-result-generation), [Report Schema](docs/architecture/detailed-design.md#markdown-report-schema) |
 | Ollama and Codex | Analyze pytest results; rule-based fallback without Ollama; flag complex failures for Codex | [Local LLM](docs/architecture/detailed-design.md#local-llm-analysis), [Codex](docs/architecture/detailed-design.md#codex-escalation) |
 | Documentation and Reports | Publish or convert the canonical Markdown; GitHub Pages shows only committed `docs/tests/` results | [Documentation Outputs](docs/architecture/detailed-design.md#documentation-outputs) |
