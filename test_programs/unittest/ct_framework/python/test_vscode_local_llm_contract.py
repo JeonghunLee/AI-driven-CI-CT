@@ -2,7 +2,7 @@ import json
 import unittest
 from pathlib import Path
 
-from test_envs.tools.test_catalog import catalog_tests
+from test_envs.tools.test_catalog import catalog_tests, test_groups as groups_of
 
 
 def load_jsonc(path: str) -> dict[str, object]:
@@ -170,7 +170,7 @@ class VSCodeLocalLLMContractTests(unittest.TestCase):
 
     def test_test_case_id_picker_matches_ct_markers(self) -> None:
         picker = next(item for item in self.tasks["inputs"] if item["id"] == "testCaseId")
-        test_ids = [test["test_id"] for test in catalog_tests()]
+        test_ids = [test["test_id"] for test in catalog_tests()] + groups_of(catalog_tests())
 
         self.assertEqual(picker["type"], "pickString")
         self.assertEqual(picker["options"], test_ids)

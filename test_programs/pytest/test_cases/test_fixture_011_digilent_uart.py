@@ -11,6 +11,7 @@ from test_programs.pytest.fixtures.fixture_011_digilent import Fixture011, fixtu
     fixture_mode="mock",
     description="Send UART data from DIO 1 and receive it on DIO 2",
     test_prompt="",
+    wiring="DIO 1 to DIO 2",
 )
 def test_digilent_uart(fixture_011: Fixture011, ct_result: CTResultRecorder) -> None:
     payload = b"Digilent UART loopback " + bytes(range(64))

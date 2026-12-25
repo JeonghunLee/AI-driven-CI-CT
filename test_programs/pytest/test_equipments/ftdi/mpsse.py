@@ -41,6 +41,21 @@ class MPSSESession:
         if answer != bytes([0xFA, invalid_command]):
             raise RuntimeError(f"The MPSSE engine did not answer: {answer.hex() or 'no data'}")
 
+    def command(self, data: bytes, answer: int = 0) -> bytes:
+        """Send MPSSE commands and return exactly the expected answer bytes."""
+        if not answer:
+            self._channel.write(data)
+            return b""
+        self._channel.write(data + b"\x87")
+        received = self._channel.read(answer)
+        if len(received) != answer:
+            raise RuntimeError(f"The FTDI channel returned {len(received)} of {answer} bytes")
+        return received
+
+    def use_pins(self, loopback: bool = False) -> None:
+        """Connect the shift engine to the pins, or keep the data inside the chip."""
+        self._channel.write(b"\x84" if loopback else b"\x85")
+
     def set_clock(self, frequency: float) -> float:
         """Set the nearest shift clock and return it."""
         divisor = round(MAX_CLOCK_HZ / frequency) - 1
@@ -67,4 +82,5 @@ class MPSSESession:
         return received[0] >> (8 - count)
 
     def close(self) -> None:
-        self._channel.write(b"\x85")
+        # Loopback off and all pins input.
+        self._channel.write(b"\x85\x80\x00\x00\x82\x00\x00")

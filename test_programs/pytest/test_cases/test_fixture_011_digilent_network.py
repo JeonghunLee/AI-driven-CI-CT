@@ -12,6 +12,7 @@ from test_programs.pytest.fixtures.fixture_011_digilent import Fixture011, fixtu
     fixture_mode="mock",
     description="Sweep W1 from 100 Hz to 100 kHz and check a flat response with the network analyzer",
     test_prompt="",
+    wiring="W1 to 1+ and 2+, GND to 1- and 2-",
 )
 def test_digilent_network(fixture_011: Fixture011, ct_result: CTResultRecorder) -> None:
     frequencies = (100, 1_000, 10_000, 100_000)

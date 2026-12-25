@@ -641,6 +641,11 @@ test_reports/
 | FTDI | `test_fixture_012_ftdi_latency.py` | `CT-FTDI-009` |
 | FTDI | `test_fixture_012_ftdi_both_channels.py` | `CT-FTDI-010` |
 | FTDI | `test_fixture_012_ftdi_reopen.py` | `CT-FTDI-011` |
+| FTDI | `test_fixture_012_ftdi_gpio.py` | `CT-FTDI-012` |
+| FTDI | `test_fixture_012_ftdi_spi.py` | `CT-FTDI-013` |
+| FTDI | `test_fixture_012_ftdi_i2c.py` | `CT-FTDI-014` |
+| FTDI | `test_fixture_012_ftdi_jtag.py` | `CT-FTDI-015` |
+| FTDI | `test_fixture_012_ftdi_uart.py` | `CT-FTDI-016` |
 
 | Interface | Mock implementation | unittest | CT |
 |---|---|---|---|
@@ -711,7 +716,7 @@ test_reports/
 | `CT-SOFTCORE-001` | `uart` | `fpga`, `saleae` |
 | `CT-SYSTEM-001` | `uart`, `usb`, `network`, `jtag` | `fpga`, `saleae`, `digilent` |
 | `CT-DIGILENT-001` ~ `028` | None | `digilent` |
-| `CT-FTDI-001` ~ `011` | None | `ftdi` |
+| `CT-FTDI-001` ~ `016` | None | `ftdi` |
 
 ## GitHub 자동화
 

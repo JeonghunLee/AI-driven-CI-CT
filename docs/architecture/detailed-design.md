@@ -213,7 +213,7 @@ Source: `.vscode/tasks.json`
 | Static consumers | VS Code Task picker, Pytest Issue Form, GitHub workflow dispatch |
 | Runtime consumers | MCP, GitHub request parser, GitHub reporter |
 | Required fields | `test_id`, `category`, `fixture_id`, `fixture_mode` |
-| Optional field | `test_prompt` |
+| Optional fields | `test_prompt`, `wiring` |
 | Interface / Equipment owner | Fixture `FIXTURE_META` |
 | Mode support owner | Fixture `FIXTURE_META.modes` |
 | Mapping validation | Filename + Fixture ID + fixture argument |
@@ -361,6 +361,11 @@ test_programs/
 | 45 | `fixture_012_ftdi.py` | `test_fixture_012_ftdi_latency.py` | `CT-FTDI-009` |
 | 46 | `fixture_012_ftdi.py` | `test_fixture_012_ftdi_both_channels.py` | `CT-FTDI-010` |
 | 47 | `fixture_012_ftdi.py` | `test_fixture_012_ftdi_reopen.py` | `CT-FTDI-011` |
+| 48 | `fixture_012_ftdi.py` | `test_fixture_012_ftdi_gpio.py` | `CT-FTDI-012` |
+| 49 | `fixture_012_ftdi.py` | `test_fixture_012_ftdi_spi.py` | `CT-FTDI-013` |
+| 50 | `fixture_012_ftdi.py` | `test_fixture_012_ftdi_i2c.py` | `CT-FTDI-014` |
+| 51 | `fixture_012_ftdi.py` | `test_fixture_012_ftdi_jtag.py` | `CT-FTDI-015` |
+| 52 | `fixture_012_ftdi.py` | `test_fixture_012_ftdi_uart.py` | `CT-FTDI-016` |
 
 | Fixture mode source | Priority |
 |---|---:|
@@ -889,6 +894,7 @@ Excluded from GitHub Issue:
 | `.github/workflows/continuous-test.yml` | Unified request parsing, runner routing, test, report, Issue update, and artifact workflow |
 | `test_envs/tool_github/issue_parser.py` | Issue Form and manual input normalization |
 | `test_envs/tool_github/github_reporter/` | Result and workflow-error Issue comments |
+| `test_envs/tool_github/latency.py` | Request latency and its reason, from the workflow run times |
 | `test_envs/tool_github/result_site.py` | Issue results on the `ct-results` branch and the site |
 | `test_envs/mcp_server/` | Local `stdio` MCP tools for allowlisted execution, result lookup, and GitHub MCP request payload processing |
 

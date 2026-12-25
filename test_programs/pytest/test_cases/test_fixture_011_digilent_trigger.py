@@ -12,6 +12,7 @@ from test_programs.pytest.test_equipments.digilent.captures import scope_svg
     fixture_mode="mock",
     description="Start the oscilloscope capture on a rising edge at 0.5 V",
     test_prompt="",
+    wiring="W1 to 1+, GND to 1-",
 )
 def test_digilent_trigger(fixture_011: Fixture011, ct_result: CTResultRecorder) -> None:
     fixture_011.digilent.start_wave(frequency=1_000, amplitude=1.0)

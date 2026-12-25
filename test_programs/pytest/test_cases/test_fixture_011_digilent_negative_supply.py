@@ -12,6 +12,7 @@ from test_programs.pytest.test_equipments.digilent.captures import scope_svg
     fixture_mode="mock",
     description="Set the V- supply to -3.3 V and measure it on oscilloscope channel 2",
     test_prompt="",
+    wiring="V- to 2+, GND to 2-",
 )
 def test_digilent_negative_supply(fixture_011: Fixture011, ct_result: CTResultRecorder) -> None:
     fixture_011.digilent.start_supply(-3.3)

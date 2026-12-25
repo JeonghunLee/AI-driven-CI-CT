@@ -12,6 +12,7 @@ from test_programs.pytest.test_equipments.digilent.captures import scope_svg, sp
     fixture_mode="mock",
     description="Check the level and distortion of a sine wave with the spectrum analyzer",
     test_prompt="",
+    wiring="W1 to 1+, GND to 1-",
 )
 def test_digilent_spectrum(fixture_011: Fixture011, ct_result: CTResultRecorder) -> None:
     fixture_011.digilent.start_wave(frequency=1_000, amplitude=1.0)

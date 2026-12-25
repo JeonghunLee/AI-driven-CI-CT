@@ -11,6 +11,7 @@ from test_programs.pytest.fixtures.fixture_011_digilent import Fixture011, fixtu
     fixture_mode="mock",
     description="Check that the I2C bus is idle and scan it for devices",
     test_prompt="",
+    wiring="DIO 5 and 6 with pull-up resistors",
 )
 def test_digilent_i2c(fixture_011: Fixture011, ct_result: CTResultRecorder) -> None:
     fixture_011.digilent.start_supply(3.3)

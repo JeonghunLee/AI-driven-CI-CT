@@ -155,6 +155,10 @@ GitHub selects any available runner with all the listed labels. Assign `hw-test`
 
 [Mock / QEMU / HIL](../architecture/mock-qemu-hil.md) · [Fixtures](../test-framework/fixtures.md)
 
+!!! info "The Python environment is installed once"
+    A self-hosted runner keeps the environment outside the workspace, in `ai-ct-venv` of the runner tool folder.
+    A new `requirements.txt` or Python version creates a new environment; delete old folders there when they are no longer needed.
+
 #### Check the remote environment
 
 Open a **Test Environment Check** issue with the same environment and OS before the first test on a runner.
@@ -162,10 +166,36 @@ The issue comment reports the actual runner name, OS, architecture, Python versi
 If a self-hosted job stays queued, check the runner’s status and labels under **Settings → Actions → Runners**.
 [Assigning runner labels](https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/apply-labels)
 
+### Run all tests of one equipment
+
+Select a group instead of one TEST ID. One request then runs all its tests, and one comment lists every result.
+This is much faster than one Issue for each test, because the setup and the publication run only once.
+
+| Test ID in the form | Runs |
+|---|---|
+| `CT-DIGILENT-*` | All Digilent tests |
+| `CT-FTDI-*` | All FTDI tests |
+
+In `hil` mode a group leaves out the tests that [need wires](../test-framework/test-equipment.md#equipment-check). Select those one by one.
+A group uses Ollama only for failed tests; passed tests get the rule-based analysis.
+
 ### Review results
 
 Read the result in the issue comments.
 The comment shows the measured waveforms and links to the full result page on this site.
+
+**Request Latency** above the Test Summary shows when GitHub received the request, when it was completed, and how long each stage took:
+
+| Item | Meaning |
+|---|---|
+| Request received | Date and time when GitHub received the Issue request |
+| Completed | Date and time when the runner finished the request |
+| Request check | GitHub reads the request |
+| Waiting for the runner | The runner is busy, offline, or starting |
+| Setup | Source and Python environment |
+| Test run | The test itself |
+| Analysis and report | Local LLM and Markdown |
+| Reason | Why the longest stage took its time |
 
 | Place | Contents | Kept |
 |---|---|---|

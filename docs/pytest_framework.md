@@ -192,6 +192,11 @@ flowchart TD
 | `FIXTURE-012` | FTDI | `test_fixture_012_ftdi_latency.py` | `CT-FTDI-009` | `timing` | `mock` |
 | `FIXTURE-012` | FTDI | `test_fixture_012_ftdi_both_channels.py` | `CT-FTDI-010` | `communication` | `mock` |
 | `FIXTURE-012` | FTDI | `test_fixture_012_ftdi_reopen.py` | `CT-FTDI-011` | `functional` | `mock` |
+| `FIXTURE-012` | FTDI | `test_fixture_012_ftdi_gpio.py` | `CT-FTDI-012` | `functional` | `mock` |
+| `FIXTURE-012` | FTDI | `test_fixture_012_ftdi_spi.py` | `CT-FTDI-013` | `communication` | `mock` |
+| `FIXTURE-012` | FTDI | `test_fixture_012_ftdi_i2c.py` | `CT-FTDI-014` | `communication` | `mock` |
+| `FIXTURE-012` | FTDI | `test_fixture_012_ftdi_jtag.py` | `CT-FTDI-015` | `communication` | `mock` |
+| `FIXTURE-012` | FTDI | `test_fixture_012_ftdi_uart.py` | `CT-FTDI-016` | `communication` | `mock` |
 
 !!! note "Extension fixtures"
     `FIXTURE-005` is a registered HIL gate scaffold without a CT test case. `FIXTURE-006` is reserved for the planned Wireshark fixture.
@@ -219,6 +224,7 @@ flowchart TD
 | `fixture_id` | Yes | Test case | Fixture metadata mapping |
 | `fixture_mode` | Yes | Test case | Default `mock` or `hil` mode |
 | `test_prompt` | No | Test case | Local LLM prompt override; an empty value uses the configured default |
+| `wiring` | No | Test case | Wires that the `hil` mode needs; a group such as `CT-FTDI-*` leaves the test out |
 | `description` | No | Test case | Result description; the function name is the fallback |
 
 !!! warning "Collection validation"
@@ -366,7 +372,7 @@ flowchart LR
 | `FIXTURE-009` | Executable as `CT-SOFTCORE-001` | UART carries the soft-core console | FPGA records the image; Saleae measures UART | Baudrate error, jitter, and image name |
 | `FIXTURE-010` | Executable as `CT-SYSTEM-001` | UART, USB, Network, and JTAG loopback | FPGA, Saleae, and Digilent | Link count, UART timing, voltage, and latency |
 | `FIXTURE-011` | Executable as `CT-DIGILENT-001` to `028` | No interface | One Digilent function per test | Voltage, frequency, distortion, UART data, and impedance |
-| `FIXTURE-012` | Executable as `CT-FTDI-001` to `011` | No interface | FTDI loopback inside the chip | Integrity, clock, throughput, and latency |
+| `FIXTURE-012` | Executable as `CT-FTDI-001` to `016` | No interface | FTDI loopback and bus functions | Integrity, clock, throughput, latency, and bus data |
 
 <br/>
 

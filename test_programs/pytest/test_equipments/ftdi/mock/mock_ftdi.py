@@ -4,10 +4,11 @@ import time
 from collections.abc import Iterator
 from contextlib import contextmanager
 
+from ..buses import FTDIBuses
 from ..mpsse import MAX_CLOCK_HZ, MPSSESession
 
 _MPSSE = 2
-_ARGUMENT_BYTES = {0x80: 2, 0x82: 2, 0x84: 0, 0x85: 0, 0x86: 2, 0x87: 0, 0x8A: 0, 0x3B: 2}
+_ARGUMENT_BYTES = {0x4B: 2, 0x6B: 2, 0x80: 2, 0x81: 0, 0x82: 2, 0x83: 0, 0x84: 0, 0x85: 0, 0x86: 2, 0x87: 0, 0x8A: 0, 0x3B: 2}
 
 
 class MockMPSSEChannel:
@@ -18,6 +19,7 @@ class MockMPSSEChannel:
         self._loopback = False
         self._clock = float(MAX_CLOCK_HZ)
         self._answer = bytearray()
+        self._pins = [0xFF, 0xFF]
 
     def set_bit_mode(self, mode: int) -> None:
         self._mode = mode
@@ -29,7 +31,7 @@ class MockMPSSEChannel:
         while position < len(data):
             command = data[position]
             position += 1
-            if command == 0x39:
+            if command in {0x31, 0x39}:
                 size = int.from_bytes(data[position : position + 2], "little") + 1
                 payload = data[position + 2 : position + 2 + size]
                 position += 2 + size
@@ -40,7 +42,15 @@ class MockMPSSEChannel:
                 continue
             arguments = data[position : position + _ARGUMENT_BYTES[command]]
             position += len(arguments)
-            if command == 0x86:
+            if command in {0x80, 0x82}:
+                value, outputs = arguments
+                # A pull-up resistor holds every input high.
+                self._pins[(command - 0x80) // 2] = value | (~outputs & 0xFF)
+            elif command in {0x81, 0x83}:
+                self._answer.append(self._pins[(command - 0x81) // 2])
+            elif command == 0x6B:
+                self._shift(bytes([arguments[1] & 0x80]), 1)
+            elif command == 0x86:
                 self._clock = MAX_CLOCK_HZ / (int.from_bytes(arguments, "little") + 1)
             elif command in {0x84, 0x85}:
                 self._loopback = command == 0x84
@@ -58,7 +68,7 @@ class MockMPSSEChannel:
         return answer
 
 
-class MockFTDIController:
+class MockFTDIController(FTDIBuses):
     def __init__(self) -> None:
         self.connected = False
         self.channels: tuple[str, ...] = ()
@@ -78,6 +88,11 @@ class MockFTDIController:
         session = MPSSESession(MockMPSSEChannel())
         yield session
         session.close()
+
+    def uart_loopback(self, channel: str, data: bytes, baudrate: int) -> bytes:
+        if channel not in self.channels:
+            raise RuntimeError(f"FTDI channel is not connected: {channel}")
+        return bytes(data)
 
     def loopback(self, channel: str, data: bytes) -> bytes:
         with self.session(channel) as session:

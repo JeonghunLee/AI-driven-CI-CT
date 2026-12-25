@@ -12,6 +12,7 @@ from test_programs.pytest.test_equipments.digilent.captures import scope_svg
     fixture_mode="mock",
     description="Generate sine, square, and triangle waves on W1 and check their RMS values",
     test_prompt="",
+    wiring="W1 to 1+, GND to 1-",
 )
 def test_digilent_shapes(fixture_011: Fixture011, ct_result: CTResultRecorder) -> None:
     expected = {"sine": 0.7071, "square": 1.0, "triangle": 0.5774}

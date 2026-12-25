@@ -152,7 +152,7 @@ The fixture runs these steps around the test:
 | `FIXTURE-009` | UART + FPGA + Saleae | `uart`, `fpga`, `saleae`, `mode` | `CT-SOFTCORE-001` | FPGA image, UART console timing |
 | `FIXTURE-010` | UART + USB + Network + JTAG + FPGA + Saleae + Digilent | all seven parts, `mode` | `CT-SYSTEM-001` | Loopback on every link, UART timing, USB voltage |
 | `FIXTURE-011` | Digilent only | `digilent`, `mode` | `CT-DIGILENT-001` to `028` | One instrument function per test |
-| `FIXTURE-012` | FTDI only | `ftdi`, `mode` | `CT-FTDI-001` to `011` | Loopback inside the chip, both channels |
+| `FIXTURE-012` | FTDI only | `ftdi`, `mode` | `CT-FTDI-001` to `016` | Loopback inside the chip, GPIO, SPI, I2C, JTAG, UART |
 
 All tests default to `mock`. Select any of them by TEST ID in VS Code, in the GitHub Issue Form, or through MCP.
 

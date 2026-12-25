@@ -35,6 +35,19 @@ class WindowsChannel:
         # The zero mask keeps all pins as inputs.
         _check(self._library, "FT_SetBitMode", self._handle, ctypes.c_ubyte(0), ctypes.c_ubyte(mode))
 
+    def set_uart(self, baudrate: int) -> None:
+        """Use the channel as a UART with 8 data bits, no parity, and 1 stop bit."""
+        self.set_bit_mode(0)
+        _check(self._library, "FT_SetBaudRate", self._handle, ctypes.c_uint32(baudrate))
+        _check(
+            self._library, "FT_SetDataCharacteristics", self._handle,
+            ctypes.c_ubyte(8), ctypes.c_ubyte(0), ctypes.c_ubyte(0),
+        )
+        _check(
+            self._library, "FT_SetFlowControl", self._handle, ctypes.c_uint16(0), ctypes.c_ubyte(0), ctypes.c_ubyte(0)
+        )
+        _check(self._library, "FT_Purge", self._handle, _PURGE_ALL)
+
     def write(self, data: bytes) -> None:
         written = ctypes.c_uint32()
         _check(self._library, "FT_Write", self._handle, data, len(data), ctypes.byref(written))

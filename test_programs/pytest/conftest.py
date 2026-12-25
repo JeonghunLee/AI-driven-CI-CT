@@ -7,6 +7,7 @@ import re
 from collections.abc import Iterator
 from contextlib import contextmanager
 from dataclasses import dataclass, field
+from fnmatch import fnmatchcase
 from functools import lru_cache
 from pathlib import Path
 from time import perf_counter
@@ -59,7 +60,7 @@ def fixture_meta(fixture_id: str) -> Mapping[str, Any]:
 
 
 def pytest_addoption(parser: pytest.Parser) -> None:
-    parser.addoption("--test-id", action="store", help="Run one CT TEST ID")
+    parser.addoption("--test-id", action="store", help="Run one CT TEST ID, or a group such as CT-FTDI-*")
     parser.addoption(
         "--fixture-mode",
         action="store",
@@ -133,9 +134,13 @@ def pytest_collection_modifyitems(config: pytest.Config, items: list[pytest.Item
 
     selected_test_id = config.getoption("--test-id", default=None)
     if selected_test_id:
-        if selected_test_id not in ct_items:
+        names = sorted(name for name in ct_items if fnmatchcase(name, selected_test_id))
+        if not names:
             raise pytest.UsageError(f"Unknown TEST ID: {selected_test_id}")
-        selected = [ct_items[selected_test_id]]
+        if "*" in selected_test_id and config.getoption("--fixture-mode", default="marker") == "hil":
+            # A group runs unattended: tests that need wires are selected one by one.
+            names = [name for name in names if "wiring" not in ct_items[name].get_closest_marker("ct").kwargs]
+        selected = [ct_items[name] for name in names]
         deselected = [item for item in items if item not in selected]
         config.hook.pytest_deselected(items=deselected)
         items[:] = selected

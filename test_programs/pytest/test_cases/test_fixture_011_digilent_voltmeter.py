@@ -12,6 +12,7 @@ from test_programs.pytest.test_equipments.digilent.captures import scope_svg
     fixture_mode="mock",
     description="Measure DC, AC RMS, and true RMS of a known signal with the voltmeter",
     test_prompt="",
+    wiring="W1 to 1+, GND to 1-",
 )
 def test_digilent_voltmeter(fixture_011: Fixture011, ct_result: CTResultRecorder) -> None:
     fixture_011.digilent.start_wave(frequency=1_000, amplitude=1.0, offset=0.5)
