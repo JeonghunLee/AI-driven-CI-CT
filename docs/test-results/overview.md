@@ -3,7 +3,7 @@
 <br/>
 
 !!! abstract "Test Results"
-    GitHub is the database for the results of the GitHub requests. New results go to their own branch, separate from the source. Older results are on `main`.
+    GitHub is the database for the results of the GitHub requests. New results go to a **DB Branch**, separate from the source. [Why?](#why-use-a-db-branch) Older results are in the DB Branch `main`.
     This site shows the results of all DB Branches together. [How the site is built](../test-operation/github-actions.md#site-branches)
 
 ## Results by DB Branch
@@ -54,6 +54,22 @@ A **DB Branch** is a Git branch that stores Test Results, like a database. Its n
 | **Active** | The DB Branch with the highest number. GitHub Actions saves new results here |
 | Archived | An older `ct-result` DB Branch. Keep it: the site shows its results, and the Issue comments link to its captures |
 | Next | Does not exist yet |
+
+### Why use a DB Branch
+
+GitHub Actions saves a result after every request. A DB Branch keeps these automatic commits away from the source.
+
+| Reason | With a DB Branch | If every result went to `main` |
+|---|---|---|
+| **Source history** | Only source commits on `main` | One more commit for each request between the source commits |
+| **Daily work** | `git push` works as usual | `git pull` before almost every push |
+| **Size** | Close a full DB Branch and start the next one | The working folder grows with every result |
+| **No server** | GitHub stores the results, with their history | The same |
+| **Remote access** | Any PC or browser reads the results on GitHub | The same |
+
+!!! info "What it costs"
+    The results of a `ct-result_NNNN` branch are not in the working folder, so `mkdocs serve` does not show them.
+    The deployment adds them to the site: [Site branches](../test-operation/github-actions.md#site-branches).
 
 ### Add a DB Branch
 
