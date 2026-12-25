@@ -9,6 +9,7 @@ from test_envs.tools.result_normalizer import ResultRecord, reported_test_envs
 
 FOLDER = "groups"
 _ROW = re.compile(r"^\| ([^|]+) \| (.*) \|$", re.MULTILINE)
+_TEST_LINK = re.compile(r"\[([^\]]+)\]\(\.\./pytest/([^)]+)\.(?:html|md)\)")
 
 
 def group_name(results: list[ResultRecord]) -> str:
@@ -43,9 +44,8 @@ def _captures(result: ResultRecord) -> str:
 def render_group_page(results: list[ResultRecord], repository: str, issue: str = "", latency: str = "") -> str:
     passed = sum(result.status == "PASS" for result in results)
     link = f"[#{issue}](https://github.com/{repository}/issues/{issue})" if issue else "-"
-    # The HTML link also works when the site leaves an old test page out.
     rows = "\n".join(
-        f"| [{item.test_id}](../pytest/{item.test_id}__{item.execution_id}.html) | {item.description} | "
+        f"| [{item.test_id}](../pytest/{item.test_id}__{item.execution_id}.md) | {item.description} | "
         f"**{item.status}** | {item.duration:.2f} |"
         for item in results
     )
@@ -93,13 +93,23 @@ Go back to the [Group Results](./index.md)
 """
 
 
+def _check_test_links(page: Path) -> None:
+    """Link the test pages that exist, and show only the TEST ID of the others."""
+    def link(match: re.Match[str]) -> str:
+        exists = (page.parent.parent / "pytest" / f"{match[2]}.md").is_file()
+        return f"[{match[1]}](../pytest/{match[2]}.md)" if exists else match[1]
+
+    page.write_text(_TEST_LINK.sub(link, page.read_text(encoding="utf-8")), encoding="utf-8")
+
+
 def write_group_index(docs_root: Path) -> Path:
-    """List every group page, the newest first."""
+    """List every group page, the newest first, and check the links of the pages."""
     folder = docs_root / "tests" / FOLDER
     folder.mkdir(parents=True, exist_ok=True)
     pages = [path for path in folder.glob("*.md") if path.name != "index.md"]
     rows = []
     for path in sorted(pages, key=lambda item: item.stem.partition("__")[2], reverse=True):
+        _check_test_links(path)
         value = dict(reversed(_ROW.findall(path.read_text(encoding="utf-8").partition("## ")[0])))
         rows.append(
             f"| {value['Date']} | [{value['Request']}](./{path.name}) | **{value['Passed']}** | "

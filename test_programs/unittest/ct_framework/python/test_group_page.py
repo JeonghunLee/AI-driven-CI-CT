@@ -25,7 +25,7 @@ class GroupPageTests(unittest.TestCase):
         self.assertIn("# CT-FTDI-*: 1 of 2 passed", page)
         self.assertIn("[#51](https://github.com/owner/repo/issues/51)", page)
         self.assertIn("| Total latency | 1 min 42 s |", page)
-        self.assertIn("(../pytest/CT-FTDI-002__20261225_193312_000001.html)", page)
+        self.assertIn("(../pytest/CT-FTDI-002__20261225_193312_000001.md)", page)
         self.assertIn('??? success "CT-FTDI-001: PASS"', page)
         self.assertIn('???+ failure "CT-FTDI-002: FAIL"', page)
         self.assertLess(page.index("## Request Latency"), page.index("## Test Summary"))
@@ -42,6 +42,20 @@ class GroupPageTests(unittest.TestCase):
         index = write_group_index(docs).read_text(encoding="utf-8")
         self.assertLess(index.index("**1 of 2**"), index.index("**2 of 2**"))
         self.assertIn("[`CT-FTDI-*`](./CT-FTDI__20261226_100000_000001.md)", index)
+
+    def test_links_only_test_pages_that_exist(self) -> None:
+        docs = Path("test_programs/.tmp/ct_framework/group_links")
+        shutil.rmtree(docs, ignore_errors=True)
+        group = results("PASS", "PASS")
+        path = docs / "tests" / group_page_name(group)
+        path.parent.mkdir(parents=True)
+        path.write_text(render_group_page(group, "owner/repo", "51").replace(".md) |", ".html) |"), encoding="utf-8")
+        (docs / "tests/pytest").mkdir()
+        (docs / "tests/pytest/CT-FTDI-001__20261225_193311_000001.md").write_text("# Test", encoding="utf-8")
+        write_group_index(docs)
+        page = path.read_text(encoding="utf-8")
+        self.assertIn("| [CT-FTDI-001](../pytest/CT-FTDI-001__20261225_193311_000001.md) |", page)
+        self.assertIn("| CT-FTDI-002 |", page)
 
 
 if __name__ == "__main__":
