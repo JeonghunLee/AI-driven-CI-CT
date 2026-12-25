@@ -10,7 +10,7 @@
 
 <br/>
 
-Select a DB Branch to see its results.
+Select an **ID (DB Branch)** to see its results.
 
 <!-- result-tabs -->
 
@@ -37,7 +37,7 @@ A **DB Branch** is a Git branch that stores Test Results, like a database. Its n
     | Branch | Source that was tested, shown under **Test Source** in a result | `main` |
 
 
-| DB Branch | Remote / Local | Runner | Stores | Period | State |
+| ID (DB Branch) | Remote / Local | Runner | Stores | Period | State |
 |---|---|---|---|---|---|
 | [main](https://github.com/JeonghunLee/AI-driven-CI-CT/tree/main/docs/tests) | Local | - | Older results from VS Code | 2026-08-18 to 2026-10-25 | **In use** |
 | [ct-result_0000](https://github.com/JeonghunLee/AI-driven-CI-CT/tree/ct-result_0000/docs/tests) | **Remote** | **Self-hosted Runner** `jhlee-hw-01`, Windows | All GitHub requests | From 2026-12-25 | **Active** |
@@ -68,7 +68,7 @@ GitHub Actions saves a result after every request. A DB Branch keeps these autom
 | **Remote access** | Any PC or browser reads the results on GitHub | The same |
 
 !!! info "What it costs"
-    The results of a `ct-result_NNNN` branch are not in the working folder, so `mkdocs serve` does not show them.
+    The results of the DB Branches `ct-result_NNNN` are not in the working folder, so `mkdocs serve` does not show them.
     The deployment adds them to the site: [Site branches](../test-operation/github-actions.md#site-branches).
 
 ### Add a DB Branch
@@ -78,7 +78,7 @@ Start the workflow [Add a DB Branch](https://github.com/JeonghunLee/AI-driven-CI
 | Step | Done by |
 |---|---|
 | Start the workflow | Developer, from any browser |
-| Create the next ID, such as `ct-result_0001` | GitHub Actions |
+| Create the next ID (DB Branch), such as `ct-result_0001` | GitHub Actions |
 | Save new results to the DB Branch with the highest number | GitHub Actions |
 | Show the results of all `ct-result` DB Branches on this site | GitHub Actions |
 | Update the table above | Developer, in this page |
