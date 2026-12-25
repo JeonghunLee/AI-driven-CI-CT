@@ -905,13 +905,16 @@ To request and review tests, see <a href="test-operation/github-actions.html">Te
     ACTIONS --&gt; SELF["**Self-hosted Runner** &lt;br/&gt; Remote Test"]
     HOSTED --&gt; COMMENT["**Issue comment** &lt;br/&gt; and artifact"]
     SELF --&gt; COMMENT
+    HOSTED --&gt; DB[("DB Branch &lt;br/&gt; ct-result_NNNN")]
+    SELF --&gt; DB
+    DB --&gt; PAGES
     TAG["v* tag &lt;br/&gt; or manual run"] --&gt; PAGES["**GitHub Pages** &lt;br/&gt; MkDocs site"]
 
     classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
     classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a
     classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
     class ISSUE,TAG entry
-    class HOSTED,SELF result
+    class HOSTED,SELF,DB result
     class COMMENT,PAGES focus</code></pre>
 <p><br/></p>
 <h2 id="github-files">GitHub Files</h2>
@@ -938,7 +941,7 @@ To request and review tests, see <a href="test-operation/github-actions.html">Te
 <tbody>
 <tr>
 <td><code>ISSUE_TEMPLATE/pytest_request.yml</code></td>
-<td>Issue form for one Pytest CT case by Test ID and Fixture Mode. Title prefix <code>[PYTEST-REQUEST]</code></td>
+<td>Issue form for one Pytest CT case, or a group such as <code>CT-FTDI-*</code>, by Test ID and Fixture Mode. Title prefix <code>[PYTEST-REQUEST]</code></td>
 <td><a href="test-operation/github-actions.html#github-issues">GitHub Issues</a></td>
 </tr>
 <tr>
@@ -953,7 +956,7 @@ To request and review tests, see <a href="test-operation/github-actions.html">Te
 </tr>
 <tr>
 <td><code>workflows/continuous-test.yml</code></td>
-<td>Parses the issue or manual input, runs the test on the selected runner, comments the result, and uploads artifacts</td>
+<td>Parses the issue or manual input, runs the test on the selected runner, saves the result in the DB Branch, deploys the site, comments the result, and uploads artifacts</td>
 <td><a href="test-operation/github-actions.html#github-actions">GitHub Actions</a></td>
 </tr>
 <tr>
@@ -1029,12 +1032,22 @@ Pages must serve that branch.</p>
 <tr>
 <td>Test Request</td>
 <td><code>contents: read</code>, <code>issues: write</code></td>
-<td>Creating labels, labeling issues, and writing result comments</td>
+<td>Creating labels, labeling issues, and running the test</td>
+</tr>
+<tr>
+<td>Test Request, <code>publish</code> job only</td>
+<td><code>contents: write</code>, <code>issues: write</code>, <code>actions: read</code></td>
+<td>Saving the result in the DB Branch, deploying the site, and writing the result comment</td>
 </tr>
 <tr>
 <td>Deploy (mkdocs) to GitHub Pages</td>
 <td><code>contents: write</code></td>
 <td>Pushing the <code>gh-pages</code> branch and creating the release</td>
+</tr>
+<tr>
+<td>Add a DB Branch</td>
+<td><code>contents: write</code></td>
+<td>Creating the next <code>ct-result_NNNN</code> branch</td>
 </tr>
 </tbody>
 </table>

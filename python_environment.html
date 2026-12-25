@@ -1467,11 +1467,17 @@ Change <code>config_env.json</code> or <code>config_ollama.json</code> and rerun
 ├── mcp_server/                     # MCP server and Ollama workflow
 ├── tool_github/
 │   ├── github_reporter/            # GitHub Issue result reporting
-│   └── issue_parser.py             # GitHub Issue request parsing
+│   ├── issue_parser.py             # GitHub Issue request parsing
+│   ├── latency.py                  # Request latency
+│   ├── group_page.py               # Result page of a group request
+│   └── result_site.py              # DB Branches and the site
 ├── test_pipeline/
 │   ├── environment_setup.py        # Python and Ollama setup
-│   └── pipeline.py                 # Test result analysis and report pipeline
+│   ├── pipeline.py                 # Test result analysis and report pipeline
+│   ├── tiered.py                   # Tiered runner
+│   └── tiered_analysis.py          # Analysis of a failed tiered run
 └── tools/
+    ├── capture_svg/                # SVG captures of the measurements
     ├── configuration/              # config, check, set-os, and select-os
     ├── extension_runner.py         # Future extension execution
     ├── extensions/                 # Extension modules
@@ -1490,11 +1496,12 @@ test_programs/
 ├── pytest/
 │   ├── conftest.py                 # TEST ID and mock/hil normalization
 │   ├── fixtures/                   # Equipment/interface combinations
-│   ├── test_cases/                 # CT-UART, CT-USB, and CT-NETWORK
+│   ├── test_cases/                 # CT test cases and test_catalog.json
 │   ├── test_equipments/
 │   │   ├── fpga/{mock,hil}/
 │   │   ├── saleae/{mock,hil}/
-│   │   └── digilent/{mock,hil}/
+│   │   ├── digilent/{mock,hil}/
+│   │   └── ftdi/{mock,hil}/
 │   └── test_interfaces/
 │       ├── usb/{mock,hil}/
 │       ├── uart/{mock,hil}/

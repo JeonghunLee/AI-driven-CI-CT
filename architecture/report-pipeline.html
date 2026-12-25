@@ -812,7 +812,11 @@ Use the Execution ID to find the JSON, logs, Markdown, and converted files for o
 </tr>
 <tr>
 <td>MkDocs</td>
-<td>If publishing is enabled, copy run reports into <code>docs/tests/</code> and update the indexes. The site builds the latest 20 execution pages per test type and all results of GitHub requests.</td>
+<td>If publishing is enabled, copy run reports into <code>docs/tests/</code> and update the indexes. The site builds the latest 20 execution pages of <code>main</code> per test type and all results of GitHub requests.</td>
+</tr>
+<tr>
+<td>DB Branch</td>
+<td>For a GitHub request, GitHub Actions saves the report in a <a href="../test-results/overview.html#db-branches">DB Branch</a> instead of <code>main</code>, and deploys the site again.</td>
 </tr>
 <tr>
 <td>Pandoc</td>
@@ -855,7 +859,7 @@ On failed runs, an Ollama analysis requested with <code>--analyze</code> appears
 </div>
 <div class="admonition success">
 <p class="admonition-title">Browse published test results</p>
-<p><a href="../tests/pytest/index.html">Pytest Results</a> · <a href="../tests/unittest/index.html">Unittest Results</a></p>
+<p><a href="../test-results/overview.html">Overview</a> · <a href="../tests/pytest/index.html">Pytest Results</a> · <a href="../tests/unittest/index.html">Unittest Results</a></p>
 </div>
 </article>
 </div>

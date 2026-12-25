@@ -2284,7 +2284,7 @@ Start with the overview in <a href="system-architecture.html">System Architectur
 <tr>
 <td>Test Equipment</td>
 <td>Measurement/control device</td>
-<td>FPGA, Saleae, Digilent</td>
+<td>FPGA, Saleae, Digilent, FTDI</td>
 </tr>
 <tr>
 <td>Test Interface</td>
@@ -3121,7 +3121,7 @@ test_reports/checks/check_ollama.json
 <tbody>
 <tr>
 <td>Pytest request</td>
-<td><code>.github/ISSUE_TEMPLATE/pytest_request.yml</code>; TEST ID and Fixture mode are present only here</td>
+<td><code>.github/ISSUE_TEMPLATE/pytest_request.yml</code>; TEST ID, or a group such as <code>CT-FTDI-*</code>, and Fixture mode are present only here</td>
 </tr>
 <tr>
 <td>Unittest request</td>
@@ -3197,11 +3197,11 @@ test_reports/checks/check_ollama.json
 </tr>
 <tr>
 <td>HIL constraint</td>
-<td>GitHub-hosted Runner rejects explicit HIL and marker-resolved HIL; GitHub Issue HIL requires a matching Self-hosted Runner and never falls back to Mock</td>
+<td>GitHub-hosted Runner rejects HIL; GitHub Issue HIL requires a matching Self-hosted Runner and never falls back to Mock</td>
 </tr>
 <tr>
 <td>Pytest selection</td>
-<td>A TEST ID generated in <code>test_catalog.json</code> plus <code>mock</code> or <code>hil</code> Fixture mode</td>
+<td>A TEST ID generated in <code>test_catalog.json</code>, or a group such as <code>CT-FTDI-*</code>, plus <code>mock</code> or <code>hil</code> Fixture mode</td>
 </tr>
 <tr>
 <td>Pytest-only fields</td>
@@ -3292,6 +3292,14 @@ test_reports/checks/check_ollama.json
 <td>Unified request parsing, runner routing, test, report, Issue update, and artifact workflow</td>
 </tr>
 <tr>
+<td><code>.github/workflows/github_pages.yaml</code></td>
+<td>Site deployment for a <code>v*</code> tag or a manual run</td>
+</tr>
+<tr>
+<td><code>.github/workflows/result_branch.yml</code></td>
+<td>Creates the next DB Branch <code>ct-result_NNNN</code></td>
+</tr>
+<tr>
 <td><code>test_envs/tool_github/issue_parser.py</code></td>
 <td>Issue Form and manual input normalization</td>
 </tr>
@@ -3349,8 +3357,10 @@ test_reports/checks/check_ollama.json
 │   ├── unittest_operation.md        # Unittest operation
 │   ├── test-operation/              # VS Code, AI Agent, GitHub Actions operation
 │   ├── developer-guide/             # Configuration, repository structure, extension
+│   ├── test-results/                # Test Results overview and DB Branches
 │   └── tests/
-│       ├── pytest/                  # Markdown only
+│       ├── groups/                  # Index of the group requests
+│       ├── pytest/                  # Markdown and SVG captures
 │       └── unittest/                # Markdown only
 ├── test_envs/
 │   ├── configs/
@@ -3359,31 +3369,45 @@ test_reports/checks/check_ollama.json
 │   │   ├── test_interface.toml
 │   │   ├── config_ollama.json
 │   │   └── test_rules/
-│   ├── tests/
-│   │   ├── pytest/
-│   │   └── unittest/
-│   │       ├── ct_framework/python/
-│   │       ├── python/
-│   │       ├── c_cpp/
-│   │       ├── firmware/
-│   │       └── common/
 │   ├── tool_github/
 │   │   ├── github_reporter/
 │   │   ├── issue_parser.py
+│   │   ├── latency.py
+│   │   ├── group_page.py
 │   │   └── result_site.py
 │   ├── mcp_server/
+│   │   ├── ollama_workflow.py
 │   │   ├── runner.py
 │   │   └── server.py
 │   ├── test_pipeline/
 │   │   ├── environment_setup.py
-│   │   └── pipeline.py
+│   │   ├── pipeline.py
+│   │   ├── tiered.py
+│   │   └── tiered_analysis.py
 │   └── tools/
+│       ├── capture_svg/
+│       ├── codex_escalation/
 │       ├── configuration/
+│       ├── extensions/
 │       ├── local_llm/
+│       ├── log_parser/
 │       ├── mkdocs_reporter/
 │       ├── pandoc_reporter/
 │       ├── result_normalizer/
+│       ├── test_catalog/
 │       └── test_result/
+├── test_programs/
+│   ├── pytest/
+│   │   ├── fixtures/
+│   │   ├── test_cases/
+│   │   ├── test_equipments/
+│   │   └── test_interfaces/
+│   └── unittest/
+│       ├── ct_framework/python/
+│       ├── python/
+│       ├── c_cpp/
+│       ├── firmware/
+│       └── common/
 ├── test_reports/
 │   ├── results/{pytest/test_cases,unittest}/
 │   ├── markdown/{pytest/test_cases,unittest}/

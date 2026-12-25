@@ -1071,18 +1071,18 @@ Tests come from the catalog or a scope; a run creates results and reports, not n
     CHECK --&gt; COMMENT["**Issue comment**"]
     RUN --&gt; RESULT["Result JSON, log, &lt;br/&gt; and optional coverage"]
     RESULT --&gt;|Result available| REPORT["Generate Markdown &lt;br/&gt; and requested Pandoc reports"]
-    REPORT --&gt;|Issue linked| COMMENT
-    REPORT --&gt;|MkDocs output &lt;br/&gt; selected| MKDOCS["**Copy reports** &lt;br/&gt; to docs/tests"]
+    REPORT --&gt; MKDOCS[("**DB Branch** &lt;br/&gt; ct-result_NNNN")]
+    MKDOCS --&gt; SITE["**GitHub Pages** &lt;br/&gt; Result page"]
+    SITE --&gt;|Issue linked| COMMENT
     RESULT --&gt; ARTIFACT["**test-request** &lt;br/&gt; artifact"]
     REPORT --&gt; ARTIFACT
-    MKDOCS --&gt; ARTIFACT
 
     classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
     classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a
     classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
     class ISSUE,MANUAL entry
     class RESULT,REPORT result
-    class COMMENT,MKDOCS,ARTIFACT focus</code></pre>
+    class COMMENT,SITE,ARTIFACT focus</code></pre>
 <table>
 <thead>
 <tr>
@@ -1104,8 +1104,8 @@ Tests come from the catalog or a scope; a run creates results and reports, not n
 <td>Open Actions for step logs and the <code>test-request-&lt;run-id&gt;</code> artifact. Read the result in the Issue comments when an Issue is linked.</td>
 </tr>
 <tr>
-<td><strong>Publish docs</strong></td>
-<td>Select MkDocs output to copy reports into the run’s <code>docs/tests/</code> and include them in the artifact. The separate GitHub Pages workflow deploys the site.</td>
+<td><strong>Publish the result</strong></td>
+<td>GitHub Actions saves the report in the <a href="../test-results/overview.html#db-branches">DB Branch</a>, deploys the site again, and then writes the Issue comment.</td>
 </tr>
 </tbody>
 </table>
@@ -1494,8 +1494,8 @@ An Issue request deploys the latest <code>v*</code> tag again with the new resul
 <a href="https://ahyuo79.blogspot.com/2026/01/github-pagesmkdocsreadme-2.html">Blog: Github Pages/Mkdocs/ReadMe 정리2</a> · <a href="https://ahyuo79.blogspot.com/2023/11/github-action.html">Blog: Github Action 기본사용법</a></p>
 <div class="admonition success">
 <p class="admonition-title">Browse published test results</p>
-<p>The website includes the latest 20 executions per test type and all results of GitHub requests.
-<a href="../tests/pytest/index.html">Pytest Results</a> · <a href="../tests/unittest/index.html">Unittest Results</a></p>
+<p>The website includes the latest 20 executions of <code>main</code> per test type and all results of GitHub requests.
+<a href="../test-results/overview.html">Overview</a> · <a href="../tests/pytest/index.html">Pytest Results</a> · <a href="../tests/unittest/index.html">Unittest Results</a></p>
 </div>
 </article>
 </div>
