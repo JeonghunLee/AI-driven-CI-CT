@@ -214,7 +214,7 @@
         // This section contains tasks for serving and building MkDocs documentation.
         // Each task is labeled with a "MkDocs" prefix for easy identification.
         {
-            "label": "MkDocs: Serve Local 8000",
+            "label": "MkDocs: Serve 8000",
             "type": "process",
             "command": "${config:python.defaultInterpreterPath}",
             "args": [
@@ -225,7 +225,7 @@
             "problemMatcher": []
         },
         {
-            "label": "MkDocs: Serve Local 8080",
+            "label": "MkDocs: Serve 8001",
             "type": "process",
             "command": "${config:python.defaultInterpreterPath}",
             "args": [
@@ -233,7 +233,7 @@
                 "mkdocs",
                 "serve",
                 "-a",
-                "0.0.0.0:8080"
+                "0.0.0.0:8001"
             ],
             "problemMatcher": []
         },

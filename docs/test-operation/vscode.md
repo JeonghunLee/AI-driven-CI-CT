@@ -103,8 +103,8 @@ Tasks that need a TEST ID, fixture mode, or rule ask for it in a pick list.
 | `REPORT-Mkdocs: Generate Markdown to Pytest/Unittest` | Generates pending Markdown reports and copies them to `docs/tests/` |
 | `REPORT-Pandoc: Convert Latest Markdown to HTML` | Converts the latest Markdown report to HTML |
 | `REPORT-Pandoc: Convert Latest Markdown to DOCX` | Converts the latest Markdown report to DOCX |
-| `MkDocs: Serve Local 8000` | Serves the site at `127.0.0.1:8000` |
-| `MkDocs: Serve Local 8080` | Serves the site at `0.0.0.0:8080` |
+| `MkDocs: Serve 8000` | Serves the site at `127.0.0.1:8000` |
+| `MkDocs: Serve 8001` | Serves the site at `0.0.0.0:8001` |
 | `MkDocs: Serve Remote` | Serves the site at `0.0.0.0:8000` |
 | `MkDocs: Build` / `MkDocs: Build Strict` | Builds the site; `Strict` fails on warnings |
 | `Git: Show Local Config` / `Git: Show Remotes` | Shows the local Git config or remotes |

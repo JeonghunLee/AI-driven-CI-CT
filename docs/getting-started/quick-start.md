@@ -76,7 +76,7 @@ to view the documentation and published test history locally.
     | Tasks | Run and Debug | Same as |
     | --- | --- | --- |
     | `REPORT-Mkdocs: Generate Markdown to Pytest/Unittest` | `REPORT-Mkdocs: Generate Markdown to Pytest/Unittest` | Generating Markdown for pending results and copying it to `docs/tests/` |
-    | `MkDocs: Serve Local 8000` | — | `python -m mkdocs serve` |
+    | `MkDocs: Serve 8000` | — | `python -m mkdocs serve` |
 
 See [Report Pipeline](../architecture/report-pipeline.md) for publishing steps.
 

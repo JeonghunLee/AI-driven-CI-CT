@@ -179,8 +179,8 @@ Source: `.vscode/tasks.json`
 | REPORT | `REPORT-Mkdocs: Generate Markdown to Pytest/Unittest` |
 | REPORT | `REPORT-Pandoc: Convert Latest Markdown to HTML` |
 | REPORT | `REPORT-Pandoc: Convert Latest Markdown to DOCX` |
-| MkDocs | `MkDocs: Serve Local 8000` |
-| MkDocs | `MkDocs: Serve Local 8080` |
+| MkDocs | `MkDocs: Serve 8000` |
+| MkDocs | `MkDocs: Serve 8001` |
 | MkDocs | `MkDocs: Serve Remote` |
 | MkDocs | `MkDocs: Build` |
 | MkDocs | `MkDocs: Build Strict` |

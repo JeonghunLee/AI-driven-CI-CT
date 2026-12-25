@@ -322,7 +322,7 @@ Connected VS Code feature: [Run Tasks](#run-tasks) ·
             // This section contains tasks for serving and building MkDocs documentation.
             // Each task is labeled with a "MkDocs" prefix for easy identification.
             {
-                "label": "MkDocs: Serve Local 8000",
+                "label": "MkDocs: Serve 8000",
                 "type": "process",
                 "command": "${config:python.defaultInterpreterPath}",
                 "args": [
@@ -333,7 +333,7 @@ Connected VS Code feature: [Run Tasks](#run-tasks) ·
                 "problemMatcher": []
             },
             {
-                "label": "MkDocs: Serve Local 8080",
+                "label": "MkDocs: Serve 8001",
                 "type": "process",
                 "command": "${config:python.defaultInterpreterPath}",
                 "args": [
@@ -341,7 +341,7 @@ Connected VS Code feature: [Run Tasks](#run-tasks) ·
                     "mkdocs",
                     "serve",
                     "-a",
-                    "0.0.0.0:8080"
+                    "0.0.0.0:8001"
                 ],
                 "problemMatcher": []
             },
@@ -763,8 +763,8 @@ Both Tasks disable the pytest cache provider and execute `test_programs/pytest/t
 
 | Task label | Arguments | Address / result |
 |---|---|---|
-| `MkDocs: Serve Local 8000` | `mkdocs serve` | MkDocs default local address and port 8000 |
-| `MkDocs: Serve Local 8080` | `mkdocs serve -a 0.0.0.0:8080` | All interfaces, port 8080 |
+| `MkDocs: Serve 8000` | `mkdocs serve` | MkDocs default local address and port 8000 |
+| `MkDocs: Serve 8001` | `mkdocs serve -a 0.0.0.0:8001` | All interfaces, port 8001 |
 | `MkDocs: Serve Remote ` | `mkdocs serve -a 0.0.0.0:8000` | All interfaces, port 8000 |
 | `MkDocs: Build` | `mkdocs build` | Generates the static site |
 | `MkDocs: Build Strict` | `mkdocs build --strict` | Treats build warnings as errors |
