@@ -1133,7 +1133,7 @@ The <strong>Ubuntu</strong> option matches <code>linux</code>, so assign <code>h
 <div class="admonition warning">
 <p class="admonition-title">HIL</p>
 <p>HIL requires a self-hosted runner with access to the hardware and a fixture that implements <code>hil</code>.
-The workflow passes the repository variable <code>PYTEST_HIL_ALLOW</code> to the runner.
+The workflow passes the repository variable <code>PYTEST_HIL_ALLOW</code> to the runner; a HIL request fails unless it is <code>true</code>.
 The three current CT cases use Mock implementations. Use the separate tiered pipeline on the bench machine for physical testing.</p>
 </div>
 <p><a href="../architecture/mock-qemu-hil.html">Mock / QEMU / HIL</a> · <a href="../test-framework/fixtures.html">Fixtures</a></p>
