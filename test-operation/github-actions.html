@@ -7,7 +7,7 @@
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
 <meta content="AI-driven continuous testing, architecture, and execution history" name="description"/>
 <link href="ai-agent.html" rel="prev"/>
-<link href="../tests/groups/index.html" rel="next"/>
+<link href="../test-results/overview.html" rel="next"/>
 <link href="../imgs/logo.jpg" rel="icon"/>
 <meta content="mkdocs-1.6.1, mkdocs-material-9.8.3" name="generator"/>
 <title>GitHub - AI-driven CI/CT</title>
@@ -734,6 +734,18 @@
           </label>
 <ul class="md-nav__list" data-md-scrollfix="">
 <li class="md-nav__item">
+<a class="md-nav__link" href="../test-results/overview.html">
+<span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="../tests/groups/index.html">
 <span class="md-ellipsis">
     
@@ -1390,7 +1402,7 @@ The comment shows the measured waveforms and links to the full result page on th
 <td>Yes</td>
 </tr>
 <tr>
-<td><a href="#site-branches"><code>ct-results</code> branch</a></td>
+<td><a href="#site-branches"><code>ct-result_0000</code> branch</a></td>
 <td>Markdown reports and SVG captures</td>
 <td>Yes</td>
 </tr>
@@ -1411,7 +1423,7 @@ The artifact contains the outputs generated for the request, such as result JSON
 The site shows both branches as one. MkDocs reads only the <code>docs/</code> folder, so GitHub Actions puts the files of both branches there before the build.</p>
 <pre class="mermaid"><code>flowchart LR
     MAIN["**main** &lt;br/&gt; Latest version tag"] --&gt;|Documentation| DOCS["docs/ &lt;br/&gt; in GitHub Actions"]
-    RESULTS[("**ct-results** &lt;br/&gt; Test Results")] --&gt;|docs/tests| DOCS
+    RESULTS[("**ct-result_0000** &lt;br/&gt; Test Results")] --&gt;|docs/tests| DOCS
     DOCS --&gt; INDEX["Refresh the &lt;br/&gt; Test Results indexes"] --&gt; BUILD["mkdocs build &lt;br/&gt; strict"]
     BUILD --&gt; PAGES["gh-pages"] --&gt; SITE["**GitHub Pages**"]
 
@@ -1436,7 +1448,7 @@ The site shows both branches as one. MkDocs reads only the <code>docs/</code> fo
 <td>You</td>
 </tr>
 <tr>
-<td><code>ct-results</code></td>
+<td><code>ct-result_0000</code></td>
 <td><strong>Test Results</strong> database: reports and SVG captures of the GitHub requests</td>
 <td>GitHub Actions, after each request with a result</td>
 </tr>
@@ -1466,9 +1478,10 @@ The site shows both branches as one. MkDocs reads only the <code>docs/</code> fo
 </tbody>
 </table>
 <div class="admonition warning">
-<p class="admonition-title">Keep <code>ct-results</code> and <code>gh-pages</code></p>
-<p>Do not merge, edit, or delete these branches. <code>ct-results</code> holds the only permanent copy of these Test Results, and the captures in the Issue comments link to it.</p>
+<p class="admonition-title">Keep <code>ct-result_0000</code> and <code>gh-pages</code></p>
+<p>Do not merge, edit, or delete these branches. <code>ct-result_0000</code> holds the only permanent copy of these Test Results, and the captures in the Issue comments link to it.</p>
 </div>
+<p>All result branches and how to add one: <a href="../test-results/overview.html#result-branches">Test Results Overview</a></p>
 <div class="admonition note">
 <p class="admonition-title">Local preview</p>
 <p><code>mkdocs serve</code> shows only the files of your working folder. The Test Results of the GitHub requests are on this site: <a href="../tests/groups/index.html">Group</a> · <a href="../tests/pytest/index.html">Pytest</a> · <a href="../tests/unittest/index.html">Unittest</a>.</p>
@@ -1509,13 +1522,13 @@ An Issue request deploys the latest <code>v*</code> tag again with the new resul
               </div>
 </div>
 </a>
-<a aria-label="Next: Group Results" class="md-footer__link md-footer__link--next" href="../tests/groups/index.html">
+<a aria-label="Next: Overview" class="md-footer__link md-footer__link--next" href="../test-results/overview.html">
 <div class="md-footer__title">
 <span class="md-footer__direction">
                 Next
               </span>
 <div class="md-ellipsis">
-                Group Results
+                Overview
               </div>
 </div>
 <div class="md-footer__button md-icon">
