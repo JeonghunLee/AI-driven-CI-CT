@@ -278,8 +278,9 @@ The authoritative package versions are defined in `requirements.txt`.
     │   ├── config_ollama.json          # Ollama settings
     │   ├── check_envs.json             # Detected OS and Python status
     │   ├── check_ollama.json           # Detected Ollama status
-    │   ├── test_config.json            # AI Agent rule commands
-    │   └── test_rules/                 # AI Agent YAML rules
+    │   ├── test_equipments.toml        # Test equipment and USB IDs
+    │   ├── test_interface.toml         # UART, USB, Network settings
+    │   └── test_rules/                 # AI Agent TOML rules
     ├── mcp_server/                     # MCP server and Ollama workflow
     ├── tool_github/
     │   ├── github_reporter/            # GitHub Issue result reporting

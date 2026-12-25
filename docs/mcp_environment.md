@@ -23,8 +23,8 @@ Source: `test_envs/mcp_server/`
 | Run | `run_test_pytest` | Runs one allowlisted Pytest CT and returns its normalized result and report paths |
 | Run | `run_test_unittest` | Runs all Unittest tests, CT Framework Python, or another allowlisted extension scope |
 | Run | `run_test_all` | Runs `run_test_pytest` and `run_test_unittest` sequentially |
-| Rule | `get_ollama_test_plan` | Reads and validates the command-selected YAML rule registered in `test_config.json` without executing it |
-| Rule | `run_ollama_test_workflow` | Runs the command-selected YAML rule's allowlisted Pytest and Unittest selections, then generates Markdown and optional DOCX/HTML reports |
+| Rule | `get_ollama_test_plan` | Reads and validates the command-selected TOML rule in `test_rules/` without executing it |
+| Rule | `run_ollama_test_workflow` | Runs the command-selected TOML rule's allowlisted Pytest and Unittest selections, then generates Markdown and optional DOCX/HTML reports |
 | Report | `update_latest_result` | Reads the latest normalized result and log and updates Markdown or Pandoc DOCX/HTML outputs |
 | Report | `update_mkdocs` | Publishes the latest generated Markdown into `docs/tests` |
 
@@ -60,8 +60,7 @@ Open the Command Palette, run `MCP: List Servers`, and start `ai-driven-ci-ct`.
       "env": {
         "TEST_NAME": "local_01",
         "PYTEST_HIL_ALLOW": "false",
-        "MKDOC_UPDATE": "false",
-        "OLLAMA_TEST_CONFIG": "${workspaceFolder}/test_envs/configs/test_config.json"
+        "MKDOC_UPDATE": "false"
       }
     }
   }
@@ -73,7 +72,6 @@ Open the Command Palette, run `MCP: List Servers`, and start `ai-driven-ci-ct`.
 | `TEST_NAME` | `local_01` | Unique server name recorded in results, such as `local_02` or `hil_lab_01` |
 | `PYTEST_HIL_ALLOW` | `false` | Allows Pytest HIL execution. See [HIL Safety](#hil-safety) |
 | `MKDOC_UPDATE` | `false` | Allows `update_mkdocs` to update `docs/tests` |
-| `OLLAMA_TEST_CONFIG` | `test_envs/configs/test_config.json` | Maps rule commands to YAML files under `test_rules/` |
 
 ![VS Code MCP servers](./imgs/vscode_mcp_00.png)
 
@@ -96,11 +94,12 @@ Open the Command Palette, run `MCP: List Servers`, and start `ai-driven-ci-ct`.
 
 <br/>
 
-`OLLAMA_TEST_CONFIG` selects `test_config.json`, which maps commands such as `default`, `all`, `uart`, `usb`, and `network` to YAML files under `test_rules/`.
+Each TOML file in `test_envs/configs/test_rules/` is a command with the name of the file: `all` and `uart`. `default` is `uart`.
+Add a file such as `fpga.toml` to get the command `fpga`; it needs no registration.
 An AI Agent passes the command to `get_ollama_test_plan` or `run_ollama_test_workflow`.
 
 !!! warning "Registered commands only"
-    The MCP server rejects unregistered commands and any YAML target outside `test_rules/`.
+    The MCP server rejects a command without a file in `test_rules/`.
 
 | Entry | Command | Output |
 |---|---|---|

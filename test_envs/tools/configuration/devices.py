@@ -8,16 +8,24 @@ from pathlib import Path
 from typing import Any
 
 from test_envs.tools.configuration import CONFIG_DIR
+from test_envs.tools.configuration.usb_devices import connected_devices
 
 EQUIPMENTS_PATH = CONFIG_DIR / "test_equipments.toml"
 INTERFACE_PATH = CONFIG_DIR / "test_interface.toml"
 
 
+def _load(path: Path) -> dict[str, Any]:
+    try:
+        return tomllib.loads(path.read_text(encoding="utf-8"))
+    except (OSError, tomllib.TOMLDecodeError) as error:
+        raise RuntimeError(f"Invalid configuration: {path.name}: {error}") from error
+
+
 def _section(path: Path, name: str) -> dict[str, Any]:
     try:
-        return dict(tomllib.loads(path.read_text(encoding="utf-8"))[name])
-    except (OSError, tomllib.TOMLDecodeError, KeyError) as error:
-        raise RuntimeError(f"Invalid configuration: {path.name}: [{name}]: {error}") from error
+        return dict(_load(path)[name])
+    except KeyError as error:
+        raise RuntimeError(f"Invalid configuration: {path.name}: [{name}] is missing") from error
 
 
 def interface_config(name: str) -> dict[str, Any]:
@@ -38,3 +46,15 @@ def equipment_usb_numbers(name: str) -> tuple[int, int]:
     """Return the vendor and the product number of one equipment."""
     vendor, product = equipment_config(name)["usb_id"].split(":")
     return int(vendor, 16), int(product, 16)
+
+
+def equipment_status() -> dict[str, dict[str, Any]]:
+    """Return every equipment in the file and how many of it are connected now."""
+    found = [usb_id for usb_id, _ in connected_devices()]
+    configured = {name: equipment_config(name) for name in _load(EQUIPMENTS_PATH)}
+    return {name: {**entry, "connected": found.count(entry["usb_id"])} for name, entry in configured.items()}
+
+
+if __name__ == "__main__":
+    for name, entry in equipment_status().items():
+        print(f"{name}: {entry['name']} ({entry['usb_id']}), connected: {entry['connected']}")

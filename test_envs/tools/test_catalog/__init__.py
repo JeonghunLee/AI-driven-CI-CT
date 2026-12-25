@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[3]
 TEST_CASE_ROOT = ROOT / "test_programs" / "pytest" / "test_cases"
 CATALOG_PATH = TEST_CASE_ROOT / "test_catalog.json"
 TASKS_PATH = ROOT / ".vscode" / "tasks.json"
+RULES_DIR = ROOT / "test_envs" / "configs" / "test_rules"
 PYTEST_ISSUE_TEMPLATE_PATH = ROOT / ".github" / "ISSUE_TEMPLATE" / "pytest_request.yml"
 WORKFLOW_PATH = ROOT / ".github" / "workflows" / "continuous-test.yml"
 REQUIRED_FIELDS = ("test_id", "category", "fixture_id", "fixture_mode")
@@ -113,6 +114,9 @@ def _sync_tasks(test_ids: list[str]) -> None:
         text,
         TASKS_PATH,
     )
+    rules = ["default", *sorted(path.stem.lower() for path in RULES_DIR.glob("*.toml"))]
+    options = "[\n" + ",\n".join(f'                "{rule}"' for rule in rules) + "\n            ]"
+    text = _replace(r'("id"\s*:\s*"ollamaTestCommand".*?"options"\s*:\s*)\[.*?\]', rf"\g<1>{options}", text, TASKS_PATH)
     TASKS_PATH.write_text(text, encoding="utf-8")
 
 

@@ -42,13 +42,13 @@ flowchart LR
 
 <br/>
 
-`test_envs/configs/test_config.json` maps `default`, `all`, `uart`, `usb`,
-and `network` to YAML rules in `test_rules/`. Review tests and artifact options
+Each TOML file in `test_envs/configs/test_rules/` is a rule, and its file name is the command:
+`all` and `uart`. `default` is `uart`. Review tests and artifact options
 with `get_ollama_test_plan` before executing a rule through
 `run_ollama_test_workflow`. 
 
 !!! note "Model"
-    The model must be available in Ollama, and the rule's `agent.model` must match the currently selected model.
+    The model must be available in Ollama. Every rule uses `selected_model` in `config_ollama.json`.
 
 !!! info "Codex escalation"
     Ollama uses Pytest results and logs to suggest failure causes and follow-up checks.

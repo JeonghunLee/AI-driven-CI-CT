@@ -370,9 +370,7 @@
             "options": [
                 "default",
                 "all",
-                "uart",
-                "usb",
-                "network"
+                "uart"
             ],
             "default": "default"
         }

@@ -4,7 +4,7 @@
 
 !!! abstract "AI Agent"
     Connect the `ai-driven-ci-ct` server in the MCP client and inspect the runtime and allowed test scopes.
-    You can run a **registered YAML rule** or select an **individual test**.
+    You can run a **TOML rule** or select an **individual test**.
     [MCP connection](../mcp_environment.md) · [Ollama setup](../local_llm_environment.md)
 
 !!! success "AI Agent = Remote Test through MCP"
@@ -60,7 +60,7 @@ flowchart TD
 | --- | --- |
 | **Check readiness** | `get_test_envs` reports Python, Ollama, Pandoc, and permission status. |
 | **Run an individual test** | Choose a TEST ID or Unittest scope from `get_test_list_all` and call the corresponding run tool. |
-| **Run a registered rule** | Preview a rule such as `uart`, `usb`, or `network` with `get_ollama_test_plan` and execute it with `run_ollama_test_workflow`. |
+| **Run a registered rule** | Preview a rule such as `uart` or `all` with `get_ollama_test_plan` and execute it with `run_ollama_test_workflow`. |
 | **Review or publish** | Read the returned status and artifact paths. HIL requires `PYTEST_HIL_ALLOW=true` and a compatible fixture. Updating `docs/tests/` through `update_mkdocs` requires `MKDOC_UPDATE=true`. |
 
 ## Remote Test through MCP
@@ -170,15 +170,15 @@ An HTTP endpoint needs all of the following before it is safe to expose:
 ## Run a registered rule
 
 1. Use `get_test_envs` to check the Python virtual environment, Ollama server, and model status.
-2. Pass `uart`, `usb`, `network`, `all`, or `default` to `get_ollama_test_plan`.
+2. Pass `uart`, `all`, or `default` to `get_ollama_test_plan`.
    Check the test target, fixture mode, and report formats.
 3. Call `run_ollama_test_workflow` with the same command.
    Inspect the returned status and result paths for each test.
 
 !!! warning "Before running a rule"
     Start the Ollama server and install the selected model.
-    The YAML `agent.model` must match `selected_model` in `config_ollama.json`.
-    The rules are selected in `test_envs/configs/test_config.json`.
+    Every rule uses `selected_model` in `config_ollama.json`.
+    Edit or add the rules in `test_envs/configs/test_rules/`.
 
 [Configuration](../developer-guide/configuration.md)
 

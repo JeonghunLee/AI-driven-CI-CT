@@ -2,6 +2,7 @@ import json
 import unittest
 from pathlib import Path
 
+from test_envs.mcp_server.runner import ollama_test_rules
 from test_envs.tools.test_catalog import catalog_tests, test_groups as groups_of
 
 
@@ -196,7 +197,7 @@ class VSCodeLocalLLMContractTests(unittest.TestCase):
                 "${input:ollamaTestCommand}",
             ],
         )
-        self.assertEqual(picker["options"], ["default", "all", "uart", "usb", "network"])
+        self.assertEqual(picker["options"], ["default", *ollama_test_rules()])
         self.assertEqual(picker["default"], "default")
 
     def test_report_tasks_include_html_and_docx(self) -> None:

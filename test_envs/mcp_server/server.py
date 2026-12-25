@@ -70,7 +70,7 @@ def get_test_list_all() -> dict[str, object]:
 
 @mcp.tool()
 def get_ollama_test_plan(command: str = "") -> dict[str, object]:
-    """Read a command-selected Ollama test rule registered in test_config.json without executing it."""
+    """Read a command-selected Ollama test rule in test_rules/ without executing it."""
     return ollama_test_plan(command)
 
 

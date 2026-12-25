@@ -6,9 +6,9 @@ import sys
 import time
 
 from test_envs.tools.configuration.devices import equipment_config
+from test_envs.tools.configuration.usb_devices import usb_id_of
 
 from ...output_permission import require_output_permission
-from ...usb_id import usb_id_of
 from ..waveform_math import Impedance, LogicCapture, ScopeCapture
 
 _DONE = 2

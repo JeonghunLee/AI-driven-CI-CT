@@ -8,16 +8,20 @@
 
 <br/>
 
+| Format | Role | Who changes it |
+| --- | --- | --- |
+| **TOML** | Settings of the tests | You. A change is used in the next run |
+| JSON | Settings and results that the programs read and write | The Setup and Check tasks, or you |
+
 | File | Settings |
 | --- | --- |
-| `config_env.json` | Execution OS and result time zone. Repository defaults are `auto` and `Asia/Seoul`. |
+| **`test_equipments.toml`** | [Name and USB ID of the test equipment](#test-equipment-and-interfaces) |
+| **`test_interface.toml`** | [UART, USB, and Network settings](#test-equipment-and-interfaces) |
+| **`test_rules/*.toml`** | [Tests and reports of an Ollama workflow](#ollama-test-rules) |
+| `config_env.json` | Execution OS and result time zone. Repository defaults are `auto` and `Asia/Seoul` |
 | `config_ollama.json` | Ollama URL, model, default analysis prompt, timeout, and retries |
-| `test_config.json` | Maps commands such as `default`, `all`, `uart`, `usb`, and `network` to Ollama rule files |
-| `test_equipments.toml` | [Name and USB ID of the test equipment](#test-equipment-and-interfaces) |
-| `test_interface.toml` | [UART, USB, and Network settings](#test-equipment-and-interfaces) |
-| `test_rules/*.yaml` | Tests and reports to include in an Ollama workflow |
+| `check_envs.json`, `check_ollama.json` | Results of the environment and Ollama checks. Do not edit |
 | `ct.example.json` | Example profile for firmware staging, QEMU boot, flashing, and physical measurements |
-| `check_envs.json`, `check_ollama.json` | Environment and Ollama check results |
 
 ## Test equipment and interfaces
 
@@ -57,6 +61,49 @@ The pytest fixtures read `test_equipments.toml` and `test_interface.toml`:
     port = 9000
     ```
 
+Find out which equipment of the file is connected now:
+
+```powershell
+python -m test_envs.tools.configuration.devices
+```
+
+```text
+digilent: Analog Discovery 2 (0403:6014), connected: 1
+ftdi: FT2232H (0403:6010), connected: 1
+```
+
+## Ollama test rules
+
+<br/>
+
+Each file in `test_rules/` is one rule. **The file name is the command**, so a new file needs no registration.
+
+```toml
+[selection.pytest]
+mode = "selected"  # all, selected
+test_ids = ["CT-UART-001"]
+fixture_mode = "mock"  # marker, mock, hil
+
+[selection.unittest]
+mode = "selected"  # all, selected
+scopes = ["ct_framework_python"]
+
+[reports]
+markdown = true
+pandoc = "both"  # none, docx, html, both
+
+[execution]
+coverage = "none"  # none, terminal, html
+timeout_seconds = 3600
+```
+
+| Goal | How |
+| --- | --- |
+| Run a rule | `python -m test_envs.mcp_server.ollama_workflow --command uart` |
+| Add a rule | Copy `uart.toml` to `fpga.toml`, change `test_ids`, and run `--command fpga` |
+| Show it in the VS Code Task | Run `python -m test_envs.tools.test_catalog` |
+| Change the model | `selected_model` in `config_ollama.json`, for all rules |
+
 ## Inspect the current settings
 
 <br/>
@@ -75,7 +122,6 @@ Run these commands from the repository root with the Python virtual environment 
 | `TEST_ENV_CONFIG` | Override the OS and time zone configuration path |
 | `LOCAL_LLM_CONFIG` | Override the Ollama analysis configuration path |
 | `OLLAMA_URL`, `OLLAMA_MODEL` | Override the Ollama URL and model |
-| `OLLAMA_TEST_CONFIG` | Override the Ollama workflow command map path |
 | `PYTEST_HIL_ALLOW=true` | Enable HIL for every entry point: pytest CT (CLI, VS Code, GitHub), MCP requests, and the tiered pipeline's physical bench |
 | `EQUIPMENT_OUTPUT_ALLOW=true` | Let the Digilent output checks drive pins or the V+ supply. HIL permission is also needed |
 | `MKDOC_UPDATE=true` | Allow MCP to update result documents under `docs/tests/` |

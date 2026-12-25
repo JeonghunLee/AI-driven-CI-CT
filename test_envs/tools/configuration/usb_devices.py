@@ -1,4 +1,4 @@
-"""Find the USB ID of connected equipment without opening it."""
+"""Find the connected USB devices without opening them."""
 
 from __future__ import annotations
 
@@ -26,13 +26,18 @@ def _windows_devices() -> list[tuple[str, str]]:
 
 def _linux_devices() -> list[tuple[str, str]]:
     devices = []
-    for path in _LINUX_DEVICES.glob("*/serial"):
+    for path in _LINUX_DEVICES.glob("*/idVendor"):
         vendor, product = ((path.parent / name).read_text().strip() for name in ("idVendor", "idProduct"))
-        devices.append((f"{vendor}:{product}", path.read_text().strip()))
+        serial = path.with_name("serial")
+        devices.append((f"{vendor}:{product}", serial.read_text().strip() if serial.is_file() else ""))
     return devices
+
+
+def connected_devices() -> list[tuple[str, str]]:
+    """Return the USB ID and the serial number of each connected device."""
+    return _windows_devices() if sys.platform == "win32" else _linux_devices()
 
 
 def usb_id_of(serial: str) -> str:
     """Return `vendor:product` of the USB device with this serial number, or an empty text."""
-    devices = _windows_devices() if sys.platform == "win32" else _linux_devices()
-    return next((usb_id for usb_id, value in devices if value.upper() == serial.upper()), "")
+    return next((usb_id for usb_id, value in connected_devices() if serial and value.upper() == serial.upper()), "")

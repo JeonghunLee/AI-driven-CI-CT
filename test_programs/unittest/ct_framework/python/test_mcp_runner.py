@@ -77,19 +77,20 @@ class MCPRunnerTests(unittest.TestCase):
 
     def test_ollama_test_plan_uses_allowlisted_targets_and_reports(self) -> None:
         plan = ollama_test_plan()
-        self.assertEqual(plan["agent"]["provider"], "ollama")
         self.assertEqual(plan["selection"]["pytest"]["test_ids"], ["CT-UART-001"])
         self.assertEqual(plan["selection"]["unittest"]["scopes"], ["ct_framework_python"])
         self.assertTrue(plan["reports"]["markdown"])
         self.assertEqual(plan["reports"]["pandoc"], "both")
 
-    def test_ollama_test_config_selects_registered_rules(self) -> None:
-        rules = ollama_test_rules()
-        self.assertEqual(rules["default_command"], "default")
-        self.assertEqual(ollama_test_plan("usb")["selection"]["pytest"]["test_ids"], ["CT-USB-001"])
-        self.assertEqual(ollama_test_plan_path("network").name, "test_ollama_network.yaml")
-        with self.assertRaisesRegex(ValueError, "Ollama test command"):
-            ollama_test_plan("unknown")
+    def test_each_rule_file_is_a_command(self) -> None:
+        self.assertEqual(list(ollama_test_rules()), ["all", "uart"])
+        for name in ("default", *ollama_test_rules()):
+            self.assertIn("selection", ollama_test_plan(name))
+        self.assertEqual(ollama_test_plan_path("default"), ollama_test_plan_path("uart"))
+        self.assertEqual(ollama_test_plan("all")["selection"]["pytest"]["mode"], "all")
+        for name in ("unknown", "../config_ollama"):
+            with self.assertRaisesRegex(ValueError, "Ollama test command"):
+                ollama_test_plan(name)
 
     def test_ollama_test_plan_reports_progress_for_each_request(self) -> None:
         progress: list[str] = []

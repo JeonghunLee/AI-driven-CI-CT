@@ -3,8 +3,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from test_envs.tools.configuration import devices
-from test_programs.pytest.test_equipments import usb_id
+from test_envs.tools.configuration import devices, usb_devices
 from test_programs.pytest.test_interfaces.network import MockNetworkInterface
 from test_programs.pytest.test_interfaces.uart import MockUARTInterface
 from test_programs.pytest.test_interfaces.usb import MockUSBInterface
@@ -42,9 +41,11 @@ class UsbIdTests(unittest.TestCase):
         device.mkdir()
         for name, value in (("serial", "ABC123"), ("idVendor", "0403"), ("idProduct", "6014")):
             (device / name).write_text(f"{value}\n", encoding="utf-8")
-        with patch.object(usb_id, "_LINUX_DEVICES", ROOT), patch.object(usb_id.sys, "platform", "linux"):
-            self.assertEqual(usb_id.usb_id_of("abc123"), "0403:6014")
-            self.assertEqual(usb_id.usb_id_of("other"), "")
+        with patch.object(usb_devices, "_LINUX_DEVICES", ROOT), patch.object(usb_devices.sys, "platform", "linux"):
+            self.assertEqual(usb_devices.usb_id_of("abc123"), "0403:6014")
+            self.assertEqual(usb_devices.usb_id_of("other"), "")
+            self.assertEqual(devices.equipment_status()["digilent"]["connected"], 1)
+            self.assertEqual(devices.equipment_status()["ftdi"]["connected"], 0)
 
 
 if __name__ == "__main__":

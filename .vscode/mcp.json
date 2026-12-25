@@ -11,8 +11,7 @@
       "env": {
         "TEST_NAME": "local_01",
         "PYTEST_HIL_ALLOW": "false",
-        "MKDOC_UPDATE": "false",
-        "OLLAMA_TEST_CONFIG": "${workspaceFolder}/test_envs/configs/test_config.json"
+        "MKDOC_UPDATE": "false"
       }
     }
   }

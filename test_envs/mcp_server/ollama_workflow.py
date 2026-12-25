@@ -9,11 +9,11 @@ from .runner import run_ollama_test_plan
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Run an Ollama MCP test rule from test_config.json")
+    parser = argparse.ArgumentParser(description="Run an Ollama MCP test rule from test_envs/configs/test_rules")
     parser.add_argument(
         "--command",
         default="",
-        help="Command registered in test_envs/configs/test_config.json; empty uses default_command",
+        help="File name in test_envs/configs/test_rules without .toml; empty uses uart",
     )
     args = parser.parse_args()
     result = run_ollama_test_plan(

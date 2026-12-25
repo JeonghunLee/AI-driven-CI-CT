@@ -5,14 +5,14 @@ import os
 import subprocess
 import sys
 import threading
+import tomllib
 from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any, Callable, Literal
 
-import yaml
-
 from test_envs.test_pipeline.pipeline import run as run_pipeline
-from test_envs.tools.configuration import build_check
+from test_envs.tools.configuration import CONFIG_DIR, build_check
+from test_envs.tools.configuration.devices import equipment_status
 from test_envs.tools.pandoc_reporter import REFERENCE_DOC, convert, pandoc_executable
 from test_envs.tools.result_normalizer import ResultStore
 from test_envs.tools.test_catalog import catalog_by_id, catalog_tests
@@ -25,7 +25,8 @@ CoverageMode = Literal["none", "terminal", "html"]
 PandocFormat = Literal["none", "docx", "html", "both"]
 
 ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_OLLAMA_TEST_CONFIG_PATH = ROOT / "test_envs" / "configs" / "test_config.json"
+RULES_DIR = CONFIG_DIR / "test_rules"
+DEFAULT_RULE = "uart"
 UNITTEST_SCOPES = {
     "all": "test_programs/unittest",
     "ct_framework_python": "test_programs/unittest/ct_framework/python",
@@ -93,82 +94,39 @@ def ollama_test_plan(command: str = "") -> dict[str, Any]:
     """Load a command-selected Ollama MCP test rule without executing it."""
     path = ollama_test_plan_path(command)
     try:
-        raw = yaml.safe_load(path.read_text(encoding="utf-8"))
-    except (OSError, yaml.YAMLError) as error:
+        raw = tomllib.loads(path.read_text(encoding="utf-8"))
+    except (OSError, tomllib.TOMLDecodeError) as error:
         raise RuntimeError(f"Invalid Ollama test plan: {path}: {error}") from error
-    if not isinstance(raw, dict):
-        raise RuntimeError("Invalid Ollama test plan: root must be a mapping")
     return _validate_ollama_test_plan(raw)
 
 
-def ollama_test_config_path() -> Path:
-    configured = os.getenv("OLLAMA_TEST_CONFIG", "").strip()
-    if not configured:
-        return DEFAULT_OLLAMA_TEST_CONFIG_PATH
-    path = Path(configured)
-    return path if path.is_absolute() else ROOT / path
+def ollama_test_rules() -> dict[str, Path]:
+    """Return each rule in `test_rules/`. The file name is the command, so a new file needs no registration."""
+    return {path.stem.lower(): path for path in sorted(RULES_DIR.glob("*.toml"))}
 
 
-def ollama_test_rules() -> dict[str, object]:
-    path = ollama_test_config_path()
-    try:
-        raw = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as error:
-        raise RuntimeError(f"Invalid Ollama test configuration: {path}: {error}") from error
-    if not isinstance(raw, dict) or raw.get("version") != 1:
-        raise RuntimeError("Invalid Ollama test configuration: version must be 1")
-    ollama = raw.get("ollama")
-    if not isinstance(ollama, dict):
-        raise RuntimeError("Invalid Ollama test configuration: ollama must be a mapping")
-    commands = ollama.get("commands")
-    default_command = ollama.get("default_command")
-    rules_directory = ollama.get("rules_directory")
-    if (
-        not isinstance(commands, dict)
-        or not all(isinstance(key, str) and isinstance(value, str) for key, value in commands.items())
-        or not isinstance(default_command, str)
-        or default_command not in commands
-        or not isinstance(rules_directory, str)
-        or not rules_directory
-    ):
-        raise RuntimeError("Invalid Ollama test configuration: commands, default_command, and rules_directory are required")
-    return {
-        "default_command": default_command,
-        "rules_directory": rules_directory,
-        "commands": commands,
-    }
+def _rule_name(command: str) -> str:
+    name = command.strip().lower()
+    return DEFAULT_RULE if name in {"", "default"} else name
 
 
 def ollama_test_plan_path(command: str = "") -> Path:
     rules = ollama_test_rules()
-    commands = rules["commands"]
-    if not isinstance(commands, dict):
-        raise RuntimeError("Invalid Ollama test configuration: commands must be a mapping")
-    default_command = rules["default_command"]
-    requested = command.strip().lower() or default_command
-    rule_name = commands.get(requested)
-    if not isinstance(rule_name, str):
-        raise ValueError(f"Ollama test command must be one of: {', '.join(sorted(commands))}")
-    if Path(rule_name).name != rule_name or Path(rule_name).suffix not in {".yaml", ".yml"}:
-        raise RuntimeError("Invalid Ollama test configuration: rule file must be a YAML filename")
-    rules_root = (ollama_test_config_path().parent / str(rules["rules_directory"])).resolve()
-    candidate = (rules_root / rule_name).resolve()
-    if rules_root not in candidate.parents:
-        raise RuntimeError("Invalid Ollama test configuration: rule must remain inside rules_directory")
-    return candidate
+    path = rules.get(_rule_name(command))
+    if path is None:
+        raise ValueError(f"Ollama test command must be one of: {', '.join(['default', *rules])}")
+    return path
 
 
 def run_ollama_test_plan(
     command: str = "",
     progress: Callable[[str], None] | None = None,
 ) -> dict[str, object]:
-    """Execute the allowlisted test and report workflow selected by test_config.json."""
+    """Execute the allowlisted test and report workflow of one rule in `test_rules/`."""
     plan = ollama_test_plan(command)
     ollama = build_check().get("ollama", {})
     if not isinstance(ollama, dict) or not ollama.get("available") or not ollama.get("selected_model_installed"):
         raise RuntimeError("Ollama must be available with the selected model before running the selected test rule")
-    if plan["agent"]["model"] != ollama.get("selected_model"):
-        raise RuntimeError("Selected Ollama test rule agent.model must match config_ollama.json selected_model")
 
     selection = plan["selection"]
     reports = plan["reports"]
@@ -216,7 +174,7 @@ def run_ollama_test_plan(
         notify(f"[{current}/{total}] Unittest {scope}: {result.get('status', 'UNKNOWN')}")
     notify("Workflow completed")
     return {
-        "command": command.strip().lower() or str(ollama_test_rules()["default_command"]),
+        "command": _rule_name(command),
         "plan_path": _relative(ollama_test_plan_path(command)),
         "ollama_model": ollama.get("selected_model"),
         "selection": selection,
@@ -243,12 +201,9 @@ def test_environment() -> dict[str, object]:
         "transport": "stdio",
         "pytest_hil_allow": _enabled("PYTEST_HIL_ALLOW"),
         "mkdoc_update": _enabled("MKDOC_UPDATE"),
-        "ollama_test_config": _relative(ollama_test_config_path()),
-        "ollama_test_rules": {
-            name: _relative(ollama_test_plan_path(name))
-            for name in ollama_test_rules()["commands"]
-        },
+        "ollama_test_rules": {name: _relative(path) for name, path in ollama_test_rules().items()},
     }
+    check["equipments"] = equipment_status()
     return check
 
 
@@ -420,16 +375,11 @@ def _pytest_command(request: TestRequest) -> list[str]:
 
 
 def _validate_ollama_test_plan(raw: dict[str, Any]) -> dict[str, Any]:
-    if raw.get("version") != 1:
-        raise RuntimeError("Invalid Ollama test plan: version must be 1")
-    agent = raw.get("agent")
     selection = raw.get("selection")
     reports = raw.get("reports")
     execution = raw.get("execution")
-    if not all(isinstance(value, dict) for value in (agent, selection, reports, execution)):
-        raise RuntimeError("Invalid Ollama test plan: agent, selection, reports, and execution must be mappings")
-    if agent.get("provider") != "ollama" or not isinstance(agent.get("model"), str) or not agent["model"].strip():
-        raise RuntimeError("Invalid Ollama test plan: agent must configure provider 'ollama' and a model")
+    if not all(isinstance(value, dict) for value in (selection, reports, execution)):
+        raise RuntimeError("Invalid Ollama test plan: selection, reports, and execution are required")
     pytest_plan = selection.get("pytest")
     unittest_plan = selection.get("unittest")
     if not isinstance(pytest_plan, dict) or not isinstance(unittest_plan, dict):
@@ -464,8 +414,6 @@ def _validate_ollama_test_plan(raw: dict[str, Any]) -> dict[str, Any]:
     if isinstance(timeout_seconds, bool) or not isinstance(timeout_seconds, int) or not 1 <= timeout_seconds <= 3600:
         raise RuntimeError("Invalid Ollama test plan: timeout_seconds must be between 1 and 3600")
     return {
-        "version": 1,
-        "agent": {"provider": "ollama", "model": agent["model"].strip()},
         "selection": {
             "pytest": {"mode": pytest_mode, "test_ids": pytest_ids, "fixture_mode": fixture_mode},
             "unittest": {"mode": unittest_mode, "scopes": unittest_scopes},

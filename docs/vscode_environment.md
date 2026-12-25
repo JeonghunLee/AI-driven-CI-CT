@@ -478,9 +478,7 @@ Connected VS Code feature: [Run Tasks](#run-tasks) ·
                 "options": [
                     "default",
                     "all",
-                    "uart",
-                    "usb",
-                    "network"
+                    "uart"
                 ],
                 "default": "default"
             }
@@ -781,12 +779,12 @@ Both Tasks disable the pytest cache provider and execute `test_programs/pytest/t
 
 | Task label | Entry point | Command input | Execution flow |
 |---|---|---|---|
-| `TEST AI Agent: Ollama MCP Workflow` | `test_envs.mcp_server.ollama_workflow` | `${input:ollamaTestCommand}` | Resolves the registered rule from `test_config.json`, runs allowlisted Pytest and Unittest targets, then creates Markdown and Pandoc DOCX/HTML reports |
+| `TEST AI Agent: Ollama MCP Workflow` | `test_envs.mcp_server.ollama_workflow` | `${input:ollamaTestCommand}` | Reads the rule from `test_rules/`, runs allowlisted Pytest and Unittest targets, then creates Markdown and Pandoc DOCX/HTML reports |
 
 !!! info "Rules"
     The Task prints progress for each selected Pytest TEST ID and Unittest scope.
     `all` runs every cataloged Pytest TEST ID and the complete Unittest scope;
-    `default`, `uart`, `usb`, and `network` use their mapped YAML rules under `test_envs/configs/test_rules`.
+    `default` and `uart` use the TOML rule `uart.toml` in `test_envs/configs/test_rules`.
 
 <br/>
 
@@ -833,7 +831,7 @@ Both Tasks disable the pytest cache provider and execute `test_programs/pytest/t
 |---|---|---|---|---|
 | `testCaseId` | `pickString` | Generated from `test_catalog.json` | First registered TEST ID | `TEST CASE: TEST ID` |
 | `fixtureMode` | `pickString` | `marker`, `mock`, `hil` | `marker` | Both TEST CASE Tasks |
-| `ollamaTestCommand` | `pickString` | `default`, `all`, `uart`, `usb`, `network` | `default` | `TEST AI Agent: Ollama MCP Workflow` |
+| `ollamaTestCommand` | `pickString` | `default`, `all`, `uart` | `default` | `TEST AI Agent: Ollama MCP Workflow` |
 
 !!! note "OS selection"
     OS selection is not a Task or launch input. It is managed by `test_envs/configs/config_env.json` through the Setup 1 command.

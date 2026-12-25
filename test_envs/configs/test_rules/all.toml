@@ -1,0 +1,19 @@
+# Every Pytest CT and the complete Unittest suite.
+# Run: python -m test_envs.mcp_server.ollama_workflow --command all
+
+[selection.pytest]
+mode = "all"  # all, selected
+test_ids = []
+fixture_mode = "mock"  # marker, mock, hil
+
+[selection.unittest]
+mode = "all"  # all, selected
+scopes = []
+
+[reports]
+markdown = true
+pandoc = "both"  # none, docx, html, both
+
+[execution]
+coverage = "none"  # none, terminal, html
+timeout_seconds = 3600

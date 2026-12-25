@@ -82,7 +82,7 @@ Tasks that need a TEST ID, fixture mode, or rule ask for it in a pick list.
 | `TEST CASE: TEST ID` | TEST ID, fixture mode | Runs one Pytest CT case |
 | `TEST CASE: ALL` | Fixture mode | Runs all Pytest CT cases (default test task) |
 | `CT: Run Tier 1 Host Tests` | — | Runs host unit tests and Mock HAL tests |
-| `TEST AI Agent: Ollama MCP Workflow` | Rule: `default`, `all`, `uart`, `usb`, `network` | Runs tests and generates reports from a registered rule. [AI Agent](ai-agent.md) |
+| `TEST AI Agent: Ollama MCP Workflow` | Rule: `default`, `all`, `uart` | Runs tests and generates reports from a registered rule. [AI Agent](ai-agent.md) |
 
 | Input | Options |
 | --- | --- |
