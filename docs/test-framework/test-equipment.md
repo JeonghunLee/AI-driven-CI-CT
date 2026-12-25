@@ -262,6 +262,53 @@ test_programs/pytest/
 | `hil/` | D2XX driver on Windows, `pyusb` on Linux |
 | `mock/` | Simulated MPSSE engine |
 
+#### Run the FTDI checks
+
+<br/>
+
+| Goal | GitHub Issue: TEST ID | Command |
+| --- | --- | --- |
+| **All checks without wires** | `CT-FTDI-*` | `--test-id "CT-FTDI-*"` |
+| One check | `CT-FTDI-013` | `--test-id CT-FTDI-013` |
+| UART, with the wire connected | `CT-FTDI-016` | `--test-id CT-FTDI-016` |
+
+=== "GitHub Issue"
+
+    1. Open a **Pytest Request** Issue and select the TEST ID.
+    2. Select `hil`, `Self-hosted Runner`, Host `Windows`, and Runner OS `Same as Host`.
+    3. Read the result in the Issue comment.
+
+=== "Windows PowerShell"
+
+    ```powershell
+    $env:PYTEST_HIL_ALLOW = "true"
+    $env:EQUIPMENT_OUTPUT_ALLOW = "true"
+    python -m pytest test_programs/pytest/test_cases --test-id "CT-FTDI-*" --fixture-mode=hil -m ct
+    ```
+
+=== "Mock, no equipment"
+
+    ```powershell
+    python -m pytest test_programs/pytest/test_cases --test-id "CT-FTDI-*" --fixture-mode=mock -m ct
+    ```
+
+| TEST ID | `PYTEST_HIL_ALLOW` | `EQUIPMENT_OUTPUT_ALLOW` | Pins |
+| --- | --- | --- | --- |
+| `CT-FTDI-001` to `011` | Required | Not needed | Not used |
+| `CT-FTDI-012` to `015` | Required | Required | Leave open |
+| `CT-FTDI-016` | Required | Required | `ADBUS0` to `ADBUS1` |
+
+!!! success "Measured on a real FT2232H"
+    Values from the Windows self-hosted runner on 2026-12-25.
+
+    | Check | Result | Limit | Issue |
+    | --- | --- | --- | --- |
+    | Shift clock at 50, 100, 200 kHz | 49.8, 98.5, 198.9 kHz | Within 20 % | [#45](https://github.com/JeonghunLee/AI-driven-CI-CT/issues/45) |
+    | Throughput, channel A | 1724 KiB/s | More than 50 KiB/s | [#47](https://github.com/JeonghunLee/AI-driven-CI-CT/issues/47) |
+    | Throughput, channel B | 2122 KiB/s | More than 50 KiB/s | [#47](https://github.com/JeonghunLee/AI-driven-CI-CT/issues/47) |
+
+    The time includes USB and Python, so it is lower than the limit of the chip.
+
 #### FTDI bus functions
 
 <br/>
@@ -275,7 +322,7 @@ The functions use the FTDI driver of the equipment check; they need no `pyftdi`.
 | SPI | `ftdi.spi(channel, frequency)`: `transfer(data)` | Read an ID register, write SPI flash. Mode 0 only |
 | I2C | `ftdi.i2c(channel)`: `scan()`, `write(address, data)`, `read(address, count)` | Read a sensor or EEPROM, scan the bus |
 | JTAG | `ftdi.jtag(channel)`: `read_idcode()`, `scan_dr(data)`, `reset()` | Read the IDCODE of an FPGA or CPU |
-| UART | `ftdi.uart_loopback(channel, data, baudrate)` | Check the TXD and RXD pins. Windows only |
+| [UART](#ftdi-uart) | `ftdi.uart_loopback(channel, data, baudrate)` | Check the TXD and RXD pins. Windows only |
 
 | Pin | GPIO | SPI | I2C | JTAG | UART |
 | --- | --- | --- | --- | --- | --- |
@@ -288,6 +335,11 @@ Channel B uses `BDBUS` in the same way.
 
 ```python
 ftdi = fixture_012.ftdi
+with ftdi.gpio(ftdi.channels[0]) as gpio:
+    gpio.write(0x0001, outputs=0x0001)  # Drive ADBUS0 only
+    levels = gpio.read()
+with ftdi.spi(ftdi.channels[0], 1_000_000) as spi:
+    answer = spi.transfer(b"\x9f\x00\x00\x00")  # Read the ID of an SPI flash
 with ftdi.i2c(ftdi.channels[0]) as i2c:
     addresses = i2c.scan()
 with ftdi.jtag(ftdi.channels[0]) as jtag:
@@ -327,7 +379,6 @@ flowchart LR
 
 !!! warning "Before you connect a device"
     The FT2232H uses 3.3 V levels. I2C needs pull-up resistors; the weak ones inside the chip are enough only for open pins.
-    Disconnect the UART wire before the GPIO, SPI, or JTAG check, because it connects two outputs.
 
 !!! info "Blog: FTDI and JTAG"
     | Post | Topic |
@@ -336,6 +387,29 @@ flowchart LR
     | [ESP32 OpenOCD 와 GDB 사용](https://ahyuo79.blogspot.com/2021/04/esp32-openocd.html) | OpenOCD and GDB over JTAG |
     | [ESP32 OpenOCD 설정 과 VS Code 설정](https://ahyuo79.blogspot.com/2021/08/esp32-openocd-gdb-on-window.html) | OpenOCD debugging from VS Code on Windows |
     | [Raspberry-Pi3 관련프로젝트 및 OpenOCD 자료수집](https://ahyuo79.blogspot.com/2018/04/raspberry-pi3-test.html) | JTAG and OpenOCD references |
+
+#### FTDI UART
+
+<br/>
+
+Each channel of the FT2232H is also a normal serial port (`COM` port) while MPSSE is off.
+
+| Use | Wires | How |
+| --- | --- | --- |
+| **Check the adapter**, `CT-FTDI-016` | `ADBUS0` (TXD) to `ADBUS1` (RXD) | 256 bytes at 9600, 115200, 460800, 921600, and 3000000 baud |
+| Console of a target board | `ADBUS0` to board RX, `ADBUS1` to board TX, GND to GND | Serial terminal or `pyserial` on the `COM` port |
+
+| Rule | Detail |
+| --- | --- |
+| Frame | 8 data bits, no parity, 1 stop bit |
+| Level | 3.3 V. Never connect a real RS-232 port (up to ±15 V) |
+| One program | Close the serial terminal before a check |
+| One function | A channel is a UART or MPSSE (GPIO, SPI, I2C, JTAG), not both. Use channel A for JTAG and channel B for the console |
+| Group | `CT-FTDI-*` leaves `CT-FTDI-016` out in `hil` mode, because it needs the wire |
+| Operating system | `CT-FTDI-016` runs in `hil` mode on Windows only |
+
+!!! warning "Remove the wire after the UART check"
+    The GPIO, SPI, and JTAG checks drive both `ADBUS0` and `ADBUS1`. With the wire, two outputs work against each other.
 
 #### FTDI FIFO for FPGA and CPLD (Planned)
 
