@@ -912,7 +912,8 @@ Excluded from GitHub Issue:
 │   │   └── test_check.yml
 │   └── workflows/
 │       ├── continuous-test.yml
-│       └── github_pages.yaml
+│       ├── github_pages.yaml
+│       └── result_branch.yml
 ├── .venv/                         # Git ignored
 ├── docs/
 │   ├── index.md                     # Manual system overview

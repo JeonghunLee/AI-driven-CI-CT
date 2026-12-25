@@ -265,7 +265,8 @@ Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process
 │   │   └── test_check.yml
 │   └── workflows/
 │       ├── continuous-test.yml
-│       └── github_pages.yaml
+│       ├── github_pages.yaml
+│       └── result_branch.yml
 ├── docs/
 │   ├── index.md
 │   ├── overview/core-features.md
