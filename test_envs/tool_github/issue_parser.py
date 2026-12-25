@@ -17,7 +17,7 @@ RUNNER_LABELS = {
 }
 
 SAME_AS_HOST = "Same as Host"
-WSL_RUNNER = "Ubuntu (WSL, limited)"
+WSL_RUNNER = "Ubuntu (WSL, not recommended)"
 # A WSL runner has no "hw-test" label, so a request for real equipment never reaches it.
 WSL_RUNNER_LABELS = ["self-hosted", "linux", "wsl"]
 

@@ -53,10 +53,10 @@ on:
         options: [Ubuntu, Windows]
         default: Ubuntu
       runner_os:
-        description: Self-hosted Runner OS. Linux in WSL is limited, without HIL
+        description: Self-hosted Runner OS. WSL is not recommended and has no HIL
         required: true
         type: choice
-        options: [Same as Host, "Ubuntu (WSL, limited)"]
+        options: [Same as Host, "Ubuntu (WSL, not recommended)"]
         default: Same as Host
       request_ref:
         description: Branch, tag, or commit

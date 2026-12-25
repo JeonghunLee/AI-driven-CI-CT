@@ -90,12 +90,12 @@ Windows
         same = request_configuration(parse_issue_body(body.format(runner_os="Same as Host")))
         self.assertEqual((same["host_os"], same["test_os"]), ("windows", "windows"))
         self.assertEqual(same["runner_labels"], '["self-hosted","windows","hw-test"]')
-        wsl = request_configuration(parse_issue_body(body.format(runner_os="Ubuntu (WSL, limited)")))
+        wsl = request_configuration(parse_issue_body(body.format(runner_os="Ubuntu (WSL, not recommended)")))
         self.assertEqual((wsl["host_os"], wsl["test_os"]), ("windows", "ubuntu"))
         self.assertEqual(wsl["runner_labels"], '["self-hosted","linux","wsl"]')
 
     def test_wsl_runner_needs_self_hosted_windows_without_hil(self) -> None:
-        wsl = {"runner_os": "Ubuntu (WSL, limited)"}
+        wsl = {"runner_os": "Ubuntu (WSL, not recommended)"}
         for environment, host_os in (("GitHub-hosted Runner", "Windows"), ("Self-hosted Runner", "Ubuntu")):
             with self.subTest(environment), self.assertRaisesRegex(ValueError, "needs Self-hosted Runner"):
                 request_configuration({"test_environment": environment, "host_os": host_os, **wsl})

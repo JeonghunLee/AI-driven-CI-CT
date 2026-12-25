@@ -99,7 +99,7 @@ The Issue Form and the manual workflow run use the same three fields.
 | --- | --- | --- |
 | Test Environment | Who provides the machine | GitHub-hosted Runner, Self-hosted Runner |
 | **Host Operating System** | OS of the machine itself | Ubuntu, Windows |
-| **Self-hosted Runner OS** | OS in which the runner works on that machine. Keep **Same as Host** for GitHub-hosted Runner | Same as Host, Ubuntu (WSL, limited) |
+| **Self-hosted Runner OS** | OS in which the runner works on that machine. Keep **Same as Host** for GitHub-hosted Runner | Same as Host, Ubuntu (WSL, not recommended) |
 
 GitHub sends the test job to the selected runner, where the workflow checks out the requested revision and runs the tests.
 
@@ -108,7 +108,7 @@ GitHub sends the test job to the selected runner, where the workflow checks out 
 | GitHub-hosted Runner | Ubuntu | Same as Host | `ubuntu-latest` | Yes | Rule-based | No |
 | GitHub-hosted Runner | Windows | Same as Host | `windows-latest` | Yes | Rule-based | No |
 | Self-hosted Runner | Windows | Same as Host | `self-hosted`, `windows`, `hw-test` | Yes | Ollama | **Yes** |
-| Self-hosted Runner | Windows | Ubuntu (WSL, limited) | `self-hosted`, `linux`, `wsl` | Yes | Ollama, small model | **No**, rejected |
+| Self-hosted Runner | Windows | Ubuntu (WSL, not recommended) | `self-hosted`, `linux`, `wsl` | Yes | Ollama, small model | **No**, rejected |
 | Self-hosted Runner | Ubuntu | Same as Host | `self-hosted`, `linux`, `hw-test` | Not registered | Not registered | Not registered |
 
 #### GitHub-hosted runners
@@ -119,8 +119,9 @@ Either OS supports Mock CT, Unittest, and the **Test Environment Check** issue.
 
 #### Self-hosted runners
 
-!!! warning "Linux (WSL) is limited"
-    The WSL runner shares the Windows bench PC. The workflow rejects a HIL request for it. Select **Same as Host** to test real equipment.
+!!! warning "WSL is not recommended on Windows"
+    On a Windows host, select **Same as Host**. The WSL runner is limited, and the workflow rejects a HIL request for it.
+    For Mock CT and Unittest on Linux, the GitHub-hosted Ubuntu runner is enough.
 
     | Limit in WSL | Effect |
     | --- | --- |

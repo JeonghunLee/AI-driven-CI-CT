@@ -18,11 +18,12 @@ body:
         | --- | --- | --- | --- |
         | GitHub-hosted Runner | Ubuntu or Windows | Same as Host | Yes |
         | Self-hosted Runner | Windows | Same as Host | Yes |
-        | Self-hosted Runner | Windows | Ubuntu (WSL, limited) | Yes |
+        | Self-hosted Runner | Windows | Ubuntu (WSL, not recommended) | Yes |
 
         **Caution**
 
-        - **Ubuntu (WSL, limited)** is Linux inside the Windows PC, not a separate Linux machine.
+        - **On a Windows PC, WSL is not recommended.** Select **Same as Host**.
+        - WSL is limited: it is Linux inside the Windows PC, not a separate Linux machine.
         - It is offline after a PC restart until WSL starts. A request then waits in the queue.
         - No self-hosted PC with an Ubuntu host is registered now.
 
@@ -54,10 +55,10 @@ body:
     id: runner_os
     attributes:
       label: Self-hosted Runner OS
-      description: "Used only with Self-hosted Runner. Caution: Linux in WSL is limited. It needs the Windows host."
+      description: "Used only with Self-hosted Runner. On Windows, WSL is not recommended. It needs the Windows host."
       options:
         - Same as Host
-        - Ubuntu (WSL, limited)
+        - Ubuntu (WSL, not recommended)
       default: 0
     validations:
       required: true

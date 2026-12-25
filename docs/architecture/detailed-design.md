@@ -788,7 +788,7 @@ flowchart TD
 | Local/manual trigger | `workflow_dispatch`; replaces the former local request workflow |
 | GitHub Issue execution environments | GitHub-hosted Runner or Self-hosted Runner; Local MCP is excluded |
 | Host Operating System | Ubuntu or Windows |
-| Self-hosted Runner OS | Same as Host, or Ubuntu (WSL, limited) on the Windows host; WSL rejects HIL |
+| Self-hosted Runner OS | Same as Host, or Ubuntu (WSL, not recommended) on the Windows host; WSL rejects HIL |
 | Default combination | GitHub-hosted Runner + Ubuntu (`ubuntu-latest`) |
 | Hosted compatibility | Mock CT and Unittest run on GitHub-hosted Ubuntu or Windows |
 | Self-hosted Ubuntu host | `[self-hosted, linux, hw-test]` |

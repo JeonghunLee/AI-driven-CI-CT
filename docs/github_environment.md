@@ -152,8 +152,9 @@ Register each machine that should accept remote tests.
     Copy the `tools` folder of the official [NuGet `python` package](https://www.nuget.org/packages/python)
     to `_work\_tool\Python\<version>\x64`, and create an empty file `x64.complete` next to that folder.
 
-!!! example "Linux runner in WSL"
-    One Windows PC can also host a Linux runner in WSL 2. Give it the `wsl` label, **not** `hw-test`: it does not test real equipment.
+!!! warning "Linux runner in WSL: not recommended"
+    On Windows, use the Windows runner. For real equipment on Linux, register a separate Linux PC.
+    A Windows PC can also host a Linux runner in WSL 2, with limits. Give it the `wsl` label, **not** `hw-test`: it does not test real equipment.
 
     | Part | Setup |
     | --- | --- |
