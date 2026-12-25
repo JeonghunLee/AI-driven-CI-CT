@@ -517,7 +517,7 @@ After the test call, the fixture creates a normalized `ResultRecord`.
 
 !!! info "Status and environment"
     Status is `PASS`, `FAIL`, or `SKIP` from the pytest call report.
-    The environment is `github_local_runner` when `GITHUB_ACTIONS=true`, otherwise `local`;
+    The environment is `Self-hosted Runner` or `GitHub-hosted Runner` in GitHub Actions, otherwise `local`;
     the runner name comes from `RUNNER_NAME` or defaults to `local`.
 
 | Test log section | Contents |

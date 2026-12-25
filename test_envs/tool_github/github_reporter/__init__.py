@@ -8,15 +8,12 @@ from typing import Any
 from urllib.request import Request, urlopen
 
 from test_envs.tools.local_llm import Analysis
-from test_envs.tools.result_normalizer import ResultRecord
+from test_envs.tools.result_normalizer import ResultRecord, reported_test_envs
 from test_envs.tools.test_catalog import catalog_by_id
 
 
 def _test_envs_table(values: dict[str, Any]) -> str:
-    rows = "\n".join(
-        f"| {key} | {values.get(key, 'unknown')} |"
-        for key in ("host_os", "test_os", "test_name", "test_environment", "test_request")
-    )
+    rows = "\n".join(f"| {key} | {value} |" for key, value in reported_test_envs(values).items())
     return f"""| Test envs | Value |
 |---|---|
 {rows}"""

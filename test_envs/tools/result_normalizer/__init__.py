@@ -48,6 +48,26 @@ def _test_environment() -> str:
     return "local"
 
 
+def environment_name() -> str:
+    """Return the environment as the Issue Forms name it."""
+    environment = _test_environment()
+    names = {"self_hosted_runner": "Self-hosted Runner", "github_hosted_runner": "GitHub-hosted Runner"}
+    return names.get(environment, environment)
+
+
+def is_wsl(test_envs: Mapping[str, Any]) -> bool:
+    return test_envs.get("host_os") == "windows" and test_envs.get("test_os") in {"ubuntu", "linux"}
+
+
+def reported_test_envs(test_envs: Mapping[str, Any]) -> dict[str, str]:
+    """Return the environment rows of a report; WSL is named because its host is Windows."""
+    keys = ("host_os", "test_os", "test_name", "test_environment", "test_request")
+    rows = {key: str(test_envs.get(key, "unknown")) for key in keys}
+    if is_wsl(test_envs):
+        rows["test_os"] += " (WSL)"
+    return rows
+
+
 def _test_request() -> str:
     if configured := os.getenv("TEST_REQUEST"):
         return configured
@@ -342,7 +362,7 @@ def from_junit(path: str | Path, test_id: str = "UNIT-TEST") -> ResultRecord:
         category="unit",
         duration=duration,
         description="Unit test suite",
-        environment="github_local_runner" if os.getenv("GITHUB_ACTIONS") == "true" else "local",
+        environment=environment_name(),
         runner=os.getenv("RUNNER_NAME", "local"),
         metrics=totals,
         test_functions=tuple(functions),

@@ -6,7 +6,7 @@ from pathlib import Path, PurePosixPath
 from typing import Any
 
 from test_envs.tools.local_llm import Analysis
-from test_envs.tools.result_normalizer import ResultRecord, ResultStore
+from test_envs.tools.result_normalizer import ResultRecord, ResultStore, is_wsl, reported_test_envs
 
 from .site_limits import RECENT_EXECUTION_LIMIT, RECENT_EXECUTION_NOTE, execution_sort_key
 
@@ -51,7 +51,7 @@ def _os_rows(result: ResultRecord) -> dict[str, str]:
     """Name the host OS and the OS that ran the test; they differ in WSL."""
     names = {"windows": "Windows", "ubuntu": "Ubuntu", "linux": "Linux", "macos": "macOS"}
     host, test = (str(result.test_envs.get(key, "unknown")) for key in ("host_os", "test_os"))
-    suffix = " (WSL)" if host == "windows" and test in {"ubuntu", "linux"} else ""
+    suffix = " (WSL)" if is_wsl(result.test_envs) else ""
     return {"Host OS": names.get(host, host), "Test OS": names.get(test, test) + suffix}
 
 
@@ -475,10 +475,7 @@ Go Back to the [Pytest TEST All Index](./index.md)
         )
         test_envs = _named_table(
             "Test envs",
-            {
-                key: result.test_envs.get(key, "unknown")
-                for key in ("host_os", "test_os", "test_name", "test_environment", "test_request")
-            },
+            reported_test_envs(result.test_envs),
         )
         fixture_id = result.configuration.get("fixture_id", result.fixture_id or "None")
         test_configs = _named_table(
@@ -678,10 +675,7 @@ Go Back to the [Pytest TEST All Index](./index.md)
         )
         test_envs = _named_table(
             "Test envs",
-            {
-                key: result.test_envs.get(key, "unknown")
-                for key in ("host_os", "test_os", "test_name", "test_environment", "test_request")
-            },
+            reported_test_envs(result.test_envs),
         )
         return f"""# unittest Result
 

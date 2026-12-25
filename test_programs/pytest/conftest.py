@@ -14,7 +14,7 @@ from typing import Any, Mapping
 
 import pytest
 
-from test_envs.tools.result_normalizer import ResultRecord, ResultStore
+from test_envs.tools.result_normalizer import ResultRecord, ResultStore, environment_name
 
 
 @lru_cache(maxsize=1)
@@ -198,7 +198,7 @@ def ct_result(request: pytest.FixtureRequest) -> CTResultRecorder:
         category=values.get("category", "functional"),
         duration=perf_counter() - started,
         description=values.get("description", request.node.name),
-        environment="github_local_runner" if os.getenv("GITHUB_ACTIONS") == "true" else "local",
+        environment=environment_name(),
         configuration={key: value for key, value in values.items() if key not in {"test_id", "description"}},
         fixture_id=str(meta["fixture_id"]),
         test_mode=test_mode,

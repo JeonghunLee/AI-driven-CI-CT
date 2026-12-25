@@ -6,7 +6,7 @@ from typing import Any
 
 import pytest
 
-from test_envs.tools.result_normalizer import ResultRecord, ResultStore
+from test_envs.tools.result_normalizer import ResultRecord, ResultStore, environment_name
 
 
 @dataclass
@@ -93,7 +93,7 @@ def pytest_sessionfinish(session: pytest.Session, exitstatus: int) -> None:
         category="unit",
         duration=sum(float(item["duration"]) for item in functions),
         description="unittest execution",
-        environment="github_local_runner" if os.getenv("GITHUB_ACTIONS") == "true" else "local",
+        environment=environment_name(),
         runner=os.getenv("RUNNER_NAME", "local"),
         test_functions=functions,
     )

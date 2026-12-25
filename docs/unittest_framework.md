@@ -178,7 +178,7 @@ The `pytest_runtest_logreport` hook accepts only node IDs under `test_programs/u
 |---|---|
 | Status | `ERROR` if any function errored; otherwise `FAIL` if any failed; otherwise `PASS` |
 | Duration | Sum of captured function durations |
-| Environment | `github_local_runner` when `GITHUB_ACTIONS=true`; otherwise `local` |
+| Environment | `Self-hosted Runner` or `GitHub-hosted Runner` in GitHub Actions; otherwise `local` |
 | Runner | `RUNNER_NAME`; fallback `local` |
 | Commit / branch | CI environment variables or local Git |
 | Timestamp / Execution ID | Project-configured time |

@@ -2,13 +2,14 @@ import shutil
 import unittest
 import xml.etree.ElementTree as ET
 from pathlib import Path
+from unittest.mock import patch
 
 from test_envs.tool_github.github_reporter import load_markdown_report, with_absolute_links
 from test_envs.tool_github.result_site import copy_report
 from test_envs.tools.capture_svg import line_chart, logic_chart
 from test_envs.tools.local_llm import Analysis
 from test_envs.tools.mkdocs_reporter import MarkdownReporter
-from test_envs.tools.result_normalizer import ResultRecord, ResultStore
+from test_envs.tools.result_normalizer import ResultRecord, ResultStore, environment_name
 from test_programs.pytest.conftest import CTResultRecorder
 
 EXECUTION_ID = "20261225_180000_000001"
@@ -53,8 +54,18 @@ class CaptureTests(unittest.TestCase):
         self.assertIn("### Sub Test Result", report)
         self.assertIn("| Host OS | Windows |", report)
         self.assertIn("| Test OS | Ubuntu (WSL) |", report)
+        self.assertIn("| test_os | ubuntu (WSL) |", report)
         self.assertIn("| Phase | FAIL |", report)
         self.assertIn(f"![Sine wave](./{CAPTURE})", report)
+
+    def test_environment_uses_the_issue_form_names(self) -> None:
+        for value, name in (
+            ("self_hosted_runner", "Self-hosted Runner"),
+            ("github_hosted_runner", "GitHub-hosted Runner"),
+            ("local", "local"),
+        ):
+            with patch.dict("os.environ", {"TEST_ENVIRONMENT": value}):
+                self.assertEqual(environment_name(), name)
 
     def test_issue_comment_has_no_relative_links(self) -> None:
         result, reports = self._report()
