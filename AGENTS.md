@@ -21,6 +21,7 @@ Read this section first. This file holds only the core rules. Open the [Detailed
 | Regenerate the catalog after changing `@pytest.mark.ct` | It also updates the VS Code, Issue Form, and workflow choices |
 | Do not edit generated files by hand | `test_catalog.json`, `docs/tests/`, `test_reports/` |
 | Read `RULE_MKDOCS.md` before editing `docs/` | Page layout, admonitions, Mermaid style |
+| Keep the architecture diagram identical in three files | `AGENTS.md`, `README.md`, `docs/architecture/system-architecture.md` |
 | Keep this file short | `CLAUDE.md` loads it in every session; put details in the Detailed Design page |
 
 ## Core Principles
