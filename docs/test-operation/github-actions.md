@@ -203,7 +203,7 @@ A group request such as `CT-FTDI-*` also gets one page with all of its results i
 |---|---|---|
 | Issue comment | Report, Sub Test Results, SVG captures | With the Issue |
 | Result page on this site | The same report, history of the TEST ID | Yes |
-| [`ct-result_0000` branch](#site-branches) | Markdown reports and SVG captures | Yes |
+| [`ct-result` branch](#site-branches) | Markdown reports and SVG captures | Yes |
 | Workflow artifact | Result JSON, logs, all reports | 1 day |
 
 An Issue request always creates the result page. For a manual run, clear `report_mkdocs` to skip it.
@@ -216,12 +216,12 @@ The artifact contains the outputs generated for the request, such as result JSON
 ### Site branches
 
 The project uses GitHub as its database: the source and the test results stay in separate branches, so test runs do not fill the source history.
-The site shows both branches as one. MkDocs reads only the `docs/` folder, so GitHub Actions puts the files of both branches there before the build.
+The site shows all branches as one. MkDocs reads only the `docs/` folder, so GitHub Actions puts the files of the branches there before the build.
 
 ```mermaid
 flowchart LR
     MAIN["**main** <br/> Latest version tag"] -->|Documentation| DOCS["docs/ <br/> in GitHub Actions"]
-    RESULTS[("**ct-result_0000** <br/> Test Results")] -->|docs/tests| DOCS
+    RESULTS[("**ct-result_0000, 0001, ...** <br/> Test Results")] -->|docs/tests| DOCS
     DOCS --> INDEX["Refresh the <br/> Test Results indexes"] --> BUILD["mkdocs build <br/> strict"]
     BUILD --> PAGES["gh-pages"] --> SITE["**GitHub Pages**"]
 
@@ -236,7 +236,7 @@ flowchart LR
 | Branch | Contents | Updated by |
 |---|---|---|
 | `main` | Source, documentation, and older Test Results | Developer, with `git push` |
-| `ct-result_0000` | **Test Results** database: reports and SVG captures of the GitHub requests | GitHub Actions, after each request with a result |
+| `ct-result_0000`, `0001`, ... | **Test Results** database: reports and SVG captures of the GitHub requests | GitHub Actions, after each request with a result |
 | `gh-pages` | The built site | GitHub Actions, at each deployment |
 
 | Change | Appears on the site |
@@ -244,8 +244,8 @@ flowchart LR
 | New Test Result | Automatically, when the request ends |
 | Documentation on `main` | With the next `v*` tag |
 
-!!! warning "Keep `ct-result_0000` and `gh-pages`"
-    Do not merge, edit, or delete these branches. `ct-result_0000` holds the only permanent copy of these Test Results, and the captures in the Issue comments link to it.
+!!! warning "Keep `ct-result` and `gh-pages`"
+    Do not merge, edit, or delete these branches. The `ct-result` branches hold the only permanent copy of these Test Results, and the captures in the Issue comments link to them.
 
 All result branches and how to add one: [Test Results Overview](../test-results/overview.md#result-branches)
 
