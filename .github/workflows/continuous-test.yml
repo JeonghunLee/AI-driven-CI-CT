@@ -248,17 +248,25 @@ jobs:
         if: env.REQUEST_KIND == 'test'
         shell: pwsh
         run: |
-          if (-not (Test-Path .venv)) {
-            python -m venv .venv
-          }
+          # Checkout deletes .venv, so a self-hosted runner keeps one environment for each
+          # requirements.txt outside the workspace instead of installing it for every request.
+          $version = python -c "import platform; print(platform.python_version())"
+          $hash = (Get-FileHash requirements.txt -Algorithm SHA256).Hash.Substring(0, 16)
+          $venv = Join-Path $env:RUNNER_TOOL_CACHE "ai-ct-venv" "$version-$hash"
           $python = if ($env:RUNNER_OS -eq "Windows") {
-            ".\.venv\Scripts\python.exe"
+            Join-Path $venv "Scripts" "python.exe"
           } else {
-            "./.venv/bin/python"
+            Join-Path $venv "bin" "python"
+          }
+          $ready = Join-Path $venv "ready"
+          if (-not (Test-Path $ready)) {
+            python -m venv --clear $venv
+            & $python -m pip install --upgrade pip
+            & $python -m pip install -r requirements.txt
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            New-Item -ItemType File $ready | Out-Null
           }
           "VENV_PYTHON=$python" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
-          & $python -m pip install --upgrade pip
-          & $python -m pip install -r requirements.txt
 
       - name: Refresh Pytest test catalog
         if: env.REQUEST_KIND == 'test'
