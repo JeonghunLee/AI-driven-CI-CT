@@ -53,7 +53,7 @@ python -m test_envs.test_pipeline.tiered --config test_envs/configs/ct.local.jso
 | Recovery logs | Logs capture the outcome of recovery attempts if flashing or a measurement session is interrupted |
 
 !!! info "Pytest CT on hardware"
-    A Pytest CT case can use physical hardware if its fixture supports `hil`.
+    A Pytest CT case can use physical hardware only when its fixture implements `hil`. The current fixtures do not yet.
     The tiered runner's `--hil` option uses the image that passed Tier 1 for the bench tests.
     See [Test Equipment](../test-framework/test-equipment.md) and [Fixtures](../test-framework/fixtures.md) for equipment roles and modes.
 
