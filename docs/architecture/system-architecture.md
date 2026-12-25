@@ -45,6 +45,7 @@ flowchart LR
 <br/>
 
 The full diagram shows the parts of each group and how they connect.
+For one area at a time, see [Architecture by Area](#architecture-by-area).
 
 ```mermaid
 ---
@@ -223,6 +224,253 @@ flowchart TD
     style Pipeline fill:#f08c0011,stroke:#f08c00,stroke-dasharray:5 5
     style Outputs fill:#2f9e4411,stroke:#2f9e44,stroke-dasharray:5 5
 ```
+
+## Architecture by Area
+
+<br/>
+
+Each diagram below shows one area of the full diagram on its own.
+
+| Area | What it shows |
+| --- | --- |
+| [VS Code](#vs-code) | What each VS Code entry runs on the local PC |
+| [AI Agent](#ai-agent) | How an agent request becomes a test and a report |
+| [GitHub Actions](#github-actions) | From an Issue to the runner and back to the Issue |
+| [Mock and HIL](#mock-and-hil) | Which target a test reaches in each fixture mode |
+| [Tiered Runner](#tiered-runner) | The order of firmware stages and the recovery path |
+| [Report and Analysis](#report-and-analysis) | How a result becomes Markdown, web pages, and files |
+
+### VS Code
+
+Each VS Code entry starts one job on the local PC. Tests and reports are separate steps: run a test first, then a report Task.
+
+```mermaid
+---
+config:
+  flowchart:
+    curve: step
+---
+flowchart LR
+    subgraph Host["Local PC"]
+        direction LR
+        SETUP["**Setup, Check** <br/> Tasks, Run and Debug"] --> ENV[".venv, Ollama <br/> test_envs/configs"]
+        TEST["**Testing, Test Tasks** <br/> ALL or TEST ID"] --> RUN["pytest <br/> unittest"]
+        TIER["**CT: Tier 1** <br/> Task"] --> TRUN["Tiered Runner"]
+        REPORT["**REPORT** <br/> Tasks, Run and Debug"] --> PIPE["Report Pipeline <br/> Pandoc"]
+        SERVE["**MkDocs** <br/> Serve, Build"] --> SITE["Documentation site"]
+        RUN --> JSON["Result JSON <br/> Test Log"]
+        TRUN --> TREP["Tiered Report"]
+        PIPE --> MD["Markdown <br/> HTML, DOCX"]
+    end
+
+    classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
+    classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a
+    classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
+    class SETUP,TEST,TIER,REPORT,SERVE entry
+    class ENV,JSON,TREP result
+    class MD,SITE focus
+    style Host fill:#ffffff00,stroke:#343a40,stroke-width:3px
+```
+
+How to use: [Test Operation: VS Code](../test-operation/vscode.md)
+
+### AI Agent
+
+An agent selects tests only from the allowlist. The server runs the test, creates the report, and returns the result in one call.
+
+```mermaid
+---
+config:
+  flowchart:
+    curve: step
+---
+flowchart LR
+    AGENT["**AI Agent** <br/> MCP host"]
+    subgraph Host["Local PC"]
+        SERVER["Local MCP server <br/> stdio"]
+        RULE["**Ollama workflow** <br/> test_rules"]
+        CHECK["Validation <br/> Allowlist, HIL permission"]
+        RUN["pytest <br/> unittest"]
+        PIPE["Report Pipeline <br/> Ollama analysis"]
+        OUT["Status, Execution ID <br/> Report paths"]
+        SERVER --> CHECK
+        RULE --> CHECK
+        CHECK --> RUN --> PIPE --> OUT
+    end
+    AGENT -->|request| SERVER
+
+    classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
+    classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a
+    classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
+    class AGENT,RULE entry
+    class PIPE result
+    class OUT focus
+    style Host fill:#ffffff00,stroke:#343a40,stroke-width:3px
+```
+
+Details: [AI Agent & MCP](ai-agent-mcp.md) · How to use: [Test Operation: AI Agent](../test-operation/ai-agent.md)
+
+### GitHub Actions
+
+An Issue Form selects the test, the host, and the operating system. The result returns to the same Issue. A test check only detects the environment, so it skips the Report Pipeline.
+
+```mermaid
+---
+config:
+  flowchart:
+    curve: step
+---
+flowchart LR
+    ISSUE["**Issue Form** <br/> pytest, unittest, <br/> test check"]
+    PARSER["Request job <br/> issue_parser"]
+    subgraph Host["Selected Runner"]
+        HOSTED["GitHub-hosted <br/> Mock only"]
+        SELF["Self-hosted <br/> Mock, HIL"]
+        TEST["Run test <br/> or check environment"]
+        PIPE["Report Pipeline <br/> HTML, DOCX"]
+        HOSTED --> TEST
+        SELF --> TEST
+        TEST --> PIPE
+    end
+    COMMENT["**Issue comment**"]
+    ART["Workflow artifact <br/> Test evidence"]
+    ISSUE --> PARSER
+    PARSER --> HOSTED
+    PARSER --> SELF
+    PIPE --> COMMENT
+    PIPE --> ART
+
+    classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
+    classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a
+    classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
+    classDef target fill:#f3f0ff,stroke:#7048e8,stroke-width:2px,color:#3b2a8c
+    class ISSUE entry
+    class PIPE,ART result
+    class COMMENT focus
+    class SELF target
+    style Host fill:#ffffff00,stroke:#343a40,stroke-width:3px
+```
+
+A version tag deploys the documentation site in a separate workflow.
+
+```mermaid
+---
+config:
+  flowchart:
+    curve: step
+---
+flowchart LR
+    TAG["**Version tag** <br/> or manual run"] --> BUILD["mkdocs build <br/> strict"] --> PAGES["**GitHub Pages**"]
+    BUILD --> REL["GitHub Release <br/> Site ZIP, tag only"]
+
+    classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
+    classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a
+    classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
+    class TAG entry
+    class BUILD,REL result
+    class PAGES focus
+```
+
+How to use: [Test Operation: GitHub](../test-operation/github-actions.md)
+
+### Mock and HIL
+
+The same test case runs in both modes. The fixture mode decides whether it reaches a simulated or a real target.
+
+```mermaid
+---
+config:
+  flowchart:
+    curve: step
+---
+flowchart LR
+    subgraph Host["Execution Host"]
+        CASE["**Test case** <br/> TEST ID"] --> FIX["Fixture <br/> fixture_mode"]
+        FIX -->|mock| MTOOL["Mock Interface <br/> Mock Equipment"]
+        FIX -->|hil| HTOOL["Test Interface <br/> Test Equipment"]
+        MTOOL --- MDUT["DUT (Mock) <br/> Simulated in software"]
+    end
+    HTOOL -.-|signal, measure| BOARD["**DUT (HIL)** <br/> Target Board"]
+
+    classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
+    classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a
+    classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
+    classDef target fill:#f3f0ff,stroke:#7048e8,stroke-width:2px,color:#3b2a8c
+    class CASE entry
+    class MTOOL,MDUT result
+    class HTOOL,BOARD target
+    style Host fill:#ffffff00,stroke:#343a40,stroke-width:3px
+```
+
+Details: [Test Interface](../test-framework/test-interface.md) · [Test Equipment](../test-framework/test-equipment.md) · [Fixtures](../test-framework/fixtures.md)
+
+### Tiered Runner
+
+Each stage starts only when the previous one passes. Tier 2 also needs `--hil` and HIL permission.
+
+```mermaid
+---
+config:
+  flowchart:
+    curve: step
+---
+flowchart LR
+    subgraph Host["Execution Host"]
+        IMG["**Firmware image** <br/> SHA-256"] --> T1["Tier 1 <br/> unittest, Mock CT"]
+        T1 -->|pass| QEMU["Tier 1 <br/> QEMU boot"]
+        QEMU -->|pass| FLASH["Tier 2 <br/> Flash"]
+        FLASH -->|pass| MEAS["Tier 2 <br/> Measure, limits"]
+        FLASH -->|failure| REC["Recovery <br/> Power cycle or Reset"]
+        MEAS -->|session failure| REC
+    end
+    FLASH -.- BOARD["**DUT (HIL)** <br/> Target Board"]
+    MEAS -.- BOARD
+
+    classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
+    classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a
+    classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
+    classDef target fill:#f3f0ff,stroke:#7048e8,stroke-width:2px,color:#3b2a8c
+    class IMG entry
+    class T1,QEMU result
+    class FLASH,MEAS,BOARD target
+    style Host fill:#ffffff00,stroke:#343a40,stroke-width:3px
+```
+
+Details: [Mock / QEMU / HIL](mock-qemu-hil.md)
+
+### Report and Analysis
+
+Only pytest results use the Local LLM. Unittest results go directly to Markdown.
+
+```mermaid
+---
+config:
+  flowchart:
+    curve: step
+---
+flowchart LR
+    subgraph Host["Execution Host"]
+        RES["**Result JSON** <br/> Test Log"] -->|pytest| LLM["Ollama <br/> Local LLM"]
+        LLM -->|offline| RULE["Rule-based <br/> analysis"]
+        LLM --> ESC["Escalation check"]
+        RULE --> ESC
+        ESC --> MD["Markdown"]
+        RES -->|unittest| MD
+        MD --> DOCS["MkDocs pages"]
+        MD --> PANDOC["HTML, DOCX, PDF"]
+    end
+    ESC -.->|flag| CODEX["Codex <br/> Complex failure"]
+
+    classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
+    classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a
+    classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
+    class RES entry
+    class LLM,RULE,DOCS,PANDOC result
+    class MD focus
+    style Host fill:#ffffff00,stroke:#343a40,stroke-width:3px
+```
+
+Details: [Report Pipeline](report-pipeline.md)
 
 ## Components
 
