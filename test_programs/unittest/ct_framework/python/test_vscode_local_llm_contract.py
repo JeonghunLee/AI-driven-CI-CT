@@ -179,8 +179,8 @@ class VSCodeLocalLLMContractTests(unittest.TestCase):
 
     def test_fixture_mode_picker_supports_override(self) -> None:
         picker = next(item for item in self.tasks["inputs"] if item["id"] == "fixtureMode")
-        self.assertEqual(picker["options"], ["marker", "mock", "hil"])
-        self.assertEqual(picker["default"], "marker")
+        self.assertEqual(picker["options"], ["mock", "hil"])
+        self.assertEqual(picker["default"], "mock")
 
     def test_ai_agent_ollama_task_uses_registered_rule_picker(self) -> None:
         task = next(

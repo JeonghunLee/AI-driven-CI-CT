@@ -64,9 +64,9 @@ def pytest_addoption(parser: pytest.Parser) -> None:
     parser.addoption(
         "--fixture-mode",
         action="store",
-        choices=("marker", "mock", "hil"),
-        default="marker",
-        help="Override @pytest.mark.ct fixture_mode; marker uses the marker value",
+        choices=("mock", "hil"),
+        default=None,
+        help="Mock or real equipment; without this option, the fixture_mode of @pytest.mark.ct",
     )
 
 
@@ -75,7 +75,7 @@ def effective_fixture_mode(request: pytest.FixtureRequest) -> str:
     marker = request.node.get_closest_marker("ct")
     if marker is None:
         raise RuntimeError("Fixture mode requires @pytest.mark.ct")
-    mode = str(override if override in {"mock", "hil"} else marker.kwargs["fixture_mode"])
+    mode = str(override or marker.kwargs["fixture_mode"])
     fixture_id = str(marker.kwargs["fixture_id"])
     try:
         enabled = fixture_meta(fixture_id)["modes"][mode]["enabled"]
@@ -137,7 +137,7 @@ def pytest_collection_modifyitems(config: pytest.Config, items: list[pytest.Item
         names = sorted(name for name in ct_items if fnmatchcase(name, selected_test_id))
         if not names:
             raise pytest.UsageError(f"Unknown TEST ID: {selected_test_id}")
-        if "*" in selected_test_id and config.getoption("--fixture-mode", default="marker") == "hil":
+        if "*" in selected_test_id and config.getoption("--fixture-mode", default=None) == "hil":
             # A group runs unattended: tests that need wires are selected one by one.
             names = [name for name in names if "wiring" not in ct_items[name].get_closest_marker("ct").kwargs]
         selected = [ct_items[name] for name in names]

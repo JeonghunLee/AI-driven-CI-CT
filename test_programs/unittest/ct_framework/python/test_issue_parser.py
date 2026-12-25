@@ -167,22 +167,10 @@ Windows
         self.assertEqual(value["fixture_mode"], "hil")
         self.assertEqual(value["test_environment"], "self_hosted_runner")
 
-    def test_github_hosted_rejects_marker_resolved_hil(self) -> None:
-        entry = {
-            "test_id": "CT-HIL-001",
-            "default_fixture_mode": "hil",
-        }
-        with patch("test_envs.tool_github.issue_parser.catalog_tests", return_value=[entry]):
-            with self.assertRaisesRegex(ValueError, "does not support Pytest HIL"):
-                request_configuration(
-                    {
-                        "test_type": "Pytest",
-                        "test_id": "CT-HIL-001",
-                        "fixture_mode": "marker",
-                        "test_environment": "GitHub-hosted Runner",
-                        "test_os": "Ubuntu",
-                    }
-                )
+    def test_old_marker_selection_runs_in_mock_mode(self) -> None:
+        for mode, expected in (("marker", "mock"), ("mock", "mock")):
+            value = request_configuration({"test_type": "Pytest", "test_id": "CT-UART-001", "fixture_mode": mode})
+            self.assertEqual(value["fixture_mode"], expected)
 
     def test_environment_check_is_detected_from_issue_title(self) -> None:
         event = {

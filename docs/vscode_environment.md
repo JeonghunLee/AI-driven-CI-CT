@@ -465,11 +465,10 @@ Connected VS Code feature: [Run Tasks](#run-tasks) ·
                 "type": "pickString",
                 "description": "Fixture mode",
                 "options": [
-                    "marker",
                     "mock",
                     "hil"
                 ],
-                "default": "marker"
+                "default": "mock"
             },
             {
                 "id": "ollamaTestCommand",
@@ -624,8 +623,8 @@ Connected VS Code feature: [Run and Debug](#run-and-debug) ·
           "id": "fixtureMode",
           "type": "pickString",
           "description": "Fixture mode",
-          "options": ["marker", "mock", "hil"],
-          "default": "marker"
+          "options": ["mock", "hil"],
+          "default": "mock"
         }
       ]
     }
@@ -711,7 +710,7 @@ How to use: [Test Operation: Run and Debug](test-operation/vscode.md#run-and-deb
 
 | Input ID | Options | Current use |
 |---|---|---|
-| `fixtureMode` | `marker`, `mock`, `hil` | Declared in `launch.json`, but no current launch configuration references it |
+| `fixtureMode` | `mock`, `hil` | Declared in `launch.json`, but no current launch configuration references it |
 
 <br/>
 
@@ -830,7 +829,7 @@ Both Tasks disable the pytest cache provider and execute `test_programs/pytest/t
 | Input ID | Type | Options | Default | Used by |
 |---|---|---|---|---|
 | `testCaseId` | `pickString` | Generated from `test_catalog.json` | First registered TEST ID | `TEST CASE: TEST ID` |
-| `fixtureMode` | `pickString` | `marker`, `mock`, `hil` | `marker` | Both TEST CASE Tasks |
+| `fixtureMode` | `pickString` | `mock`, `hil` | `mock` | Both TEST CASE Tasks |
 | `ollamaTestCommand` | `pickString` | `default`, `all`, `uart` | `default` | `TEST AI Agent: Ollama MCP Workflow` |
 
 !!! note "OS selection"

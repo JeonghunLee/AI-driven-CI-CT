@@ -28,8 +28,8 @@ on:
         description: Pytest Fixture mode
         required: true
         type: choice
-        options: [marker, mock, hil]
-        default: marker
+        options: [mock, hil]
+        default: mock
       unittest_scope:
         description: Unittest scope
         required: true

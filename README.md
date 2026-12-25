@@ -724,7 +724,7 @@ test_reports/
 
 | 항목 | 구성 |
 |---|---|
-| Pytest 요청 | `pytest_request.yml`: TEST ID, `marker`/`mock`/`hil`, Test Environment, OS, Revision, Coverage, Pandoc |
+| Pytest 요청 | `pytest_request.yml`: TEST ID, `mock`/`hil`, Test Environment, OS, Revision, Coverage, Pandoc |
 | Unittest 요청 | `unittest_request.yml`: All 또는 CT Framework, Test Environment, OS, Revision, Coverage, Pandoc |
 | Unittest 제외 항목 | TEST ID, Fixture Mode, Target, Additional Evidence, Expected Result, MkDocs 선택 |
 | 환경 확인 | `test_check.yml`: Test Environment와 OS를 선택하고 Host, OS, Python, Ollama 결과를 Issue에 자동 기록 |

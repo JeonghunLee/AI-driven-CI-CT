@@ -83,7 +83,7 @@ def run_ollama_test_workflow(command: str = "") -> dict[str, object]:
 @mcp.tool()
 def run_test_pytest(
     test_id: str,
-    fixture_mode: Literal["marker", "mock", "hil"] = "marker",
+    fixture_mode: Literal["mock", "hil"] = "mock",
     coverage: Literal["none", "terminal", "html"] = "none",
     markdown: bool = True,
     pandoc: Literal["none", "docx", "html", "both"] = "none",
@@ -127,7 +127,7 @@ def run_test_unittest(
 @mcp.tool()
 def run_test_all(
     pytest_test_id: str = "",
-    fixture_mode: Literal["marker", "mock", "hil"] = "marker",
+    fixture_mode: Literal["mock", "hil"] = "mock",
     unittest_scope: Literal["all", "ct_framework_python", "python", "c_cpp", "firmware", "common"] = "all",
     coverage: Literal["none", "terminal", "html"] = "none",
     markdown: bool = True,

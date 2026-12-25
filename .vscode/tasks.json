@@ -357,11 +357,10 @@
             "type": "pickString",
             "description": "Fixture mode",
             "options": [
-                "marker",
                 "mock",
                 "hil"
             ],
-            "default": "marker"
+            "default": "mock"
         },
         {
             "id": "ollamaTestCommand",

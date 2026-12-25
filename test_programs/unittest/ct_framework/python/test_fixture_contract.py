@@ -31,7 +31,7 @@ class FixtureContractTests(unittest.TestCase):
             self.assertEqual(effective_fixture_mode(_fixture_request("hil")), "hil")
 
     def test_hil_requires_permission_from_cli_and_marker(self) -> None:
-        for option, marker_mode in (("hil", "mock"), ("marker", "hil")):
+        for option, marker_mode in (("hil", "mock"), (None, "hil")):
             for value in ("", "false"):
                 with self.subTest(option=option, value=value), patch.dict(
                     "os.environ", {"PYTEST_HIL_ALLOW": value}
@@ -43,7 +43,7 @@ class FixtureContractTests(unittest.TestCase):
             self.assertEqual(effective_fixture_mode(_fixture_request("mock", "hil")), "mock")
 
     def test_marker_fixture_mode_is_default(self) -> None:
-        self.assertEqual(effective_fixture_mode(_fixture_request("marker")), "mock")
+        self.assertEqual(effective_fixture_mode(_fixture_request(None)), "mock")
 
     def test_ct_markers_define_fixture_selection(self) -> None:
         test_ids: set[str] = set()

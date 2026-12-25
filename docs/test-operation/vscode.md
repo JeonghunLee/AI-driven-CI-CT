@@ -87,11 +87,10 @@ Tasks that need a TEST ID, fixture mode, or rule ask for it in a pick list.
 | Input | Options |
 | --- | --- |
 | TEST ID | `CT-UART-001`, `CT-USB-001`, `CT-NETWORK-001`, `CT-FPGA-001`, `CT-BRIDGE-001`, `CT-GATEWAY-001`, `CT-SOFTCORE-001`, `CT-SYSTEM-001`, `CT-DIGILENT-001` to `028`, `CT-FTDI-001` to `016` |
-| Fixture mode | `marker` (default), `mock`, `hil` |
+| Fixture mode | `mock` (default), `hil` |
 
 !!! tip "Fixture mode"
     Start with `mock` for a first CT run.
-    `marker` uses the mode specified by the case's `@pytest.mark.ct` marker.
     If a new TEST ID is missing from the list, run `SETUP 4: Register Pytest Test Catalog`.
 
 [Pytest execution options](../pytest_operation.md)

@@ -19,7 +19,7 @@ from test_envs.tools.test_catalog import catalog_by_id, catalog_tests
 
 
 TestType = Literal["pytest", "unittest"]
-FixtureMode = Literal["marker", "mock", "hil"]
+FixtureMode = Literal["mock", "hil"]
 UnittestScope = Literal["all", "ct_framework_python", "python", "c_cpp", "firmware", "common"]
 CoverageMode = Literal["none", "terminal", "html"]
 PandocFormat = Literal["none", "docx", "html", "both"]
@@ -42,7 +42,7 @@ _RUN_LOCK = threading.Lock()
 class TestRequest:
     test_type: TestType
     test_id: str = ""
-    fixture_mode: FixtureMode = "marker"
+    fixture_mode: FixtureMode = "mock"
     unittest_scope: UnittestScope = "all"
     coverage: CoverageMode = "none"
     markdown: bool = True
@@ -62,7 +62,7 @@ def pytest_test_list() -> dict[str, object]:
             }
             for item in catalog_tests()
         ],
-        "fixture_modes": ["marker", "mock", "hil"],
+        "fixture_modes": ["mock", "hil"],
         "pytest_hil_allow": _enabled("PYTEST_HIL_ALLOW"),
     }
 
@@ -263,7 +263,7 @@ def run_test(
 
 def run_all_tests(
     test_id: str = "",
-    fixture_mode: FixtureMode = "marker",
+    fixture_mode: FixtureMode = "mock",
     unittest_scope: UnittestScope = "all",
     coverage: CoverageMode = "none",
     markdown: bool = True,
@@ -399,11 +399,11 @@ def _validate_ollama_test_plan(raw: dict[str, Any]) -> dict[str, Any]:
         raise RuntimeError("Invalid Ollama test plan: pytest test_ids must be allowlisted and non-empty")
     if unittest_mode == "selected" and (not unittest_scopes or any(item not in UNITTEST_SCOPES for item in unittest_scopes)):
         raise RuntimeError("Invalid Ollama test plan: unittest scopes must be declared and non-empty")
-    fixture_mode = pytest_plan.get("fixture_mode", "marker")
+    fixture_mode = pytest_plan.get("fixture_mode", "mock")
     coverage = execution.get("coverage", "none")
     pandoc = reports.get("pandoc", "none")
     timeout_seconds = execution.get("timeout_seconds", 3600)
-    if fixture_mode not in {"marker", "mock", "hil"}:
+    if fixture_mode not in {"mock", "hil"}:
         raise RuntimeError("Invalid Ollama test plan: unsupported fixture_mode")
     if coverage not in {"none", "terminal", "html"}:
         raise RuntimeError("Invalid Ollama test plan: unsupported coverage")
@@ -429,14 +429,9 @@ def _validate(request: TestRequest, timeout_seconds: int) -> None:
     test_ids = catalog_by_id()
     if request.test_type == "pytest" and request.test_id not in test_ids:
         raise ValueError(f"test_id must be one of: {', '.join(test_ids)}")
-    if request.fixture_mode not in {"marker", "mock", "hil"}:
-        raise ValueError("fixture_mode must be marker, mock, or hil")
-    effective_mode = (
-        _marker_mode(request.test_id)
-        if request.test_type == "pytest" and request.fixture_mode == "marker"
-        else request.fixture_mode
-    )
-    if request.test_type == "pytest" and effective_mode == "hil" and not _enabled("PYTEST_HIL_ALLOW"):
+    if request.fixture_mode not in {"mock", "hil"}:
+        raise ValueError("fixture_mode must be mock or hil")
+    if request.test_type == "pytest" and request.fixture_mode == "hil" and not _enabled("PYTEST_HIL_ALLOW"):
         raise PermissionError("Pytest HIL execution requires PYTEST_HIL_ALLOW=true")
     if request.unittest_scope not in UNITTEST_SCOPES:
         raise ValueError("unsupported unittest scope")
@@ -455,13 +450,6 @@ def _convert_pandoc(markdown_path: Path, output: PandocFormat) -> dict[str, str]
         for output_format in formats
         if output_format != "none"
     }
-
-
-def _marker_mode(test_id: str) -> str:
-    try:
-        return str(catalog_by_id()[test_id]["default_fixture_mode"])
-    except KeyError as error:
-        raise ValueError(f"Unknown TEST ID: {test_id}") from error
 
 
 def _default_test_id() -> str:

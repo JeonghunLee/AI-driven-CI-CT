@@ -65,8 +65,8 @@ flowchart TD
 
 <br/>
 
-!!! note "`marker` is not an execution mode"
-    `marker` is a mode-selection instruction. It resolves to the `mock` or `hil` value declared by `@pytest.mark.ct`.
+!!! note "Without `--fixture-mode`"
+    A test uses the `mock` or `hil` value declared by `@pytest.mark.ct`. All tests declare `mock`.
 
 <br/>
 
@@ -77,7 +77,6 @@ flowchart TD
 | Goal | Command | VS Code |
 |---|---|---|
 | Every configured test | `.\.venv\Scripts\python.exe -m pytest` | Testing |
-| All CT cases with marker modes | `.\.venv\Scripts\python.exe -m pytest test_programs/pytest/test_cases --fixture-mode=marker` | Task `TEST CASE: ALL` → `marker` |
 | Force Mock mode | `.\.venv\Scripts\python.exe -m pytest test_programs/pytest/test_cases --fixture-mode=mock` | Task `TEST CASE: ALL` → `mock` |
 | **One TEST ID** | `.\.venv\Scripts\python.exe -m pytest test_programs/pytest/test_cases --test-id CT-UART-001 --fixture-mode=mock` | Task `TEST CASE: TEST ID` |
 

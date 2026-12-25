@@ -260,9 +260,8 @@ def fixture_007(request: pytest.FixtureRequest) -> Iterator[Fixture007]:
 
 | `--fixture-mode` | Effect |
 | --- | --- |
-| `marker` | Uses the test's declared default |
-| `mock` | Overrides the default with the mock implementation |
-| `hil` | Overrides the default with the hardware implementation |
+| `mock` | Uses the mock implementation. This is also the declared default of all tests |
+| `hil` | Uses the hardware implementation |
 
 !!! warning "HIL works for the equipment checks only"
     `FIXTURE-011` and `FIXTURE-012` run in `hil` mode with `PYTEST_HIL_ALLOW=true`. All other fixtures fail in that mode.

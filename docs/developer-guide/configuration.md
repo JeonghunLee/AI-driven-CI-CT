@@ -177,7 +177,7 @@ flowchart LR
 [selection.pytest]
 mode = "selected"  # all, selected
 test_ids = ["CT-UART-001"]
-fixture_mode = "mock"  # marker, mock, hil
+fixture_mode = "mock"  # mock, hil
 
 [selection.unittest]
 mode = "selected"  # all, selected

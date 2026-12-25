@@ -120,25 +120,21 @@ def request_configuration(values: dict[str, str]) -> dict[str, str]:
     if test_type not in {"Pytest", "Unittest"}:
         raise ValueError(f"unsupported test type: {test_type!r}")
     test_id = ""
+    fixture_mode = values.get("Fixture Mode", values.get("fixture_mode", "mock"))
+    if fixture_mode == "marker":
+        fixture_mode = "mock"  # Issues before 2026-12-25 could select "marker".
     if test_type == "Pytest":
         tests = catalog_tests()
         if not tests:
             raise ValueError("Pytest test catalog is empty")
         default_test_id = str(tests[0]["test_id"])
         test_id = values.get("Test ID", values.get("test_id", default_test_id))
-        choices = {test["test_id"]: test["default_fixture_mode"] for test in tests}
-        choices |= {group: "mock" for group in test_groups(tests)}
+        choices = [*(test["test_id"] for test in tests), *test_groups(tests)]
         if test_id not in choices:
             raise ValueError(f"unsupported TEST ID {test_id!r}; select one of: {', '.join(choices)}")
-        fixture_mode = values.get("Fixture Mode", values.get("fixture_mode", "marker"))
-        effective_fixture_mode = (
-            str(choices[test_id])
-            if fixture_mode == "marker"
-            else fixture_mode
-        )
-        if execution_host == "GitHub-hosted Runner" and effective_fixture_mode == "hil":
+        if execution_host == "GitHub-hosted Runner" and fixture_mode == "hil":
             raise ValueError("GitHub-hosted Runner does not support Pytest HIL; select Self-hosted Runner")
-        if runner_os == WSL_RUNNER and effective_fixture_mode == "hil":
+        if runner_os == WSL_RUNNER and fixture_mode == "hil":
             raise ValueError(f"The WSL runner does not support Pytest HIL; select {SAME_AS_HOST!r}")
     unittest_target = _first_line(
         values.get("Unittest Target", values.get("unittest_target", "")),
@@ -149,7 +145,7 @@ def request_configuration(values: dict[str, str]) -> dict[str, str]:
     return {
         "test_type": test_type,
         "test_id": test_id,
-        "fixture_mode": values.get("Fixture Mode", values.get("fixture_mode", "marker")),
+        "fixture_mode": fixture_mode,
         "unittest_scope": values.get("Unittest Scope", values.get("unittest_scope", "All Unittest")),
         "unittest_target": unittest_target,
         "execution_host": execution_host,

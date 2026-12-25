@@ -447,8 +447,8 @@ pytest CT
 | 1 | CLI override | `--fixture-mode=mock`, `--fixture-mode=hil` |
 | 2 | CT marker default | `fixture_mode="mock"`, `fixture_mode="hil"` |
 
-!!! note "`marker` and `none` are not execution modes"
-    `--fixture-mode=marker` is the CLI default. It means “use the `mock` or `hil` value declared by the CT marker.”
+!!! note "`none` is not an execution mode"
+    Without `--fixture-mode`, a test uses the `mock` or `hil` value declared by its CT marker. All tests declare `mock`.
     `effective_fixture_mode()` resolves the final mode and verifies that it is enabled by the fixture metadata.
 
     `none` is used only for result fields such as `equipment_mode` when a fixture has no equipment.
@@ -579,7 +579,6 @@ Run from the repository root with the project `.venv` (PowerShell):
 |---|---|---|
 | All tests under `testpaths` | `.\.venv\Scripts\python.exe -m pytest` | Testing |
 | pytest CT area only | `.\.venv\Scripts\python.exe -m pytest test_programs/pytest -m ct -s` | Testing |
-| Keep each marker's default mode | `.\.venv\Scripts\python.exe -m pytest test_programs/pytest/test_cases --fixture-mode=marker` | Task `TEST CASE: ALL` → `marker` |
 | Force Mock mode | `.\.venv\Scripts\python.exe -m pytest test_programs/pytest/test_cases --fixture-mode=mock` | Task `TEST CASE: ALL` → `mock` |
 | **Select one TEST ID** | `.\.venv\Scripts\python.exe -m pytest test_programs/pytest/test_cases --test-id CT-UART-001 --fixture-mode=mock` | Task `TEST CASE: TEST ID` |
 
@@ -600,7 +599,7 @@ Run from the repository root with the project `.venv` (PowerShell):
 | Debug configuration | Not currently configured in `launch.json` |
 | All-test task | `TEST CASE: ALL` |
 | TEST ID task | `TEST CASE: TEST ID` |
-| Mode picker | `marker`, `mock`, `hil` |
+| Mode picker | `mock`, `hil` |
 
 <br/>
 

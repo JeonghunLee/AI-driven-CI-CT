@@ -804,7 +804,7 @@ flowchart TD
     REQ["pytest_request.yml <br/> unittest_request.yml <br/> Issue"] --> WF
     WF --> RUNNER["Selected runner <br/> GitHub-hosted or Self-hosted <br/> Ubuntu or Windows"]
     RUNNER -->|check| ENV["Automatic environment <br/> detection"]
-    RUNNER -->|pytest| CT["TEST ID <br/> marker, mock, or hil <br/> Local LLM"]
+    RUNNER -->|pytest| CT["TEST ID <br/> mock or hil <br/> Local LLM"]
     RUNNER -->|unittest| UT["Unittest scope <br/> No Local LLM"]
     CT --> PIPE["Normalized result <br/> test_pipeline.pipeline"]
     UT --> PIPE
@@ -847,7 +847,7 @@ flowchart TD
 | Self-hosted Windows host, WSL runner | `[self-hosted, linux, wsl]` |
 | Self-hosted Windows host | `[self-hosted, windows, hw-test]` |
 | HIL constraint | GitHub-hosted Runner rejects explicit HIL and marker-resolved HIL; GitHub Issue HIL requires a matching Self-hosted Runner and never falls back to Mock |
-| Pytest selection | A TEST ID generated in `test_catalog.json` plus `marker`, `mock`, or `hil` Fixture mode |
+| Pytest selection | A TEST ID generated in `test_catalog.json` plus `mock` or `hil` Fixture mode |
 | Pytest-only fields | TEST ID and Fixture Mode; Test Category is not requested |
 | Unittest selection | All Unittest or CT Framework Python |
 | Unittest excluded fields | TEST ID, Fixture Mode, Unittest Target, Additional Evidence, Expected Result, and MkDocs selection |

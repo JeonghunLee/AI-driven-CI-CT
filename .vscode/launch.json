@@ -123,8 +123,8 @@
       "id": "fixtureMode",
       "type": "pickString",
       "description": "Fixture mode",
-      "options": ["marker", "mock", "hil"],
-      "default": "marker"
+      "options": ["mock", "hil"],
+      "default": "mock"
     }
   ]
 }

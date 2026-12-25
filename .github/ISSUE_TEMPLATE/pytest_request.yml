@@ -76,9 +76,8 @@ body:
     id: fixture_mode
     attributes:
       label: Fixture Mode
-      description: Marker uses the mode declared by the selected Pytest CT marker.
+      description: mock runs in software. hil uses the real equipment and needs a self-hosted Windows runner.
       options:
-        - marker
         - mock
         - hil
       default: 0

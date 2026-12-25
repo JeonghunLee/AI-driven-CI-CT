@@ -4,7 +4,7 @@
 [selection.pytest]
 mode = "all"  # all, selected
 test_ids = []
-fixture_mode = "mock"  # marker, mock, hil
+fixture_mode = "mock"  # mock, hil
 
 [selection.unittest]
 mode = "all"  # all, selected

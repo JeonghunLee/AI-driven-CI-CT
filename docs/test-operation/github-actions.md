@@ -71,7 +71,7 @@ Track requests and read their result comments in the live issue list. [Open issu
 | Issue form | Use it to | Existing request |
 | --- | --- | --- |
 | Pytest Request | Run a CT case by **Test ID** and **Fixture Mode**. | [Digilent ALL #52](https://github.com/JeonghunLee/AI-driven-CI-CT/issues/52), [FTDI ALL #51](https://github.com/JeonghunLee/AI-driven-CI-CT/issues/51) |
-| Unittest Request | Run **All Unittest** or **CT Framework Python**. | [Unittest #18](https://github.com/JeonghunLee/AI-driven-CI-CT/issues/18) |
+| Unittest Request | Run **All Unittest** or **CT Framework Python**. | [Unittest #53](https://github.com/JeonghunLee/AI-driven-CI-CT/issues/53) |
 | Test Environment Check | Inspect a runner’s OS, Python, and Ollama status. | [Environment check #17](https://github.com/JeonghunLee/AI-driven-CI-CT/issues/17) |
 
 ### Request a test
