@@ -1,4 +1,4 @@
-"""MkDocs hook: show the branch of each Test Result, and one tab for each branch in the overview."""
+"""MkDocs hook: show the DB Branch of each Test Result, and one tab for each DB Branch in the overview."""
 
 from __future__ import annotations
 
@@ -95,7 +95,7 @@ def render_tabs(files: list[File], branches: dict[str, set[str]]) -> str:
 
 
 def add_branch_column(markdown: str, folder: str, docs: Path, branches: dict[str, set[str]]) -> str:
-    """Add a Branch column to every table whose rows link to result pages of this folder."""
+    """Add a DB Branch column to every table whose rows link to result pages of this folder."""
 
     def branch_of(stem: str) -> str:
         return next((name for name, pages in branches.items() if f"tests/{folder}/{stem}.md" in pages), "main")
@@ -115,7 +115,7 @@ def add_branch_column(markdown: str, folder: str, docs: Path, branches: dict[str
         cells = [cell(row) for row in rows]
         if not any(cells):
             return match[0]
-        lines = [f"{header} Branch |", f"{separator}---|", *(f"{row} {value or '-'} |" for row, value in zip(rows, cells))]
+        lines = [f"{header} DB Branch |", f"{separator}---|", *(f"{row} {value or '-'} |" for row, value in zip(rows, cells))]
         return "\n".join(lines) + "\n"
 
     return _TABLE.sub(table, markdown)

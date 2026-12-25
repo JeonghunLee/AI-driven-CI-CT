@@ -2,10 +2,11 @@
 
 <br/>
 
-!!! warning "This page mixes the results of several branches"
-    The tables show the results of `main` (Local) and of the `ct-result_NNNN` branches (Remote) together, the newest first.
-    The **Branch** column shows where each result is stored. To see the results of one branch, select it in the
-    [Test Results Overview](../../test-results/overview.md#results-by-branch).
+!!! warning "This page mixes the results of several DB Branches"
+    The tables show the results of `main` (Local) and of `ct-result_NNNN` (Remote) together, the newest first.
+    The **DB Branch** column shows where each result is stored. It is not the source branch of the test.
+    To see the results of one DB Branch, select it in the
+    [Test Results Overview](../../test-results/overview.md#results-by-db-branch).
 
 ## Remote Test
 
@@ -48,7 +49,7 @@ Unittest Function Count : Tests
 ### Recent Executions
 
 !!! note "Why show only 20 executions?"
-    This page lists the latest 20 executions of all branches together.
+    This page lists the latest 20 executions of all DB Branches together.
     The site keeps the latest 20 executions of `main` and all results of GitHub requests.
     The full Markdown archive of `main` is in `docs/tests/` in the repository.
 

@@ -50,7 +50,7 @@ class ResultTabTests(unittest.TestCase):
             "| Test ID |\n|---|\n| [A](CT-A-001.md) |\n\n| Item |\n|---|\n| Other |\n"
         )
         text = add_branch_column(markdown, "pytest", docs, {"ct-result_0000": {f"tests/pytest/{remote}.md"}})
-        self.assertIn("| Execution ID | Test | Branch |\n|---|---:|---|\n", text)
+        self.assertIn("| Execution ID | Test | DB Branch |\n|---|---:|---|\n", text)
         self.assertIn(f"| [a]({remote}.md) | A | ct-result_0000 |", text)
         self.assertIn(f"| [b](./{local}.md) | A | main |", text)
         self.assertIn("| [A](CT-A-001.md) | ct-result_0000, main |", text)

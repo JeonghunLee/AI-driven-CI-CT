@@ -236,7 +236,7 @@ flowchart LR
 | Branch | Contents | Updated by |
 |---|---|---|
 | `main` | Source, documentation, and older Test Results | Developer, with `git push` |
-| `ct-result_0000`, `0001`, ... | **Test Results** database: reports and SVG captures of the GitHub requests | GitHub Actions, after each request with a result |
+| `ct-result_0000`, `0001`, ... | **DB Branch** for the Test Results: reports and SVG captures of the GitHub requests | GitHub Actions, after each request with a result |
 | `gh-pages` | The built site | GitHub Actions, at each deployment |
 
 | Change | Appears on the site |
@@ -247,7 +247,7 @@ flowchart LR
 !!! warning "Keep `ct-result` and `gh-pages`"
     Do not merge, edit, or delete these branches. The `ct-result` branches hold the only permanent copy of these Test Results, and the captures in the Issue comments link to them.
 
-All result branches and how to add one: [Test Results Overview](../test-results/overview.md#result-branches)
+All DB Branches and how to add one: [Test Results Overview](../test-results/overview.md#db-branches)
 
 !!! note "Local preview"
     `mkdocs serve` shows only the files of your working folder. The Test Results of the GitHub requests are on this site: [Group](../tests/groups/index.md) · [Pytest](../tests/pytest/index.md) · [Unittest](../tests/unittest/index.md).

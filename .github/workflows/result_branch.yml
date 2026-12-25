@@ -1,6 +1,6 @@
-name: Add a Test Results branch
+name: Add a DB Branch
 
-# Creates the next ct-result_NNNN branch. New results go to it from the next request on.
+# Creates the next DB Branch (ct-result_NNNN) for the Test Results. New results go to it from the next request on.
 on:
   workflow_dispatch:
 
