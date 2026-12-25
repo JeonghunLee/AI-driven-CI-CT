@@ -1028,9 +1028,14 @@ Change a setting here, and the next test uses it.
 <span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Analog Discovery 2"</span>
 <span class="n">usb_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"0403:6014"</span>
 
-<span class="k">[ftdi]</span>
+<span class="k">[ft2232]</span>
 <span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"FT2232H"</span>
 <span class="n">usb_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"0403:6010"</span>
+<span class="n">board</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"ESP-Prog"</span>
+
+<span class="c1"># Pins that the board drives. The checks never use them as outputs.</span>
+<span class="k">[ft2232.input_only_pins]</span>
+<span class="n">ADBUS2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"The TDO buffer of the ESP-Prog drives this pin"</span>
 </code></pre></div>
 <table>
 <thead>
@@ -1041,7 +1046,7 @@ Change a setting here, and the next test uses it.
 </thead>
 <tbody>
 <tr>
-<td><code>[digilent]</code>, <code>[ftdi]</code></td>
+<td><code>[digilent]</code>, <code>[ft2232]</code></td>
 <td>One section for each equipment</td>
 </tr>
 <tr>
@@ -1050,7 +1055,15 @@ Change a setting here, and the next test uses it.
 </tr>
 <tr>
 <td><code>usb_id</code></td>
-<td><code>vendor:product</code>. For FTDI, the check opens the device with this ID. For Digilent, a different ID stops the test</td>
+<td><code>vendor:product</code>. For FT2232H, the check opens the device with this ID. For Digilent, a different ID stops the test</td>
+</tr>
+<tr>
+<td><code>board</code></td>
+<td>Optional. Board that carries the chip. The report shows it, for example <code>FT2232H (ESP-Prog)</code></td>
+</tr>
+<tr>
+<td><code>[ft2232.input_only_pins]</code></td>
+<td>Optional. Pins that the board drives, each with the reason. <code>CT-FTDI-012</code> does not drive them</td>
 </tr>
 </tbody>
 </table>
@@ -1058,7 +1071,7 @@ Change a setting here, and the next test uses it.
 <div class="highlight"><pre><span></span><code><span class="n">python</span> <span class="n">-m</span> <span class="n">test_envs</span><span class="p">.</span><span class="n">tools</span><span class="p">.</span><span class="n">configuration</span><span class="p">.</span><span class="n">devices</span>
 </code></pre></div>
 <div class="highlight"><pre><span></span><code>digilent: Analog Discovery 2 (0403:6014), connected: 1
-ftdi: FT2232H (0403:6010), connected: 1
+ft2232: FT2232H (ESP-Prog) (0403:6010), connected: 1
 </code></pre></div>
 <h3 id="test_interfacetoml">test_interface.toml</h3>
 <p><br/></p>
