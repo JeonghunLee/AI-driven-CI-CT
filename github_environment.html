@@ -923,7 +923,7 @@ To request and review tests, see <a href="test-operation/github-actions.html">Te
 </tr>
 <tr>
 <td><code>ISSUE_TEMPLATE/test_check.yml</code></td>
-<td>Issue form for a runner environment check. Title prefix <code>[TEST-CHECK]</code></td>
+<td>Issue form for a runner environment check. Title prefix <code>[TEST-ENV-CHECK]</code></td>
 <td><a href="test-operation/github-actions.html#check-the-remote-environment">Check the remote environment</a></td>
 </tr>
 <tr>
@@ -969,6 +969,11 @@ To request and review tests, see <a href="test-operation/github-actions.html">Te
 <td><code>PYTEST_HIL_ALLOW</code></td>
 <td><strong>Settings → Secrets and variables → Actions → Variables</strong></td>
 <td><code>true</code> only when a self-hosted runner may run HIL. Unset means <code>false</code></td>
+</tr>
+<tr>
+<td><code>EQUIPMENT_OUTPUT_ALLOW</code></td>
+<td><strong>Settings → Secrets and variables → Actions → Variables</strong></td>
+<td><code>true</code> only when an equipment check may drive pins or a supply. Unset means <code>false</code></td>
 </tr>
 </tbody>
 </table>
@@ -1070,10 +1075,95 @@ The requester does not need access to that machine.</p>
 <ol>
 <li>Open <strong>Settings → Actions → Runners → New self-hosted runner</strong> and follow the steps for the machine's OS.</li>
 <li>Add the custom label <code>hw-test</code>. The <code>self-hosted</code> and OS labels are added automatically.</li>
-<li>Install PowerShell (<code>pwsh</code>).</li>
+<li>Install PowerShell 7 (<code>pwsh</code>). Windows includes only Windows PowerShell 5.1.</li>
 <li>Keep the runner application online. A job stays queued until a runner with all the labels is available.</li>
 <li>Open a <strong>Test Environment Check</strong> issue to confirm the runner's OS, Python, and Ollama status.</li>
 </ol>
+<div class="admonition tip">
+<p class="admonition-title">Where to install the runner</p>
+<p>Install it outside any Git repository, for example <code>D:\actions-runner\AI-driven-CI-CT</code>, and run it as a service.
+A runner inside a repository folder is lost when the repository is cloned again, and GitHub removes a runner that stays offline for more than 14 days.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Windows service: administrator rights</p>
+<p>Windows shows a UAC prompt for the steps marked <strong>Yes</strong>. Tests never ask for administrator rights.</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>UAC prompt</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Install the runner as a service</td>
+<td><strong>Yes</strong></td>
+<td>Registers a Windows service</td>
+</tr>
+<tr>
+<td>Restart the service after a change to <code>.env</code></td>
+<td><strong>Yes</strong></td>
+<td>The runner reads <code>.env</code> only at startup</td>
+</tr>
+<tr>
+<td>Add Python to the runner tool cache</td>
+<td>No</td>
+<td>Copies files into <code>_work\_tool</code></td>
+</tr>
+<tr>
+<td>Run a test on the runner</td>
+<td>No</td>
+<td>Runs as <code>NETWORK SERVICE</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Windows service: PowerShell and Python</p>
+<p>The service account does not see programs installed for one user, such as PowerShell 7 from the Microsoft Store.
+Set these lines in <code>.env</code> in the runner folder, then restart the service:</p>
+<div class="highlight"><pre><span></span><code>PSExecutionPolicyPreference=RemoteSigned
+PATH=&lt;PowerShell 7 folder&gt;;&lt;machine PATH&gt;
+</code></pre></div>
+<p><code>actions/setup-python</code> cannot run the Python installer under this account.
+Copy the <code>tools</code> folder of the official <a href="https://www.nuget.org/packages/python">NuGet <code>python</code> package</a>
+to <code>_work\_tool\Python\&lt;version&gt;\x64</code>, and create an empty file <code>x64.complete</code> next to that folder.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Linux runner in WSL: not recommended</p>
+<p>On Windows, use the Windows runner. For real equipment on Linux, register a separate Linux PC.
+A Windows PC can also host a Linux runner in WSL 2, with limits. Give it the <code>wsl</code> label, <strong>not</strong> <code>hw-test</code>: it does not test real equipment.</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Setup</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Runner</td>
+<td>A separate Linux account in the <code>plugdev</code> and <code>dialout</code> groups, started with <code>svc.sh</code></td>
+</tr>
+<tr>
+<td>Ollama</td>
+<td>Its own service. Set <code>OLLAMA_URL</code> and <code>OLLAMA_MODEL</code> in the runner <code>.env</code>. Without a GPU, use a small model such as <code>qwen2.5:3b</code></td>
+</tr>
+<tr>
+<td>USB equipment</td>
+<td><a href="https://learn.microsoft.com/windows/wsl/connect-usb">usbipd-win</a>: <code>usbipd bind</code> once as administrator, then <code>usbipd attach --wsl</code></td>
+</tr>
+<tr>
+<td>Analog Discovery 2</td>
+<td>Install the Linux packages of Adept Runtime and WaveForms</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Do not use <code>usbipd</code> on a PC with USBPcap</strong> (installed with Wireshark). <code>usbipd</code> reports the two as incompatible,
+and the bench PC stopped with a blue screen (<code>0x139</code>) around a <code>usbipd detach</code>.
+An attached device is not available in Windows until <code>usbipd detach</code>. WSL must be running for the runner to be online.</p>
+</div>
 <div class="admonition warning">
 <p class="admonition-title">PowerShell on Ubuntu</p>
 <p>Every test step uses <code>shell: pwsh</code>, so an Ubuntu self-hosted runner also needs PowerShell.</p>

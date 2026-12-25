@@ -1080,7 +1080,7 @@ Tests come from the catalog or a scope; a run creates results and reports, not n
 <h3 id="request-a-test">Request a test</h3>
 <ol>
 <li>Open the issue form chooser and select the form for your request. <a href="https://github.com/JeonghunLee/AI-driven-CI-CT/issues/new/choose">New issue</a></li>
-<li>Choose the runner and operating system. For a test run, also specify <strong>Branch / Tag / Commit</strong>, coverage, and report formats.</li>
+<li>Choose the runner, the host operating system, and the self-hosted runner OS. For a test run, also specify <strong>Branch / Tag / Commit</strong>, coverage, and report formats.</li>
 <li>Submit the issue and check its comments for the outcome.</li>
 </ol>
 <h2 id="github-actions">GitHub Actions</h2>
@@ -1091,27 +1091,91 @@ It routes the request to the selected runner and executes the test or environmen
 For an individual Unittest file or function, select <strong>One test file or function</strong> and specify a pytest path or node ID under <code>test_programs/unittest</code>.
 To leave results on an existing issue, enter <code>issue_number</code>.</p>
 <h3 id="select-a-runner">Select a runner</h3>
-<p>All four combinations support remote requests through a GitHub Issue or a manual workflow run.
-Choose <strong>Test Environment</strong> and <strong>Operating System</strong> independently.
-GitHub sends the test job to the selected runner, where the workflow checks out the requested revision and runs the tests.</p>
+<p>The Issue Form and the manual workflow run use the same three fields.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+<th>Options</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Test Environment</td>
+<td>Who provides the machine</td>
+<td>GitHub-hosted Runner, Self-hosted Runner</td>
+</tr>
+<tr>
+<td><strong>Host Operating System</strong></td>
+<td>OS of the machine itself</td>
+<td>Ubuntu, Windows</td>
+</tr>
+<tr>
+<td><strong>Self-hosted Runner OS</strong></td>
+<td>OS in which the runner works on that machine. Keep <strong>Same as Host</strong> for GitHub-hosted Runner</td>
+<td>Same as Host, Ubuntu (WSL, not recommended)</td>
+</tr>
+</tbody>
+</table>
+<p>GitHub sends the test job to the selected runner, where the workflow checks out the requested revision and runs the tests.</p>
 <table>
 <thead>
 <tr>
 <th>Test environment</th>
-<th>Ubuntu</th>
-<th>Windows</th>
+<th>Host</th>
+<th>Runner OS</th>
+<th>Runner labels</th>
+<th>Mock, Unittest</th>
+<th>Analysis</th>
+<th>Real equipment (HIL)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>GitHub-hosted Runner</td>
+<td>Ubuntu</td>
+<td>Same as Host</td>
 <td><code>ubuntu-latest</code></td>
+<td>Yes</td>
+<td>Rule-based</td>
+<td>No</td>
+</tr>
+<tr>
+<td>GitHub-hosted Runner</td>
+<td>Windows</td>
+<td>Same as Host</td>
 <td><code>windows-latest</code></td>
+<td>Yes</td>
+<td>Rule-based</td>
+<td>No</td>
 </tr>
 <tr>
 <td>Self-hosted Runner</td>
-<td><code>self-hosted</code>, <code>linux</code>, <code>hw-test</code></td>
+<td>Windows</td>
+<td>Same as Host</td>
 <td><code>self-hosted</code>, <code>windows</code>, <code>hw-test</code></td>
+<td>Yes</td>
+<td>Ollama</td>
+<td><strong>Yes</strong></td>
+</tr>
+<tr>
+<td>Self-hosted Runner</td>
+<td>Windows</td>
+<td>Ubuntu (WSL, not recommended)</td>
+<td><code>self-hosted</code>, <code>linux</code>, <code>wsl</code></td>
+<td>Yes</td>
+<td>Ollama, small model</td>
+<td><strong>No</strong>, rejected</td>
+</tr>
+<tr>
+<td>Self-hosted Runner</td>
+<td>Ubuntu</td>
+<td>Same as Host</td>
+<td><code>self-hosted</code>, <code>linux</code>, <code>hw-test</code></td>
+<td>Not registered</td>
+<td>Not registered</td>
+<td>Not registered</td>
 </tr>
 </tbody>
 </table>
@@ -1120,6 +1184,42 @@ GitHub sends the test job to the selected runner, where the workflow checks out 
 Either OS supports Mock CT, Unittest, and the <strong>Test Environment Check</strong> issue.
 <a href="https://docs.github.com/en/actions/how-tos/manage-runners/github-hosted-runners/use-github-hosted-runners">Using GitHub-hosted runners</a></p>
 <h4 id="self-hosted-runners">Self-hosted runners</h4>
+<div class="admonition warning">
+<p class="admonition-title">WSL is not recommended on Windows</p>
+<p>On a Windows host, select <strong>Same as Host</strong>. The WSL runner is limited, and the workflow rejects a HIL request for it.
+For Mock CT and Unittest on Linux, the GitHub-hosted Ubuntu runner is enough.</p>
+<table>
+<thead>
+<tr>
+<th>Limit in WSL</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No direct USB access</td>
+<td>A device needs <code>usbipd</code>, which is not safe on this PC because USBPcap is installed</td>
+</tr>
+<tr>
+<td>Analog Discovery 2</td>
+<td>Not set up on Linux</td>
+</tr>
+<tr>
+<td>No GPU on this PC</td>
+<td>Ollama uses the small <code>qwen2.5:3b</code> model</td>
+</tr>
+<tr>
+<td>WSL must be running</td>
+<td>The runner is offline after a restart until WSL starts</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Real equipment on Linux</p>
+<p>Register a separate Linux PC with the <code>hw-test</code> label, then select the <strong>Ubuntu</strong> host with <strong>Same as Host</strong>.
+The Issue Form needs no change. Install WaveForms for Linux on that PC before a Digilent test.</p>
+</div>
 <div class="admonition success">
 <p class="admonition-title">Self-hosted Runner = Remote Test</p>
 <p>The request from a GitHub Issue or a manual workflow run runs on a registered Ubuntu or Windows machine,
@@ -1127,14 +1227,19 @@ such as a lab PC or a server on your network, and the result returns to the issu
 </div>
 <p>The job can use that machine’s installed drivers, reachable devices, and attached equipment.
 Keep the runner application online and make the machine available to this repository.
-GitHub selects any available runner with all the listed labels. Assign <code>hw-test</code> even for Mock CT, Unittest, and environment checks.
-The <strong>Ubuntu</strong> option matches <code>linux</code>, so assign <code>hw-test</code> to the intended Ubuntu hosts if your runner pool includes other Linux distributions.
+GitHub selects any available runner with all the listed labels. Assign <code>hw-test</code> to a runner that works directly on its host, even for Mock CT, Unittest, and environment checks. Assign <code>wsl</code> instead to a WSL runner.
 <a href="https://docs.github.com/en/actions/reference/runners/self-hosted-runners">Self-hosted runner requirements and routing</a></p>
+<div class="admonition danger">
+<p class="admonition-title">Only trusted authors can start a test</p>
+<p>The repository is public, and a request runs code on the runner machine.
+The workflow ignores an Issue unless its author is the owner, a member, or a collaborator of the repository.</p>
+</div>
 <div class="admonition warning">
 <p class="admonition-title">HIL</p>
 <p>HIL requires a self-hosted runner with access to the hardware and a fixture that implements <code>hil</code>.
 The workflow passes the repository variable <code>PYTEST_HIL_ALLOW</code> to the runner; a HIL request fails unless it is <code>true</code>.
-The three current CT cases use Mock implementations. Use the separate tiered pipeline on the bench machine for physical testing.</p>
+Only <code>CT-DIGILENT-*</code> and <code>CT-FTDI-*</code> implement <code>hil</code>: they <a href="../test-framework/test-equipment.html#equipment-check">check the equipment</a> connected to the runner.
+Use the separate tiered pipeline on the bench machine for physical testing.</p>
 </div>
 <p><a href="../architecture/mock-qemu-hil.html">Mock / QEMU / HIL</a> · <a href="../test-framework/fixtures.html">Fixtures</a></p>
 <h4 id="check-the-remote-environment">Check the remote environment</h4>
@@ -1144,17 +1249,52 @@ If a self-hosted job stays queued, check the runner’s status and labels under 
 <a href="https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/apply-labels">Assigning runner labels</a></p>
 <h3 id="review-results">Review results</h3>
 <p>Read the result in the issue comments.
-Open the run in <strong>Actions</strong> to see the step logs and the <code>test-request-&lt;run-id&gt;</code> artifact.
+The comment shows the measured waveforms and links to the full result page on this site.</p>
+<table>
+<thead>
+<tr>
+<th>Place</th>
+<th>Contents</th>
+<th>Kept</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Issue comment</td>
+<td>Report, Sub Test Results, SVG captures</td>
+<td>With the Issue</td>
+</tr>
+<tr>
+<td>Result page on this site</td>
+<td>The same report, history of the TEST ID</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><code>ct-results</code> branch</td>
+<td>Markdown reports and SVG captures</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Workflow artifact</td>
+<td>Result JSON, logs, all reports</td>
+<td>1 day</td>
+</tr>
+</tbody>
+</table>
+<p>An Issue request always creates the result page. For a manual run, clear <code>report_mkdocs</code> to skip it.
+The comment then has no waveforms; they are only in the artifact.</p>
+<p>Open the run in <strong>Actions</strong> to see the step logs and the <code>test-request-&lt;run-id&gt;</code> artifact.
 The artifact contains the outputs generated for the request, such as result JSON, test logs, reports, and HTML coverage.
 <a href="../architecture/report-pipeline.html">Report Pipeline</a></p>
 <h3 id="deploy-the-documentation">Deploy the documentation</h3>
 <p>Use the separate deployment workflow to publish the site. <a href="https://github.com/JeonghunLee/AI-driven-CI-CT/actions/workflows/github_pages.yaml">Deploy (mkdocs) to GitHub Pages</a>
 Manual runs and <code>v*</code> tag pushes run <code>mkdocs build --strict</code> before deploying.
 Tag runs also attach the documentation ZIP to the GitHub Release.
+An Issue request deploys the latest <code>v*</code> tag again with the new result. It does not publish documentation changes that have no tag yet.
 <a href="https://ahyuo79.blogspot.com/2026/01/github-pagesmkdocsreadme-2.html">Blog: Github Pages/Mkdocs/ReadMe 정리2</a> · <a href="https://ahyuo79.blogspot.com/2023/11/github-action.html">Blog: Github Action 기본사용법</a></p>
 <div class="admonition success">
 <p class="admonition-title">Browse published test results</p>
-<p>The website includes the latest 20 executions per test type.
+<p>The website includes the latest 20 executions per test type and all results of GitHub requests.
 <a href="../tests/pytest/index.html">Pytest Results</a> · <a href="../tests/unittest/index.html">Unittest Results</a></p>
 </div>
 </article>

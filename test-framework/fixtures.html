@@ -1047,14 +1047,61 @@ Setup, wiring, and cleanup stay in one place, and other tests can reuse the same
 <td><code>CT-NETWORK-001</code></td>
 <td>Packet loopback, latency</td>
 </tr>
+<tr>
+<td><code>FIXTURE-004</code></td>
+<td>JTAG + FPGA</td>
+<td><code>jtag</code>, <code>fpga</code>, <code>mode</code></td>
+<td><code>CT-FPGA-001</code></td>
+<td>FPGA image, JTAG data path</td>
+</tr>
+<tr>
+<td><code>FIXTURE-007</code></td>
+<td>UART + USB + Saleae + Digilent</td>
+<td><code>uart</code>, <code>usb</code>, <code>saleae</code>, <code>digilent</code>, <code>mode</code></td>
+<td><code>CT-BRIDGE-001</code></td>
+<td>USB to UART forwarding, UART timing, USB transfer</td>
+</tr>
+<tr>
+<td><code>FIXTURE-008</code></td>
+<td>USB + Network + Digilent</td>
+<td><code>usb</code>, <code>network</code>, <code>digilent</code>, <code>mode</code></td>
+<td><code>CT-GATEWAY-001</code></td>
+<td>USB to Network forwarding, latency, bus voltage</td>
+</tr>
+<tr>
+<td><code>FIXTURE-009</code></td>
+<td>UART + FPGA + Saleae</td>
+<td><code>uart</code>, <code>fpga</code>, <code>saleae</code>, <code>mode</code></td>
+<td><code>CT-SOFTCORE-001</code></td>
+<td>FPGA image, UART console timing</td>
+</tr>
+<tr>
+<td><code>FIXTURE-010</code></td>
+<td>UART + USB + Network + JTAG + FPGA + Saleae + Digilent</td>
+<td>all seven parts, <code>mode</code></td>
+<td><code>CT-SYSTEM-001</code></td>
+<td>Loopback on every link, UART timing, USB voltage</td>
+</tr>
+<tr>
+<td><code>FIXTURE-011</code></td>
+<td>Digilent only</td>
+<td><code>digilent</code>, <code>mode</code></td>
+<td><code>CT-DIGILENT-001</code> to <code>028</code></td>
+<td>One instrument function per test</td>
+</tr>
+<tr>
+<td><code>FIXTURE-012</code></td>
+<td>FTDI only</td>
+<td><code>ftdi</code>, <code>mode</code></td>
+<td><code>CT-FTDI-001</code> to <code>011</code></td>
+<td>Loopback inside the chip, both channels</td>
+</tr>
 </tbody>
 </table>
-<p>These three tests default to <code>mock</code>.</p>
+<p>All tests default to <code>mock</code>. Select any of them by TEST ID in VS Code, in the GitHub Issue Form, or through MCP.</p>
 <div class="admonition note">
-<p class="admonition-title">Extension fixtures</p>
-<p><code>FIXTURE-004</code> supplies mock JTAG and FPGA components. <code>FIXTURE-005</code> checks HIL enablement.
-Both extension fixtures are currently unassigned to CT cases.
-<code>FIXTURE-004</code> does not combine its parts yet: <code>jtag</code> and <code>fpga</code> are two separate fixtures.</p>
+<p class="admonition-title">Numbers without a test</p>
+<p><code>FIXTURE-005</code> only checks HIL enablement. <code>FIXTURE-006</code> is reserved for the planned Wireshark fixture.</p>
 </div>
 <h2 id="combine-more-parts">Combine more parts</h2>
 <p><br/></p>
@@ -1065,7 +1112,7 @@ Both extension fixtures are currently unassigned to CT cases.
 <th>Combination</th>
 <th><code>interfaces</code></th>
 <th><code>equipments</code></th>
-<th>Status</th>
+<th>Fixture</th>
 </tr>
 </thead>
 <tbody>
@@ -1076,6 +1123,12 @@ Both extension fixtures are currently unassigned to CT cases.
 <td><code>FIXTURE-003</code></td>
 </tr>
 <tr>
+<td>One instrument, no interface</td>
+<td><code>[]</code></td>
+<td><code>["Digilent"]</code></td>
+<td><code>FIXTURE-011</code>, <code>FIXTURE-012</code></td>
+</tr>
+<tr>
 <td>One interface, one instrument</td>
 <td><code>["UART"]</code></td>
 <td><code>["Saleae"]</code></td>
@@ -1084,20 +1137,20 @@ Both extension fixtures are currently unassigned to CT cases.
 <tr>
 <td>One interface, several instruments</td>
 <td><code>["UART"]</code></td>
-<td><code>["Saleae", "Digilent"]</code></td>
-<td>Allowed, not used yet</td>
+<td><code>["FPGA", "Saleae"]</code></td>
+<td><code>FIXTURE-009</code></td>
 </tr>
 <tr>
 <td>Several interfaces, one instrument</td>
-<td><code>["UART", "USB"]</code></td>
-<td><code>["Saleae"]</code></td>
-<td>Allowed, not used yet</td>
+<td><code>["USB", "Network"]</code></td>
+<td><code>["Digilent"]</code></td>
+<td><code>FIXTURE-008</code></td>
 </tr>
 <tr>
 <td><strong>Several interfaces, several instruments</strong></td>
 <td><code>["UART", "USB"]</code></td>
 <td><code>["Saleae", "Digilent"]</code></td>
-<td>Allowed, example below</td>
+<td><code>FIXTURE-007</code>, <code>FIXTURE-010</code></td>
 </tr>
 </tbody>
 </table>
@@ -1105,13 +1158,13 @@ Both extension fixtures are currently unassigned to CT cases.
 <p class="admonition-title">The mode applies to the whole fixture</p>
 <p>All parts run in <code>mock</code> or all parts run in <code>hil</code>. One fixture cannot mix the two.</p>
 </div>
-<p>The example checks two links of one DUT in the same test: UART with Saleae, and USB with Digilent.</p>
+<p><code>FIXTURE-007</code> checks a USB-to-UART bridge. One test sends data over USB, forwards it to UART, and measures both links.</p>
 <pre class="mermaid"><code>flowchart LR
-    subgraph Set["fixture_010"]
+    subgraph Set["fixture_007"]
         UART["uart"] --&gt; SAL["saleae"]
         USB["usb"] --&gt; DIG["digilent"]
     end
-    TEST["**One test case**"] --&gt; UART
+    TEST["**CT-BRIDGE-001**"] --&gt; UART
     TEST --&gt; USB
     SAL --&gt; REC["**One result**"]
     DIG --&gt; REC
@@ -1123,32 +1176,32 @@ Both extension fixtures are currently unassigned to CT cases.
     class UART,USB,SAL,DIG result
     class REC focus
     style Set fill:#868e9611,stroke:#868e96,stroke-dasharray:5 5</code></pre>
-<div class="admonition note">
-<p class="admonition-title">Example only</p>
-<p><code>FIXTURE-010</code> is not in the repository. Use the next free number for a real fixture.</p>
-</div>
+<p>The complete source of <code>fixture_007_uart_usb_saleae_digilent.py</code>:</p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Iterator</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">contextlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">ExitStack</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">pytest</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">test_programs.pytest.conftest</span><span class="w"> </span><span class="kn">import</span> <span class="n">effective_fixture_mode</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">test_programs.pytest.fixtures.compose</span><span class="w"> </span><span class="kn">import</span> <span class="n">connected</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">test_programs.pytest.test_equipments.digilent.mock</span><span class="w"> </span><span class="kn">import</span> <span class="n">MockDigilentController</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">test_programs.pytest.test_equipments.saleae.mock</span><span class="w"> </span><span class="kn">import</span> <span class="n">MockSaleaeController</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">test_programs.pytest.test_interfaces.uart.mock</span><span class="w"> </span><span class="kn">import</span> <span class="n">MockUARTInterface</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">test_programs.pytest.test_interfaces.usb.mock</span><span class="w"> </span><span class="kn">import</span> <span class="n">MockUSBInterface</span>
 
 <span class="n">FIXTURE_META</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">"fixture_id"</span><span class="p">:</span> <span class="s2">"FIXTURE-010"</span><span class="p">,</span>
+    <span class="s2">"fixture_id"</span><span class="p">:</span> <span class="s2">"FIXTURE-007"</span><span class="p">,</span>
     <span class="s2">"interfaces"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"UART"</span><span class="p">,</span> <span class="s2">"USB"</span><span class="p">],</span>
     <span class="s2">"equipments"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Saleae"</span><span class="p">,</span> <span class="s2">"Digilent"</span><span class="p">],</span>
-    <span class="s2">"modes"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"mock"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"enabled"</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span> <span class="s2">"hil"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"enabled"</span><span class="p">:</span> <span class="kc">False</span><span class="p">}},</span>
+    <span class="s2">"modes"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"mock"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"enabled"</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span>
+        <span class="s2">"hil"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"enabled"</span><span class="p">:</span> <span class="kc">False</span><span class="p">},</span>
+    <span class="p">},</span>
 <span class="p">}</span>
 
 
 <span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="k">class</span><span class="w"> </span><span class="nc">Fixture010</span><span class="p">:</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Fixture007</span><span class="p">:</span>
     <span class="n">uart</span><span class="p">:</span> <span class="n">MockUARTInterface</span>
     <span class="n">usb</span><span class="p">:</span> <span class="n">MockUSBInterface</span>
     <span class="n">saleae</span><span class="p">:</span> <span class="n">MockSaleaeController</span>
@@ -1157,15 +1210,14 @@ Both extension fixtures are currently unassigned to CT cases.
 
 
 <span class="nd">@pytest</span><span class="o">.</span><span class="n">fixture</span>
-<span class="k">def</span><span class="w"> </span><span class="nf">fixture_010</span><span class="p">(</span><span class="n">request</span><span class="p">:</span> <span class="n">pytest</span><span class="o">.</span><span class="n">FixtureRequest</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Iterator</span><span class="p">[</span><span class="n">Fixture010</span><span class="p">]:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">fixture_007</span><span class="p">(</span><span class="n">request</span><span class="p">:</span> <span class="n">pytest</span><span class="o">.</span><span class="n">FixtureRequest</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Iterator</span><span class="p">[</span><span class="n">Fixture007</span><span class="p">]:</span>
     <span class="n">mode</span> <span class="o">=</span> <span class="n">effective_fixture_mode</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
-    <span class="n">uart</span><span class="p">,</span> <span class="n">usb</span> <span class="o">=</span> <span class="n">MockUARTInterface</span><span class="p">(),</span> <span class="n">MockUSBInterface</span><span class="p">()</span>
-    <span class="n">saleae</span><span class="p">,</span> <span class="n">digilent</span> <span class="o">=</span> <span class="n">MockSaleaeController</span><span class="p">(</span><span class="n">uart</span><span class="p">),</span> <span class="n">MockDigilentController</span><span class="p">(</span><span class="n">usb</span><span class="p">)</span>
-    <span class="k">with</span> <span class="n">ExitStack</span><span class="p">()</span> <span class="k">as</span> <span class="n">stack</span><span class="p">:</span>
-        <span class="k">for</span> <span class="n">part</span> <span class="ow">in</span> <span class="p">(</span><span class="n">uart</span><span class="p">,</span> <span class="n">usb</span><span class="p">,</span> <span class="n">saleae</span><span class="p">,</span> <span class="n">digilent</span><span class="p">):</span>
-            <span class="n">part</span><span class="o">.</span><span class="n">connect</span><span class="p">()</span>
-            <span class="n">stack</span><span class="o">.</span><span class="n">callback</span><span class="p">(</span><span class="n">part</span><span class="o">.</span><span class="n">disconnect</span><span class="p">)</span>
-        <span class="k">yield</span> <span class="n">Fixture010</span><span class="p">(</span><span class="n">uart</span><span class="o">=</span><span class="n">uart</span><span class="p">,</span> <span class="n">usb</span><span class="o">=</span><span class="n">usb</span><span class="p">,</span> <span class="n">saleae</span><span class="o">=</span><span class="n">saleae</span><span class="p">,</span> <span class="n">digilent</span><span class="o">=</span><span class="n">digilent</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="n">mode</span><span class="p">)</span>
+    <span class="n">uart</span> <span class="o">=</span> <span class="n">MockUARTInterface</span><span class="p">()</span>
+    <span class="n">usb</span> <span class="o">=</span> <span class="n">MockUSBInterface</span><span class="p">()</span>
+    <span class="n">saleae</span> <span class="o">=</span> <span class="n">MockSaleaeController</span><span class="p">(</span><span class="n">uart</span><span class="p">)</span>
+    <span class="n">digilent</span> <span class="o">=</span> <span class="n">MockDigilentController</span><span class="p">(</span><span class="n">usb</span><span class="p">)</span>
+    <span class="k">with</span> <span class="n">connected</span><span class="p">(</span><span class="n">uart</span><span class="p">,</span> <span class="n">usb</span><span class="p">,</span> <span class="n">saleae</span><span class="p">,</span> <span class="n">digilent</span><span class="p">):</span>
+        <span class="k">yield</span> <span class="n">Fixture007</span><span class="p">(</span><span class="n">uart</span><span class="o">=</span><span class="n">uart</span><span class="p">,</span> <span class="n">usb</span><span class="o">=</span><span class="n">usb</span><span class="p">,</span> <span class="n">saleae</span><span class="o">=</span><span class="n">saleae</span><span class="p">,</span> <span class="n">digilent</span><span class="o">=</span><span class="n">digilent</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="n">mode</span><span class="p">)</span>
 </code></pre></div>
 <table>
 <thead>
@@ -1184,8 +1236,8 @@ Both extension fixtures are currently unassigned to CT cases.
 <td>The instrument measures the traffic of the interface</td>
 </tr>
 <tr>
-<td>Register each cleanup right after <code>connect()</code></td>
-<td>If a later part fails to connect, <code>ExitStack</code> still releases the earlier parts in reverse order</td>
+<td>Connect the parts with <code>connected()</code> from <code>fixtures/compose.py</code></td>
+<td>It releases them in reverse order, also when a later part fails to connect</td>
 </tr>
 <tr>
 <td>Create a new fixture for a new combination</td>
@@ -1219,8 +1271,9 @@ Both extension fixtures are currently unassigned to CT cases.
 </tbody>
 </table>
 <div class="admonition warning">
-<p class="admonition-title">HIL is not wired yet</p>
-<p>The <code>hil</code> branches of the three registered CT cases raise an error until the individual hardware connections are implemented.
+<p class="admonition-title">HIL works for the equipment checks only</p>
+<p><code>FIXTURE-011</code> and <code>FIXTURE-012</code> run in <code>hil</code> mode with <code>PYTEST_HIL_ALLOW=true</code>. All other fixtures fail in that mode.
+<a href="test-equipment.html#equipment-check">Equipment check</a>
 Run physical bench tests through <code>--hil</code> in the tiered pipeline.
 <a href="../architecture/mock-qemu-hil.html">Mock / QEMU / HIL</a></p>
 </div>

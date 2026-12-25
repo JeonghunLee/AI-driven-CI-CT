@@ -1676,6 +1676,12 @@ Start with the overview in <a href="system-architecture.html">System Architectur
 <td><code>CT-NETWORK-001</code></td>
 <td>communication</td>
 </tr>
+<tr>
+<td>JTAG</td>
+<td><code>MockJTAGInterface</code></td>
+<td><code>CT-FPGA-001</code></td>
+<td>functional</td>
+</tr>
 </tbody>
 </table>
 <table>
@@ -1806,17 +1812,49 @@ Start with the overview in <a href="system-architecture.html">System Architectur
 │   ├── test_cases/
 │   │   ├── test_fixture_001_uart_timing.py
 │   │   ├── test_fixture_002_usb_loopback.py
-│   │   └── test_fixture_003_network_loopback.py
+│   │   ├── test_fixture_003_network_loopback.py
+│   │   ├── test_fixture_004_fpga_program.py
+│   │   ├── test_fixture_007_usb_uart_bridge.py
+│   │   ├── test_fixture_008_usb_network_gateway.py
+│   │   ├── test_fixture_009_fpga_console_timing.py
+│   │   ├── test_fixture_010_system_loopback.py
+│   │   ├── test_fixture_011_digilent_monitor.py
+│   │   ├── test_fixture_011_digilent_scope.py
+│   │   ├── test_fixture_011_digilent_logic.py
+│   │   ├── test_fixture_011_digilent_pattern.py
+│   │   ├── test_fixture_011_digilent_wavegen.py
+│   │   ├── test_fixture_011_digilent_supply.py
+│   │   ├── test_fixture_011_digilent_voltmeter.py
+│   │   ├── test_fixture_011_digilent_spectrum.py
+│   │   ├── test_fixture_011_digilent_trigger.py
+│   │   ├── test_fixture_011_digilent_uart.py
+│   │   ├── test_fixture_011_digilent_impedance.py
+│   │   ├── test_fixture_011_digilent_pattern_bus.py
+│   │   ├── test_fixture_011_digilent_shapes.py
+│   │   ├── test_fixture_011_digilent_two_channels.py
+│   │   ├── test_fixture_011_digilent_network.py
+│   │   ├── test_fixture_011_digilent_spi.py
+│   │   ├── test_fixture_011_digilent_i2c.py
+│   │   ├── test_fixture_011_digilent_negative_supply.py
+│   │   └── test_fixture_012_ftdi_loopback.py
 │   ├── fixtures/
 │   │   ├── fixture_001_uart_saleae.py
 │   │   ├── fixture_002_usb_digilent.py
 │   │   ├── fixture_003_network.py
 │   │   ├── fixture_004_jtag_fpga.py
-│   │   └── fixture_005_full_hil.py
+│   │   ├── fixture_005_full_hil.py
+│   │   ├── fixture_007_uart_usb_saleae_digilent.py
+│   │   ├── fixture_008_usb_network_digilent.py
+│   │   ├── fixture_009_uart_fpga_saleae.py
+│   │   ├── fixture_010_full_system.py
+│   │   ├── fixture_011_digilent.py
+│   │   ├── fixture_012_ftdi.py
+│   │   └── compose.py
 │   ├── test_equipments/
 │   │   ├── fpga/{mock,hil}/
 │   │   ├── saleae/{mock,hil}/
-│   │   └── digilent/{mock,hil}/
+│   │   ├── digilent/{mock,hil}/
+│   │   └── ftdi/{mock,hil}/
 │   ├── test_interfaces/
 │   │   ├── usb/{mock,hil}/
 │   │   ├── uart/{mock,hil}/
@@ -1894,6 +1932,270 @@ Start with the overview in <a href="system-architecture.html">System Architectur
 <td><code>fixture_003_network.py</code></td>
 <td><code>test_fixture_003_network_loopback.py</code></td>
 <td><code>CT-NETWORK-001</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td><code>fixture_004_jtag_fpga.py</code></td>
+<td><code>test_fixture_004_fpga_program.py</code></td>
+<td><code>CT-FPGA-001</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td><code>fixture_007_uart_usb_saleae_digilent.py</code></td>
+<td><code>test_fixture_007_usb_uart_bridge.py</code></td>
+<td><code>CT-BRIDGE-001</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td><code>fixture_008_usb_network_digilent.py</code></td>
+<td><code>test_fixture_008_usb_network_gateway.py</code></td>
+<td><code>CT-GATEWAY-001</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td><code>fixture_009_uart_fpga_saleae.py</code></td>
+<td><code>test_fixture_009_fpga_console_timing.py</code></td>
+<td><code>CT-SOFTCORE-001</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td><code>fixture_010_full_system.py</code></td>
+<td><code>test_fixture_010_system_loopback.py</code></td>
+<td><code>CT-SYSTEM-001</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td><code>fixture_011_digilent.py</code></td>
+<td><code>test_fixture_011_digilent_monitor.py</code></td>
+<td><code>CT-DIGILENT-001</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td><code>fixture_011_digilent.py</code></td>
+<td><code>test_fixture_011_digilent_scope.py</code></td>
+<td><code>CT-DIGILENT-002</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td><code>fixture_011_digilent.py</code></td>
+<td><code>test_fixture_011_digilent_logic.py</code></td>
+<td><code>CT-DIGILENT-003</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td><code>fixture_011_digilent.py</code></td>
+<td><code>test_fixture_011_digilent_pattern.py</code></td>
+<td><code>CT-DIGILENT-004</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">13</td>
+<td><code>fixture_011_digilent.py</code></td>
+<td><code>test_fixture_011_digilent_wavegen.py</code></td>
+<td><code>CT-DIGILENT-005</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">14</td>
+<td><code>fixture_011_digilent.py</code></td>
+<td><code>test_fixture_011_digilent_supply.py</code></td>
+<td><code>CT-DIGILENT-006</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">15</td>
+<td><code>fixture_011_digilent.py</code></td>
+<td><code>test_fixture_011_digilent_voltmeter.py</code></td>
+<td><code>CT-DIGILENT-007</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">16</td>
+<td><code>fixture_011_digilent.py</code></td>
+<td><code>test_fixture_011_digilent_spectrum.py</code></td>
+<td><code>CT-DIGILENT-008</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">17</td>
+<td><code>fixture_011_digilent.py</code></td>
+<td><code>test_fixture_011_digilent_trigger.py</code></td>
+<td><code>CT-DIGILENT-009</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">18</td>
+<td><code>fixture_011_digilent.py</code></td>
+<td><code>test_fixture_011_digilent_uart.py</code></td>
+<td><code>CT-DIGILENT-010</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">19</td>
+<td><code>fixture_011_digilent.py</code></td>
+<td><code>test_fixture_011_digilent_impedance.py</code></td>
+<td><code>CT-DIGILENT-011</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">20</td>
+<td><code>fixture_011_digilent.py</code></td>
+<td><code>test_fixture_011_digilent_pattern_bus.py</code></td>
+<td><code>CT-DIGILENT-012</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">21</td>
+<td><code>fixture_011_digilent.py</code></td>
+<td><code>test_fixture_011_digilent_shapes.py</code></td>
+<td><code>CT-DIGILENT-013</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">22</td>
+<td><code>fixture_011_digilent.py</code></td>
+<td><code>test_fixture_011_digilent_two_channels.py</code></td>
+<td><code>CT-DIGILENT-014</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">23</td>
+<td><code>fixture_011_digilent.py</code></td>
+<td><code>test_fixture_011_digilent_network.py</code></td>
+<td><code>CT-DIGILENT-015</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">24</td>
+<td><code>fixture_011_digilent.py</code></td>
+<td><code>test_fixture_011_digilent_spi.py</code></td>
+<td><code>CT-DIGILENT-016</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">25</td>
+<td><code>fixture_011_digilent.py</code></td>
+<td><code>test_fixture_011_digilent_i2c.py</code></td>
+<td><code>CT-DIGILENT-017</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">26</td>
+<td><code>fixture_011_digilent.py</code></td>
+<td><code>test_fixture_011_digilent_negative_supply.py</code></td>
+<td><code>CT-DIGILENT-018</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">27</td>
+<td><code>fixture_011_digilent.py</code></td>
+<td><code>test_fixture_011_digilent_info.py</code></td>
+<td><code>CT-DIGILENT-019</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">28</td>
+<td><code>fixture_011_digilent.py</code></td>
+<td><code>test_fixture_011_digilent_static_io.py</code></td>
+<td><code>CT-DIGILENT-020</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">29</td>
+<td><code>fixture_011_digilent.py</code></td>
+<td><code>test_fixture_011_digilent_pwm.py</code></td>
+<td><code>CT-DIGILENT-021</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">30</td>
+<td><code>fixture_011_digilent.py</code></td>
+<td><code>test_fixture_011_digilent_phase.py</code></td>
+<td><code>CT-DIGILENT-022</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">31</td>
+<td><code>fixture_011_digilent.py</code></td>
+<td><code>test_fixture_011_digilent_fast_pattern.py</code></td>
+<td><code>CT-DIGILENT-023</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">32</td>
+<td><code>fixture_011_digilent.py</code></td>
+<td><code>test_fixture_011_digilent_slow_pattern.py</code></td>
+<td><code>CT-DIGILENT-024</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">33</td>
+<td><code>fixture_011_digilent.py</code></td>
+<td><code>test_fixture_011_digilent_logic_rates.py</code></td>
+<td><code>CT-DIGILENT-025</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">34</td>
+<td><code>fixture_011_digilent.py</code></td>
+<td><code>test_fixture_011_digilent_logic_trigger.py</code></td>
+<td><code>CT-DIGILENT-026</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">35</td>
+<td><code>fixture_011_digilent.py</code></td>
+<td><code>test_fixture_011_digilent_scope_rates.py</code></td>
+<td><code>CT-DIGILENT-027</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">36</td>
+<td><code>fixture_011_digilent.py</code></td>
+<td><code>test_fixture_011_digilent_scope_ranges.py</code></td>
+<td><code>CT-DIGILENT-028</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">37</td>
+<td><code>fixture_012_ftdi.py</code></td>
+<td><code>test_fixture_012_ftdi_loopback.py</code></td>
+<td><code>CT-FTDI-001</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">38</td>
+<td><code>fixture_012_ftdi.py</code></td>
+<td><code>test_fixture_012_ftdi_engine.py</code></td>
+<td><code>CT-FTDI-002</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">39</td>
+<td><code>fixture_012_ftdi.py</code></td>
+<td><code>test_fixture_012_ftdi_sizes.py</code></td>
+<td><code>CT-FTDI-003</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">40</td>
+<td><code>fixture_012_ftdi.py</code></td>
+<td><code>test_fixture_012_ftdi_patterns.py</code></td>
+<td><code>CT-FTDI-004</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">41</td>
+<td><code>fixture_012_ftdi.py</code></td>
+<td><code>test_fixture_012_ftdi_bits.py</code></td>
+<td><code>CT-FTDI-005</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">42</td>
+<td><code>fixture_012_ftdi.py</code></td>
+<td><code>test_fixture_012_ftdi_clock.py</code></td>
+<td><code>CT-FTDI-006</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">43</td>
+<td><code>fixture_012_ftdi.py</code></td>
+<td><code>test_fixture_012_ftdi_clock_range.py</code></td>
+<td><code>CT-FTDI-007</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">44</td>
+<td><code>fixture_012_ftdi.py</code></td>
+<td><code>test_fixture_012_ftdi_throughput.py</code></td>
+<td><code>CT-FTDI-008</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">45</td>
+<td><code>fixture_012_ftdi.py</code></td>
+<td><code>test_fixture_012_ftdi_latency.py</code></td>
+<td><code>CT-FTDI-009</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">46</td>
+<td><code>fixture_012_ftdi.py</code></td>
+<td><code>test_fixture_012_ftdi_both_channels.py</code></td>
+<td><code>CT-FTDI-010</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">47</td>
+<td><code>fixture_012_ftdi.py</code></td>
+<td><code>test_fixture_012_ftdi_reopen.py</code></td>
+<td><code>CT-FTDI-011</code></td>
 </tr>
 </tbody>
 </table>
@@ -2091,6 +2393,7 @@ Start with the overview in <a href="system-architecture.html">System Architectur
 <div class="highlight"><pre><span></span><code>Test Execution
 ├── &lt;execution-id&gt;_result.json
 │   ├── test_envs
+│   │   ├── host_os
 │   │   ├── test_os
 │   │   ├── test_name
 │   │   ├── test_environment
@@ -2102,6 +2405,7 @@ Start with the overview in <a href="system-architecture.html">System Architectur
 │   ├── test_src
 │   ├── test_result
 │   └── test_analysis
+├── &lt;execution-id&gt;_&lt;sub-test&gt;.svg    # Optional capture of a sub test
 └── &lt;execution-id&gt;_test.log
     ├── Test
     ├── Stdout
@@ -2154,6 +2458,7 @@ unittest : test_reports/results/unittest/&lt;execution-id&gt;_result.json
 <div class="highlight"><pre><span></span><code># &lt;Test ID&gt; Test Result
 ├── Test summary
 │   ├── Test envs
+│   │   ├── host_os
 │   │   ├── test_os
 │   │   ├── test_name
 │   │   ├── test_environment
@@ -2741,14 +3046,15 @@ test_envs/configs/check_ollama.json
     PIPE --&gt; DOCS["mkdocs_reporter &lt;br/&gt; MkDocs Markdown"]
     PIPE --&gt; PANDOC["pandoc_reporter &lt;br/&gt; HTML, DOCX"]
     PIPE --&gt; ART["upload-artifact &lt;br/&gt; Test evidence, Coverage"]
-    PIPE --&gt; ISSUE["github_reporter &lt;br/&gt; Issue comment"]
+    ART --&gt; PUB["publish job, result_site &lt;br/&gt; ct-results branch, GitHub Pages"]
+    PUB --&gt; ISSUE["github_reporter &lt;br/&gt; Issue comment"]
     ENV --&gt; ISSUE
 
     classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
     classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a
     classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
     class CHECK,REQ entry
-    class ENV,PIPE,DOCS,PANDOC,ART result
+    class ENV,PIPE,DOCS,PANDOC,ART,PUB result
     class ISSUE focus</code></pre>
 <p><br/></p>
 <table>
@@ -2776,6 +3082,10 @@ test_envs/configs/check_ollama.json
 <td>Workflow detects host type, OS, Python, and Ollama and posts them through <code>github_reporter</code></td>
 </tr>
 <tr>
+<td>Result publication</td>
+<td>The <code>publish</code> job on <code>ubuntu-latest</code> alone has <code>contents: write</code>; it commits the report to <code>ct-results</code>, deploys the latest <code>v*</code> tag with all results, waits for the page, then posts the comment</td>
+</tr>
+<tr>
 <td>Unified workflow</td>
 <td><code>.github/workflows/continuous-test.yml</code> (<code>Test Request</code>)</td>
 </tr>
@@ -2789,7 +3099,7 @@ test_envs/configs/check_ollama.json
 </tr>
 <tr>
 <td>Label provisioning</td>
-<td>A relevant default-branch push creates both labels; the request job also recognizes <code>[PYTEST-REQUEST]</code>, <code>[UNITTEST-REQUEST]</code>, and <code>[TEST-CHECK]</code></td>
+<td>A relevant default-branch push creates both labels; the request job also recognizes <code>[PYTEST-REQUEST]</code>, <code>[UNITTEST-REQUEST]</code>, and <code>[TEST-ENV-CHECK]</code></td>
 </tr>
 <tr>
 <td>Rerun trigger</td>
@@ -2804,8 +3114,12 @@ test_envs/configs/check_ollama.json
 <td>GitHub-hosted Runner or Self-hosted Runner; Local MCP is excluded</td>
 </tr>
 <tr>
-<td>Operating systems</td>
+<td>Host Operating System</td>
 <td>Ubuntu or Windows</td>
+</tr>
+<tr>
+<td>Self-hosted Runner OS</td>
+<td>Same as Host, or Ubuntu (WSL, not recommended) on the Windows host; WSL rejects HIL</td>
 </tr>
 <tr>
 <td>Default combination</td>
@@ -2816,11 +3130,15 @@ test_envs/configs/check_ollama.json
 <td>Mock CT and Unittest run on GitHub-hosted Ubuntu or Windows</td>
 </tr>
 <tr>
-<td>Self-hosted Ubuntu</td>
+<td>Self-hosted Ubuntu host</td>
 <td><code>[self-hosted, linux, hw-test]</code></td>
 </tr>
 <tr>
-<td>Self-hosted Windows</td>
+<td>Self-hosted Windows host, WSL runner</td>
+<td><code>[self-hosted, linux, wsl]</code></td>
+</tr>
+<tr>
+<td>Self-hosted Windows host</td>
 <td><code>[self-hosted, windows, hw-test]</code></td>
 </tr>
 <tr>
@@ -2928,6 +3246,10 @@ test_envs/configs/check_ollama.json
 <td>Result and workflow-error Issue comments</td>
 </tr>
 <tr>
+<td><code>test_envs/tool_github/result_site.py</code></td>
+<td>Issue results on the <code>ct-results</code> branch and the site</td>
+</tr>
+<tr>
 <td><code>test_envs/mcp_server/</code></td>
 <td>Local <code>stdio</code> MCP tools for allowlisted execution, result lookup, and GitHub MCP request payload processing</td>
 </tr>
@@ -2983,7 +3305,8 @@ test_envs/configs/check_ollama.json
 │   │       └── common/
 │   ├── tool_github/
 │   │   ├── github_reporter/
-│   │   └── issue_parser.py
+│   │   ├── issue_parser.py
+│   │   └── result_site.py
 │   ├── mcp_server/
 │   │   ├── runner.py
 │   │   └── server.py

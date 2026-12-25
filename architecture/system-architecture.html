@@ -988,7 +988,7 @@ flowchart TD
     subgraph Host["Execution Host"]
         LOCAL["Local PC &lt;br/&gt; Windows, Linux, macOS &lt;br/&gt; Mock, HIL"]
         HOSTED["GitHub-hosted Runner &lt;br/&gt; Windows, Ubuntu &lt;br/&gt; Mock only"]
-        SELF["Self-hosted Runner &lt;br/&gt; Windows, Ubuntu &lt;br/&gt; Mock, HIL: Planned"]
+        SELF["Self-hosted Runner &lt;br/&gt; Windows, Ubuntu &lt;br/&gt; Mock, HIL"]
 
         subgraph Env["Test Environment"]
             direction LR
@@ -1007,11 +1007,19 @@ flowchart TD
             F1["Fixture 001 &lt;br/&gt; UART, Saleae"]
             F2["Fixture 002 &lt;br/&gt; USB, Digilent"]
             F3["Fixture 003 &lt;br/&gt; Network"]
-            F4["Fixture 004, 005 &lt;br/&gt; JTAG and FPGA, Full HIL &lt;br/&gt; Planned, no test case"]
+            C4["CT-FPGA-001 &lt;br/&gt; functional"]
+            C5["Combined CT &lt;br/&gt; BRIDGE, GATEWAY &lt;br/&gt; SOFTCORE, SYSTEM"]
+            F4["Fixture 004 &lt;br/&gt; JTAG, FPGA"]
+            F5["Fixture 007 to 010 &lt;br/&gt; Several Interfaces &lt;br/&gt; Several Equipment"]
+            C6["Equipment check &lt;br/&gt; DIGILENT, FTDI"]
+            F6["Fixture 011, 012 &lt;br/&gt; Digilent, FTDI &lt;br/&gt; Mock, HIL"]
             UNIT["unittest &lt;br/&gt; CT framework &lt;br/&gt; Python, C/C++, Firmware: Planned"]
             CATALOG --&gt; C1 --&gt; F1
             CATALOG --&gt; C2 --&gt; F2
             CATALOG --&gt; C3 --&gt; F3
+            CATALOG --&gt; C4 --&gt; F4
+            CATALOG --&gt; C5 --&gt; F5
+            CATALOG --&gt; C6 --&gt; F6
         end
 
         subgraph Tiered["Tiered Runner"]
@@ -1047,6 +1055,7 @@ flowchart TD
             direction TB
             EQUIP["Test Equipment &lt;br/&gt; Saleae Logic 2 &lt;br/&gt; Digilent WaveForms"]
             VISA["VISA instrument &lt;br/&gt; PyVISA, Power"]
+            ADAPT["USB devices &lt;br/&gt; Analog Discovery 2 &lt;br/&gt; FTDI FT2232H"]
             IFACE["HIL fixtures: Planned &lt;br/&gt; UART, USB, JTAG, Network &lt;br/&gt; FPGA"]
         end
 
@@ -1083,7 +1092,7 @@ flowchart TD
 
     subgraph Publish["GitHub"]
         direction TB
-        PAGES["GitHub Pages &lt;br/&gt; Committed docs/tests &lt;br/&gt; version tag"]
+        PAGES["GitHub Pages &lt;br/&gt; version tag &lt;br/&gt; Issue results"]
         COMMENT["github_reporter &lt;br/&gt; Issue comment"]
         ARTIFACT["Workflow artifact &lt;br/&gt; Evidence, Coverage"]
     end
@@ -1099,6 +1108,7 @@ flowchart TD
     Env --&gt;|Task or CLI| Tiered
     Tests --&gt; Results
     Tests --&gt;|mock| MockBench
+    Tests --&gt;|hil, equipment check| Hardware
     Hardware -.-|signal, measure, power| Target
     Tiered --&gt;|Tier 2| Hardware
     Tiered --&gt; TREP
@@ -1114,7 +1124,7 @@ flowchart TD
     class RD,TESTING,TTEST,TREPORT,HOST,RULES,MCP,MRUN,FORM,PARSER,LOCAL,HOSTED,SELF entry
     class PJSON,UJSON,LOG,TREP,DOCS,PAGES,PANDOC,COMMENT,ARTIFACT result
     class LLM,MD focus
-    class EQUIP,VISA,BOARD target
+    class EQUIP,VISA,ADAPT,BOARD target
     style VSCode fill:#1c7ed611,stroke:#1c7ed6,stroke-dasharray:5 5
     style Agent fill:#1c7ed611,stroke:#1c7ed6,stroke-dasharray:5 5
     style GitHub fill:#1c7ed611,stroke:#1c7ed6,stroke-dasharray:5 5
@@ -1236,7 +1246,7 @@ flowchart LR
     PARSER["Request job &lt;br/&gt; issue_parser"]
     subgraph Host["Selected Runner"]
         HOSTED["GitHub-hosted &lt;br/&gt; Mock only"]
-        SELF["Self-hosted &lt;br/&gt; Mock, HIL: Planned"]
+        SELF["Self-hosted &lt;br/&gt; Mock, HIL"]
         TEST["Run test &lt;br/&gt; or check environment"]
         PIPE["Report Pipeline &lt;br/&gt; HTML, DOCX"]
         HOSTED --&gt; TEST
@@ -1248,17 +1258,20 @@ flowchart LR
     ISSUE --&gt; PARSER
     PARSER --&gt; HOSTED
     PARSER --&gt; SELF
-    PIPE --&gt; COMMENT
     PIPE --&gt; ART
+    ART --&gt; PUB["Publish job &lt;br/&gt; ct-results branch"]
+    PUB --&gt; COMMENT
+    PUB --&gt; SITE["**Result page** &lt;br/&gt; GitHub Pages"]
+    COMMENT -.-&gt;|link| SITE
 
     classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
     classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a
     classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
     class ISSUE entry
-    class PIPE,ART result
-    class COMMENT focus
+    class PIPE,ART,PUB result
+    class COMMENT,SITE focus
     style Host fill:#ffffff00,stroke:#343a40,stroke-width:3px</code></pre>
-<p>A version tag deploys the documentation site in a separate workflow. The site shows only the results committed to <code>docs/tests/</code>; the results of an Issue request are not published automatically.</p>
+<p>A version tag deploys the documentation site in a separate workflow. The site shows the results committed to <code>docs/tests/</code> and the results of the Issue requests. An Issue request deploys the documentation of the latest version tag again with its new result, so unreleased documentation stays off the site.</p>
 <pre class="mermaid"><code>---
 config:
   flowchart:
@@ -1266,18 +1279,19 @@ config:
 ---
 flowchart LR
     TESTS["Committed results &lt;br/&gt; docs/tests"] --&gt; BUILD
+    ISSUES["Issue results &lt;br/&gt; ct-results branch"] --&gt; BUILD
     TAG["**Version tag** &lt;br/&gt; or manual run"] --&gt; BUILD["mkdocs build &lt;br/&gt; strict"] --&gt; PAGES["**GitHub Pages**"]
     BUILD --&gt; REL["GitHub Release &lt;br/&gt; Site ZIP, tag only"]
 
     classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
     classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a
     classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
-    class TAG,TESTS entry
+    class TAG,TESTS,ISSUES entry
     class BUILD,REL result
     class PAGES focus</code></pre>
 <p>How to use: <a href="../test-operation/github-actions.html">Test Operation: GitHub</a></p>
 <h3 id="mock-and-hil">Mock and HIL</h3>
-<p>The three CT cases run in Mock mode. Only Tier 2 of the Tiered Runner reaches a real board today.</p>
+<p>All CT cases run in Mock mode. In <code>hil</code> mode, <code>FIXTURE-011</code> and <code>FIXTURE-012</code> check the connected equipment without a target. Only Tier 2 of the Tiered Runner reaches a real board today.</p>
 <pre class="mermaid"><code>---
 config:
   flowchart:
@@ -1287,7 +1301,7 @@ flowchart LR
     subgraph Host["Execution Host"]
         CASE["**Test case** &lt;br/&gt; TEST ID"] --&gt; FIX["Fixture &lt;br/&gt; fixture_mode"]
         FIX --&gt;|mock| MTOOL["Mock Interface &lt;br/&gt; Mock Equipment"]
-        FIX -.-&gt;|hil| PLAN["HIL fixture: Planned &lt;br/&gt; Stops with a failure"]
+        FIX --&gt;|hil| PLAN["Fixture 011, 012 &lt;br/&gt; Digilent, FTDI check &lt;br/&gt; Others: Planned"]
         MTOOL --- MDUT["DUT (Mock) &lt;br/&gt; Simulated in software"]
         TIER["**Tiered Runner** &lt;br/&gt; Tier 2"] --&gt; HTOOL["Saleae, Digilent &lt;br/&gt; VISA, Power"]
     end

@@ -515,6 +515,15 @@
 </a>
 </li>
 <li class="md-nav__item">
+<a class="md-nav__link" href="#equipment-check">
+<span class="md-ellipsis">
+      
+        Equipment check
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="#fpga">
 <span class="md-ellipsis">
       
@@ -537,15 +546,24 @@
 </nav>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#ftdi-planned">
+<a class="md-nav__link" href="#ftdi">
 <span class="md-ellipsis">
       
-        FTDI (Planned)
+        FTDI
       
     </span>
 </a>
-<nav aria-label="FTDI (Planned)" class="md-nav">
+<nav aria-label="FTDI" class="md-nav">
 <ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#ftdi-bus-functions-planned-ftdi-bus-functions">
+<span class="md-ellipsis">
+      
+        FTDI bus functions (Planned) { #ftdi-bus-functions }
+      
+    </span>
+</a>
+</li>
 <li class="md-nav__item">
 <a class="md-nav__link" href="#ftdi-jtag">
 <span class="md-ellipsis">
@@ -881,6 +899,15 @@
 </a>
 </li>
 <li class="md-nav__item">
+<a class="md-nav__link" href="#equipment-check">
+<span class="md-ellipsis">
+      
+        Equipment check
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="#fpga">
 <span class="md-ellipsis">
       
@@ -903,15 +930,24 @@
 </nav>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#ftdi-planned">
+<a class="md-nav__link" href="#ftdi">
 <span class="md-ellipsis">
       
-        FTDI (Planned)
+        FTDI
       
     </span>
 </a>
-<nav aria-label="FTDI (Planned)" class="md-nav">
+<nav aria-label="FTDI" class="md-nav">
 <ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#ftdi-bus-functions-planned-ftdi-bus-functions">
+<span class="md-ellipsis">
+      
+        FTDI bus functions (Planned) { #ftdi-bus-functions }
+      
+    </span>
+</a>
+</li>
 <li class="md-nav__item">
 <a class="md-nav__link" href="#ftdi-jtag">
 <span class="md-ellipsis">
@@ -1053,23 +1089,23 @@ For <code>CT-UART-001</code>, the UART interface sends data and the Saleae instr
 </tr>
 <tr>
 <td><a href="#digilent">Digilent</a></td>
-<td>Provides USB byte and packet counts, voltage, and integrity data.</td>
-<td><code>FIXTURE-002</code></td>
+<td>Provides USB byte and packet counts, voltage, and integrity data; simulates the Analog Discovery 2 functions for the <a href="#equipment-check">equipment check</a>.</td>
+<td><code>FIXTURE-002</code>, <code>007</code>, <code>008</code>, <code>010</code>, <code>011</code></td>
 <td><a href="https://github.com/JeonghunLee/AI-driven-CI-CT/tree/main/test_programs/pytest/test_equipments/digilent"><code>digilent/</code></a></td>
 <td><a href="https://digilent.com/reference/_media/waveforms_sdk_reference_manual.pdf">WaveForms SDK Manual</a></td>
 </tr>
 <tr>
 <td><a href="#fpga">FPGA</a></td>
 <td>Records connection state and the programmed image name.</td>
-<td><code>FIXTURE-004</code> extension</td>
+<td><code>FIXTURE-004</code>, <code>009</code>, <code>010</code></td>
 <td><a href="https://github.com/JeonghunLee/AI-driven-CI-CT/tree/main/test_programs/pytest/test_equipments/fpga"><code>fpga/</code></a></td>
 <td>No vendor SDK connected yet</td>
 </tr>
 <tr>
-<td><a href="#ftdi-planned">FTDI</a> (Planned)</td>
-<td>Records SPI, I2C, GPIO, and JTAG transactions in memory.</td>
-<td>To be assigned</td>
-<td><code>ftdi/</code> planned</td>
+<td><a href="#ftdi">FTDI</a></td>
+<td>Interprets the MPSSE commands like the chip and returns the loopback data.</td>
+<td><code>FIXTURE-012</code></td>
+<td><a href="https://github.com/JeonghunLee/AI-driven-CI-CT/tree/main/test_programs/pytest/test_equipments/ftdi"><code>ftdi/</code></a></td>
 <td><a href="https://eblot.github.io/pyftdi/">PyFtdi</a> · <a href="https://ahyuo79.blogspot.com/2020/02/openocd-ftdi-jtag.html">Blog: FT2232 OpenOCD</a></td>
 </tr>
 <tr>
@@ -1152,11 +1188,285 @@ For a host-side view of the same transfers, see <a href="#usb-capture">USB captu
 </tbody>
 </table>
 </div>
+<h3 id="equipment-check">Equipment check</h3>
+<p><br/></p>
+<p>These tests check the connected equipment itself. <strong>No target board is needed.</strong></p>
+<table>
+<thead>
+<tr>
+<th>TEST ID</th>
+<th>Checks</th>
+<th>Output and wiring</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CT-DIGILENT-001</code></td>
+<td>USB voltage, current, and temperature</td>
+<td>None</td>
+</tr>
+<tr>
+<td><code>CT-DIGILENT-002</code></td>
+<td>Offset and noise of both oscilloscope channels</td>
+<td>Leave the inputs open</td>
+</tr>
+<tr>
+<td><code>CT-DIGILENT-003</code></td>
+<td>Capture of the 16 digital inputs</td>
+<td>None</td>
+</tr>
+<tr>
+<td><code>CT-DIGILENT-004</code></td>
+<td>10 kHz pattern on DIO 0, read back on the same pin</td>
+<td>Output. Leave DIO 0 open</td>
+</tr>
+<tr>
+<td><code>CT-DIGILENT-005</code></td>
+<td>1 kHz sine wave on W1, measured on channel 1</td>
+<td>Output. W1 to 1+, GND to 1-</td>
+</tr>
+<tr>
+<td><code>CT-DIGILENT-006</code></td>
+<td>V+ at 3.3 V, measured on channel 2</td>
+<td>Output. V+ to 2+, GND to 2-</td>
+</tr>
+<tr>
+<td><code>CT-DIGILENT-007</code></td>
+<td>DC, AC RMS, and true RMS of a known signal</td>
+<td>Output. W1 to 1+, GND to 1-</td>
+</tr>
+<tr>
+<td><code>CT-DIGILENT-008</code></td>
+<td>Level and harmonic distortion of a 1 kHz sine wave</td>
+<td>Output. W1 to 1+, GND to 1-</td>
+</tr>
+<tr>
+<td><code>CT-DIGILENT-009</code></td>
+<td>Capture that starts on a rising edge at 0.5 V</td>
+<td>Output. W1 to 1+, GND to 1-</td>
+</tr>
+<tr>
+<td><code>CT-DIGILENT-010</code></td>
+<td>UART at 115200 baud</td>
+<td>Output. DIO 1 to DIO 2</td>
+</tr>
+<tr>
+<td><code>CT-DIGILENT-011</code></td>
+<td>Impedance of a 1 kOhm resistor</td>
+<td>Output. W1 and 1+ → 1 kOhm DUT → 2+ → 1 kOhm reference → GND; GND to 1- and 2-. Remove V+ from 2+ first</td>
+</tr>
+<tr>
+<td><code>CT-DIGILENT-012</code></td>
+<td>8-pin pattern on DIO 8 to 15, read back on the same pins</td>
+<td>Output. Leave DIO 8 to 15 open</td>
+</tr>
+<tr>
+<td><code>CT-DIGILENT-013</code></td>
+<td>Sine, square, and triangle waves on W1</td>
+<td>Output. W1 to 1+, GND to 1-</td>
+</tr>
+<tr>
+<td><code>CT-DIGILENT-014</code></td>
+<td>W1 and W2 with a 90 degree phase</td>
+<td>Output. W1 to 1+, W2 to 2+, GND to 1- and 2-</td>
+</tr>
+<tr>
+<td><code>CT-DIGILENT-015</code></td>
+<td>Frequency response from 100 Hz to 100 kHz</td>
+<td>Output. W1 to 1+ and 2+, GND to 1- and 2-</td>
+</tr>
+<tr>
+<td><code>CT-DIGILENT-016</code></td>
+<td>SPI at 1 MHz</td>
+<td>Output. DIO 1 to DIO 2. DIO 3 and 4 are outputs</td>
+</tr>
+<tr>
+<td><code>CT-DIGILENT-017</code></td>
+<td>I2C bus state and device scan</td>
+<td>Output. DIO 5 and DIO 6, each with 4.7 kOhm to V+</td>
+</tr>
+<tr>
+<td><code>CT-DIGILENT-018</code></td>
+<td>V- at -3.3 V, measured on channel 2</td>
+<td>Output. V- to 2+, GND to 2-</td>
+</tr>
+<tr>
+<td><code>CT-DIGILENT-019</code></td>
+<td>Read the channels and buffer sizes of the Digilent device</td>
+<td>None</td>
+</tr>
+<tr>
+<td><code>CT-DIGILENT-020</code></td>
+<td>Drive each digital pin and read the level of all pins back</td>
+<td>Output. Leave all DIO pins open</td>
+</tr>
+<tr>
+<td><code>CT-DIGILENT-021</code></td>
+<td>Generate four duty cycles and measure them on the same pins</td>
+<td>Output. Leave DIO 0 to 3 open</td>
+</tr>
+<tr>
+<td><code>CT-DIGILENT-022</code></td>
+<td>Generate two signals with a 90 degree phase and measure the shift</td>
+<td>Output. Leave DIO 0 and 1 open</td>
+</tr>
+<tr>
+<td><code>CT-DIGILENT-023</code></td>
+<td>Generate 1 MHz and sample it at 100 MHz</td>
+<td>Output. Leave DIO 0 open</td>
+</tr>
+<tr>
+<td><code>CT-DIGILENT-024</code></td>
+<td>Generate 100 Hz and sample it at 50 kHz</td>
+<td>Output. Leave DIO 0 open</td>
+</tr>
+<tr>
+<td><code>CT-DIGILENT-025</code></td>
+<td>Measure one 100 kHz pattern at four logic sample rates</td>
+<td>Output. Leave DIO 0 open</td>
+</tr>
+<tr>
+<td><code>CT-DIGILENT-026</code></td>
+<td>Trigger the logic analyzer on a rising edge of DIO 0</td>
+<td>Output. Leave DIO 0 open</td>
+</tr>
+<tr>
+<td><code>CT-DIGILENT-027</code></td>
+<td>Capture both open oscilloscope channels at four sample rates</td>
+<td>Leave the inputs open</td>
+</tr>
+<tr>
+<td><code>CT-DIGILENT-028</code></td>
+<td>Compare the resolution of the 5 V and 50 V oscilloscope ranges</td>
+<td>Leave the inputs open</td>
+</tr>
+<tr>
+<td><code>CT-FTDI-001</code></td>
+<td>Both FT2232H channels, with the loopback inside the chip</td>
+<td>None. All pins stay inputs</td>
+</tr>
+<tr>
+<td><code>CT-FTDI-002</code></td>
+<td>Check that the MPSSE engine of both channels answers invalid commands</td>
+<td>None. All pins stay inputs</td>
+</tr>
+<tr>
+<td><code>CT-FTDI-003</code></td>
+<td>Loop back transfers around the USB packet limits</td>
+<td>None. All pins stay inputs</td>
+</tr>
+<tr>
+<td><code>CT-FTDI-004</code></td>
+<td>Loop back fixed and random bit patterns</td>
+<td>None. All pins stay inputs</td>
+</tr>
+<tr>
+<td><code>CT-FTDI-005</code></td>
+<td>Loop back 1 to 8 single bits</td>
+<td>None. All pins stay inputs</td>
+</tr>
+<tr>
+<td><code>CT-FTDI-006</code></td>
+<td>Measure the MPSSE shift clock from the transfer time</td>
+<td>None. All pins stay inputs</td>
+</tr>
+<tr>
+<td><code>CT-FTDI-007</code></td>
+<td>Loop back data from 10 kHz to the 30 MHz maximum clock</td>
+<td>None. All pins stay inputs</td>
+</tr>
+<tr>
+<td><code>CT-FTDI-008</code></td>
+<td>Measure the loopback throughput at the maximum clock</td>
+<td>None. All pins stay inputs</td>
+</tr>
+<tr>
+<td><code>CT-FTDI-009</code></td>
+<td>Measure the round trip time of one byte</td>
+<td>None. All pins stay inputs</td>
+</tr>
+<tr>
+<td><code>CT-FTDI-010</code></td>
+<td>Use channels A and B at the same time with different data</td>
+<td>None. All pins stay inputs</td>
+</tr>
+<tr>
+<td><code>CT-FTDI-011</code></td>
+<td>Open and close each channel 10 times</td>
+<td>None. All pins stay inputs</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Permission</th>
+<th>Allows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PYTEST_HIL_ALLOW=true</code></td>
+<td>Opening the real equipment</td>
+</tr>
+<tr>
+<td><code>EQUIPMENT_OUTPUT_ALLOW=true</code></td>
+<td>Driving a pin or a supply: <code>CT-DIGILENT-004</code> to <code>018</code> and <code>020</code> to <code>026</code></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><span class="nv">$env:PYTEST_HIL_ALLOW</span> <span class="p">=</span> <span class="s2">"true"</span>
+<span class="n">python</span> <span class="n">-m</span> <span class="n">pytest</span> <span class="n">test_programs</span><span class="p">/</span><span class="n">pytest</span><span class="p">/</span><span class="n">test_cases</span> <span class="p">-</span><span class="n">-test-id</span> <span class="n">CT-DIGILENT</span><span class="p">-</span><span class="n">001</span> <span class="p">-</span><span class="n">-fixture-mode</span><span class="p">=</span><span class="n">hil</span> <span class="n">-m</span> <span class="n">ct</span>
+</code></pre></div>
+<div class="admonition tip">
+<p class="admonition-title">Change only the 2+ wire</p>
+<p>Keep <code>W1</code> to <code>1+</code>, <code>GND</code> to <code>1-</code> and <code>2-</code>, and <code>DIO 1</code> to <code>DIO 2</code>. Then move only the wire on <code>2+</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Wire on 2+</th>
+<th>TEST ID</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>V+</code></td>
+<td><code>CT-DIGILENT-005</code> to <code>010</code>, <code>013</code>, <code>016</code></td>
+</tr>
+<tr>
+<td><code>V-</code></td>
+<td><code>CT-DIGILENT-018</code></td>
+</tr>
+<tr>
+<td><code>W2</code></td>
+<td><code>CT-DIGILENT-014</code></td>
+</tr>
+<tr>
+<td><code>W1</code></td>
+<td><code>CT-DIGILENT-015</code></td>
+</tr>
+<tr>
+<td>Resistor circuit</td>
+<td><code>CT-DIGILENT-011</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Before an output test</p>
+<p>Disconnect everything except the listed wires. A wrong connection can damage the equipment or a board.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Two devices with an FTDI chip</p>
+<p>Analog Discovery 2 also contains an FTDI chip. The FTDI check opens only the FT2232H (<code>0403:6010</code>).
+Close WaveForms and serial terminals first, because only one program can open a device.
+The check uses the D2XX driver on Windows and <code>pyusb</code> on Linux.</p>
+</div>
 <h3 id="fpga">FPGA</h3>
 <p><br/></p>
 <div class="admonition note">
 <p class="admonition-title">FPGA target</p>
-<p>Tracks the connection and programmed image for the <code>FIXTURE-004</code> extension (JTAG + FPGA). No CT case uses it yet.
+<p>Tracks the connection and programmed image for <code>CT-FPGA-001</code> (<code>FIXTURE-004</code>), <code>CT-SOFTCORE-001</code> (<code>FIXTURE-009</code>), and <code>CT-SYSTEM-001</code> (<code>FIXTURE-010</code>).
 The <code>hil/</code> class is a generic <code>HILEquipmentController</code>; no vendor SDK is connected.</p>
 <table>
 <thead>
@@ -1264,7 +1574,7 @@ Python judges the waveform, and GTKWave is only for viewing it.</p>
 </tr>
 <tr>
 <td><code>pyftdi</code></td>
-<td>Controls SPI, I2C, and GPIO through an FTDI adapter. See <a href="#ftdi-planned">FTDI</a></td>
+<td>Controls SPI, I2C, and GPIO through an FTDI adapter. See <a href="#ftdi">FTDI</a></td>
 <td><code>hil</code></td>
 <td><a href="https://eblot.github.io/pyftdi/">PyFtdi</a></td>
 </tr>
@@ -1291,7 +1601,7 @@ Run only the Python waveform checks in CI, and store the VCD and <code>.gtkw</co
 <p><code>matplotlib</code> with the non-GUI <code>Agg</code> backend saves a PNG of the key signals without a display,
 so the waveform can appear in the Markdown report even on headless runners.</p>
 </div>
-<p>Planned layout. It reuses <code>FIXTURE-004</code> (JTAG + FPGA), which has no CT case yet,
+<p>Planned layout. It reuses <code>FIXTURE-004</code> (JTAG + FPGA),
 and follows the <a href="../pytest_framework.html#equipment-extension">Equipment Extension</a> rules:</p>
 <div class="highlight"><pre><span></span><code>test_programs/pytest/
 ├── test_equipments/fpga/
@@ -1300,11 +1610,67 @@ and follows the <a href="../pytest_framework.html#equipment-extension">Equipment
 ├── fixtures/fixture_004_jtag_fpga.py          # existing fixture
 └── test_cases/test_fixture_004_fpga_waveform.py   # planned CT case
 </code></pre></div>
-<h3 id="ftdi-planned">FTDI (Planned)</h3>
+<h3 id="ftdi">FTDI</h3>
+<p><br/></p>
+<p><code>FIXTURE-012</code> checks both channels of an FT2232H in <code>mock</code> and <code>hil</code> mode.
+The loopback stays inside the chip, so the check needs no wiring and every pin stays an input.</p>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>TEST ID</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Loopback data, transfer sizes, bit patterns, single bits</td>
+<td><code>CT-FTDI-001</code>, <code>003</code>, <code>004</code>, <code>005</code></td>
+</tr>
+<tr>
+<td>MPSSE engine answer, opening the channels again</td>
+<td><code>CT-FTDI-002</code>, <code>011</code></td>
+</tr>
+<tr>
+<td>Shift clock from 10 kHz to 30 MHz</td>
+<td><code>CT-FTDI-006</code>, <code>007</code></td>
+</tr>
+<tr>
+<td>Throughput and round trip time</td>
+<td><code>CT-FTDI-008</code>, <code>009</code></td>
+</tr>
+<tr>
+<td>Both channels at the same time</td>
+<td><code>CT-FTDI-010</code></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Source in <code>test_equipments/ftdi/</code></th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mpsse.py</code></td>
+<td>MPSSE commands, used by both modes</td>
+</tr>
+<tr>
+<td><code>hil/</code></td>
+<td>D2XX driver on Windows, <code>pyusb</code> on Linux</td>
+</tr>
+<tr>
+<td><code>mock/</code></td>
+<td>Simulated MPSSE engine</td>
+</tr>
+</tbody>
+</table>
+<h4 id="ftdi-bus-functions-planned-ftdi-bus-functions">FTDI bus functions (Planned) { #ftdi-bus-functions }</h4>
 <p><br/></p>
 <div class="admonition tip">
-<p class="admonition-title">Planned: FTDI bus adapter</p>
-<p>Not implemented yet. An FTDI USB adapter with the MPSSE engine (FT232H, FT2232H, FT4232H) gives Python direct control of
+<p class="admonition-title">Planned: control of the DUT buses</p>
+<p>The bus functions are not implemented yet. An FTDI USB adapter with the MPSSE engine (FT232H, FT2232H, FT4232H) gives Python direct control of
 <strong>SPI</strong>, <strong>I2C</strong>, <strong>GPIO</strong>, <strong>UART</strong>, and <strong>JTAG</strong> on the DUT or FPGA board.
 It acts as control equipment: it drives reset and boot pins, reads registers, programs the FPGA, and checks bus responses.</p>
 </div>
@@ -1501,11 +1867,11 @@ on Linux, add a udev rule so the runner user can open the device.</p>
 <p>FTDI is listed here as control equipment. For a CT case where SPI or I2C is the protocol under test,
 the same <code>pyftdi</code> code can sit under <code>test_interfaces/</code> instead, following the <a href="test-interface.html">Test Interface</a> contract.</p>
 </div>
-<p>Planned layout (fixture number to be assigned):</p>
+<p>Planned additions to the existing folders:</p>
 <div class="highlight"><pre><span></span><code>test_programs/pytest/
 └── test_equipments/ftdi/
-    ├── mock/      # Recorded SPI/I2C/GPIO transactions and scripted responses
-    └── hil/       # pyftdi SpiController, I2cController, GpioAsyncController, JTAG
+    ├── mock/      # + Recorded SPI/I2C/GPIO transactions and scripted responses
+    └── hil/       # + pyftdi SpiController, I2cController, GpioAsyncController, JTAG
 </code></pre></div>
 <h3 id="wireshark-planned">Wireshark (Planned)</h3>
 <p><br/></p>

@@ -1242,18 +1242,50 @@ Details: <a href="test-framework/test-interface.html">Test Interface</a> · <a h
 │   ├── test_cases/
 │   │   ├── test_fixture_001_uart_timing.py
 │   │   ├── test_fixture_002_usb_loopback.py
-│   │   └── test_fixture_003_network_loopback.py
+│   │   ├── test_fixture_003_network_loopback.py
+│   │   ├── test_fixture_004_fpga_program.py
+│   │   ├── test_fixture_007_usb_uart_bridge.py
+│   │   ├── test_fixture_008_usb_network_gateway.py
+│   │   ├── test_fixture_009_fpga_console_timing.py
+│   │   ├── test_fixture_010_system_loopback.py
+│   │   ├── test_fixture_011_digilent_monitor.py
+│   │   ├── test_fixture_011_digilent_scope.py
+│   │   ├── test_fixture_011_digilent_logic.py
+│   │   ├── test_fixture_011_digilent_pattern.py
+│   │   ├── test_fixture_011_digilent_wavegen.py
+│   │   ├── test_fixture_011_digilent_supply.py
+│   │   ├── test_fixture_011_digilent_voltmeter.py
+│   │   ├── test_fixture_011_digilent_spectrum.py
+│   │   ├── test_fixture_011_digilent_trigger.py
+│   │   ├── test_fixture_011_digilent_uart.py
+│   │   ├── test_fixture_011_digilent_impedance.py
+│   │   ├── test_fixture_011_digilent_pattern_bus.py
+│   │   ├── test_fixture_011_digilent_shapes.py
+│   │   ├── test_fixture_011_digilent_two_channels.py
+│   │   ├── test_fixture_011_digilent_network.py
+│   │   ├── test_fixture_011_digilent_spi.py
+│   │   ├── test_fixture_011_digilent_i2c.py
+│   │   ├── test_fixture_011_digilent_negative_supply.py
+│   │   └── test_fixture_012_ftdi_loopback.py
 │   ├── fixtures/
 │   │   ├── fixture_001_uart_saleae.py
 │   │   ├── fixture_002_usb_digilent.py
 │   │   ├── fixture_003_network.py
 │   │   ├── fixture_004_jtag_fpga.py
-│   │   └── fixture_005_full_hil.py
+│   │   ├── fixture_005_full_hil.py
+│   │   ├── fixture_007_uart_usb_saleae_digilent.py
+│   │   ├── fixture_008_usb_network_digilent.py
+│   │   ├── fixture_009_uart_fpga_saleae.py
+│   │   ├── fixture_010_full_system.py
+│   │   ├── fixture_011_digilent.py
+│   │   ├── fixture_012_ftdi.py
+│   │   └── compose.py
 │   ├── test_equipments/
 │   │   ├── hil_base.py
 │   │   ├── fpga/{mock,hil}/
 │   │   ├── saleae/{mock,hil}/
-│   │   └── digilent/{mock,hil}/
+│   │   ├── digilent/{mock,hil}/
+│   │   └── ftdi/{mock,hil}/
 │   ├── test_interfaces/
 │   │   ├── base.py
 │   │   ├── hil_base.py
@@ -1343,12 +1375,363 @@ Details: <a href="test-framework/test-interface.html">Test Interface</a> · <a h
 <td><code>communication</code></td>
 <td><code>mock</code></td>
 </tr>
+<tr>
+<td><code>FIXTURE-004</code></td>
+<td>JTAG + FPGA</td>
+<td><code>test_fixture_004_fpga_program.py</code></td>
+<td><code>CT-FPGA-001</code></td>
+<td><code>functional</code></td>
+<td><code>mock</code></td>
+</tr>
+<tr>
+<td><code>FIXTURE-007</code></td>
+<td>UART + USB + Saleae + Digilent</td>
+<td><code>test_fixture_007_usb_uart_bridge.py</code></td>
+<td><code>CT-BRIDGE-001</code></td>
+<td><code>communication</code></td>
+<td><code>mock</code></td>
+</tr>
+<tr>
+<td><code>FIXTURE-008</code></td>
+<td>USB + Network + Digilent</td>
+<td><code>test_fixture_008_usb_network_gateway.py</code></td>
+<td><code>CT-GATEWAY-001</code></td>
+<td><code>communication</code></td>
+<td><code>mock</code></td>
+</tr>
+<tr>
+<td><code>FIXTURE-009</code></td>
+<td>UART + FPGA + Saleae</td>
+<td><code>test_fixture_009_fpga_console_timing.py</code></td>
+<td><code>CT-SOFTCORE-001</code></td>
+<td><code>timing</code></td>
+<td><code>mock</code></td>
+</tr>
+<tr>
+<td><code>FIXTURE-010</code></td>
+<td>UART + USB + Network + JTAG + FPGA + Saleae + Digilent</td>
+<td><code>test_fixture_010_system_loopback.py</code></td>
+<td><code>CT-SYSTEM-001</code></td>
+<td><code>functional</code></td>
+<td><code>mock</code></td>
+</tr>
+<tr>
+<td><code>FIXTURE-011</code></td>
+<td>Digilent</td>
+<td><code>test_fixture_011_digilent_monitor.py</code></td>
+<td><code>CT-DIGILENT-001</code></td>
+<td><code>functional</code></td>
+<td><code>mock</code></td>
+</tr>
+<tr>
+<td><code>FIXTURE-011</code></td>
+<td>Digilent</td>
+<td><code>test_fixture_011_digilent_scope.py</code></td>
+<td><code>CT-DIGILENT-002</code></td>
+<td><code>functional</code></td>
+<td><code>mock</code></td>
+</tr>
+<tr>
+<td><code>FIXTURE-011</code></td>
+<td>Digilent</td>
+<td><code>test_fixture_011_digilent_logic.py</code></td>
+<td><code>CT-DIGILENT-003</code></td>
+<td><code>functional</code></td>
+<td><code>mock</code></td>
+</tr>
+<tr>
+<td><code>FIXTURE-011</code></td>
+<td>Digilent</td>
+<td><code>test_fixture_011_digilent_pattern.py</code></td>
+<td><code>CT-DIGILENT-004</code></td>
+<td><code>timing</code></td>
+<td><code>mock</code></td>
+</tr>
+<tr>
+<td><code>FIXTURE-011</code></td>
+<td>Digilent</td>
+<td><code>test_fixture_011_digilent_wavegen.py</code></td>
+<td><code>CT-DIGILENT-005</code></td>
+<td><code>timing</code></td>
+<td><code>mock</code></td>
+</tr>
+<tr>
+<td><code>FIXTURE-011</code></td>
+<td>Digilent</td>
+<td><code>test_fixture_011_digilent_supply.py</code></td>
+<td><code>CT-DIGILENT-006</code></td>
+<td><code>functional</code></td>
+<td><code>mock</code></td>
+</tr>
+<tr>
+<td><code>FIXTURE-011</code></td>
+<td>Digilent</td>
+<td><code>test_fixture_011_digilent_voltmeter.py</code></td>
+<td><code>CT-DIGILENT-007</code></td>
+<td><code>functional</code></td>
+<td><code>mock</code></td>
+</tr>
+<tr>
+<td><code>FIXTURE-011</code></td>
+<td>Digilent</td>
+<td><code>test_fixture_011_digilent_spectrum.py</code></td>
+<td><code>CT-DIGILENT-008</code></td>
+<td><code>functional</code></td>
+<td><code>mock</code></td>
+</tr>
+<tr>
+<td><code>FIXTURE-011</code></td>
+<td>Digilent</td>
+<td><code>test_fixture_011_digilent_trigger.py</code></td>
+<td><code>CT-DIGILENT-009</code></td>
+<td><code>timing</code></td>
+<td><code>mock</code></td>
+</tr>
+<tr>
+<td><code>FIXTURE-011</code></td>
+<td>Digilent</td>
+<td><code>test_fixture_011_digilent_uart.py</code></td>
+<td><code>CT-DIGILENT-010</code></td>
+<td><code>communication</code></td>
+<td><code>mock</code></td>
+</tr>
+<tr>
+<td><code>FIXTURE-011</code></td>
+<td>Digilent</td>
+<td><code>test_fixture_011_digilent_impedance.py</code></td>
+<td><code>CT-DIGILENT-011</code></td>
+<td><code>functional</code></td>
+<td><code>mock</code></td>
+</tr>
+<tr>
+<td><code>FIXTURE-011</code></td>
+<td>Digilent</td>
+<td><code>test_fixture_011_digilent_pattern_bus.py</code></td>
+<td><code>CT-DIGILENT-012</code></td>
+<td><code>timing</code></td>
+<td><code>mock</code></td>
+</tr>
+<tr>
+<td><code>FIXTURE-011</code></td>
+<td>Digilent</td>
+<td><code>test_fixture_011_digilent_shapes.py</code></td>
+<td><code>CT-DIGILENT-013</code></td>
+<td><code>functional</code></td>
+<td><code>mock</code></td>
+</tr>
+<tr>
+<td><code>FIXTURE-011</code></td>
+<td>Digilent</td>
+<td><code>test_fixture_011_digilent_two_channels.py</code></td>
+<td><code>CT-DIGILENT-014</code></td>
+<td><code>timing</code></td>
+<td><code>mock</code></td>
+</tr>
+<tr>
+<td><code>FIXTURE-011</code></td>
+<td>Digilent</td>
+<td><code>test_fixture_011_digilent_network.py</code></td>
+<td><code>CT-DIGILENT-015</code></td>
+<td><code>functional</code></td>
+<td><code>mock</code></td>
+</tr>
+<tr>
+<td><code>FIXTURE-011</code></td>
+<td>Digilent</td>
+<td><code>test_fixture_011_digilent_spi.py</code></td>
+<td><code>CT-DIGILENT-016</code></td>
+<td><code>communication</code></td>
+<td><code>mock</code></td>
+</tr>
+<tr>
+<td><code>FIXTURE-011</code></td>
+<td>Digilent</td>
+<td><code>test_fixture_011_digilent_i2c.py</code></td>
+<td><code>CT-DIGILENT-017</code></td>
+<td><code>communication</code></td>
+<td><code>mock</code></td>
+</tr>
+<tr>
+<td><code>FIXTURE-011</code></td>
+<td>Digilent</td>
+<td><code>test_fixture_011_digilent_negative_supply.py</code></td>
+<td><code>CT-DIGILENT-018</code></td>
+<td><code>functional</code></td>
+<td><code>mock</code></td>
+</tr>
+<tr>
+<td><code>FIXTURE-011</code></td>
+<td>Digilent</td>
+<td><code>test_fixture_011_digilent_info.py</code></td>
+<td><code>CT-DIGILENT-019</code></td>
+<td><code>functional</code></td>
+<td><code>mock</code></td>
+</tr>
+<tr>
+<td><code>FIXTURE-011</code></td>
+<td>Digilent</td>
+<td><code>test_fixture_011_digilent_static_io.py</code></td>
+<td><code>CT-DIGILENT-020</code></td>
+<td><code>functional</code></td>
+<td><code>mock</code></td>
+</tr>
+<tr>
+<td><code>FIXTURE-011</code></td>
+<td>Digilent</td>
+<td><code>test_fixture_011_digilent_pwm.py</code></td>
+<td><code>CT-DIGILENT-021</code></td>
+<td><code>timing</code></td>
+<td><code>mock</code></td>
+</tr>
+<tr>
+<td><code>FIXTURE-011</code></td>
+<td>Digilent</td>
+<td><code>test_fixture_011_digilent_phase.py</code></td>
+<td><code>CT-DIGILENT-022</code></td>
+<td><code>timing</code></td>
+<td><code>mock</code></td>
+</tr>
+<tr>
+<td><code>FIXTURE-011</code></td>
+<td>Digilent</td>
+<td><code>test_fixture_011_digilent_fast_pattern.py</code></td>
+<td><code>CT-DIGILENT-023</code></td>
+<td><code>timing</code></td>
+<td><code>mock</code></td>
+</tr>
+<tr>
+<td><code>FIXTURE-011</code></td>
+<td>Digilent</td>
+<td><code>test_fixture_011_digilent_slow_pattern.py</code></td>
+<td><code>CT-DIGILENT-024</code></td>
+<td><code>timing</code></td>
+<td><code>mock</code></td>
+</tr>
+<tr>
+<td><code>FIXTURE-011</code></td>
+<td>Digilent</td>
+<td><code>test_fixture_011_digilent_logic_rates.py</code></td>
+<td><code>CT-DIGILENT-025</code></td>
+<td><code>timing</code></td>
+<td><code>mock</code></td>
+</tr>
+<tr>
+<td><code>FIXTURE-011</code></td>
+<td>Digilent</td>
+<td><code>test_fixture_011_digilent_logic_trigger.py</code></td>
+<td><code>CT-DIGILENT-026</code></td>
+<td><code>functional</code></td>
+<td><code>mock</code></td>
+</tr>
+<tr>
+<td><code>FIXTURE-011</code></td>
+<td>Digilent</td>
+<td><code>test_fixture_011_digilent_scope_rates.py</code></td>
+<td><code>CT-DIGILENT-027</code></td>
+<td><code>timing</code></td>
+<td><code>mock</code></td>
+</tr>
+<tr>
+<td><code>FIXTURE-011</code></td>
+<td>Digilent</td>
+<td><code>test_fixture_011_digilent_scope_ranges.py</code></td>
+<td><code>CT-DIGILENT-028</code></td>
+<td><code>functional</code></td>
+<td><code>mock</code></td>
+</tr>
+<tr>
+<td><code>FIXTURE-012</code></td>
+<td>FTDI</td>
+<td><code>test_fixture_012_ftdi_loopback.py</code></td>
+<td><code>CT-FTDI-001</code></td>
+<td><code>communication</code></td>
+<td><code>mock</code></td>
+</tr>
+<tr>
+<td><code>FIXTURE-012</code></td>
+<td>FTDI</td>
+<td><code>test_fixture_012_ftdi_engine.py</code></td>
+<td><code>CT-FTDI-002</code></td>
+<td><code>functional</code></td>
+<td><code>mock</code></td>
+</tr>
+<tr>
+<td><code>FIXTURE-012</code></td>
+<td>FTDI</td>
+<td><code>test_fixture_012_ftdi_sizes.py</code></td>
+<td><code>CT-FTDI-003</code></td>
+<td><code>communication</code></td>
+<td><code>mock</code></td>
+</tr>
+<tr>
+<td><code>FIXTURE-012</code></td>
+<td>FTDI</td>
+<td><code>test_fixture_012_ftdi_patterns.py</code></td>
+<td><code>CT-FTDI-004</code></td>
+<td><code>communication</code></td>
+<td><code>mock</code></td>
+</tr>
+<tr>
+<td><code>FIXTURE-012</code></td>
+<td>FTDI</td>
+<td><code>test_fixture_012_ftdi_bits.py</code></td>
+<td><code>CT-FTDI-005</code></td>
+<td><code>communication</code></td>
+<td><code>mock</code></td>
+</tr>
+<tr>
+<td><code>FIXTURE-012</code></td>
+<td>FTDI</td>
+<td><code>test_fixture_012_ftdi_clock.py</code></td>
+<td><code>CT-FTDI-006</code></td>
+<td><code>timing</code></td>
+<td><code>mock</code></td>
+</tr>
+<tr>
+<td><code>FIXTURE-012</code></td>
+<td>FTDI</td>
+<td><code>test_fixture_012_ftdi_clock_range.py</code></td>
+<td><code>CT-FTDI-007</code></td>
+<td><code>communication</code></td>
+<td><code>mock</code></td>
+</tr>
+<tr>
+<td><code>FIXTURE-012</code></td>
+<td>FTDI</td>
+<td><code>test_fixture_012_ftdi_throughput.py</code></td>
+<td><code>CT-FTDI-008</code></td>
+<td><code>timing</code></td>
+<td><code>mock</code></td>
+</tr>
+<tr>
+<td><code>FIXTURE-012</code></td>
+<td>FTDI</td>
+<td><code>test_fixture_012_ftdi_latency.py</code></td>
+<td><code>CT-FTDI-009</code></td>
+<td><code>timing</code></td>
+<td><code>mock</code></td>
+</tr>
+<tr>
+<td><code>FIXTURE-012</code></td>
+<td>FTDI</td>
+<td><code>test_fixture_012_ftdi_both_channels.py</code></td>
+<td><code>CT-FTDI-010</code></td>
+<td><code>communication</code></td>
+<td><code>mock</code></td>
+</tr>
+<tr>
+<td><code>FIXTURE-012</code></td>
+<td>FTDI</td>
+<td><code>test_fixture_012_ftdi_reopen.py</code></td>
+<td><code>CT-FTDI-011</code></td>
+<td><code>functional</code></td>
+<td><code>mock</code></td>
+</tr>
 </tbody>
 </table>
 <div class="admonition note">
 <p class="admonition-title">Extension fixtures</p>
-<p><code>FIXTURE-004</code> and <code>FIXTURE-005</code> are registered metadata/fixture scaffolds,
-but there are no matching <code>test_fixture_004_*.py</code> or <code>test_fixture_005_*.py</code> CT test cases.</p>
+<p><code>FIXTURE-005</code> is a registered HIL gate scaffold without a CT test case. <code>FIXTURE-006</code> is reserved for the planned Wireshark fixture.</p>
 </div>
 <p><br/></p>
 <h2 id="ct-marker-contract">CT Marker Contract</h2>
@@ -1555,7 +1938,7 @@ Registry validation therefore applies even to fixture scaffolds that do not yet 
 <td>FPGA</td>
 <td style="text-align: right;">Yes</td>
 <td style="text-align: right;">No</td>
-<td>Mock component fixtures only; no CT test case</td>
+<td>Mock executable</td>
 </tr>
 <tr>
 <td><code>FIXTURE-005</code></td>
@@ -1565,12 +1948,60 @@ Registry validation therefore applies even to fixture scaffolds that do not yet 
 <td style="text-align: right;">Yes</td>
 <td><code>CICT_HIL=1</code> gate scaffold; no CT test case</td>
 </tr>
+<tr>
+<td><code>FIXTURE-007</code></td>
+<td>UART, USB</td>
+<td>Saleae, Digilent</td>
+<td style="text-align: right;">Yes</td>
+<td style="text-align: right;">No</td>
+<td>Mock executable</td>
+</tr>
+<tr>
+<td><code>FIXTURE-008</code></td>
+<td>USB, Network</td>
+<td>Digilent</td>
+<td style="text-align: right;">Yes</td>
+<td style="text-align: right;">No</td>
+<td>Mock executable</td>
+</tr>
+<tr>
+<td><code>FIXTURE-009</code></td>
+<td>UART</td>
+<td>FPGA, Saleae</td>
+<td style="text-align: right;">Yes</td>
+<td style="text-align: right;">No</td>
+<td>Mock executable</td>
+</tr>
+<tr>
+<td><code>FIXTURE-010</code></td>
+<td>UART, USB, Network, JTAG</td>
+<td>FPGA, Saleae, Digilent</td>
+<td style="text-align: right;">Yes</td>
+<td style="text-align: right;">No</td>
+<td>Mock executable</td>
+</tr>
+<tr>
+<td><code>FIXTURE-011</code></td>
+<td>None</td>
+<td>Digilent</td>
+<td style="text-align: right;">Yes</td>
+<td style="text-align: right;">Yes</td>
+<td>Mock and HIL executable</td>
+</tr>
+<tr>
+<td><code>FIXTURE-012</code></td>
+<td>None</td>
+<td>FTDI</td>
+<td style="text-align: right;">Yes</td>
+<td style="text-align: right;">Yes</td>
+<td>Mock and HIL executable</td>
+</tr>
 </tbody>
 </table>
 <div class="admonition warning">
 <p class="admonition-title"><code>enabled: true</code> is not a hardware connection</p>
 <p><code>enabled: true</code> declares that a mode may be selected. It does not prove that the fixture has been wired to physical hardware.
-The current repository has no end-to-end executable HIL CT test case.</p>
+<code>FIXTURE-011</code> and <code>FIXTURE-012</code> check real equipment. No CT test case measures a real target yet.</p>
 </div>
 <p><br/></p>
 <h2 id="fixture-based-test-case-composition">Fixture-Based Test Case Composition</h2>
@@ -1668,10 +2099,10 @@ The current repository has no end-to-end executable HIL CT test case.</p>
 </tr>
 <tr>
 <td><code>FIXTURE-004</code></td>
-<td>Extension fixture; no CT Test Case</td>
-<td>JTAG mock connection and transfer</td>
-<td>FPGA connection and programmed-image tracking</td>
-<td>Available for a future FPGA/JTAG Test Case</td>
+<td>Executable as <code>CT-FPGA-001</code></td>
+<td>JTAG writes and reads a pattern</td>
+<td>FPGA records the programmed image</td>
+<td>JTAG bytes, integrity, and image name</td>
 </tr>
 <tr>
 <td><code>FIXTURE-005</code></td>
@@ -1679,6 +2110,48 @@ The current repository has no end-to-end executable HIL CT test case.</p>
 <td>No interface</td>
 <td>No equipment</td>
 <td>Skips unless <code>CICT_HIL=1</code></td>
+</tr>
+<tr>
+<td><code>FIXTURE-007</code></td>
+<td>Executable as <code>CT-BRIDGE-001</code></td>
+<td>USB data is forwarded to UART</td>
+<td>Saleae measures UART; Digilent measures USB</td>
+<td><code>uart_*</code> timing and <code>usb_*</code> transfer metrics</td>
+</tr>
+<tr>
+<td><code>FIXTURE-008</code></td>
+<td>Executable as <code>CT-GATEWAY-001</code></td>
+<td>Eight USB messages are forwarded to the network</td>
+<td>Digilent measures the last USB transfer</td>
+<td>Messages, bytes, latency, and bus voltage</td>
+</tr>
+<tr>
+<td><code>FIXTURE-009</code></td>
+<td>Executable as <code>CT-SOFTCORE-001</code></td>
+<td>UART carries the soft-core console</td>
+<td>FPGA records the image; Saleae measures UART</td>
+<td>Baudrate error, jitter, and image name</td>
+</tr>
+<tr>
+<td><code>FIXTURE-010</code></td>
+<td>Executable as <code>CT-SYSTEM-001</code></td>
+<td>UART, USB, Network, and JTAG loopback</td>
+<td>FPGA, Saleae, and Digilent</td>
+<td>Link count, UART timing, voltage, and latency</td>
+</tr>
+<tr>
+<td><code>FIXTURE-011</code></td>
+<td>Executable as <code>CT-DIGILENT-001</code> to <code>028</code></td>
+<td>No interface</td>
+<td>One Digilent function per test</td>
+<td>Voltage, frequency, distortion, UART data, and impedance</td>
+</tr>
+<tr>
+<td><code>FIXTURE-012</code></td>
+<td>Executable as <code>CT-FTDI-001</code> to <code>011</code></td>
+<td>No interface</td>
+<td>FTDI loopback inside the chip</td>
+<td>Integrity, clock, throughput, and latency</td>
 </tr>
 </tbody>
 </table>
@@ -1691,12 +2164,13 @@ Collection stops before execution if the number, marker metadata, fixture argume
 <p><br/></p>
 <h3 id="equipment-extension">Equipment Extension</h3>
 <p><br/></p>
-<p>FPGA, Saleae, and Digilent are equipment adapters. Each equipment type owns separate <code>mock/</code> and <code>hil/</code> implementations so a fixture can keep the same Test Case contract while changing the runtime backend.</p>
+<p>FPGA, Saleae, Digilent, and FTDI are equipment adapters. Each equipment type owns separate <code>mock/</code> and <code>hil/</code> implementations so a fixture can keep the same Test Case contract while changing the runtime backend.</p>
 <p><br/></p>
 <div class="highlight"><pre><span></span><code>test_equipments/
 ├── fpga/{mock,hil}/
 ├── saleae/{mock,hil}/
 ├── digilent/{mock,hil}/
+├── ftdi/{mock,hil}/
 └── wireshark/{mock,hil}/            # Planned extension
 </code></pre></div>
 <p><br/></p>
@@ -1865,6 +2339,13 @@ What Wireshark can check: <a href="test-framework/test-equipment.html#wireshark-
 <div class="highlight"><pre><span></span><code><span class="n">ct_result</span><span class="o">.</span><span class="n">metrics</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">measurement</span><span class="o">.</span><span class="n">metrics</span><span class="p">())</span>
 <span class="n">ct_result</span><span class="o">.</span><span class="n">statistics</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">measurement</span><span class="o">.</span><span class="n">statistics</span><span class="p">())</span>
 </code></pre></div>
+<p>Use <code>sub_test</code> to report one part of a test separately and to attach an SVG capture:</p>
+<div class="highlight"><pre><span></span><code><span class="n">svg</span> <span class="o">=</span> <span class="n">scope_svg</span><span class="p">(</span><span class="n">capture</span><span class="p">,</span> <span class="s2">"W1 sine wave, 1 kHz, 1 V"</span><span class="p">,</span> <span class="n">channels</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,))</span>
+<span class="k">with</span> <span class="n">ct_result</span><span class="o">.</span><span class="n">sub_test</span><span class="p">(</span><span class="s2">"Sine wave"</span><span class="p">,</span> <span class="n">svg</span><span class="p">):</span>
+    <span class="k">assert</span> <span class="n">capture</span><span class="o">.</span><span class="n">amplitude</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span> <span class="o">==</span> <span class="n">pytest</span><span class="o">.</span><span class="n">approx</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">rel</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)</span>
+</code></pre></div>
+<p>A failed assertion in the block marks the sub test as <code>FAIL</code> and stops the test. The capture is saved in both cases.
+<code>test_envs.tools.capture_svg</code> draws the charts: <code>line_chart</code> for analog signals and <code>logic_chart</code> for digital signals.</p>
 <p>After the test call, the fixture creates a normalized <code>ResultRecord</code>.</p>
 <table>
 <thead>
@@ -1892,14 +2373,14 @@ What Wireshark can check: <a href="test-framework/test-equipment.html#wireshark-
 </tr>
 <tr>
 <td><code>test_result</code></td>
-<td>Execution ID, timestamp, metrics, statistics, log name</td>
+<td>Execution ID, timestamp, metrics, statistics, sub results with their capture files, log name</td>
 </tr>
 </tbody>
 </table>
 <div class="admonition info">
 <p class="admonition-title">Status and environment</p>
 <p>Status is <code>PASS</code>, <code>FAIL</code>, or <code>SKIP</code> from the pytest call report.
-The environment is <code>github_local_runner</code> when <code>GITHUB_ACTIONS=true</code>, otherwise <code>local</code>;
+The environment is <code>Self-hosted Runner</code> or <code>GitHub-hosted Runner</code> in GitHub Actions, otherwise <code>local</code>;
 the runner name comes from <code>RUNNER_NAME</code> or defaults to <code>local</code>.</p>
 </div>
 <table>
@@ -1980,9 +2461,9 @@ the runner name comes from <code>RUNNER_NAME</code> or defaults to <code>local</
 </tbody>
 </table>
 <p><br/></p>
-<div class="admonition warning">
-<p class="admonition-title">HIL is not implemented for the current cases</p>
-<p>For the current three CT test cases, forcing <code>--fixture-mode=hil</code> fails with an explicit “HIL implementation is required” message.</p>
+<div class="admonition info">
+<p class="admonition-title">HIL support</p>
+<p><code>FIXTURE-011</code> (Digilent) and <code>FIXTURE-012</code> (FTDI) run in <code>hil</code> mode on the real equipment. For the other fixtures <code>--fixture-mode=hil</code> fails and never falls back to Mock.</p>
 </div>
 <p><br/></p>
 <h2 id="vs-code">VS Code</h2>
