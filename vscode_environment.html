@@ -273,6 +273,18 @@
   </span>
 </a>
 </li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="architecture/detailed-design.html">
+<span class="md-ellipsis">
+    
+  
+    Detailed Design
+  
+
+    
+  </span>
+</a>
+</li>
 </ul>
 </nav>
 </li>
@@ -1508,7 +1520,7 @@ This page explains the configuration. To run tests, see <a href="test-operation/
 <span class="w">        </span><span class="c1">// This section contains tasks for serving and building MkDocs documentation.</span>
 <span class="w">        </span><span class="c1">// Each task is labeled with a "MkDocs" prefix for easy identification.</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">            </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"MkDocs: Serve Local 8000"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"MkDocs: Serve 8000"</span><span class="p">,</span>
 <span class="w">            </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"process"</span><span class="p">,</span>
 <span class="w">            </span><span class="nt">"command"</span><span class="p">:</span><span class="w"> </span><span class="s2">"${config:python.defaultInterpreterPath}"</span><span class="p">,</span>
 <span class="w">            </span><span class="nt">"args"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
@@ -1519,7 +1531,7 @@ This page explains the configuration. To run tests, see <a href="test-operation/
 <span class="w">            </span><span class="nt">"problemMatcher"</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
 <span class="w">        </span><span class="p">},</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">            </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"MkDocs: Serve Local 8080"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"MkDocs: Serve 8001"</span><span class="p">,</span>
 <span class="w">            </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"process"</span><span class="p">,</span>
 <span class="w">            </span><span class="nt">"command"</span><span class="p">:</span><span class="w"> </span><span class="s2">"${config:python.defaultInterpreterPath}"</span><span class="p">,</span>
 <span class="w">            </span><span class="nt">"args"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
@@ -1527,7 +1539,7 @@ This page explains the configuration. To run tests, see <a href="test-operation/
 <span class="w">                </span><span class="s2">"mkdocs"</span><span class="p">,</span>
 <span class="w">                </span><span class="s2">"serve"</span><span class="p">,</span>
 <span class="w">                </span><span class="s2">"-a"</span><span class="p">,</span>
-<span class="w">                </span><span class="s2">"0.0.0.0:8080"</span>
+<span class="w">                </span><span class="s2">"0.0.0.0:8001"</span>
 <span class="w">            </span><span class="p">],</span>
 <span class="w">            </span><span class="nt">"problemMatcher"</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
 <span class="w">        </span><span class="p">},</span>
@@ -2102,14 +2114,14 @@ Run Tasks is the normal execution path; Run and Debug uses <code>debugpy</code> 
 </thead>
 <tbody>
 <tr>
-<td><code>MkDocs: Serve Local 8000</code></td>
+<td><code>MkDocs: Serve 8000</code></td>
 <td><code>mkdocs serve</code></td>
 <td>MkDocs default local address and port 8000</td>
 </tr>
 <tr>
-<td><code>MkDocs: Serve Local 8080</code></td>
-<td><code>mkdocs serve -a 0.0.0.0:8080</code></td>
-<td>All interfaces, port 8080</td>
+<td><code>MkDocs: Serve 8001</code></td>
+<td><code>mkdocs serve -a 0.0.0.0:8001</code></td>
+<td>All interfaces, port 8001</td>
 </tr>
 <tr>
 <td><code>MkDocs: Serve Remote</code></td>
