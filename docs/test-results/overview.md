@@ -30,16 +30,16 @@ Select an ID to see its results.
 
 Each branch is the **ID** of one result store. Update this table when a branch is added.
 
-| ID (branch) | Remote / Local | Runner | Stores | Saved by | Since | Until | State | On this site |
-|---|---|---|---|---|---|---|---|---|
-| [`main`](https://github.com/JeonghunLee/AI-driven-CI-CT/tree/main/docs/tests) | Local | - (developer PC, VS Code) | Older results, committed with the source | Developer, with `git push` | 2026-08-18 | 2026-10-25 | **In use** | Latest 20 runs per test type |
-| [`ct-result_0000`](https://github.com/JeonghunLee/AI-driven-CI-CT/tree/ct-result_0000/docs/tests) | **Remote** | **Self-hosted Runner** `jhlee-hw-01`, Windows | All GitHub requests: Pytest, Unittest, groups | GitHub Actions | 2026-12-25 | - | **Active** | All |
-| `ct-result_0001` | Remote | Self-hosted Runner | The requests after `ct-result_0000` | GitHub Actions | - | - | Next | - |
+| ID (branch) | Remote / Local | Runner | Stores | Period | State |
+|---|---|---|---|---|---|
+| [main](https://github.com/JeonghunLee/AI-driven-CI-CT/tree/main/docs/tests) | Local | - | Older results from VS Code | 2026-08-18 to 2026-10-25 | **In use** |
+| [ct-result_0000](https://github.com/JeonghunLee/AI-driven-CI-CT/tree/ct-result_0000/docs/tests) | **Remote** | **Self-hosted Runner** `jhlee-hw-01`, Windows | All GitHub requests | From 2026-12-25 | **Active** |
+| ct-result_0001 | Remote | Self-hosted Runner | Later GitHub requests | - | Next |
 
-| Remote / Local | Meaning |
-|---|---|
-| Local | The developer ran the test directly on a PC, without GitHub |
-| **Remote** | A GitHub request ran the test on a runner. The Runner column shows which one |
+| Remote / Local | Test runs on | Saved by | On this site |
+|---|---|---|---|
+| Local | The PC of the developer, without GitHub | Developer, with `git push` | Latest 20 runs per test type |
+| **Remote** | The runner in the Runner column, started by a GitHub request | GitHub Actions | All |
 
 | State | Meaning |
 |---|---|
