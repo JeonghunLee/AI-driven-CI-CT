@@ -166,7 +166,6 @@ If a self-hosted job stays queued, check the runner’s status and labels under 
 
 Read the result in the issue comments.
 The comment shows the measured waveforms and links to the full result page on this site.
-The new page can need a few minutes to appear after the comment.
 
 | Place | Contents | Kept |
 |---|---|---|

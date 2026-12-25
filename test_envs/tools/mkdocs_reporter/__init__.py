@@ -47,6 +47,14 @@ def _table(values: dict[str, Any]) -> str:
     return f"| Item | Value |\n|---|---|\n{rows or '| - | None |'}"
 
 
+def _os_rows(result: ResultRecord) -> dict[str, str]:
+    """Name the host OS and the OS that ran the test; they differ in WSL."""
+    names = {"windows": "Windows", "ubuntu": "Ubuntu", "linux": "Linux", "macos": "macOS"}
+    host, test = (str(result.test_envs.get(key, "unknown")) for key in ("host_os", "test_os"))
+    suffix = " (WSL)" if host == "windows" and test in {"ubuntu", "linux"} else ""
+    return {"Host OS": names.get(host, host), "Test OS": names.get(test, test) + suffix}
+
+
 def _capture_names(result: ResultRecord) -> list[str]:
     return [str(item["capture"]) for item in result.sub_results if item.get("capture")]
 
@@ -458,6 +466,7 @@ Go Back to the [Pytest TEST All Index](./index.md)
                 "Description": result.description,
                 "Category": result.category,
                 "Environment": result.environment,
+                **_os_rows(result),
                 "Result": result.status,
                 "Execution time": f"{result.duration:.3f} seconds",
                 "Execution date": result.timestamp,
@@ -656,6 +665,7 @@ Go Back to the [Pytest TEST All Index](./index.md)
         execution_summary = _table(
             {
                 "Execution ID": result.execution_id,
+                **_os_rows(result),
                 "Pass": result.status,
                 "Latest": result.timestamp,
                 "Duration": f"{result.duration:.6f} seconds",

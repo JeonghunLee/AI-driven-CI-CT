@@ -226,6 +226,7 @@ def post_comment(issue: int, body: str, repository: str | None = None, token: st
 __all__ = [
     "capture_names",
     "page_name",
+    "site_url",
     "with_absolute_links",
     "load_markdown_report",
     "markdown_report_path",

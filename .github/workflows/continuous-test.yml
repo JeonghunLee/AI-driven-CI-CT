@@ -481,6 +481,20 @@ jobs:
           tag=$(git tag --list 'v*' --sort=-v:refname | head -n 1)
           python -m test_envs.tool_github.result_site deploy --docs-ref "$tag"
 
+      # GitHub Pages needs about 30 seconds; the comment must not link to a missing page.
+      - name: Wait for the result page
+        if: steps.deploy.outcome == 'success'
+        env:
+          PAGE_URL: ${{ steps.publish.outputs.page_url }}
+        run: |
+          for attempt in $(seq 1 18); do
+            if curl -sf -m 10 -o /dev/null "$PAGE_URL?run=$GITHUB_RUN_ID-$attempt"; then
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::warning::The result page is not available yet: $PAGE_URL"
+
       - name: Update Issue with test result
         if: always() && env.ISSUE_NUMBER != ''
         env:

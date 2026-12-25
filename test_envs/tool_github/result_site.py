@@ -14,7 +14,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from test_envs.tool_github.github_reporter import capture_names, markdown_report_path, page_name
+from test_envs.tool_github.github_reporter import capture_names, markdown_report_path, page_name, site_url
 from test_envs.tools.mkdocs_reporter import MarkdownReporter
 from test_envs.tools.result_normalizer import ResultRecord, ResultStore
 
@@ -107,6 +107,8 @@ def main() -> None:
         if os.getenv("GITHUB_OUTPUT"):
             with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
                 output.write(f"commit={commit}\n")
+                page = page_name(ResultStore(args.reports_root).load()).removesuffix(".md")
+                output.write(f"page_url={site_url(os.environ['GITHUB_REPOSITORY'])}/tests/{page}.html\n")
     elif args.command == "add-results":
         add_results()
     else:

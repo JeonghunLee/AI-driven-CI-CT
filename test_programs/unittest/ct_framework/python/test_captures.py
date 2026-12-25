@@ -27,6 +27,7 @@ class CaptureTests(unittest.TestCase):
         with self.assertRaises(AssertionError), recorder.sub_test("Phase"):
             raise AssertionError
         result = ResultRecord("CT-DIGILENT-005", "FAIL", "timing", 0.5, test_mode="hil", execution_id=EXECUTION_ID)
+        result.test_envs = {"host_os": "windows", "test_os": "ubuntu"}
         store = ResultStore(self.root / "reports")
         result.sub_results = recorder.save_captures(store.report_dir(result), result.execution_id)
         result = store.load(store.save(result))
@@ -50,6 +51,8 @@ class CaptureTests(unittest.TestCase):
         self.assertEqual([item["status"] for item in result.sub_results], ["PASS", "FAIL"])
         report = load_markdown_report(result, reports / "markdown")
         self.assertIn("### Sub Test Result", report)
+        self.assertIn("| Host OS | Windows |", report)
+        self.assertIn("| Test OS | Ubuntu (WSL) |", report)
         self.assertIn("| Phase | FAIL |", report)
         self.assertIn(f"![Sine wave](./{CAPTURE})", report)
 

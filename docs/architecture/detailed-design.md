@@ -806,7 +806,7 @@ flowchart TD
 | Unittest request | `.github/ISSUE_TEMPLATE/unittest_request.yml`; Unittest scope is present only here |
 | Environment check request | `.github/ISSUE_TEMPLATE/test_check.yml`; user selects Test Environment and OS separately |
 | Environment check result | Workflow detects host type, OS, Python, and Ollama and posts them through `github_reporter` |
-| Result publication | The `publish` job on `ubuntu-latest` alone has `contents: write`; it commits the report to `ct-results`, deploys the latest `v*` tag with all results, then posts the comment |
+| Result publication | The `publish` job on `ubuntu-latest` alone has `contents: write`; it commits the report to `ct-results`, deploys the latest `v*` tag with all results, waits for the page, then posts the comment |
 | Unified workflow | `.github/workflows/continuous-test.yml` (`Test Request`) |
 | Automatic trigger | Request Issue opened, edited, or reopened |
 | Duplicate-run rule | `labeled` is not subscribed; workflow-applied labels do not start another run |
