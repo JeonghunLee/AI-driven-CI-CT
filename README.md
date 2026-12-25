@@ -423,8 +423,8 @@ test_envs/configs/
     "url": "http://127.0.0.1:11434",
     "selected_model": "deepseek-r1:7b",
     "default_prompt": "analyze the test result and provide a detailed report with recommendations for improvement.",
-    "max_timeout_s": 20,
-    "max_retry": 3
+    "max_timeout_s": 120,
+    "max_retry": 1
   }
 }
 ```

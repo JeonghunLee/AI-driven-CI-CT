@@ -77,7 +77,7 @@ flowchart TD
 | Ollama is unavailable | Preserve report generation through the fallback |
 
 !!! note "Attempts"
-    With the current `max_retry: 3`, the analyzer can make up to four total attempts.
+    With the current `max_retry: 1`, the analyzer can make up to two total attempts.
 
 <br/>
 
@@ -97,8 +97,8 @@ Source: `test_envs/configs/config_ollama.json`
     "url": "http://127.0.0.1:11434",
     "selected_model": "deepseek-r1:7b",
     "default_prompt": "analyze the test result and provide a detailed report with recommendations for improvement.",
-    "max_timeout_s": 20,
-    "max_retry": 3
+    "max_timeout_s": 120,
+    "max_retry": 1
   }
 }
 ```
