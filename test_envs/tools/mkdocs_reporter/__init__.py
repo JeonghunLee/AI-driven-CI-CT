@@ -8,7 +8,7 @@ from typing import Any
 from test_envs.tools.local_llm import Analysis
 from test_envs.tools.result_normalizer import ResultRecord, ResultStore, is_wsl, reported_test_envs
 
-from .site_limits import RECENT_EXECUTION_LIMIT, RECENT_EXECUTION_NOTE, execution_sort_key
+from .site_limits import BRANCH_WARNING, RECENT_EXECUTION_LIMIT, RECENT_EXECUTION_NOTE, execution_sort_key
 
 
 GITHUB_ISSUES_URL = "https://github.com/JeonghunLee/AI-driven-CI-CT/issues"
@@ -339,6 +339,9 @@ class MarkdownReporter:
         ) or "| - | - | 0 | 0 | 0 |"
         pytest_index = f"""# Pytest Results Index
 
+<br/>
+
+{BRANCH_WARNING}
 {PYTEST_ISSUE_NOTE}
 
 ## Local Test
@@ -372,6 +375,9 @@ Find **Test ID** History for the test results below .
 """
         unittest_index = f"""# Unittest Results Index
 
+<br/>
+
+{BRANCH_WARNING}
 {UNITTEST_ISSUE_NOTE}
 
 ## Local Test

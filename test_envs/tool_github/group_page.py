@@ -5,6 +5,7 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
+from test_envs.tools.mkdocs_reporter.site_limits import BRANCH_WARNING
 from test_envs.tools.result_normalizer import ResultRecord, reported_test_envs
 
 FOLDER = "groups"
@@ -127,6 +128,7 @@ def write_group_index(docs_root: Path) -> Path:
     Each page shows the request latency, all results, and the captures of one request.
     [Request a test](../../test-operation/github-actions.md) · [Pytest Results](../pytest/index.md)
 
+{BRANCH_WARNING}
 | Date | Request | Passed | Fixture mode | Total latency | Issue |
 |---|---|---|---|---|---|
 {table}

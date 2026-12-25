@@ -15,10 +15,14 @@ if TYPE_CHECKING:
 RECENT_EXECUTION_LIMIT = 20
 RECENT_EXECUTION_NOTE = f"""!!! note "Why show only {RECENT_EXECUTION_LIMIT} executions?"
     This page lists the latest {RECENT_EXECUTION_LIMIT} executions of all branches together.
-    To see the results of one branch, such as `main`, select it in the
-    [Test Results Overview](../../test-results/overview.md#results-by-branch).
     The site keeps the latest {RECENT_EXECUTION_LIMIT} executions of `main` and all results of GitHub requests.
     The full Markdown archive of `main` is in `docs/tests/` in the repository.
+"""
+
+BRANCH_WARNING = """!!! warning "This page mixes the results of several branches"
+    The tables show the results of `main` (Local) and of the `ct-result_NNNN` branches (Remote) together, the newest first.
+    The **Branch** column shows where each result is stored. To see the results of one branch, select it in the
+    [Test Results Overview](../../test-results/overview.md#results-by-branch).
 """
 
 _PYTEST = PurePosixPath("tests/pytest")

@@ -1,7 +1,9 @@
+import shutil
 import unittest
+from pathlib import Path
 from types import SimpleNamespace
 
-from test_envs.tools.mkdocs_reporter.result_tabs import render_tabs
+from test_envs.tools.mkdocs_reporter.result_tabs import add_branch_column, render_tabs
 from test_envs.tools.mkdocs_reporter.site_limits import RECENT_EXECUTION_LIMIT, on_files
 
 LOCAL = "| Result | PASS |\n| Fixture mode | mock |\n| test_environment | local |\n| test_request | local_vscode |\n"
@@ -35,6 +37,24 @@ class ResultTabTests(unittest.TestCase):
         self.assertIn("| 2026-08-01 00:00 | [`CT-FTDI-001`]", main)
         self.assertIn("| **PASS** | mock | Local | - |", main)
         self.assertNotIn("Remote**", main)
+
+    def test_tables_show_the_branch_of_each_result(self) -> None:
+        docs = Path("test_programs/.tmp/ct_framework/branch_column")
+        shutil.rmtree(docs, ignore_errors=True)
+        (docs / "tests/pytest").mkdir(parents=True)
+        local, remote = "CT-A-001__20260801_000000_000001", "CT-A-001__20261201_000000_000001"
+        for stem in (local, remote):
+            (docs / f"tests/pytest/{stem}.md").write_text("# Result", encoding="utf-8")
+        markdown = (
+            f"| Execution ID | Test |\n|---|---:|\n| [a]({remote}.md) | A |\n| [b](./{local}.md) | A |\n\n"
+            "| Test ID |\n|---|\n| [A](CT-A-001.md) |\n\n| Item |\n|---|\n| Other |\n"
+        )
+        text = add_branch_column(markdown, "pytest", docs, {"ct-result_0000": {f"tests/pytest/{remote}.md"}})
+        self.assertIn("| Execution ID | Test | Branch |\n|---|---:|---|\n", text)
+        self.assertIn(f"| [a]({remote}.md) | A | ct-result_0000 |", text)
+        self.assertIn(f"| [b](./{local}.md) | A | main |", text)
+        self.assertIn("| [A](CT-A-001.md) | ct-result_0000, main |", text)
+        self.assertIn("| Item |\n|---|\n| Other |\n", text)
 
     def test_github_results_do_not_push_the_local_results_off_the_site(self) -> None:
         files = [*_pages("08", LOCAL, RECENT_EXECUTION_LIMIT + 5), *_pages("12", REMOTE, RECENT_EXECUTION_LIMIT + 5)]

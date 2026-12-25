@@ -1,10 +1,10 @@
-"""MkDocs hook: show the Test Results of each branch as a tab of the overview page."""
+"""MkDocs hook: show the branch of each Test Result, and one tab for each branch in the overview."""
 
 from __future__ import annotations
 
 import re
 import subprocess
-from pathlib import PurePosixPath
+from pathlib import Path, PurePosixPath
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
@@ -17,6 +17,8 @@ ROWS = 20
 _REF = "refs/remotes/origin/ct-result_*"
 _EXECUTION_ID = re.compile(r"(?:^|__)(\d{8}[-_]\d{6}(?:_\d{6})*)$")
 _ROW = re.compile(r"^\| ([^|]+) \| ([^|]*) \|$", re.MULTILINE)
+_LINK = re.compile(r"\]\((?:\./)?([^()/]+)\.md\)")
+_TABLE = re.compile(r"^\|.*\|[ ]*\n\|[-:| ]+\|[ ]*\n(?:\|.*\|[ ]*(?:\n|\Z))+", re.MULTILINE)
 _PAGES = {"groups": "Group Results", "pytest": "Pytest Results", "unittest": "Unittest Results"}
 _RUNNERS = {
     "local": ("Local", "-"),
@@ -92,7 +94,37 @@ def render_tabs(files: list[File], branches: dict[str, set[str]]) -> str:
     return "\n\n".join(_tab(name, entries) for name, entries in groups.items())
 
 
+def add_branch_column(markdown: str, folder: str, docs: Path, branches: dict[str, set[str]]) -> str:
+    """Add a Branch column to every table whose rows link to result pages of this folder."""
+
+    def branch_of(stem: str) -> str:
+        return next((name for name, pages in branches.items() if f"tests/{folder}/{stem}.md" in pages), "main")
+
+    def cell(line: str) -> str:
+        link = _LINK.search(line)
+        if not link:
+            return ""
+        if _EXECUTION_ID.search(link[1]):
+            return branch_of(link[1])
+        # The history page of a TEST ID can contain the results of several branches.
+        found = {branch_of(path.stem) for path in (docs / "tests" / folder).glob(f"{link[1]}__*.md")}
+        return ", ".join(name for name in [*branches, "main"] if name in found)
+
+    def table(match: re.Match[str]) -> str:
+        header, separator, *rows = match[0].rstrip("\n").split("\n")
+        cells = [cell(row) for row in rows]
+        if not any(cells):
+            return match[0]
+        lines = [f"{header} Branch |", f"{separator}---|", *(f"{row} {value or '-'} |" for row, value in zip(rows, cells))]
+        return "\n".join(lines) + "\n"
+
+    return _TABLE.sub(table, markdown)
+
+
 def on_page_markdown(markdown: str, *, page: Page, config: MkDocsConfig, files: Files) -> str:
+    path = PurePosixPath(page.file.src_uri)
+    if path.parts[0] == "tests" and path.parent.name in _PAGES and not _EXECUTION_ID.search(path.stem):
+        return add_branch_column(markdown, path.parent.name, Path(config.docs_dir), branch_pages())
     if MARKER not in markdown:
         return markdown
     return markdown.replace(MARKER, render_tabs([file for file in files if file.inclusion.is_included()], branch_pages()))
