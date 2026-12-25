@@ -1,0 +1,17 @@
+/*
+    Mermaid diagrams in dark mode
+
+    The shared classes (entry, result, focus, target) use light fills, but the
+    theme forces light label text in dark mode. Draw diagrams on a light panel
+    with dark text and lines instead.
+*/
+[data-md-color-scheme="slate"] .md-typeset div.mermaid {
+    --md-mermaid-label-fg-color: #1f2430;
+    --md-mermaid-label-bg-color: #ffffff;
+    --md-mermaid-edge-color: #495057;
+    --md-mermaid-node-bg-color: #eef0ff;
+    --md-mermaid-node-fg-color: #5c6bc0;
+    padding: 0.8rem;
+    border-radius: 0.3rem;
+    background-color: #ffffff;
+}
