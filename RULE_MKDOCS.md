@@ -141,7 +141,7 @@ Draw flows with Mermaid, not with `↓` text arrows. There are two types; choose
 | Shows | One flow, from start to result | How the functions of a system are grouped and connected |
 | Use for | The overview at the top of a page, a procedure | System architecture, or several components with their own parts |
 | Direction | `flowchart LR`; `flowchart TD` for many steps | `flowchart TD` |
-| `subgraph` | No | One for each functional group |
+| `subgraph` | No, except `Execution Host` | One for each functional group |
 | Classes | `entry`, `result`, `focus` | The same three, and `target` |
 | Example | `docs/architecture/test-pipeline.md` | The template below |
 
@@ -156,6 +156,7 @@ Use the general diagram by default. Use the functional diagram only when the gro
 | Emphasize key words with `**…**` | `["**Self-hosted Runner** <br/> Remote Test"]` |
 | Do not use `<`, `>`, or `*` patterns inside labels, except `<br/>` and `**…**` | `{execution-id}` instead of `<execution-id>` |
 | Color nodes with the shared classes below, not with new colors | `class START entry` |
+| In an architecture diagram, wrap everything that runs in one `Execution Host` group with a solid border, and name the hosts and operating systems; a general diagram may use this one group | `subgraph Host["Execution Host"]` + `style Host fill:#ffffff00,stroke:#343a40,stroke-width:3px` |
 | Do not use `layout: elk`; this site does not load ELK | — |
 | Dark mode draws diagrams on a light panel, so the shared colors stay readable; do not add dark variants | `docs/stylesheets/5_mermaid.css` |
 
