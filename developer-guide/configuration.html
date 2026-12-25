@@ -664,6 +664,73 @@
     </label>
 <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
 <li class="md-nav__item">
+<a class="md-nav__link" href="#file-structure">
+<span class="md-ellipsis">
+      
+        File structure
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#settings-files">
+<span class="md-ellipsis">
+      
+        Settings files
+      
+    </span>
+</a>
+<nav aria-label="Settings files" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#test_equipmentstoml">
+<span class="md-ellipsis">
+      
+        test_equipments.toml
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#test_interfacetoml">
+<span class="md-ellipsis">
+      
+        test_interface.toml
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#test_rules">
+<span class="md-ellipsis">
+      
+        test_rules
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#config_envjson">
+<span class="md-ellipsis">
+      
+        config_env.json
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#config_ollamajson">
+<span class="md-ellipsis">
+      
+        config_ollama.json
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="#inspect-the-current-settings">
 <span class="md-ellipsis">
       
@@ -738,6 +805,73 @@
     </label>
 <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
 <li class="md-nav__item">
+<a class="md-nav__link" href="#file-structure">
+<span class="md-ellipsis">
+      
+        File structure
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#settings-files">
+<span class="md-ellipsis">
+      
+        Settings files
+      
+    </span>
+</a>
+<nav aria-label="Settings files" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#test_equipmentstoml">
+<span class="md-ellipsis">
+      
+        test_equipments.toml
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#test_interfacetoml">
+<span class="md-ellipsis">
+      
+        test_interface.toml
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#test_rules">
+<span class="md-ellipsis">
+      
+        test_rules
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#config_envjson">
+<span class="md-ellipsis">
+      
+        config_env.json
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#config_ollamajson">
+<span class="md-ellipsis">
+      
+        config_ollama.json
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="#inspect-the-current-settings">
 <span class="md-ellipsis">
       
@@ -766,41 +900,381 @@
 <p><br/></p>
 <div class="admonition abstract">
 <p class="admonition-title">Configuration</p>
-<p>Project configuration lives under <strong><code>test_envs/configs/</code></strong>.
-The environment, Ollama workflow rules, and firmware and hardware profiles have separate files.</p>
+<p><code>test_envs/</code> runs the tests, and <strong><code>test_envs/configs/</code></strong> holds all of its settings.
+Change a setting here, and the next test uses it.
+<a href="../test-framework/test-equipment.html">Test Equipment</a> · <a href="../test-framework/test-interface.html">Test Interface</a> · <a href="../test-operation/ai-agent.html">AI Agent</a></p>
 </div>
+<pre class="mermaid"><code>flowchart LR
+    YOU["**You** &lt;br/&gt; Edit the settings"] --&gt; EQ["test_equipments.toml"]
+    YOU --&gt; IF["test_interface.toml"]
+    YOU --&gt; RULE["test_rules/ &lt;br/&gt; uart.toml, all.toml"]
+    YOU --&gt; ENV["config_env.json &lt;br/&gt; config_ollama.json"]
+    EQ --&gt; HIL["HIL equipment check &lt;br/&gt; Digilent, FTDI"]
+    IF --&gt; MOCK["Mock interfaces &lt;br/&gt; UART, USB, Network"]
+    RULE --&gt; AGENT["AI Agent &lt;br/&gt; VS Code Task, MCP"]
+    ENV --&gt; AGENT
+    ENV --&gt; REPORT["Time zone, Ollama analysis"]
+    HIL --&gt; RESULT["**Test result**"]
+    MOCK --&gt; RESULT
+    AGENT --&gt; RESULT
+    REPORT --&gt; RESULT
+
+    classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
+    classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a
+    classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
+    class YOU entry
+    class EQ,IF,RULE,ENV,HIL,MOCK,AGENT,REPORT result
+    class RESULT focus</code></pre>
+<h2 id="file-structure">File structure</h2>
 <p><br/></p>
+<div class="highlight"><pre><span></span><code>AI-driven-CI-CT/
+├── test_envs/
+│   ├── configs/                     # All settings. Edit these files
+│   │   ├── test_equipments.toml     # Test equipment: name and USB ID
+│   │   ├── test_interface.toml      # Interfaces: UART, USB, Network
+│   │   ├── test_rules/              # Test lists for the AI Agent
+│   │   │   ├── uart.toml            # UART test and the framework unit tests
+│   │   │   └── all.toml             # Every test
+│   │   ├── config_env.json          # Operating system and time zone
+│   │   └── config_ollama.json       # Local LLM: address, model, prompt
+│   └── test_pipeline/
+│       ├── ct.example.json          # Example: firmware, QEMU, bench
+│       └── ct.local.json            # Your copy. Git ignores it
+└── test_reports/
+    └── checks/                      # Written by CHECK 1. Git ignores it
+        ├── check_envs.json          # Detected operating system and Python
+        └── check_ollama.json        # Detected Ollama and models
+</code></pre></div>
 <table>
 <thead>
 <tr>
 <th>File</th>
-<th>Settings</th>
+<th>What it is for</th>
+<th>Who changes it</th>
+<th>Read by</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>config_env.json</code></td>
-<td>Execution OS and result time zone. Repository defaults are <code>auto</code> and <code>Asia/Seoul</code>.</td>
+<td><a href="#test_equipmentstoml"><code>test_equipments.toml</code></a></td>
+<td>Which USB equipment to use</td>
+<td>You</td>
+<td>HIL equipment checks</td>
 </tr>
 <tr>
-<td><code>config_ollama.json</code></td>
-<td>Ollama URL, model, default analysis prompt, timeout, and retries</td>
+<td><a href="#test_interfacetoml"><code>test_interface.toml</code></a></td>
+<td>Interface values of the tests</td>
+<td>You</td>
+<td>Fixtures in Mock mode</td>
 </tr>
 <tr>
-<td><code>test_config.json</code></td>
-<td>Maps commands such as <code>default</code>, <code>all</code>, <code>uart</code>, <code>usb</code>, and <code>network</code> to Ollama rule files</td>
+<td><a href="#test_rules"><code>test_rules/*.toml</code></a></td>
+<td>Which tests the AI Agent runs</td>
+<td>You</td>
+<td>AI Agent (MCP) and its VS Code Task</td>
 </tr>
 <tr>
-<td><code>test_rules/*.yaml</code></td>
-<td>Tests and reports to include in an Ollama workflow</td>
+<td><a href="#config_envjson"><code>config_env.json</code></a></td>
+<td>Operating system and time zone</td>
+<td><code>SETUP 1</code>, or you</td>
+<td>Setup and all reports</td>
 </tr>
 <tr>
-<td><code>ct.example.json</code></td>
-<td>Example profile for firmware staging, QEMU boot, flashing, and physical measurements</td>
+<td><a href="#config_ollamajson"><code>config_ollama.json</code></a></td>
+<td>Local LLM</td>
+<td>You</td>
+<td>Analysis of the test results</td>
 </tr>
 <tr>
 <td><code>check_envs.json</code>, <code>check_ollama.json</code></td>
-<td>Environment and Ollama check results</td>
+<td>What was found on this PC</td>
+<td><code>CHECK 1</code> only</td>
+<td>You, to find a problem</td>
+</tr>
+<tr>
+<td><a href="#firmware-and-bench-profile"><code>ct.example.json</code></a></td>
+<td>Example for firmware tests</td>
+<td>Copy it to <code>ct.local.json</code></td>
+<td>Tiered Runner</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition info">
+<p class="admonition-title">TOML and JSON</p>
+<p><strong>TOML</strong> files are for you: they allow comments, and the next test uses your change.
+<strong>JSON</strong> files are also read or written by programs.</p>
+</div>
+<h2 id="settings-files">Settings files</h2>
+<p><br/></p>
+<h3 id="test_equipmentstoml">test_equipments.toml</h3>
+<p><br/></p>
+<p>The USB equipment on the bench. Windows and Linux use the same file.</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># USB test equipment. The HIL checks use only the devices listed here.</span>
+<span class="c1"># usb_id is "vendor:product" in hexadecimal, as Windows and Linux (lsusb) show it.</span>
+
+<span class="k">[digilent]</span>
+<span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Analog Discovery 2"</span>
+<span class="n">usb_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"0403:6014"</span>
+
+<span class="k">[ftdi]</span>
+<span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"FT2232H"</span>
+<span class="n">usb_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"0403:6010"</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[digilent]</code>, <code>[ftdi]</code></td>
+<td>One section for each equipment</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>Name of the device. For Digilent, the check opens the device with this name</td>
+</tr>
+<tr>
+<td><code>usb_id</code></td>
+<td><code>vendor:product</code>. For FTDI, the check opens the device with this ID. For Digilent, a different ID stops the test</td>
+</tr>
+</tbody>
+</table>
+<p>The report shows this ID as <strong>USB ID</strong>. Find out what is connected now:</p>
+<div class="highlight"><pre><span></span><code><span class="n">python</span> <span class="n">-m</span> <span class="n">test_envs</span><span class="p">.</span><span class="n">tools</span><span class="p">.</span><span class="n">configuration</span><span class="p">.</span><span class="n">devices</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>digilent: Analog Discovery 2 (0403:6014), connected: 1
+ftdi: FT2232H (0403:6010), connected: 1
+</code></pre></div>
+<h3 id="test_interfacetoml">test_interface.toml</h3>
+<p><br/></p>
+<p>The values that the fixtures give to the interfaces between the test and the DUT.</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># Interfaces between the test and the DUT. The fixtures read these values.</span>
+<span class="c1"># Only Mock uses them now: the HIL interfaces need a target board.</span>
+<span class="c1"># JTAG has no setting.</span>
+
+<span class="k">[uart]</span>
+<span class="n">baudrate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">921600</span>
+
+<span class="k">[usb]</span>
+<span class="n">endpoint</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="n">max_packet_size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">64</span>
+
+<span class="k">[network]</span>
+<span class="n">host</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"127.0.0.1"</span>
+<span class="n">port</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">9000</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[uart]</code> <code>baudrate</code></td>
+<td>UART speed</td>
+</tr>
+<tr>
+<td><code>[usb]</code> <code>endpoint</code>, <code>max_packet_size</code></td>
+<td>USB endpoint number and bytes in one packet</td>
+</tr>
+<tr>
+<td><code>[network]</code> <code>host</code>, <code>port</code></td>
+<td>Address of the DUT</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Mock only for now</p>
+<p>The HIL interfaces need a target board, so only the Mock interfaces use these values.</p>
+</div>
+<h3 id="test_rules">test_rules</h3>
+<p><br/></p>
+<p>A rule is a <strong>test list for the AI Agent</strong>: which tests to run, and which reports to make.
+You select one name, and the AI Agent runs the tests, analyzes the results with Ollama, and writes the reports.</p>
+<pre class="mermaid"><code>flowchart LR
+    CMD["**Select a rule** &lt;br/&gt; uart"] --&gt; FILE["test_rules/uart.toml"]
+    FILE --&gt; T1["Pytest &lt;br/&gt; CT-UART-001"]
+    FILE --&gt; T2["Unittest &lt;br/&gt; ct_framework_python"]
+    T1 --&gt; LLM["Ollama analysis"]
+    LLM --&gt; REP["**Reports** &lt;br/&gt; Markdown, DOCX, HTML"]
+    T2 --&gt; REP
+
+    classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
+    classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a
+    classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
+    class CMD entry
+    class FILE,T1,T2,LLM result
+    class REP focus</code></pre>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Runs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>uart.toml</code></td>
+<td><code>CT-UART-001</code> in Mock mode and the unit tests of the CT framework. This is also <code>default</code></td>
+</tr>
+<tr>
+<td><code>all.toml</code></td>
+<td>Every Pytest CT in Mock mode and all unit tests</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><span class="c1"># UART test. This is also the default rule.</span>
+<span class="c1"># Run: python -m test_envs.mcp_server.ollama_workflow --command uart</span>
+
+<span class="k">[selection.pytest]</span>
+<span class="n">mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"selected"</span><span class="w">  </span><span class="c1"># all, selected</span>
+<span class="n">test_ids</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"CT-UART-001"</span><span class="p">]</span>
+<span class="n">fixture_mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"mock"</span><span class="w">  </span><span class="c1"># marker, mock, hil</span>
+
+<span class="k">[selection.unittest]</span>
+<span class="n">mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"selected"</span><span class="w">  </span><span class="c1"># all, selected</span>
+<span class="n">scopes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"ct_framework_python"</span><span class="p">]</span>
+
+<span class="k">[reports]</span>
+<span class="n">markdown</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
+<span class="n">pandoc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"both"</span><span class="w">  </span><span class="c1"># none, docx, html, both</span>
+
+<span class="k">[execution]</span>
+<span class="n">coverage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"none"</span><span class="w">  </span><span class="c1"># none, terminal, html</span>
+<span class="n">timeout_seconds</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3600</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[selection.pytest]</code></td>
+<td><code>all</code> tests, or the <code>selected</code> TEST IDs, and the fixture mode</td>
+</tr>
+<tr>
+<td><code>[selection.unittest]</code></td>
+<td><code>all</code> unit tests, or the <code>selected</code> scopes</td>
+</tr>
+<tr>
+<td><code>[reports]</code></td>
+<td>Markdown, and the Pandoc formats</td>
+</tr>
+<tr>
+<td><code>[execution]</code></td>
+<td>Coverage and the time limit of each test</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Goal</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Run a rule in VS Code</td>
+<td>Task <code>TEST AI Agent: Ollama MCP Workflow</code></td>
+</tr>
+<tr>
+<td>Run a rule in a terminal</td>
+<td><code>python -m test_envs.mcp_server.ollama_workflow --command uart</code></td>
+</tr>
+<tr>
+<td>Add a rule</td>
+<td>Copy <code>uart.toml</code> to <code>fpga.toml</code> and change <code>test_ids</code>. The file name is the command: <code>--command fpga</code></td>
+</tr>
+<tr>
+<td>Show a new rule in the VS Code Task</td>
+<td><code>python -m test_envs.tools.test_catalog</code></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">You do not need a rule for one test</p>
+<p>GitHub Issues, VS Code Testing, and the Task <code>TEST CASE: TEST ID</code> select a TEST ID directly and do not read <code>test_rules/</code>.</p>
+</div>
+<h3 id="config_envjson">config_env.json</h3>
+<p><br/></p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"os"</span><span class="p">:</span><span class="w"> </span><span class="s2">"auto"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"time"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"timezone"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Asia/Seoul"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"utc_offset_hours"</span><span class="p">:</span><span class="w"> </span><span class="mi">9</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>version</code></td>
+<td>Version of the file format</td>
+</tr>
+<tr>
+<td><code>os</code></td>
+<td><code>auto</code>, <code>windows</code>, <code>linux</code>, or <code>macos</code>. The Task <code>SETUP 1: Select Operating System</code> writes it</td>
+</tr>
+<tr>
+<td><code>time.timezone</code>, <code>time.utc_offset_hours</code></td>
+<td>Name and offset of the time zone in the results</td>
+</tr>
+</tbody>
+</table>
+<h3 id="config_ollamajson">config_ollama.json</h3>
+<p><br/></p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://127.0.0.1:11434"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"selected_model"</span><span class="p">:</span><span class="w"> </span><span class="s2">"deepseek-r1:7b"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"default_prompt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"analyze the test result and provide a detailed report with recommendations for improvement."</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"max_timeout_s"</span><span class="p">:</span><span class="w"> </span><span class="mi">120</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"max_retry"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span>
+<span class="p">}</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>version</code></td>
+<td>Version of the file format</td>
+</tr>
+<tr>
+<td><code>url</code></td>
+<td>Address of the Ollama server</td>
+</tr>
+<tr>
+<td><code>selected_model</code></td>
+<td>Model for every analysis and every rule</td>
+</tr>
+<tr>
+<td><code>default_prompt</code></td>
+<td>Question to the model when the test has no <code>test_prompt</code></td>
+</tr>
+<tr>
+<td><code>max_timeout_s</code>, <code>max_retry</code></td>
+<td>Seconds for one answer, and how often to try again</td>
 </tr>
 </tbody>
 </table>
@@ -850,16 +1324,12 @@ The environment, Ollama workflow rules, and firmware and hardware profiles have 
 <td>Override the Ollama URL and model</td>
 </tr>
 <tr>
-<td><code>OLLAMA_TEST_CONFIG</code></td>
-<td>Override the Ollama workflow command map path</td>
-</tr>
-<tr>
 <td><code>PYTEST_HIL_ALLOW=true</code></td>
 <td>Enable HIL for every entry point: pytest CT (CLI, VS Code, GitHub), MCP requests, and the tiered pipeline's physical bench</td>
 </tr>
 <tr>
 <td><code>EQUIPMENT_OUTPUT_ALLOW=true</code></td>
-<td>Let the Digilent output checks drive pins or the V+ supply. HIL permission is also needed</td>
+<td>Let the Digilent and FTDI checks drive pins or a supply. HIL permission is also needed</td>
 </tr>
 <tr>
 <td><code>MKDOC_UPDATE=true</code></td>
@@ -877,7 +1347,7 @@ The environment, Ollama workflow rules, and firmware and hardware profiles have 
 </div>
 <h2 id="firmware-and-bench-profile">Firmware and bench profile</h2>
 <p><br/></p>
-<p>Copy <code>ct.example.json</code> to <code>ct.local.json</code> and set the target firmware, QEMU machine, instrument addresses, and measurement limits.</p>
+<p>Copy <code>test_envs/test_pipeline/ct.example.json</code> to <code>ct.local.json</code> in the same folder and set the target firmware, QEMU machine, instrument addresses, and measurement limits.</p>
 <div class="admonition note">
 <p class="admonition-title"><code>ct.local.json</code> is local</p>
 <p>Git ignores <code>ct.local.json</code>, so bench addresses and limits stay on each machine.</p>

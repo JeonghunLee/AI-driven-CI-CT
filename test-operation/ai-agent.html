@@ -847,7 +847,7 @@
 <div class="admonition abstract">
 <p class="admonition-title">AI Agent</p>
 <p>Connect the <code>ai-driven-ci-ct</code> server in the MCP client and inspect the runtime and allowed test scopes.
-You can run a <strong>registered YAML rule</strong> or select an <strong>individual test</strong>.
+You can run a <strong>TOML rule</strong> or select an <strong>individual test</strong>.
 <a href="../mcp_environment.html">MCP connection</a> · <a href="../local_llm_environment.html">Ollama setup</a></p>
 </div>
 <div class="admonition success">
@@ -935,7 +935,7 @@ Tests come from the catalog or a scope; a run creates results and reports, not n
 </tr>
 <tr>
 <td><strong>Run a registered rule</strong></td>
-<td>Preview a rule such as <code>uart</code>, <code>usb</code>, or <code>network</code> with <code>get_ollama_test_plan</code> and execute it with <code>run_ollama_test_workflow</code>.</td>
+<td>Preview a rule such as <code>uart</code> or <code>all</code> with <code>get_ollama_test_plan</code> and execute it with <code>run_ollama_test_workflow</code>.</td>
 </tr>
 <tr>
 <td><strong>Review or publish</strong></td>
@@ -1109,7 +1109,7 @@ The Python MCP SDK also provides a Streamable HTTP transport, but this repositor
 <h2 id="run-a-registered-rule">Run a registered rule</h2>
 <ol>
 <li>Use <code>get_test_envs</code> to check the Python virtual environment, Ollama server, and model status.</li>
-<li>Pass <code>uart</code>, <code>usb</code>, <code>network</code>, <code>all</code>, or <code>default</code> to <code>get_ollama_test_plan</code>.
+<li>Pass <code>uart</code>, <code>all</code>, or <code>default</code> to <code>get_ollama_test_plan</code>.
    Check the test target, fixture mode, and report formats.</li>
 <li>Call <code>run_ollama_test_workflow</code> with the same command.
    Inspect the returned status and result paths for each test.</li>
@@ -1117,8 +1117,8 @@ The Python MCP SDK also provides a Streamable HTTP transport, but this repositor
 <div class="admonition warning">
 <p class="admonition-title">Before running a rule</p>
 <p>Start the Ollama server and install the selected model.
-The YAML <code>agent.model</code> must match <code>selected_model</code> in <code>config_ollama.json</code>.
-The rules are selected in <code>test_envs/configs/test_config.json</code>.</p>
+Every rule uses <code>selected_model</code> in <code>config_ollama.json</code>.
+Edit or add the rules in <code>test_envs/configs/test_rules/</code>.</p>
 </div>
 <p><a href="../developer-guide/configuration.html">Configuration</a></p>
 <p>VS Code offers the same rules through <code>TEST AI Agent: Ollama MCP Workflow</code>.

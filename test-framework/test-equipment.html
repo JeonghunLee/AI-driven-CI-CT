@@ -1433,7 +1433,7 @@ For a host-side view of the same transfers, see <a href="#usb-capture">USB captu
 </tr>
 <tr>
 <td><code>CT-FTDI-012</code></td>
-<td>GPIO: check that no pin is held low from outside, then drive all 16 pins of each channel and read them back</td>
+<td>GPIO: check that no open pin is low, then drive all 16 pins of each channel and read them back</td>
 <td>Output. Leave all pins open</td>
 </tr>
 <tr>
@@ -1521,6 +1521,16 @@ For a host-side view of the same transfers, see <a href="#usb-capture">USB captu
 <p class="admonition-title">Before an output test</p>
 <p>Disconnect everything except the listed wires. A wrong connection can damage the equipment or a board.</p>
 </div>
+<p>The name and USB ID of each device are in <code>test_envs/configs/test_equipments.toml</code>, for Windows and Linux.
+The report shows the USB ID of the device that the test used.</p>
+<div class="highlight"><pre><span></span><code><span class="k">[digilent]</span>
+<span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Analog Discovery 2"</span>
+<span class="n">usb_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"0403:6014"</span>
+
+<span class="k">[ftdi]</span>
+<span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"FT2232H"</span>
+<span class="n">usb_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"0403:6010"</span>
+</code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">Two devices with an FTDI chip</p>
 <p>Analog Discovery 2 also contains an FTDI chip. The FTDI check opens only the FT2232H (<code>0403:6010</code>).

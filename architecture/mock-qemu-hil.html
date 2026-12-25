@@ -791,13 +791,13 @@ Use a local profile for stages that require firmware or physical equipment.</p>
 </table>
 <h2 id="firmware-and-bench-profiles">Firmware and bench profiles</h2>
 <p><br/></p>
-<p>Use <code>test_envs/configs/ct.example.json</code> as a starting point for
+<p>Use <code>test_envs/test_pipeline/ct.example.json</code> as a starting point for
 <code>ct.local.json</code>. Set the firmware path, QEMU machine and console options,
 instrument addresses, flash commands, and measurement limits for the target
 board. Supply the build, QEMU, and flash commands as argument arrays. Use
 <code>{firmware}</code> as the argument where the runner should insert the firmware path.</p>
 <div class="highlight"><pre><span></span><code>python<span class="w"> </span>-m<span class="w"> </span>test_envs.test_pipeline.tiered
-python<span class="w"> </span>-m<span class="w"> </span>test_envs.test_pipeline.tiered<span class="w"> </span>--config<span class="w"> </span>test_envs/configs/ct.local.json
+python<span class="w"> </span>-m<span class="w"> </span>test_envs.test_pipeline.tiered<span class="w"> </span>--config<span class="w"> </span>test_envs/test_pipeline/ct.local.json
 </code></pre></div>
 <div class="admonition warning">
 <p class="admonition-title">Running the hardware bench</p>

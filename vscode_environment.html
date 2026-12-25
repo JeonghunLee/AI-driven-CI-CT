@@ -1677,9 +1677,7 @@ This page explains the configuration. To run tests, see <a href="test-operation/
 <span class="w">            </span><span class="nt">"options"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">                </span><span class="s2">"default"</span><span class="p">,</span>
 <span class="w">                </span><span class="s2">"all"</span><span class="p">,</span>
-<span class="w">                </span><span class="s2">"uart"</span><span class="p">,</span>
-<span class="w">                </span><span class="s2">"usb"</span><span class="p">,</span>
-<span class="w">                </span><span class="s2">"network"</span>
+<span class="w">                </span><span class="s2">"uart"</span>
 <span class="w">            </span><span class="p">],</span>
 <span class="w">            </span><span class="nt">"default"</span><span class="p">:</span><span class="w"> </span><span class="s2">"default"</span>
 <span class="w">        </span><span class="p">}</span>
@@ -2108,7 +2106,7 @@ In Run and Debug, each matching Task runs first through <code>preLaunchTask</cod
 <td><code>TEST AI Agent: Ollama MCP Workflow</code></td>
 <td><code>test_envs.mcp_server.ollama_workflow</code></td>
 <td><code>${input:ollamaTestCommand}</code></td>
-<td>Resolves the registered rule from <code>test_config.json</code>, runs allowlisted Pytest and Unittest targets, then creates Markdown and Pandoc DOCX/HTML reports</td>
+<td>Reads the rule from <code>test_rules/</code>, runs allowlisted Pytest and Unittest targets, then creates Markdown and Pandoc DOCX/HTML reports</td>
 </tr>
 </tbody>
 </table>
@@ -2116,7 +2114,7 @@ In Run and Debug, each matching Task runs first through <code>preLaunchTask</cod
 <p class="admonition-title">Rules</p>
 <p>The Task prints progress for each selected Pytest TEST ID and Unittest scope.
 <code>all</code> runs every cataloged Pytest TEST ID and the complete Unittest scope;
-<code>default</code>, <code>uart</code>, <code>usb</code>, and <code>network</code> use their mapped YAML rules under <code>test_envs/configs/test_rules</code>.</p>
+<code>default</code> and <code>uart</code> use the TOML rule <code>uart.toml</code> in <code>test_envs/configs/test_rules</code>.</p>
 </div>
 <p><br/></p>
 <h3 id="tasks-report">Tasks-Report</h3>
@@ -2227,7 +2225,7 @@ Run Tasks is the normal execution path; Run and Debug uses <code>debugpy</code> 
 <tr>
 <td><code>ollamaTestCommand</code></td>
 <td><code>pickString</code></td>
-<td><code>default</code>, <code>all</code>, <code>uart</code>, <code>usb</code>, <code>network</code></td>
+<td><code>default</code>, <code>all</code>, <code>uart</code></td>
 <td><code>default</code></td>
 <td><code>TEST AI Agent: Ollama MCP Workflow</code></td>
 </tr>

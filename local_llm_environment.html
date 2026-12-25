@@ -1102,7 +1102,7 @@ Create the Python environment first. See <a href="python_environment.html">Pytho
 </tr>
 <tr>
 <td>Runtime status</td>
-<td><code>test_envs/configs/check_ollama.json</code> → <code>ollama</code></td>
+<td><code>test_reports/checks/check_ollama.json</code> → <code>ollama</code></td>
 </tr>
 <tr>
 <td>Analysis log</td>
@@ -1240,7 +1240,7 @@ source review, recommendations, and escalation status.</p>
 <p><br/></p>
 <h3 id="ollama-status">Ollama Status</h3>
 <p><br/></p>
-<p>Source: <code>test_envs/configs/check_ollama.json</code></p>
+<p>Source: <code>test_reports/checks/check_ollama.json</code></p>
 <table>
 <thead>
 <tr>
@@ -1598,8 +1598,7 @@ A remote Ollama endpoint is never installed or started by this project.</p>
 ├── configs/
 │   ├── config_env.json             # Selected OS and timezone
 │   ├── config_ollama.json          # Endpoint, model, prompt, timeout, and retry
-│   ├── check_envs.json             # OS and Python runtime status
-│   └── check_ollama.json           # Ollama executable, server, and model inventory status
+│   └── test_rules/
 ├── test_pipeline/
 │   └── environment_setup.py        # Install Ollama, run server, and pull model
 └── tools/

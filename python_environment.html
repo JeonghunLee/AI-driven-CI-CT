@@ -1167,8 +1167,8 @@ Use the explicit project Python path or activate <code>.venv</code> manually whe
 <p><br/></p>
 <h3 id="check_envsjson">check_envs.json</h3>
 <p><br/></p>
-<p><code>test_envs/configs/check_envs.json</code> records detected OS and Python runtime status.
-Ollama status is written separately to <code>test_envs/configs/check_ollama.json</code>.</p>
+<p><code>test_reports/checks/check_envs.json</code> records detected OS and Python runtime status.
+Ollama status is written separately to <code>test_reports/checks/check_ollama.json</code>.</p>
 <table>
 <thead>
 <tr>
@@ -1437,10 +1437,9 @@ Change <code>config_env.json</code> or <code>config_ollama.json</code> and rerun
 ├── configs/
 │   ├── config_env.json             # Selected OS and timezone
 │   ├── config_ollama.json          # Ollama settings
-│   ├── check_envs.json             # Detected OS and Python status
-│   ├── check_ollama.json           # Detected Ollama status
-│   ├── test_config.json            # AI Agent rule commands
-│   └── test_rules/                 # AI Agent YAML rules
+│   ├── test_equipments.toml        # Test equipment and USB IDs
+│   ├── test_interface.toml         # UART, USB, Network settings
+│   └── test_rules/                 # AI Agent TOML rules
 ├── mcp_server/                     # MCP server and Ollama workflow
 ├── tool_github/
 │   ├── github_reporter/            # GitHub Issue result reporting

@@ -823,13 +823,13 @@ Each server process runs tests sequentially to keep their reports distinct.</p>
 </div>
 <h2 id="registered-ollama-workflows">Registered Ollama workflows</h2>
 <p><br/></p>
-<p><code>test_envs/configs/test_config.json</code> maps <code>default</code>, <code>all</code>, <code>uart</code>, <code>usb</code>,
-and <code>network</code> to YAML rules in <code>test_rules/</code>. Review tests and artifact options
+<p>Each TOML file in <code>test_envs/configs/test_rules/</code> is a rule, and its file name is the command:
+<code>all</code> and <code>uart</code>. <code>default</code> is <code>uart</code>. Review tests and artifact options
 with <code>get_ollama_test_plan</code> before executing a rule through
 <code>run_ollama_test_workflow</code>. </p>
 <div class="admonition note">
 <p class="admonition-title">Model</p>
-<p>The model must be available in Ollama, and the rule's <code>agent.model</code> must match the currently selected model.</p>
+<p>The model must be available in Ollama. Every rule uses <code>selected_model</code> in <code>config_ollama.json</code>.</p>
 </div>
 <div class="admonition info">
 <p class="admonition-title">Codex escalation</p>

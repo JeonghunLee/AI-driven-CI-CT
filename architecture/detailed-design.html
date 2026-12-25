@@ -2753,7 +2753,7 @@ test_functions[]
 </tr>
 <tr>
 <td>Environment checks</td>
-<td><code>test_envs/configs/check_envs.json</code>, <code>test_envs/configs/check_ollama.json</code></td>
+<td><code>test_reports/checks/check_envs.json</code>, <code>test_reports/checks/check_ollama.json</code></td>
 </tr>
 <tr>
 <td>Selection priority</td>
@@ -2852,8 +2852,8 @@ test_envs/configs/config_ollama.json
     └── max_retry
 </code></pre></div>
 <p>Environment check schema:</p>
-<div class="highlight"><pre><span></span><code>test_envs/configs/check_envs.json
-test_envs/configs/check_ollama.json
+<div class="highlight"><pre><span></span><code>test_reports/checks/check_envs.json
+test_reports/checks/check_ollama.json
 ├── generated_at
 ├── os
 │   ├── configured
@@ -3326,9 +3326,10 @@ test_envs/configs/check_ollama.json
 ├── test_envs/
 │   ├── configs/
 │   │   ├── config_env.json
+│   │   ├── test_equipments.toml
+│   │   ├── test_interface.toml
 │   │   ├── config_ollama.json
-│   │   ├── check_envs.json
-│   │   └── check_ollama.json
+│   │   └── test_rules/
 │   ├── tests/
 │   │   ├── pytest/
 │   │   └── unittest/
