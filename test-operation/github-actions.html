@@ -1402,7 +1402,7 @@ The comment shows the measured waveforms and links to the full result page on th
 <td>Yes</td>
 </tr>
 <tr>
-<td><a href="#site-branches"><code>ct-result_0000</code> branch</a></td>
+<td><a href="#site-branches"><code>ct-result</code> branch</a></td>
 <td>Markdown reports and SVG captures</td>
 <td>Yes</td>
 </tr>
@@ -1420,10 +1420,10 @@ The artifact contains the outputs generated for the request, such as result JSON
 <a href="../architecture/report-pipeline.html">Report Pipeline</a></p>
 <h3 id="site-branches">Site branches</h3>
 <p>The project uses GitHub as its database: the source and the test results stay in separate branches, so test runs do not fill the source history.
-The site shows both branches as one. MkDocs reads only the <code>docs/</code> folder, so GitHub Actions puts the files of both branches there before the build.</p>
+The site shows all branches as one. MkDocs reads only the <code>docs/</code> folder, so GitHub Actions puts the files of the branches there before the build.</p>
 <pre class="mermaid"><code>flowchart LR
     MAIN["**main** &lt;br/&gt; Latest version tag"] --&gt;|Documentation| DOCS["docs/ &lt;br/&gt; in GitHub Actions"]
-    RESULTS[("**ct-result_0000** &lt;br/&gt; Test Results")] --&gt;|docs/tests| DOCS
+    RESULTS[("**ct-result_0000, 0001, ...** &lt;br/&gt; Test Results")] --&gt;|docs/tests| DOCS
     DOCS --&gt; INDEX["Refresh the &lt;br/&gt; Test Results indexes"] --&gt; BUILD["mkdocs build &lt;br/&gt; strict"]
     BUILD --&gt; PAGES["gh-pages"] --&gt; SITE["**GitHub Pages**"]
 
@@ -1448,7 +1448,7 @@ The site shows both branches as one. MkDocs reads only the <code>docs/</code> fo
 <td>Developer, with <code>git push</code></td>
 </tr>
 <tr>
-<td><code>ct-result_0000</code></td>
+<td><code>ct-result_0000</code>, <code>0001</code>, ...</td>
 <td><strong>Test Results</strong> database: reports and SVG captures of the GitHub requests</td>
 <td>GitHub Actions, after each request with a result</td>
 </tr>
@@ -1478,8 +1478,8 @@ The site shows both branches as one. MkDocs reads only the <code>docs/</code> fo
 </tbody>
 </table>
 <div class="admonition warning">
-<p class="admonition-title">Keep <code>ct-result_0000</code> and <code>gh-pages</code></p>
-<p>Do not merge, edit, or delete these branches. <code>ct-result_0000</code> holds the only permanent copy of these Test Results, and the captures in the Issue comments link to it.</p>
+<p class="admonition-title">Keep <code>ct-result</code> and <code>gh-pages</code></p>
+<p>Do not merge, edit, or delete these branches. The <code>ct-result</code> branches hold the only permanent copy of these Test Results, and the captures in the Issue comments link to them.</p>
 </div>
 <p>All result branches and how to add one: <a href="../test-results/overview.html#result-branches">Test Results Overview</a></p>
 <div class="admonition note">

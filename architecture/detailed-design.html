@@ -3100,7 +3100,7 @@ test_reports/checks/check_ollama.json
     PIPE --&gt; DOCS["mkdocs_reporter &lt;br/&gt; MkDocs Markdown"]
     PIPE --&gt; PANDOC["pandoc_reporter &lt;br/&gt; HTML, DOCX"]
     PIPE --&gt; ART["upload-artifact &lt;br/&gt; Test evidence, Coverage"]
-    ART --&gt; PUB["publish job, result_site &lt;br/&gt; ct-result_0000 branch, GitHub Pages"]
+    ART --&gt; PUB["publish job, result_site &lt;br/&gt; ct-result branch, GitHub Pages"]
     PUB --&gt; ISSUE["github_reporter &lt;br/&gt; Issue comment"]
     ENV --&gt; ISSUE
 
@@ -3137,7 +3137,7 @@ test_reports/checks/check_ollama.json
 </tr>
 <tr>
 <td>Result publication</td>
-<td>The <code>publish</code> job on <code>ubuntu-latest</code> alone has <code>contents: write</code>; it commits the report to <code>ct-result_0000</code>, deploys the latest <code>v*</code> tag with all results, waits for the page, then posts the comment</td>
+<td>The <code>publish</code> job on <code>ubuntu-latest</code> alone has <code>contents: write</code>; it commits the report to the newest <code>ct-result_NNNN</code> branch, deploys the latest <code>v*</code> tag with all results, waits for the page, then posts the comment</td>
 </tr>
 <tr>
 <td>Unified workflow</td>
@@ -3309,7 +3309,7 @@ test_reports/checks/check_ollama.json
 </tr>
 <tr>
 <td><code>test_envs/tool_github/result_site.py</code></td>
-<td>Issue results on the <code>ct-result_0000</code> branch and the site</td>
+<td>Issue results on the <code>ct-result_NNNN</code> branches and the site</td>
 </tr>
 <tr>
 <td><code>test_envs/mcp_server/</code></td>
@@ -3329,7 +3329,8 @@ test_reports/checks/check_ollama.json
 │   │   └── test_check.yml
 │   └── workflows/
 │       ├── continuous-test.yml
-│       └── github_pages.yaml
+│       ├── github_pages.yaml
+│       └── result_branch.yml
 ├── .venv/                         # Git ignored
 ├── docs/
 │   ├── index.md                     # Manual system overview

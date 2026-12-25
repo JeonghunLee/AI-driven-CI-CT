@@ -923,7 +923,8 @@ To request and review tests, see <a href="test-operation/github-actions.html">Te
 │   └── test_check.yml          # Test Environment Check form
 └── workflows/
     ├── continuous-test.yml     # Test Request workflow
-    └── github_pages.yaml       # Deploy (mkdocs) to GitHub Pages
+    ├── github_pages.yaml       # Deploy (mkdocs) to GitHub Pages
+    └── result_branch.yml       # Add a Test Results branch
 </code></pre></div>
 <p><br/></p>
 <table>
@@ -959,6 +960,11 @@ To request and review tests, see <a href="test-operation/github-actions.html">Te
 <td><code>workflows/github_pages.yaml</code></td>
 <td>Builds MkDocs with <code>--strict</code>, deploys to GitHub Pages, and attaches the site ZIP to a tag release</td>
 <td><a href="test-operation/github-actions.html#deploy-the-documentation">Deploy the documentation</a></td>
+</tr>
+<tr>
+<td><code>workflows/result_branch.yml</code></td>
+<td>Creates the next <code>ct-result_NNNN</code> branch for the Test Results. Started by hand</td>
+<td><a href="test-results/overview.html#add-a-result-branch">Test Results Overview</a></td>
 </tr>
 </tbody>
 </table>

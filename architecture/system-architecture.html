@@ -1283,7 +1283,7 @@ flowchart LR
     PARSER --&gt; HOSTED
     PARSER --&gt; SELF
     PIPE --&gt; ART
-    ART --&gt; PUB["Publish job &lt;br/&gt; ct-result_0000 branch"]
+    ART --&gt; PUB["Publish job &lt;br/&gt; ct-result branches"]
     PUB --&gt; COMMENT
     PUB --&gt; SITE["**Result page** &lt;br/&gt; GitHub Pages"]
     COMMENT -.-&gt;|link| SITE
@@ -1303,7 +1303,7 @@ config:
 ---
 flowchart LR
     TESTS["Committed results &lt;br/&gt; docs/tests"] --&gt; BUILD
-    ISSUES[("Test Results &lt;br/&gt; ct-result_0000 branch")] --&gt; BUILD
+    ISSUES[("Test Results &lt;br/&gt; ct-result branches")] --&gt; BUILD
     TAG["**Version tag** &lt;br/&gt; or manual run"] --&gt; BUILD["mkdocs build &lt;br/&gt; strict"] --&gt; PAGES["**GitHub Pages**"]
     BUILD --&gt; REL["GitHub Release &lt;br/&gt; Site ZIP, tag only"]
 
