@@ -262,6 +262,73 @@
 </a>
 </li>
 <li class="md-nav__item">
+<a class="md-nav__link" href="#architecture-by-area">
+<span class="md-ellipsis">
+      
+        Architecture by Area
+      
+    </span>
+</a>
+<nav aria-label="Architecture by Area" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#vs-code">
+<span class="md-ellipsis">
+      
+        VS Code
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#ai-agent">
+<span class="md-ellipsis">
+      
+        AI Agent
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#github-actions">
+<span class="md-ellipsis">
+      
+        GitHub Actions
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#mock-and-hil">
+<span class="md-ellipsis">
+      
+        Mock and HIL
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#tiered-runner">
+<span class="md-ellipsis">
+      
+        Tiered Runner
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#report-and-analysis">
+<span class="md-ellipsis">
+      
+        Report and Analysis
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="#components">
 <span class="md-ellipsis">
       
@@ -765,6 +832,73 @@
 </a>
 </li>
 <li class="md-nav__item">
+<a class="md-nav__link" href="#architecture-by-area">
+<span class="md-ellipsis">
+      
+        Architecture by Area
+      
+    </span>
+</a>
+<nav aria-label="Architecture by Area" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#vs-code">
+<span class="md-ellipsis">
+      
+        VS Code
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#ai-agent">
+<span class="md-ellipsis">
+      
+        AI Agent
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#github-actions">
+<span class="md-ellipsis">
+      
+        GitHub Actions
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#mock-and-hil">
+<span class="md-ellipsis">
+      
+        Mock and HIL
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#tiered-runner">
+<span class="md-ellipsis">
+      
+        Tiered Runner
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#report-and-analysis">
+<span class="md-ellipsis">
+      
+        Report and Analysis
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="#components">
 <span class="md-ellipsis">
       
@@ -817,7 +951,8 @@ Every entry point uses the same repository tests and result format. The TEST ID 
     style Host fill:#ffffff00,stroke:#343a40,stroke-width:3px</code></pre>
 <h2 id="overall-architecture">Overall Architecture</h2>
 <p><br/></p>
-<p>The full diagram shows the parts of each group and how they connect.</p>
+<p>The full diagram shows the parts of each group and how they connect.
+For one area at a time, see <a href="#architecture-by-area">Architecture by Area</a>.</p>
 <pre class="mermaid"><code>---
 config:
   flowchart:
@@ -993,6 +1128,235 @@ flowchart TD
     style Results fill:#2f9e4411,stroke:#2f9e44,stroke-dasharray:5 5
     style Pipeline fill:#f08c0011,stroke:#f08c00,stroke-dasharray:5 5
     style Outputs fill:#2f9e4411,stroke:#2f9e44,stroke-dasharray:5 5</code></pre>
+<h2 id="architecture-by-area">Architecture by Area</h2>
+<p><br/></p>
+<p>Each diagram below shows one area of the full diagram on its own.</p>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>What it shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#vs-code">VS Code</a></td>
+<td>What each VS Code entry runs on the local PC</td>
+</tr>
+<tr>
+<td><a href="#ai-agent">AI Agent</a></td>
+<td>How an agent request becomes a test and a report</td>
+</tr>
+<tr>
+<td><a href="#github-actions">GitHub Actions</a></td>
+<td>From an Issue to the runner and back to the Issue</td>
+</tr>
+<tr>
+<td><a href="#mock-and-hil">Mock and HIL</a></td>
+<td>Which target a test reaches in each fixture mode</td>
+</tr>
+<tr>
+<td><a href="#tiered-runner">Tiered Runner</a></td>
+<td>The order of firmware stages and the recovery path</td>
+</tr>
+<tr>
+<td><a href="#report-and-analysis">Report and Analysis</a></td>
+<td>How a result becomes Markdown, web pages, and files</td>
+</tr>
+</tbody>
+</table>
+<h3 id="vs-code">VS Code</h3>
+<p>Each VS Code entry starts one job on the local PC. Tests and reports are separate steps: run a test first, then a report Task.</p>
+<pre class="mermaid"><code>---
+config:
+  flowchart:
+    curve: step
+---
+flowchart LR
+    subgraph Host["Local PC"]
+        direction LR
+        SETUP["**Setup, Check** &lt;br/&gt; Tasks, Run and Debug"] --&gt; ENV[".venv, Ollama &lt;br/&gt; test_envs/configs"]
+        TEST["**Testing, Test Tasks** &lt;br/&gt; ALL or TEST ID"] --&gt; RUN["pytest &lt;br/&gt; unittest"]
+        TIER["**CT: Tier 1** &lt;br/&gt; Task"] --&gt; TRUN["Tiered Runner"]
+        REPORT["**REPORT** &lt;br/&gt; Tasks, Run and Debug"] --&gt; PIPE["Report Pipeline &lt;br/&gt; Pandoc"]
+        SERVE["**MkDocs** &lt;br/&gt; Serve, Build"] --&gt; SITE["Documentation site"]
+        RUN --&gt; JSON["Result JSON &lt;br/&gt; Test Log"]
+        TRUN --&gt; TREP["Tiered Report"]
+        PIPE --&gt; MD["Markdown &lt;br/&gt; HTML, DOCX"]
+    end
+
+    classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
+    classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a
+    classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
+    class SETUP,TEST,TIER,REPORT,SERVE entry
+    class ENV,JSON,TREP result
+    class MD,SITE focus
+    style Host fill:#ffffff00,stroke:#343a40,stroke-width:3px</code></pre>
+<p>How to use: <a href="../test-operation/vscode.html">Test Operation: VS Code</a></p>
+<h3 id="ai-agent">AI Agent</h3>
+<p>An agent selects tests only from the allowlist. The server runs the test, creates the report, and returns the result in one call.</p>
+<pre class="mermaid"><code>---
+config:
+  flowchart:
+    curve: step
+---
+flowchart LR
+    AGENT["**AI Agent** &lt;br/&gt; MCP host"]
+    subgraph Host["Local PC"]
+        SERVER["Local MCP server &lt;br/&gt; stdio"]
+        RULE["**Ollama workflow** &lt;br/&gt; test_rules"]
+        CHECK["Validation &lt;br/&gt; Allowlist, HIL permission"]
+        RUN["pytest &lt;br/&gt; unittest"]
+        PIPE["Report Pipeline &lt;br/&gt; Ollama analysis"]
+        OUT["Status, Execution ID &lt;br/&gt; Report paths"]
+        SERVER --&gt; CHECK
+        RULE --&gt; CHECK
+        CHECK --&gt; RUN --&gt; PIPE --&gt; OUT
+    end
+    AGENT --&gt;|request| SERVER
+
+    classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
+    classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a
+    classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
+    class AGENT,RULE entry
+    class PIPE result
+    class OUT focus
+    style Host fill:#ffffff00,stroke:#343a40,stroke-width:3px</code></pre>
+<p>Details: <a href="ai-agent-mcp.html">AI Agent &amp; MCP</a> · How to use: <a href="../test-operation/ai-agent.html">Test Operation: AI Agent</a></p>
+<h3 id="github-actions">GitHub Actions</h3>
+<p>An Issue Form selects the test, the host, and the operating system. The result returns to the same Issue. A test check only detects the environment, so it skips the Report Pipeline.</p>
+<pre class="mermaid"><code>---
+config:
+  flowchart:
+    curve: step
+---
+flowchart LR
+    ISSUE["**Issue Form** &lt;br/&gt; pytest, unittest, &lt;br/&gt; test check"]
+    PARSER["Request job &lt;br/&gt; issue_parser"]
+    subgraph Host["Selected Runner"]
+        HOSTED["GitHub-hosted &lt;br/&gt; Mock only"]
+        SELF["Self-hosted &lt;br/&gt; Mock, HIL"]
+        TEST["Run test &lt;br/&gt; or check environment"]
+        PIPE["Report Pipeline &lt;br/&gt; HTML, DOCX"]
+        HOSTED --&gt; TEST
+        SELF --&gt; TEST
+        TEST --&gt; PIPE
+    end
+    COMMENT["**Issue comment**"]
+    ART["Workflow artifact &lt;br/&gt; Test evidence"]
+    ISSUE --&gt; PARSER
+    PARSER --&gt; HOSTED
+    PARSER --&gt; SELF
+    PIPE --&gt; COMMENT
+    PIPE --&gt; ART
+
+    classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
+    classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a
+    classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
+    classDef target fill:#f3f0ff,stroke:#7048e8,stroke-width:2px,color:#3b2a8c
+    class ISSUE entry
+    class PIPE,ART result
+    class COMMENT focus
+    class SELF target
+    style Host fill:#ffffff00,stroke:#343a40,stroke-width:3px</code></pre>
+<p>A version tag deploys the documentation site in a separate workflow.</p>
+<pre class="mermaid"><code>---
+config:
+  flowchart:
+    curve: step
+---
+flowchart LR
+    TAG["**Version tag** &lt;br/&gt; or manual run"] --&gt; BUILD["mkdocs build &lt;br/&gt; strict"] --&gt; PAGES["**GitHub Pages**"]
+    BUILD --&gt; REL["GitHub Release &lt;br/&gt; Site ZIP, tag only"]
+
+    classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
+    classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a
+    classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
+    class TAG entry
+    class BUILD,REL result
+    class PAGES focus</code></pre>
+<p>How to use: <a href="../test-operation/github-actions.html">Test Operation: GitHub</a></p>
+<h3 id="mock-and-hil">Mock and HIL</h3>
+<p>The same test case runs in both modes. The fixture mode decides whether it reaches a simulated or a real target.</p>
+<pre class="mermaid"><code>---
+config:
+  flowchart:
+    curve: step
+---
+flowchart LR
+    subgraph Host["Execution Host"]
+        CASE["**Test case** &lt;br/&gt; TEST ID"] --&gt; FIX["Fixture &lt;br/&gt; fixture_mode"]
+        FIX --&gt;|mock| MTOOL["Mock Interface &lt;br/&gt; Mock Equipment"]
+        FIX --&gt;|hil| HTOOL["Test Interface &lt;br/&gt; Test Equipment"]
+        MTOOL --- MDUT["DUT (Mock) &lt;br/&gt; Simulated in software"]
+    end
+    HTOOL -.-|signal, measure| BOARD["**DUT (HIL)** &lt;br/&gt; Target Board"]
+
+    classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
+    classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a
+    classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
+    classDef target fill:#f3f0ff,stroke:#7048e8,stroke-width:2px,color:#3b2a8c
+    class CASE entry
+    class MTOOL,MDUT result
+    class HTOOL,BOARD target
+    style Host fill:#ffffff00,stroke:#343a40,stroke-width:3px</code></pre>
+<p>Details: <a href="../test-framework/test-interface.html">Test Interface</a> · <a href="../test-framework/test-equipment.html">Test Equipment</a> · <a href="../test-framework/fixtures.html">Fixtures</a></p>
+<h3 id="tiered-runner">Tiered Runner</h3>
+<p>Each stage starts only when the previous one passes. Tier 2 also needs <code>--hil</code> and HIL permission.</p>
+<pre class="mermaid"><code>---
+config:
+  flowchart:
+    curve: step
+---
+flowchart LR
+    subgraph Host["Execution Host"]
+        IMG["**Firmware image** &lt;br/&gt; SHA-256"] --&gt; T1["Tier 1 &lt;br/&gt; unittest, Mock CT"]
+        T1 --&gt;|pass| QEMU["Tier 1 &lt;br/&gt; QEMU boot"]
+        QEMU --&gt;|pass| FLASH["Tier 2 &lt;br/&gt; Flash"]
+        FLASH --&gt;|pass| MEAS["Tier 2 &lt;br/&gt; Measure, limits"]
+        FLASH --&gt;|failure| REC["Recovery &lt;br/&gt; Power cycle or Reset"]
+        MEAS --&gt;|session failure| REC
+    end
+    FLASH -.- BOARD["**DUT (HIL)** &lt;br/&gt; Target Board"]
+    MEAS -.- BOARD
+
+    classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
+    classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a
+    classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
+    classDef target fill:#f3f0ff,stroke:#7048e8,stroke-width:2px,color:#3b2a8c
+    class IMG entry
+    class T1,QEMU result
+    class FLASH,MEAS,BOARD target
+    style Host fill:#ffffff00,stroke:#343a40,stroke-width:3px</code></pre>
+<p>Details: <a href="mock-qemu-hil.html">Mock / QEMU / HIL</a></p>
+<h3 id="report-and-analysis">Report and Analysis</h3>
+<p>Only pytest results use the Local LLM. Unittest results go directly to Markdown.</p>
+<pre class="mermaid"><code>---
+config:
+  flowchart:
+    curve: step
+---
+flowchart LR
+    subgraph Host["Execution Host"]
+        RES["**Result JSON** &lt;br/&gt; Test Log"] --&gt;|pytest| LLM["Ollama &lt;br/&gt; Local LLM"]
+        LLM --&gt;|offline| RULE["Rule-based &lt;br/&gt; analysis"]
+        LLM --&gt; ESC["Escalation check"]
+        RULE --&gt; ESC
+        ESC --&gt; MD["Markdown"]
+        RES --&gt;|unittest| MD
+        MD --&gt; DOCS["MkDocs pages"]
+        MD --&gt; PANDOC["HTML, DOCX, PDF"]
+    end
+    ESC -.-&gt;|flag| CODEX["Codex &lt;br/&gt; Complex failure"]
+
+    classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
+    classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a
+    classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
+    class RES entry
+    class LLM,RULE,DOCS,PANDOC result
+    class MD focus
+    style Host fill:#ffffff00,stroke:#343a40,stroke-width:3px</code></pre>
+<p>Details: <a href="report-pipeline.html">Report Pipeline</a></p>
 <h2 id="components">Components</h2>
 <p><br/></p>
 <table>
