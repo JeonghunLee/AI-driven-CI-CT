@@ -952,7 +952,8 @@ Every entry point uses the same repository tests and result format. The TEST ID 
 <h2 id="overall-architecture">Overall Architecture</h2>
 <p><br/></p>
 <p>The full diagram shows the parts of each group and how they connect.
-For one area at a time, see <a href="#architecture-by-area">Architecture by Area</a>.</p>
+For one area at a time, see <a href="#architecture-by-area">Architecture by Area</a>.
+Parts marked <code>Planned</code> exist only as a name or an empty scaffold.</p>
 <pre class="mermaid"><code>---
 config:
   flowchart:
@@ -961,7 +962,7 @@ config:
 flowchart TD
     subgraph VSCode["VS Code"]
         direction TB
-        RD["Run and Debug &lt;br/&gt; Setup 1 to 4, Check 1 &lt;br/&gt; Extension module &lt;br/&gt; Python, pytest debug"]
+        RD["Run and Debug &lt;br/&gt; Setup 1 to 4, Check 1 &lt;br/&gt; Report tools &lt;br/&gt; Extension module: Planned"]
         TESTING["Testing &lt;br/&gt; pytest adapter &lt;br/&gt; Test discovery"]
         TTEST["Test Tasks &lt;br/&gt; TEST CASE: ALL, TEST ID &lt;br/&gt; CT: Tier 1 &lt;br/&gt; TEST AI Agent"]
         TREPORT["Report Tasks &lt;br/&gt; REPORT-Mkdocs &lt;br/&gt; REPORT-Pandoc &lt;br/&gt; MkDocs serve, build"]
@@ -971,9 +972,10 @@ flowchart TD
         direction TB
         HOST["MCP Host"]
         RULES["Ollama workflow &lt;br/&gt; test_rules"]
-        MCP["Local MCP server, stdio &lt;br/&gt; Test list, Run, Report tools &lt;br/&gt; Allowlist, Permission flags"]
-        HOST --&gt; MCP
-        RULES --&gt; MCP
+        MCP["Local MCP server, stdio &lt;br/&gt; Test list, Run, Report tools"]
+        MRUN["runner &lt;br/&gt; Allowlist, Permission flags"]
+        HOST --&gt; MCP --&gt; MRUN
+        RULES --&gt; MRUN
     end
 
     subgraph GitHub["GitHub Actions"]
@@ -986,7 +988,7 @@ flowchart TD
     subgraph Host["Execution Host"]
         LOCAL["Local PC &lt;br/&gt; Windows, Linux, macOS &lt;br/&gt; Mock, HIL"]
         HOSTED["GitHub-hosted Runner &lt;br/&gt; Windows, Ubuntu &lt;br/&gt; Mock only"]
-        SELF["Self-hosted Runner &lt;br/&gt; Windows, Ubuntu &lt;br/&gt; Mock, HIL"]
+        SELF["Self-hosted Runner &lt;br/&gt; Windows, Ubuntu &lt;br/&gt; Mock, HIL: Planned"]
 
         subgraph Env["Test Environment"]
             direction LR
@@ -1005,8 +1007,8 @@ flowchart TD
             F1["Fixture 001 &lt;br/&gt; UART, Saleae"]
             F2["Fixture 002 &lt;br/&gt; USB, Digilent"]
             F3["Fixture 003 &lt;br/&gt; Network"]
-            F4["Fixture 004, 005 &lt;br/&gt; JTAG and FPGA, Full HIL"]
-            UNIT["unittest &lt;br/&gt; CT framework, Python &lt;br/&gt; C/C++, Firmware"]
+            F4["Fixture 004, 005 &lt;br/&gt; JTAG and FPGA, Full HIL &lt;br/&gt; Planned, no test case"]
+            UNIT["unittest &lt;br/&gt; CT framework &lt;br/&gt; Python, C/C++, Firmware: Planned"]
             CATALOG --&gt; C1 --&gt; F1
             CATALOG --&gt; C2 --&gt; F2
             CATALOG --&gt; C3 --&gt; F3
@@ -1014,9 +1016,9 @@ flowchart TD
 
         subgraph Tiered["Tiered Runner"]
             direction TB
-            STAGE["Firmware build or copy &lt;br/&gt; SHA-256"]
+            STAGE["Firmware build or copy &lt;br/&gt; SHA-256, if configured"]
             HOSTT["Tier 1 &lt;br/&gt; unittest, Mock CT"]
-            QEMU["Tier 1 &lt;br/&gt; QEMU boot, ready_line"]
+            QEMU["Tier 1 &lt;br/&gt; QEMU boot, if configured"]
             FLASH["Tier 2 &lt;br/&gt; Device lock, Flash"]
             MEASURE["Tier 2 &lt;br/&gt; HIL measurement, limits"]
             RECOVER["Recovery &lt;br/&gt; Power cycle or Reset"]
@@ -1043,9 +1045,9 @@ flowchart TD
 
         subgraph Hardware["HIL Bench"]
             direction TB
-            IFACE["Test Interface &lt;br/&gt; UART, USB &lt;br/&gt; JTAG, Network"]
-            EQUIP["Test Equipment &lt;br/&gt; FPGA, Saleae Logic 2 &lt;br/&gt; Digilent WaveForms"]
+            EQUIP["Test Equipment &lt;br/&gt; Saleae Logic 2 &lt;br/&gt; Digilent WaveForms"]
             VISA["VISA instrument &lt;br/&gt; PyVISA, Power"]
+            IFACE["HIL fixtures: Planned &lt;br/&gt; UART, USB, JTAG, Network &lt;br/&gt; FPGA"]
         end
 
         TREP["Tiered Report &lt;br/&gt; test_reports/tiered &lt;br/&gt; result.json, report.md &lt;br/&gt; JUnit XML, Saleae CSV &lt;br/&gt; analysis.json"]
@@ -1053,11 +1055,11 @@ flowchart TD
         subgraph Pipeline["Report Pipeline"]
             direction TB
             LOAD["result_normalizer &lt;br/&gt; log_parser"]
-            PROMPT["Analysis input &lt;br/&gt; test_prompt or default_prompt &lt;br/&gt; Source diff"]
+            PROMPT["Analysis input &lt;br/&gt; test_prompt or default_prompt &lt;br/&gt; Source diff: Optional"]
             LLM["Ollama, Local LLM &lt;br/&gt; Test, Log, Warning analysis &lt;br/&gt; Source review"]
             FALLBACK["Rule-based analysis"]
             ESC["codex_escalation &lt;br/&gt; Confidence, Repeated failure"]
-            CODEX["Codex &lt;br/&gt; Complex failure"]
+            CODEX["Codex &lt;br/&gt; Complex failure &lt;br/&gt; Flag only, no call"]
             REPORTER["mkdocs_reporter &lt;br/&gt; Markdown generation"]
             LOAD --&gt;|pytest| PROMPT --&gt; LLM --&gt; ESC
             LLM --&gt;|offline| FALLBACK --&gt; ESC
@@ -1081,7 +1083,7 @@ flowchart TD
 
     subgraph Publish["GitHub"]
         direction TB
-        PAGES["GitHub Pages &lt;br/&gt; version tag"]
+        PAGES["GitHub Pages &lt;br/&gt; Committed docs/tests &lt;br/&gt; version tag"]
         COMMENT["github_reporter &lt;br/&gt; Issue comment"]
         ARTIFACT["Workflow artifact &lt;br/&gt; Evidence, Coverage"]
     end
@@ -1097,7 +1099,6 @@ flowchart TD
     Env --&gt;|Task or CLI| Tiered
     Tests --&gt; Results
     Tests --&gt;|mock| MockBench
-    Tests --&gt;|hil| Hardware
     Hardware -.-|signal, measure, power| Target
     Tiered --&gt;|Tier 2| Hardware
     Tiered --&gt; TREP
@@ -1110,10 +1111,10 @@ flowchart TD
     classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a
     classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
     classDef target fill:#f3f0ff,stroke:#7048e8,stroke-width:2px,color:#3b2a8c
-    class RD,TESTING,TTEST,TREPORT,HOST,RULES,MCP,FORM,PARSER,LOCAL,HOSTED,SELF entry
+    class RD,TESTING,TTEST,TREPORT,HOST,RULES,MCP,MRUN,FORM,PARSER,LOCAL,HOSTED,SELF entry
     class PJSON,UJSON,LOG,TREP,DOCS,PAGES,PANDOC,COMMENT,ARTIFACT result
     class LLM,MD focus
-    class IFACE,EQUIP,VISA,BOARD target
+    class EQUIP,VISA,BOARD target
     style VSCode fill:#1c7ed611,stroke:#1c7ed6,stroke-dasharray:5 5
     style Agent fill:#1c7ed611,stroke:#1c7ed6,stroke-dasharray:5 5
     style GitHub fill:#1c7ed611,stroke:#1c7ed6,stroke-dasharray:5 5
@@ -1153,7 +1154,7 @@ flowchart TD
 </tr>
 <tr>
 <td><a href="#mock-and-hil">Mock and HIL</a></td>
-<td>Which target a test reaches in each fixture mode</td>
+<td>Which path reaches the simulated target and which reaches the real board</td>
 </tr>
 <tr>
 <td><a href="#tiered-runner">Tiered Runner</a></td>
@@ -1194,7 +1195,7 @@ flowchart LR
     style Host fill:#ffffff00,stroke:#343a40,stroke-width:3px</code></pre>
 <p>How to use: <a href="../test-operation/vscode.html">Test Operation: VS Code</a></p>
 <h3 id="ai-agent">AI Agent</h3>
-<p>An agent selects tests only from the allowlist. The server runs the test, creates the report, and returns the result in one call.</p>
+<p>An agent selects tests only from the allowlist. One call runs the test, creates the report, and returns the result. The Ollama workflow uses the same runner without the MCP server.</p>
 <pre class="mermaid"><code>---
 config:
   flowchart:
@@ -1235,7 +1236,7 @@ flowchart LR
     PARSER["Request job &lt;br/&gt; issue_parser"]
     subgraph Host["Selected Runner"]
         HOSTED["GitHub-hosted &lt;br/&gt; Mock only"]
-        SELF["Self-hosted &lt;br/&gt; Mock, HIL"]
+        SELF["Self-hosted &lt;br/&gt; Mock, HIL: Planned"]
         TEST["Run test &lt;br/&gt; or check environment"]
         PIPE["Report Pipeline &lt;br/&gt; HTML, DOCX"]
         HOSTED --&gt; TEST
@@ -1243,7 +1244,7 @@ flowchart LR
         TEST --&gt; PIPE
     end
     COMMENT["**Issue comment**"]
-    ART["Workflow artifact &lt;br/&gt; Test evidence"]
+    ART["Workflow artifact &lt;br/&gt; Kept for 1 day"]
     ISSUE --&gt; PARSER
     PARSER --&gt; HOSTED
     PARSER --&gt; SELF
@@ -1253,31 +1254,30 @@ flowchart LR
     classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
     classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a
     classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
-    classDef target fill:#f3f0ff,stroke:#7048e8,stroke-width:2px,color:#3b2a8c
     class ISSUE entry
     class PIPE,ART result
     class COMMENT focus
-    class SELF target
     style Host fill:#ffffff00,stroke:#343a40,stroke-width:3px</code></pre>
-<p>A version tag deploys the documentation site in a separate workflow.</p>
+<p>A version tag deploys the documentation site in a separate workflow. The site shows only the results committed to <code>docs/tests/</code>; the results of an Issue request are not published automatically.</p>
 <pre class="mermaid"><code>---
 config:
   flowchart:
     curve: step
 ---
 flowchart LR
+    TESTS["Committed results &lt;br/&gt; docs/tests"] --&gt; BUILD
     TAG["**Version tag** &lt;br/&gt; or manual run"] --&gt; BUILD["mkdocs build &lt;br/&gt; strict"] --&gt; PAGES["**GitHub Pages**"]
     BUILD --&gt; REL["GitHub Release &lt;br/&gt; Site ZIP, tag only"]
 
     classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
     classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a
     classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
-    class TAG entry
+    class TAG,TESTS entry
     class BUILD,REL result
     class PAGES focus</code></pre>
 <p>How to use: <a href="../test-operation/github-actions.html">Test Operation: GitHub</a></p>
 <h3 id="mock-and-hil">Mock and HIL</h3>
-<p>The same test case runs in both modes. The fixture mode decides whether it reaches a simulated or a real target.</p>
+<p>The three CT cases run in Mock mode. Only Tier 2 of the Tiered Runner reaches a real board today.</p>
 <pre class="mermaid"><code>---
 config:
   flowchart:
@@ -1287,8 +1287,9 @@ flowchart LR
     subgraph Host["Execution Host"]
         CASE["**Test case** &lt;br/&gt; TEST ID"] --&gt; FIX["Fixture &lt;br/&gt; fixture_mode"]
         FIX --&gt;|mock| MTOOL["Mock Interface &lt;br/&gt; Mock Equipment"]
-        FIX --&gt;|hil| HTOOL["Test Interface &lt;br/&gt; Test Equipment"]
+        FIX -.-&gt;|hil| PLAN["HIL fixture: Planned &lt;br/&gt; Stops with a failure"]
         MTOOL --- MDUT["DUT (Mock) &lt;br/&gt; Simulated in software"]
+        TIER["**Tiered Runner** &lt;br/&gt; Tier 2"] --&gt; HTOOL["Saleae, Digilent &lt;br/&gt; VISA, Power"]
     end
     HTOOL -.-|signal, measure| BOARD["**DUT (HIL)** &lt;br/&gt; Target Board"]
 
@@ -1296,13 +1297,13 @@ flowchart LR
     classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a
     classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
     classDef target fill:#f3f0ff,stroke:#7048e8,stroke-width:2px,color:#3b2a8c
-    class CASE entry
+    class CASE,TIER entry
     class MTOOL,MDUT result
     class HTOOL,BOARD target
     style Host fill:#ffffff00,stroke:#343a40,stroke-width:3px</code></pre>
 <p>Details: <a href="../test-framework/test-interface.html">Test Interface</a> · <a href="../test-framework/test-equipment.html">Test Equipment</a> · <a href="../test-framework/fixtures.html">Fixtures</a></p>
 <h3 id="tiered-runner">Tiered Runner</h3>
-<p>Each stage starts only when the previous one passes. Tier 2 also needs <code>--hil</code> and HIL permission.</p>
+<p>Tier 1 always runs unittest and Mock CT. The firmware image and QEMU stages run only when the profile configures them. Tier 2 starts only after Tier 1 passes, and needs the firmware image, QEMU, <code>--hil</code>, and HIL permission.</p>
 <pre class="mermaid"><code>---
 config:
   flowchart:
@@ -1310,8 +1311,8 @@ config:
 ---
 flowchart LR
     subgraph Host["Execution Host"]
-        IMG["**Firmware image** &lt;br/&gt; SHA-256"] --&gt; T1["Tier 1 &lt;br/&gt; unittest, Mock CT"]
-        T1 --&gt;|pass| QEMU["Tier 1 &lt;br/&gt; QEMU boot"]
+        IMG["**Firmware image** &lt;br/&gt; If configured"] --&gt; T1["Tier 1 &lt;br/&gt; unittest, Mock CT"]
+        T1 --&gt;|pass| QEMU["Tier 1 &lt;br/&gt; QEMU, if configured"]
         QEMU --&gt;|pass| FLASH["Tier 2 &lt;br/&gt; Flash"]
         FLASH --&gt;|pass| MEAS["Tier 2 &lt;br/&gt; Measure, limits"]
         FLASH --&gt;|failure| REC["Recovery &lt;br/&gt; Power cycle or Reset"]
@@ -1330,7 +1331,7 @@ flowchart LR
     style Host fill:#ffffff00,stroke:#343a40,stroke-width:3px</code></pre>
 <p>Details: <a href="mock-qemu-hil.html">Mock / QEMU / HIL</a></p>
 <h3 id="report-and-analysis">Report and Analysis</h3>
-<p>Only pytest results use the Local LLM. Unittest results go directly to Markdown.</p>
+<p>Only pytest results use the Local LLM. Unittest results go directly to Markdown. The escalation check records a flag; it does not call Codex.</p>
 <pre class="mermaid"><code>---
 config:
   flowchart:
