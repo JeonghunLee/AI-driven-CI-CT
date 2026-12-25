@@ -373,7 +373,7 @@ config:
 ---
 flowchart LR
     TESTS["Committed results <br/> docs/tests"] --> BUILD
-    ISSUES["Issue results <br/> ct-results branch"] --> BUILD
+    ISSUES[("Test Results <br/> ct-results branch")] --> BUILD
     TAG["**Version tag** <br/> or manual run"] --> BUILD["mkdocs build <br/> strict"] --> PAGES["**GitHub Pages**"]
     BUILD --> REL["GitHub Release <br/> Site ZIP, tag only"]
 

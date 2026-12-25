@@ -215,13 +215,14 @@ The artifact contains the outputs generated for the request, such as result JSON
 
 ### Site branches
 
-The site shows the files of two branches as one. MkDocs reads only the `docs/` folder, so GitHub Actions puts the files of both branches there before the build.
+The project uses GitHub as its database: the source and the test results stay in separate branches, so test runs do not fill the source history.
+The site shows both branches as one. MkDocs reads only the `docs/` folder, so GitHub Actions puts the files of both branches there before the build.
 
 ```mermaid
 flowchart LR
-    MAIN["**main** <br/> Latest version tag"] -->|Documentation, committed results| DOCS["docs/ <br/> in GitHub Actions"]
-    RESULTS["**ct-results** <br/> Issue results"] -->|docs/tests| DOCS
-    DOCS --> INDEX["Refresh the <br/> result indexes"] --> BUILD["mkdocs build <br/> strict"]
+    MAIN["**main** <br/> Latest version tag"] -->|Documentation| DOCS["docs/ <br/> in GitHub Actions"]
+    RESULTS[("**ct-results** <br/> Test Results")] -->|docs/tests| DOCS
+    DOCS --> INDEX["Refresh the <br/> Test Results indexes"] --> BUILD["mkdocs build <br/> strict"]
     BUILD --> PAGES["gh-pages"] --> SITE["**GitHub Pages**"]
 
     classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
@@ -234,20 +235,20 @@ flowchart LR
 
 | Branch | Contents | Updated by |
 |---|---|---|
-| `main` | Source, documentation, committed results | You |
-| `ct-results` | Reports and SVG captures of the Issue requests | GitHub Actions, after each request with a result |
+| `main` | Source, documentation, and older Test Results | You |
+| `ct-results` | **Test Results** database: reports and SVG captures of the GitHub requests | GitHub Actions, after each request with a result |
 | `gh-pages` | The built site | GitHub Actions, at each deployment |
 
 | Change | Appears on the site |
 |---|---|
-| New Issue result | Automatically, when the request ends |
+| New Test Result | Automatically, when the request ends |
 | Documentation on `main` | With the next `v*` tag |
 
 !!! warning "Keep `ct-results` and `gh-pages`"
-    Do not merge, edit, or delete these branches. `ct-results` holds the only permanent copy of the Issue results, and the captures in the Issue comments link to it.
+    Do not merge, edit, or delete these branches. `ct-results` holds the only permanent copy of these Test Results, and the captures in the Issue comments link to it.
 
 !!! note "Local preview"
-    `mkdocs serve` shows only the files of your working folder. The Issue results are on this site.
+    `mkdocs serve` shows only the files of your working folder. The Test Results of the GitHub requests are on this site: [Group](../tests/groups/index.md) · [Pytest](../tests/pytest/index.md) · [Unittest](../tests/unittest/index.md).
 
 ### Deploy the documentation
 
