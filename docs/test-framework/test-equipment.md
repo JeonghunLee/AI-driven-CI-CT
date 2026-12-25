@@ -416,7 +416,8 @@ Each channel of the FT2232H is also a normal serial port (`COM` port) while MPSS
 <br/>
 
 !!! tip "Planned: parallel data link"
-    Not implemented yet. The FT2232H can act as an 8-bit parallel FIFO between the PC and an FPGA or CPLD.
+    Not implemented yet. This work starts when an FPGA or CPLD board is connected to the FT2232H, because the FIFO needs logic on the other side.
+    The FT2232H can act as an 8-bit parallel FIFO between the PC and an FPGA or CPLD.
     It moves test vectors and captured data much faster than SPI or UART.
 
 | Mode | Channels | Maximum rate | Needs |
