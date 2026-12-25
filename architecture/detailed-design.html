@@ -1721,8 +1721,8 @@ Start with the overview in <a href="system-architecture.html">System Architectur
 <td><code>test_id</code>, <code>category</code>, <code>fixture_id</code>, <code>fixture_mode</code></td>
 </tr>
 <tr>
-<td>Optional field</td>
-<td><code>test_prompt</code></td>
+<td>Optional fields</td>
+<td><code>test_prompt</code>, <code>wiring</code></td>
 </tr>
 <tr>
 <td>Interface / Equipment owner</td>
@@ -2196,6 +2196,36 @@ Start with the overview in <a href="system-architecture.html">System Architectur
 <td><code>fixture_012_ftdi.py</code></td>
 <td><code>test_fixture_012_ftdi_reopen.py</code></td>
 <td><code>CT-FTDI-011</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">48</td>
+<td><code>fixture_012_ftdi.py</code></td>
+<td><code>test_fixture_012_ftdi_gpio.py</code></td>
+<td><code>CT-FTDI-012</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">49</td>
+<td><code>fixture_012_ftdi.py</code></td>
+<td><code>test_fixture_012_ftdi_spi.py</code></td>
+<td><code>CT-FTDI-013</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">50</td>
+<td><code>fixture_012_ftdi.py</code></td>
+<td><code>test_fixture_012_ftdi_i2c.py</code></td>
+<td><code>CT-FTDI-014</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">51</td>
+<td><code>fixture_012_ftdi.py</code></td>
+<td><code>test_fixture_012_ftdi_jtag.py</code></td>
+<td><code>CT-FTDI-015</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">52</td>
+<td><code>fixture_012_ftdi.py</code></td>
+<td><code>test_fixture_012_ftdi_uart.py</code></td>
+<td><code>CT-FTDI-016</code></td>
 </tr>
 </tbody>
 </table>
@@ -3244,6 +3274,10 @@ test_envs/configs/check_ollama.json
 <tr>
 <td><code>test_envs/tool_github/github_reporter/</code></td>
 <td>Result and workflow-error Issue comments</td>
+</tr>
+<tr>
+<td><code>test_envs/tool_github/latency.py</code></td>
+<td>Request latency and its reason, from the workflow run times</td>
 </tr>
 <tr>
 <td><code>test_envs/tool_github/result_site.py</code></td>

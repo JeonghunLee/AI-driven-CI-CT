@@ -1727,6 +1727,46 @@ Details: <a href="test-framework/test-interface.html">Test Interface</a> · <a h
 <td><code>functional</code></td>
 <td><code>mock</code></td>
 </tr>
+<tr>
+<td><code>FIXTURE-012</code></td>
+<td>FTDI</td>
+<td><code>test_fixture_012_ftdi_gpio.py</code></td>
+<td><code>CT-FTDI-012</code></td>
+<td><code>functional</code></td>
+<td><code>mock</code></td>
+</tr>
+<tr>
+<td><code>FIXTURE-012</code></td>
+<td>FTDI</td>
+<td><code>test_fixture_012_ftdi_spi.py</code></td>
+<td><code>CT-FTDI-013</code></td>
+<td><code>communication</code></td>
+<td><code>mock</code></td>
+</tr>
+<tr>
+<td><code>FIXTURE-012</code></td>
+<td>FTDI</td>
+<td><code>test_fixture_012_ftdi_i2c.py</code></td>
+<td><code>CT-FTDI-014</code></td>
+<td><code>communication</code></td>
+<td><code>mock</code></td>
+</tr>
+<tr>
+<td><code>FIXTURE-012</code></td>
+<td>FTDI</td>
+<td><code>test_fixture_012_ftdi_jtag.py</code></td>
+<td><code>CT-FTDI-015</code></td>
+<td><code>communication</code></td>
+<td><code>mock</code></td>
+</tr>
+<tr>
+<td><code>FIXTURE-012</code></td>
+<td>FTDI</td>
+<td><code>test_fixture_012_ftdi_uart.py</code></td>
+<td><code>CT-FTDI-016</code></td>
+<td><code>communication</code></td>
+<td><code>mock</code></td>
+</tr>
 </tbody>
 </table>
 <div class="admonition note">
@@ -1783,6 +1823,12 @@ Details: <a href="test-framework/test-interface.html">Test Interface</a> · <a h
 <td style="text-align: right;">No</td>
 <td>Test case</td>
 <td>Local LLM prompt override; an empty value uses the configured default</td>
+</tr>
+<tr>
+<td><code>wiring</code></td>
+<td style="text-align: right;">No</td>
+<td>Test case</td>
+<td>Wires that the <code>hil</code> mode needs; a group such as <code>CT-FTDI-*</code> leaves the test out</td>
 </tr>
 <tr>
 <td><code>description</code></td>
@@ -2148,10 +2194,10 @@ Registry validation therefore applies even to fixture scaffolds that do not yet 
 </tr>
 <tr>
 <td><code>FIXTURE-012</code></td>
-<td>Executable as <code>CT-FTDI-001</code> to <code>011</code></td>
+<td>Executable as <code>CT-FTDI-001</code> to <code>016</code></td>
 <td>No interface</td>
-<td>FTDI loopback inside the chip</td>
-<td>Integrity, clock, throughput, and latency</td>
+<td>FTDI loopback and bus functions</td>
+<td>Integrity, clock, throughput, latency, and bus data</td>
 </tr>
 </tbody>
 </table>

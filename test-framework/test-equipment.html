@@ -556,19 +556,37 @@
 <nav aria-label="FTDI" class="md-nav">
 <ul class="md-nav__list">
 <li class="md-nav__item">
-<a class="md-nav__link" href="#ftdi-bus-functions-planned-ftdi-bus-functions">
+<a class="md-nav__link" href="#run-the-ftdi-checks">
 <span class="md-ellipsis">
       
-        FTDI bus functions (Planned) { #ftdi-bus-functions }
+        Run the FTDI checks
       
     </span>
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#ftdi-jtag">
+<a class="md-nav__link" href="#ftdi-bus-functions">
 <span class="md-ellipsis">
       
-        FTDI JTAG
+        FTDI bus functions
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#ftdi-uart">
+<span class="md-ellipsis">
+      
+        FTDI UART
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#ftdi-fifo-for-fpga-and-cpld-planned">
+<span class="md-ellipsis">
+      
+        FTDI FIFO for FPGA and CPLD (Planned)
       
     </span>
 </a>
@@ -940,19 +958,37 @@
 <nav aria-label="FTDI" class="md-nav">
 <ul class="md-nav__list">
 <li class="md-nav__item">
-<a class="md-nav__link" href="#ftdi-bus-functions-planned-ftdi-bus-functions">
+<a class="md-nav__link" href="#run-the-ftdi-checks">
 <span class="md-ellipsis">
       
-        FTDI bus functions (Planned) { #ftdi-bus-functions }
+        Run the FTDI checks
       
     </span>
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#ftdi-jtag">
+<a class="md-nav__link" href="#ftdi-bus-functions">
 <span class="md-ellipsis">
       
-        FTDI JTAG
+        FTDI bus functions
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#ftdi-uart">
+<span class="md-ellipsis">
+      
+        FTDI UART
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#ftdi-fifo-for-fpga-and-cpld-planned">
+<span class="md-ellipsis">
+      
+        FTDI FIFO for FPGA and CPLD (Planned)
       
     </span>
 </a>
@@ -1395,6 +1431,31 @@ For a host-side view of the same transfers, see <a href="#usb-capture">USB captu
 <td>Open and close each channel 10 times</td>
 <td>None. All pins stay inputs</td>
 </tr>
+<tr>
+<td><code>CT-FTDI-012</code></td>
+<td>GPIO: check that no pin is held low from outside, then drive all 16 pins of each channel and read them back</td>
+<td>Output. Leave all pins open</td>
+</tr>
+<tr>
+<td><code>CT-FTDI-013</code></td>
+<td>SPI: transfers from 100 kHz to 30 MHz, with the loopback inside the chip</td>
+<td>Output. Leave ADBUS0 to 3 open</td>
+</tr>
+<tr>
+<td><code>CT-FTDI-014</code></td>
+<td>I2C: line levels and device scan</td>
+<td>Output. Leave the pins open, or connect 3.3 V I2C devices to ADBUS0 (SCL) and ADBUS1 (SDA)</td>
+</tr>
+<tr>
+<td><code>CT-FTDI-015</code></td>
+<td>JTAG: data through the TAP states, with the loopback inside the chip</td>
+<td>Output. Leave ADBUS0 to 3 open</td>
+</tr>
+<tr>
+<td><code>CT-FTDI-016</code></td>
+<td>UART: 9600 to 3000000 baud</td>
+<td>Output. ADBUS0 (TXD) to ADBUS1 (RXD) of channel A</td>
+</tr>
 </tbody>
 </table>
 <table>
@@ -1411,12 +1472,16 @@ For a host-side view of the same transfers, see <a href="#usb-capture">USB captu
 </tr>
 <tr>
 <td><code>EQUIPMENT_OUTPUT_ALLOW=true</code></td>
-<td>Driving a pin or a supply: <code>CT-DIGILENT-004</code> to <code>018</code> and <code>020</code> to <code>026</code></td>
+<td>Driving a pin or a supply: <code>CT-DIGILENT-004</code> to <code>018</code>, <code>020</code> to <code>026</code>, and <code>CT-FTDI-012</code> to <code>016</code></td>
 </tr>
 </tbody>
 </table>
 <div class="highlight"><pre><span></span><code><span class="nv">$env:PYTEST_HIL_ALLOW</span> <span class="p">=</span> <span class="s2">"true"</span>
 <span class="n">python</span> <span class="n">-m</span> <span class="n">pytest</span> <span class="n">test_programs</span><span class="p">/</span><span class="n">pytest</span><span class="p">/</span><span class="n">test_cases</span> <span class="p">-</span><span class="n">-test-id</span> <span class="n">CT-DIGILENT</span><span class="p">-</span><span class="n">001</span> <span class="p">-</span><span class="n">-fixture-mode</span><span class="p">=</span><span class="n">hil</span> <span class="n">-m</span> <span class="n">ct</span>
+</code></pre></div>
+<p>To check one equipment completely, use a group. In <code>hil</code> mode it runs only the tests without wires:</p>
+<div class="highlight"><pre><span></span><code><span class="nv">$env:EQUIPMENT_OUTPUT_ALLOW</span> <span class="p">=</span> <span class="s2">"true"</span>
+<span class="n">python</span> <span class="n">-m</span> <span class="n">pytest</span> <span class="n">test_programs</span><span class="p">/</span><span class="n">pytest</span><span class="p">/</span><span class="n">test_cases</span> <span class="p">-</span><span class="n">-test-id</span> <span class="s2">"CT-FTDI-*"</span> <span class="p">-</span><span class="n">-fixture-mode</span><span class="p">=</span><span class="n">hil</span> <span class="n">-m</span> <span class="n">ct</span>
 </code></pre></div>
 <div class="admonition tip">
 <p class="admonition-title">Change only the 2+ wire</p>
@@ -1573,10 +1638,10 @@ Python judges the waveform, and GTKWave is only for viewing it.</p>
 <td><a href="https://pyserial.readthedocs.io/">pySerial</a></td>
 </tr>
 <tr>
-<td><code>pyftdi</code></td>
-<td>Controls SPI, I2C, and GPIO through an FTDI adapter. See <a href="#ftdi">FTDI</a></td>
+<td>FTDI equipment</td>
+<td>Controls SPI, I2C, GPIO, and JTAG through an FT2232H. See <a href="#ftdi-bus-functions">FTDI</a></td>
 <td><code>hil</code></td>
-<td><a href="https://eblot.github.io/pyftdi/">PyFtdi</a></td>
+<td>-</td>
 </tr>
 <tr>
 <td>GTKWave</td>
@@ -1606,14 +1671,15 @@ and follows the <a href="../pytest_framework.html#equipment-extension">Equipment
 <div class="highlight"><pre><span></span><code>test_programs/pytest/
 ├── test_equipments/fpga/
 │   ├── mock/      # cocotb simulation, vcdvcd/pyvcd analysis, .gtkw and matplotlib output
-│   └── hil/       # Physical FPGA over JTAG, pyserial UART, pyftdi SPI/I2C/GPIO
+│   └── hil/       # Physical FPGA over JTAG, pyserial UART, FTDI SPI/I2C/GPIO
 ├── fixtures/fixture_004_jtag_fpga.py          # existing fixture
 └── test_cases/test_fixture_004_fpga_waveform.py   # planned CT case
 </code></pre></div>
 <h3 id="ftdi">FTDI</h3>
 <p><br/></p>
 <p><code>FIXTURE-012</code> checks both channels of an FT2232H in <code>mock</code> and <code>hil</code> mode.
-The loopback stays inside the chip, so the check needs no wiring and every pin stays an input.</p>
+<code>CT-FTDI-001</code> to <code>011</code> keep the loopback inside the chip, so they need no wiring and every pin stays an input.
+<code>CT-FTDI-012</code> to <code>016</code> check the bus functions and drive pins.</p>
 <table>
 <thead>
 <tr>
@@ -1642,6 +1708,10 @@ The loopback stays inside the chip, so the check needs no wiring and every pin s
 <td>Both channels at the same time</td>
 <td><code>CT-FTDI-010</code></td>
 </tr>
+<tr>
+<td><a href="#ftdi-bus-functions">GPIO, SPI, I2C, JTAG, UART</a></td>
+<td><code>CT-FTDI-012</code> to <code>016</code></td>
+</tr>
 </tbody>
 </table>
 <table>
@@ -1657,6 +1727,10 @@ The loopback stays inside the chip, so the check needs no wiring and every pin s
 <td>MPSSE commands, used by both modes</td>
 </tr>
 <tr>
+<td><code>buses.py</code></td>
+<td>GPIO, SPI, I2C, and JTAG on the MPSSE pins, used by both modes</td>
+</tr>
+<tr>
 <td><code>hil/</code></td>
 <td>D2XX driver on Windows, <code>pyusb</code> on Linux</td>
 </tr>
@@ -1666,13 +1740,247 @@ The loopback stays inside the chip, so the check needs no wiring and every pin s
 </tr>
 </tbody>
 </table>
-<h4 id="ftdi-bus-functions-planned-ftdi-bus-functions">FTDI bus functions (Planned) { #ftdi-bus-functions }</h4>
+<h4 id="run-the-ftdi-checks">Run the FTDI checks</h4>
 <p><br/></p>
-<div class="admonition tip">
-<p class="admonition-title">Planned: control of the DUT buses</p>
-<p>The bus functions are not implemented yet. An FTDI USB adapter with the MPSSE engine (FT232H, FT2232H, FT4232H) gives Python direct control of
-<strong>SPI</strong>, <strong>I2C</strong>, <strong>GPIO</strong>, <strong>UART</strong>, and <strong>JTAG</strong> on the DUT or FPGA board.
-It acts as control equipment: it drives reset and boot pins, reads registers, programs the FPGA, and checks bus responses.</p>
+<table>
+<thead>
+<tr>
+<th>Goal</th>
+<th>GitHub Issue: TEST ID</th>
+<th>Command</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>All checks without wires</strong></td>
+<td><code>CT-FTDI-*</code></td>
+<td><code>--test-id "CT-FTDI-*"</code></td>
+</tr>
+<tr>
+<td>One check</td>
+<td><code>CT-FTDI-013</code></td>
+<td><code>--test-id CT-FTDI-013</code></td>
+</tr>
+<tr>
+<td>UART, with the wire connected</td>
+<td><code>CT-FTDI-016</code></td>
+<td><code>--test-id CT-FTDI-016</code></td>
+</tr>
+</tbody>
+</table>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio"/><input id="__tabbed_1_2" name="__tabbed_1" type="radio"/><input id="__tabbed_1_3" name="__tabbed_1" type="radio"/><div class="tabbed-labels"><label for="__tabbed_1_1">GitHub Issue</label><label for="__tabbed_1_2">Windows PowerShell</label><label for="__tabbed_1_3">Mock, no equipment</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<ol>
+<li>Open a <strong>Pytest Request</strong> Issue and select the TEST ID.</li>
+<li>Select <code>hil</code>, <code>Self-hosted Runner</code>, Host <code>Windows</code>, and Runner OS <code>Same as Host</code>.</li>
+<li>Read the result in the Issue comment.</li>
+</ol>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="nv">$env:PYTEST_HIL_ALLOW</span> <span class="p">=</span> <span class="s2">"true"</span>
+<span class="nv">$env:EQUIPMENT_OUTPUT_ALLOW</span> <span class="p">=</span> <span class="s2">"true"</span>
+<span class="n">python</span> <span class="n">-m</span> <span class="n">pytest</span> <span class="n">test_programs</span><span class="p">/</span><span class="n">pytest</span><span class="p">/</span><span class="n">test_cases</span> <span class="p">-</span><span class="n">-test-id</span> <span class="s2">"CT-FTDI-*"</span> <span class="p">-</span><span class="n">-fixture-mode</span><span class="p">=</span><span class="n">hil</span> <span class="n">-m</span> <span class="n">ct</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="n">python</span> <span class="n">-m</span> <span class="n">pytest</span> <span class="n">test_programs</span><span class="p">/</span><span class="n">pytest</span><span class="p">/</span><span class="n">test_cases</span> <span class="p">-</span><span class="n">-test-id</span> <span class="s2">"CT-FTDI-*"</span> <span class="p">-</span><span class="n">-fixture-mode</span><span class="p">=</span><span class="n">mock</span> <span class="n">-m</span> <span class="n">ct</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<table>
+<thead>
+<tr>
+<th>TEST ID</th>
+<th><code>PYTEST_HIL_ALLOW</code></th>
+<th><code>EQUIPMENT_OUTPUT_ALLOW</code></th>
+<th>Pins</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CT-FTDI-001</code> to <code>011</code></td>
+<td>Required</td>
+<td>Not needed</td>
+<td>Not used</td>
+</tr>
+<tr>
+<td><code>CT-FTDI-012</code> to <code>015</code></td>
+<td>Required</td>
+<td>Required</td>
+<td>Leave open</td>
+</tr>
+<tr>
+<td><code>CT-FTDI-016</code></td>
+<td>Required</td>
+<td>Required</td>
+<td><code>ADBUS0</code> to <code>ADBUS1</code></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition success">
+<p class="admonition-title">Measured on a real FT2232H</p>
+<p>Values from the Windows self-hosted runner on 2026-12-25.</p>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Result</th>
+<th>Limit</th>
+<th>Issue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shift clock at 50, 100, 200 kHz</td>
+<td>49.8, 98.5, 198.9 kHz</td>
+<td>Within 20 %</td>
+<td><a href="https://github.com/JeonghunLee/AI-driven-CI-CT/issues/45">#45</a></td>
+</tr>
+<tr>
+<td>Throughput, channel A</td>
+<td>1724 KiB/s</td>
+<td>More than 50 KiB/s</td>
+<td><a href="https://github.com/JeonghunLee/AI-driven-CI-CT/issues/47">#47</a></td>
+</tr>
+<tr>
+<td>Throughput, channel B</td>
+<td>2122 KiB/s</td>
+<td>More than 50 KiB/s</td>
+<td><a href="https://github.com/JeonghunLee/AI-driven-CI-CT/issues/47">#47</a></td>
+</tr>
+</tbody>
+</table>
+<p>The time includes USB and Python, so it is lower than the limit of the chip.</p>
+</div>
+<h4 id="ftdi-bus-functions">FTDI bus functions</h4>
+<p><br/></p>
+<p>The MPSSE engine gives Python direct control of the DUT buses.
+The functions use the FTDI driver of the equipment check; they need no <code>pyftdi</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Call</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GPIO</td>
+<td><code>ftdi.gpio(channel)</code>: <code>write(value, outputs)</code>, <code>read()</code></td>
+<td>Toggle DUT reset, select the boot mode, read a status pin</td>
+</tr>
+<tr>
+<td>SPI</td>
+<td><code>ftdi.spi(channel, frequency)</code>: <code>transfer(data)</code></td>
+<td>Read an ID register, write SPI flash. Mode 0 only</td>
+</tr>
+<tr>
+<td>I2C</td>
+<td><code>ftdi.i2c(channel)</code>: <code>scan()</code>, <code>write(address, data)</code>, <code>read(address, count)</code></td>
+<td>Read a sensor or EEPROM, scan the bus</td>
+</tr>
+<tr>
+<td>JTAG</td>
+<td><code>ftdi.jtag(channel)</code>: <code>read_idcode()</code>, <code>scan_dr(data)</code>, <code>reset()</code></td>
+<td>Read the IDCODE of an FPGA or CPU</td>
+</tr>
+<tr>
+<td><a href="#ftdi-uart">UART</a></td>
+<td><code>ftdi.uart_loopback(channel, data, baudrate)</code></td>
+<td>Check the TXD and RXD pins. Windows only</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Pin</th>
+<th>GPIO</th>
+<th>SPI</th>
+<th>I2C</th>
+<th>JTAG</th>
+<th>UART</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ADBUS0</code></td>
+<td>Bit 0</td>
+<td>SCK</td>
+<td>SCL</td>
+<td>TCK</td>
+<td>TXD</td>
+</tr>
+<tr>
+<td><code>ADBUS1</code></td>
+<td>Bit 1</td>
+<td>MOSI</td>
+<td>SDA</td>
+<td>TDI</td>
+<td>RXD</td>
+</tr>
+<tr>
+<td><code>ADBUS2</code></td>
+<td>Bit 2</td>
+<td>MISO</td>
+<td>-</td>
+<td>TDO</td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>ADBUS3</code></td>
+<td>Bit 3</td>
+<td>CS</td>
+<td>-</td>
+<td>TMS</td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+<p>Channel B uses <code>BDBUS</code> in the same way.</p>
+<div class="highlight"><pre><span></span><code><span class="n">ftdi</span> <span class="o">=</span> <span class="n">fixture_012</span><span class="o">.</span><span class="n">ftdi</span>
+<span class="k">with</span> <span class="n">ftdi</span><span class="o">.</span><span class="n">gpio</span><span class="p">(</span><span class="n">ftdi</span><span class="o">.</span><span class="n">channels</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="k">as</span> <span class="n">gpio</span><span class="p">:</span>
+    <span class="n">gpio</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="mh">0x0001</span><span class="p">,</span> <span class="n">outputs</span><span class="o">=</span><span class="mh">0x0001</span><span class="p">)</span>  <span class="c1"># Drive ADBUS0 only</span>
+    <span class="n">levels</span> <span class="o">=</span> <span class="n">gpio</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
+<span class="k">with</span> <span class="n">ftdi</span><span class="o">.</span><span class="n">spi</span><span class="p">(</span><span class="n">ftdi</span><span class="o">.</span><span class="n">channels</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="mi">1_000_000</span><span class="p">)</span> <span class="k">as</span> <span class="n">spi</span><span class="p">:</span>
+    <span class="n">answer</span> <span class="o">=</span> <span class="n">spi</span><span class="o">.</span><span class="n">transfer</span><span class="p">(</span><span class="sa">b</span><span class="s2">"</span><span class="se">\x9f\x00\x00\x00</span><span class="s2">"</span><span class="p">)</span>  <span class="c1"># Read the ID of an SPI flash</span>
+<span class="k">with</span> <span class="n">ftdi</span><span class="o">.</span><span class="n">i2c</span><span class="p">(</span><span class="n">ftdi</span><span class="o">.</span><span class="n">channels</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="k">as</span> <span class="n">i2c</span><span class="p">:</span>
+    <span class="n">addresses</span> <span class="o">=</span> <span class="n">i2c</span><span class="o">.</span><span class="n">scan</span><span class="p">()</span>
+<span class="k">with</span> <span class="n">ftdi</span><span class="o">.</span><span class="n">jtag</span><span class="p">(</span><span class="n">ftdi</span><span class="o">.</span><span class="n">channels</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="k">as</span> <span class="n">jtag</span><span class="p">:</span>
+    <span class="n">idcode</span> <span class="o">=</span> <span class="n">jtag</span><span class="o">.</span><span class="n">read_idcode</span><span class="p">()</span>
+</code></pre></div>
+<pre class="mermaid"><code>flowchart LR
+    TEST["**Test case** &lt;br/&gt; CT-FTDI-001 to 016"] --&gt; MODE{"Fixture mode"}
+    MODE --&gt;|mock| MOCK["Simulated FT2232H &lt;br/&gt; mock/"]
+    MODE --&gt;|hil| DRV["USB driver &lt;br/&gt; D2XX, pyusb"]
+    DRV --&gt; MPSSE["MPSSE engine &lt;br/&gt; mpsse.py, buses.py"]
+    DRV --&gt; UART["UART &lt;br/&gt; 016"]
+    DRV -.-&gt;|Planned| FIFO["FIFO &lt;br/&gt; FPGA, CPLD"]
+    MPSSE --&gt; LOOP["Loopback inside the chip &lt;br/&gt; 001 to 011 &lt;br/&gt; SPI 013, JTAG 015"]
+    MPSSE --&gt; PINS["Real pins &lt;br/&gt; GPIO 012, I2C 014"]
+    UART --&gt; WIRE["Wire &lt;br/&gt; ADBUS0 to ADBUS1"]
+    MOCK --&gt; REC["**ct_result** &lt;br/&gt; Metrics, Sub Test Result"]
+    LOOP --&gt; REC
+    PINS --&gt; REC
+    WIRE --&gt; REC
+
+    classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
+    classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a
+    classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
+    class TEST entry
+    class MODE,MOCK,DRV,MPSSE,UART,FIFO,LOOP,PINS,WIRE result
+    class REC focus</code></pre>
+<div class="admonition info">
+<p class="admonition-title">What the checks prove without a target board</p>
+<p>The SPI and JTAG checks keep the data inside the chip, so they do not check the pins or a device.
+The GPIO check reads the real level of its own pins. The I2C check reads the real line levels, and an empty bus gives no address.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Before you connect a device</p>
+<p>The FT2232H uses 3.3 V levels. I2C needs pull-up resistors; the weak ones inside the chip are enough only for open pins.</p>
 </div>
 <div class="admonition info">
 <p class="admonition-title">Blog: FTDI and JTAG</p>
@@ -1703,176 +2011,168 @@ It acts as control equipment: it drives reset and boot pins, reads registers, pr
 </tbody>
 </table>
 </div>
-<table>
-<thead>
-<tr>
-<th>FTDI function</th>
-<th>pyftdi API</th>
-<th>Example use</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>SPI master</td>
-<td><code>pyftdi.spi.SpiController</code></td>
-<td>Read the FPGA ID register, write SPI flash</td>
-</tr>
-<tr>
-<td>I2C master</td>
-<td><code>pyftdi.i2c.I2cController</code></td>
-<td>Read a sensor or EEPROM on the DUT, scan the bus</td>
-</tr>
-<tr>
-<td>GPIO</td>
-<td><code>pyftdi.gpio.GpioAsyncController</code> (or the GPIO port of the SPI/I2C controller)</td>
-<td>Toggle DUT reset, select boot mode, read a status pin</td>
-</tr>
-<tr>
-<td>UART</td>
-<td><code>pyftdi.serialext</code> (<code>ftdi://</code> URL with pySerial)</td>
-<td>Console of the DUT or FPGA soft core</td>
-</tr>
-<tr>
-<td>JTAG</td>
-<td><code>pyftdi.jtag</code> (basic TAP control: IR/DR shift), or OpenOCD / openFPGALoader with the FTDI cable</td>
-<td>Read the IDCODE, program the FPGA, boundary scan, CPU debug</td>
-</tr>
-<tr>
-<td>Device URL</td>
-<td><code>ftdi://ftdi:232h/1</code>, <code>ftdi://ftdi:2232h/2</code></td>
-<td>Select the adapter and its port</td>
-</tr>
-</tbody>
-</table>
-<table>
-<thead>
-<tr>
-<th>FTDI mode</th>
-<th>Behavior</th>
-<th>Use</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>mock</code></td>
-<td>Records each SPI, I2C, GPIO, and JTAG transaction and returns scripted responses</td>
-<td>Check the test logic without hardware</td>
-</tr>
-<tr>
-<td><code>hil</code></td>
-<td>Opens the FTDI adapter through <code>pyftdi</code> (libusb via <code>pyusb</code>)</td>
-<td>Real bus traffic to the DUT</td>
-</tr>
-</tbody>
-</table>
-<pre class="mermaid"><code>flowchart LR
-    TEST["**Test case**"] --&gt; FTDI["FTDI adapter &lt;br/&gt; pyftdi · MPSSE"]
-    FTDI --&gt;|SPI| SPI["FPGA register &lt;br/&gt; SPI flash"]
-    FTDI --&gt;|I2C| I2C["Sensor &lt;br/&gt; EEPROM"]
-    FTDI --&gt;|GPIO| GPIO["Reset · boot &lt;br/&gt; status pins"]
-    FTDI --&gt;|JTAG| JTAG["**FPGA / CPU** &lt;br/&gt; IDCODE · program · debug"]
-    SPI --&gt; REC["**ct_result** &lt;br/&gt; metrics · statistics"]
-    I2C --&gt; REC
-    GPIO --&gt; REC
-    JTAG --&gt; REC
-
-    classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
-    classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a
-    classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
-    class TEST entry
-    class SPI,I2C,GPIO,JTAG result
-    class REC focus</code></pre>
-<table>
-<thead>
-<tr>
-<th>Check</th>
-<th>Example <code>ct_result</code> value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>SPI ID register matches the expected value</td>
-<td><code>spi_id_match</code></td>
-</tr>
-<tr>
-<td>I2C devices answer at the expected addresses</td>
-<td><code>i2c_addresses</code></td>
-</tr>
-<tr>
-<td>DUT comes out of reset and sets its ready pin</td>
-<td><code>ready_after_reset_ms</code></td>
-</tr>
-<tr>
-<td>Bytes written over SPI or I2C read back unchanged</td>
-<td><code>bus_readback_errors</code></td>
-</tr>
-<tr>
-<td>JTAG IDCODE matches the expected FPGA or CPU</td>
-<td><code>jtag_idcode_match</code></td>
-</tr>
-<tr>
-<td>FPGA programs over JTAG and reports done</td>
-<td><code>fpga_program_ok</code></td>
-</tr>
-</tbody>
-</table>
-<h4 id="ftdi-jtag">FTDI JTAG</h4>
+<h4 id="ftdi-uart">FTDI UART</h4>
 <p><br/></p>
-<p>Many FPGA boards and JTAG cables use an FT2232H or FT232H as the JTAG adapter.
-The same FTDI device can then program the FPGA in <code>hil</code> mode and back the existing JTAG interface.</p>
+<p>Each channel of the FT2232H is also a normal serial port (<code>COM</code> port) while MPSSE is off.</p>
 <table>
 <thead>
 <tr>
-<th>Tool</th>
-<th>Use from Python</th>
-<th>Reference</th>
+<th>Use</th>
+<th>Wires</th>
+<th>How</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>pyftdi.jtag</code></td>
-<td>Direct TAP control: reset, shift IR/DR, read the IDCODE</td>
-<td><a href="https://eblot.github.io/pyftdi/">PyFtdi</a></td>
+<td><strong>Check the adapter</strong>, <code>CT-FTDI-016</code></td>
+<td><code>ADBUS0</code> (TXD) to <code>ADBUS1</code> (RXD)</td>
+<td>256 bytes at 9600, 115200, 460800, 921600, and 3000000 baud</td>
 </tr>
 <tr>
-<td>OpenOCD</td>
-<td>Run with <code>subprocess</code> and an <code>adapter driver ftdi</code> interface file; program, boundary scan, CPU debug</td>
-<td><a href="https://openocd.org/doc/html/Debug-Adapter-Configuration.html">OpenOCD</a> · <a href="https://ahyuo79.blogspot.com/2020/02/openocd-ftdi-jtag.html">Blog: FT2232 OpenOCD</a></td>
-</tr>
-<tr>
-<td>openFPGALoader</td>
-<td>Run with <code>subprocess</code> to load a bitstream through an FTDI cable</td>
-<td><a href="https://github.com/trabucayre/openFPGALoader">openFPGALoader</a></td>
+<td>Console of a target board</td>
+<td><code>ADBUS0</code> to board RX, <code>ADBUS1</code> to board TX, GND to GND</td>
+<td>Serial terminal or <code>pyserial</code> on the <code>COM</code> port</td>
 </tr>
 </tbody>
 </table>
-<div class="admonition info">
-<p class="admonition-title">Connects to the existing JTAG interface</p>
-<p><code>test_programs/pytest/test_interfaces/jtag/</code> already has <code>mock/</code> and <code>hil/</code> folders.
-An FTDI JTAG handler is a natural <code>hil</code> implementation for it, and <code>FIXTURE-004</code> (JTAG + FPGA) can use it to program the FPGA.</p>
-</div>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Frame</td>
+<td>8 data bits, no parity, 1 stop bit</td>
+</tr>
+<tr>
+<td>Level</td>
+<td>3.3 V. Never connect a real RS-232 port (up to ±15 V)</td>
+</tr>
+<tr>
+<td>One program</td>
+<td>Close the serial terminal before a check</td>
+</tr>
+<tr>
+<td>One function</td>
+<td>A channel is a UART or MPSSE (GPIO, SPI, I2C, JTAG), not both. Use channel A for JTAG and channel B for the console</td>
+</tr>
+<tr>
+<td>Group</td>
+<td><code>CT-FTDI-*</code> leaves <code>CT-FTDI-016</code> out in <code>hil</code> mode, because it needs the wire</td>
+</tr>
+<tr>
+<td>Operating system</td>
+<td><code>CT-FTDI-016</code> runs in <code>hil</code> mode on Windows only</td>
+</tr>
+</tbody>
+</table>
 <div class="admonition warning">
-<p class="admonition-title">One owner per FTDI channel</p>
-<p>A JTAG channel cannot be shared: close <code>pyftdi</code> before starting OpenOCD or openFPGALoader on the same channel.
-On an FT2232H, use channel A for JTAG and channel B for UART or SPI.</p>
+<p class="admonition-title">Remove the wire after the UART check</p>
+<p>The GPIO, SPI, and JTAG checks drive both <code>ADBUS0</code> and <code>ADBUS1</code>. With the wire, two outputs work against each other.</p>
 </div>
+<h4 id="ftdi-fifo-for-fpga-and-cpld-planned">FTDI FIFO for FPGA and CPLD (Planned)</h4>
+<p><br/></p>
+<div class="admonition tip">
+<p class="admonition-title">Planned: parallel data link</p>
+<p>Not implemented yet. This work starts when an FPGA or CPLD board is connected to the FT2232H, because the FIFO needs logic on the other side.
+The FT2232H can act as an 8-bit parallel FIFO between the PC and an FPGA or CPLD.
+It moves test vectors and captured data much faster than SPI or UART.</p>
+</div>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Channels</th>
+<th>Maximum rate</th>
+<th>Needs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Asynchronous 245 FIFO</td>
+<td>A and B</td>
+<td>About 8 MB/s</td>
+<td>FIFO mode in the adapter EEPROM</td>
+</tr>
+<tr>
+<td>Synchronous 245 FIFO</td>
+<td>A only; channel B cannot be used at the same time</td>
+<td>About 40 MB/s, 60 MHz clock from the FT2232H</td>
+<td>FIFO mode in the adapter EEPROM</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Pins in synchronous mode</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ADBUS0</code> to <code>7</code></td>
+<td>8-bit data</td>
+</tr>
+<tr>
+<td><code>ACBUS0</code> RXF#, <code>ACBUS1</code> TXE#</td>
+<td>Data available, space available</td>
+</tr>
+<tr>
+<td><code>ACBUS2</code> RD#, <code>ACBUS3</code> WR#, <code>ACBUS6</code> OE#</td>
+<td>Driven by the FPGA</td>
+</tr>
+<tr>
+<td><code>ACBUS5</code> CLKOUT</td>
+<td>60 MHz clock to the FPGA</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Possible check</th>
+<th>FPGA or CPLD logic</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Loopback</td>
+<td>Returns every byte</td>
+<td>Byte errors, throughput</td>
+</tr>
+<tr>
+<td>Test pattern</td>
+<td>Counter or PRBS generator</td>
+<td>Lost and wrong bytes</td>
+</tr>
+<tr>
+<td>Test vectors</td>
+<td>Applies the inputs and returns the outputs</td>
+<td>Function check of the logic</td>
+</tr>
+<tr>
+<td>Capture</td>
+<td>Samples internal signals</td>
+<td>Waveform as an SVG capture</td>
+</tr>
+</tbody>
+</table>
 <div class="admonition warning">
-<p class="admonition-title">USB driver for pyftdi</p>
-<p><code>pyftdi</code> talks to the adapter through libusb (<code>pyusb</code> is already in <code>requirements.txt</code>), not through the FTDI virtual COM port driver.
-On Windows, replace the driver of the FTDI interface with WinUSB or libusbK (for example with Zadig);
-on Linux, add a udev rule so the runner user can open the device.</p>
+<p class="admonition-title">The EEPROM change stays in the adapter</p>
+<p>FIFO mode is a setting in the EEPROM of the adapter. Save the original contents before a change.
+While it is set, the channel no longer works as a UART.</p>
 </div>
 <div class="admonition info">
-<p class="admonition-title">Equipment or interface?</p>
-<p>FTDI is listed here as control equipment. For a CT case where SPI or I2C is the protocol under test,
-the same <code>pyftdi</code> code can sit under <code>test_interfaces/</code> instead, following the <a href="test-interface.html">Test Interface</a> contract.</p>
+<p class="admonition-title">Program an FPGA or debug a CPU</p>
+<p>The JTAG function reads and shifts data. Use <a href="https://openocd.org/doc/html/Debug-Adapter-Configuration.html">OpenOCD</a> or
+<a href="https://github.com/trabucayre/openFPGALoader">openFPGALoader</a> with the same adapter to load a bitstream or to debug.
+Only one program can use a channel at a time.</p>
 </div>
-<p>Planned additions to the existing folders:</p>
-<div class="highlight"><pre><span></span><code>test_programs/pytest/
-└── test_equipments/ftdi/
-    ├── mock/      # + Recorded SPI/I2C/GPIO transactions and scripted responses
-    └── hil/       # + pyftdi SpiController, I2cController, GpioAsyncController, JTAG
-</code></pre></div>
 <h3 id="wireshark-planned">Wireshark (Planned)</h3>
 <p><br/></p>
 <div class="admonition tip">

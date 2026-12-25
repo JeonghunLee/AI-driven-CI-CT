@@ -666,6 +666,15 @@
 </nav>
 </li>
 <li class="md-nav__item">
+<a class="md-nav__link" href="#run-all-tests-of-one-equipment">
+<span class="md-ellipsis">
+      
+        Run all tests of one equipment
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="#review-results">
 <span class="md-ellipsis">
       
@@ -919,6 +928,15 @@
 </li>
 </ul>
 </nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#run-all-tests-of-one-equipment">
+<span class="md-ellipsis">
+      
+        Run all tests of one equipment
+      
+    </span>
+</a>
 </li>
 <li class="md-nav__item">
 <a class="md-nav__link" href="#review-results">
@@ -1242,14 +1260,85 @@ Only <code>CT-DIGILENT-*</code> and <code>CT-FTDI-*</code> implement <code>hil</
 Use the separate tiered pipeline on the bench machine for physical testing.</p>
 </div>
 <p><a href="../architecture/mock-qemu-hil.html">Mock / QEMU / HIL</a> · <a href="../test-framework/fixtures.html">Fixtures</a></p>
+<div class="admonition info">
+<p class="admonition-title">The Python environment is installed once</p>
+<p>A self-hosted runner keeps the environment outside the workspace, in <code>ai-ct-venv</code> of the runner tool folder.
+A new <code>requirements.txt</code> or Python version creates a new environment; delete old folders there when they are no longer needed.</p>
+</div>
 <h4 id="check-the-remote-environment">Check the remote environment</h4>
 <p>Open a <strong>Test Environment Check</strong> issue with the same environment and OS before the first test on a runner.
 The issue comment reports the actual runner name, OS, architecture, Python version, and Ollama status.
 If a self-hosted job stays queued, check the runner’s status and labels under <strong>Settings → Actions → Runners</strong>.
 <a href="https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/apply-labels">Assigning runner labels</a></p>
+<h3 id="run-all-tests-of-one-equipment">Run all tests of one equipment</h3>
+<p>Select a group instead of one TEST ID. One request then runs all its tests, and one comment lists every result.
+This is much faster than one Issue for each test, because the setup and the publication run only once.</p>
+<table>
+<thead>
+<tr>
+<th>Test ID in the form</th>
+<th>Runs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CT-DIGILENT-*</code></td>
+<td>All Digilent tests</td>
+</tr>
+<tr>
+<td><code>CT-FTDI-*</code></td>
+<td>All FTDI tests</td>
+</tr>
+</tbody>
+</table>
+<p>In <code>hil</code> mode a group leaves out the tests that <a href="../test-framework/test-equipment.html#equipment-check">need wires</a>. Select those one by one.
+A group uses Ollama only for failed tests; passed tests get the rule-based analysis.</p>
 <h3 id="review-results">Review results</h3>
 <p>Read the result in the issue comments.
 The comment shows the measured waveforms and links to the full result page on this site.</p>
+<p><strong>Request Latency</strong> above the Test Summary shows when GitHub received the request, when it was completed, and how long each stage took:</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Request received</td>
+<td>Date and time when GitHub received the Issue request</td>
+</tr>
+<tr>
+<td>Completed</td>
+<td>Date and time when the runner finished the request</td>
+</tr>
+<tr>
+<td>Request check</td>
+<td>GitHub reads the request</td>
+</tr>
+<tr>
+<td>Waiting for the runner</td>
+<td>The runner is busy, offline, or starting</td>
+</tr>
+<tr>
+<td>Setup</td>
+<td>Source and Python environment</td>
+</tr>
+<tr>
+<td>Test run</td>
+<td>The test itself</td>
+</tr>
+<tr>
+<td>Analysis and report</td>
+<td>Local LLM and Markdown</td>
+</tr>
+<tr>
+<td>Reason</td>
+<td>Why the longest stage took its time</td>
+</tr>
+</tbody>
+</table>
 <table>
 <thead>
 <tr>
