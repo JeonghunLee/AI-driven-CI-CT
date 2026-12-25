@@ -71,7 +71,7 @@ class PandocReporterTests(unittest.TestCase):
         ), patch("test_envs.tools.pandoc_reporter.Path.is_file", return_value=True):
             executable = pandoc_executable()
 
-        self.assertEqual(executable, "C:\\Users\\test\\AppData\\Local\\Pandoc\\pandoc.exe")
+        self.assertEqual(executable, str(Path("C:/Users/test/AppData/Local/Pandoc/pandoc.exe")))
 
     def test_docx_conversion_uses_reference_document(self) -> None:
         root = Path("test_programs/.tmp/ct_framework/pandoc-reference")
