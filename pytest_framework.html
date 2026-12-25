@@ -801,6 +801,18 @@
           </label>
 <ul class="md-nav__list" data-md-scrollfix="">
 <li class="md-nav__item">
+<a class="md-nav__link" href="tests/groups/index.html">
+<span class="md-ellipsis">
+    
+  
+    Group Results
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="tests/pytest/index.html">
 <span class="md-ellipsis">
     
@@ -2275,8 +2287,8 @@ What Wireshark can check: <a href="test-framework/test-equipment.html#wireshark-
 </tbody>
 </table>
 <div class="admonition note">
-<p class="admonition-title"><code>marker</code> and <code>none</code> are not execution modes</p>
-<p><code>--fixture-mode=marker</code> is the CLI default. It means “use the <code>mock</code> or <code>hil</code> value declared by the CT marker.”
+<p class="admonition-title"><code>none</code> is not an execution mode</p>
+<p>Without <code>--fixture-mode</code>, a test uses the <code>mock</code> or <code>hil</code> value declared by its CT marker. All tests declare <code>mock</code>.
 <code>effective_fixture_mode()</code> resolves the final mode and verifies that it is enabled by the fixture metadata.</p>
 <p><code>none</code> is used only for result fields such as <code>equipment_mode</code> when a fixture has no equipment.</p>
 </div>
@@ -2494,11 +2506,6 @@ the runner name comes from <code>RUNNER_NAME</code> or defaults to <code>local</
 <td>Testing</td>
 </tr>
 <tr>
-<td>Keep each marker's default mode</td>
-<td><code>.\.venv\Scripts\python.exe -m pytest test_programs/pytest/test_cases --fixture-mode=marker</code></td>
-<td>Task <code>TEST CASE: ALL</code> → <code>marker</code></td>
-</tr>
-<tr>
 <td>Force Mock mode</td>
 <td><code>.\.venv\Scripts\python.exe -m pytest test_programs/pytest/test_cases --fixture-mode=mock</code></td>
 <td>Task <code>TEST CASE: ALL</code> → <code>mock</code></td>
@@ -2544,7 +2551,7 @@ the runner name comes from <code>RUNNER_NAME</code> or defaults to <code>local</
 </tr>
 <tr>
 <td>Mode picker</td>
-<td><code>marker</code>, <code>mock</code>, <code>hil</code></td>
+<td><code>mock</code>, <code>hil</code></td>
 </tr>
 </tbody>
 </table>

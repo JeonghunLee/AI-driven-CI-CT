@@ -650,6 +650,18 @@
           </label>
 <ul class="md-nav__list" data-md-scrollfix="">
 <li class="md-nav__item">
+<a class="md-nav__link" href="../tests/groups/index.html">
+<span class="md-ellipsis">
+    
+  
+    Group Results
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="../tests/pytest/index.html">
 <span class="md-ellipsis">
     
@@ -1257,16 +1269,12 @@ Setup, wiring, and cleanup stay in one place, and other tests can reuse the same
 </thead>
 <tbody>
 <tr>
-<td><code>marker</code></td>
-<td>Uses the test's declared default</td>
-</tr>
-<tr>
 <td><code>mock</code></td>
-<td>Overrides the default with the mock implementation</td>
+<td>Uses the mock implementation. This is also the declared default of all tests</td>
 </tr>
 <tr>
 <td><code>hil</code></td>
-<td>Overrides the default with the hardware implementation</td>
+<td>Uses the hardware implementation</td>
 </tr>
 </tbody>
 </table>

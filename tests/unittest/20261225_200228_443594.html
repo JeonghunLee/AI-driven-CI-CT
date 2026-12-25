@@ -583,6 +583,18 @@
           </label>
 <ul class="md-nav__list" data-md-scrollfix="">
 <li class="md-nav__item">
+<a class="md-nav__link" href="../groups/index.html">
+<span class="md-ellipsis">
+    
+  
+    Group Results
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="../pytest/index.html">
 <span class="md-ellipsis">
     
@@ -698,6 +710,15 @@
     </label>
 <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
 <li class="md-nav__item">
+<a class="md-nav__link" href="#request-latency">
+<span class="md-ellipsis">
+      
+        Request Latency
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="#test-summary">
 <span class="md-ellipsis">
       
@@ -754,6 +775,72 @@
 <div class="md-content" data-md-component="content">
 <article class="md-content__inner md-typeset">
 <h1 id="unittest-result">unittest Result</h1>
+<h2 id="request-latency">Request Latency</h2>
+<p><br/></p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Request received</strong></td>
+<td><strong>2026-12-25 20:01:48 (UTC+09:00)</strong></td>
+</tr>
+<tr>
+<td>Completed</td>
+<td>2026-12-25 20:02:44 (UTC+09:00)</td>
+</tr>
+<tr>
+<td>Reason</td>
+<td>No delay.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Start</th>
+<th>Duration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Request check</td>
+<td>20:01:48</td>
+<td>15 s</td>
+</tr>
+<tr>
+<td>Waiting for the runner</td>
+<td>20:02:03</td>
+<td>3 s</td>
+</tr>
+<tr>
+<td>Setup</td>
+<td>20:02:06</td>
+<td>16 s</td>
+</tr>
+<tr>
+<td>Test run</td>
+<td>20:02:22</td>
+<td>6 s</td>
+</tr>
+<tr>
+<td>Analysis and report</td>
+<td>20:02:28</td>
+<td>16 s</td>
+</tr>
+<tr>
+<td><strong>Total latency</strong></td>
+<td></td>
+<td><strong>56 s</strong></td>
+</tr>
+</tbody>
+</table>
+<p><br/></p>
 <h2 id="test-summary">Test Summary</h2>
 <p><br/></p>
 <table>
@@ -766,7 +853,15 @@
 <tbody>
 <tr>
 <td>Execution ID</td>
-<td>20261024_195815_112408</td>
+<td>20261225_200228_443594</td>
+</tr>
+<tr>
+<td>Host OS</td>
+<td>Windows</td>
+</tr>
+<tr>
+<td>Test OS</td>
+<td>Windows</td>
 </tr>
 <tr>
 <td>Pass</td>
@@ -774,19 +869,19 @@
 </tr>
 <tr>
 <td>Latest</td>
-<td>2026-10-24T19:58:15.112590+09:00</td>
+<td>2026-12-25T20:02:28.443594+09:00</td>
 </tr>
 <tr>
 <td>Duration</td>
-<td>0.485436 seconds</td>
+<td>2.913151 seconds</td>
 </tr>
 <tr>
 <td>Total</td>
-<td>20</td>
+<td>165</td>
 </tr>
 <tr>
 <td>Passed</td>
-<td>19</td>
+<td>164</td>
 </tr>
 <tr>
 <td>Failed</td>
@@ -812,20 +907,24 @@
 </thead>
 <tbody>
 <tr>
+<td>host_os</td>
+<td>windows</td>
+</tr>
+<tr>
 <td>test_os</td>
 <td>windows</td>
 </tr>
 <tr>
 <td>test_name</td>
-<td>local_01</td>
+<td>jhlee-hw-01</td>
 </tr>
 <tr>
 <td>test_environment</td>
-<td>local</td>
+<td>self_hosted_runner</td>
 </tr>
 <tr>
 <td>test_request</td>
-<td>local_vscode</td>
+<td>github_issue</td>
 </tr>
 </tbody>
 </table>
@@ -833,7 +932,7 @@
 <h3 id="test-functions">Test Functions</h3>
 <ul>
 <li>Unit TEST<ul>
-<li>PATH0: <code>test_envs/tests/unittest/ct_framework/python</code></li>
+<li>PATH0: <code>test_programs/unittest/ct_framework/python</code></li>
 </ul>
 </li>
 </ul>
@@ -849,123 +948,993 @@
 <tbody>
 <tr>
 <td style="text-align: right;">0</td>
+<td>test_charts_are_valid_svg</td>
+<td>PASS</td>
+<td style="text-align: right;">0.005631</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_environment_uses_the_issue_form_names</td>
+<td>PASS</td>
+<td style="text-align: right;">0.004468</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_group_comment_lists_every_test</td>
+<td>PASS</td>
+<td style="text-align: right;">0.021910</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_indexes_work_without_the_result_json</td>
+<td>PASS</td>
+<td style="text-align: right;">0.030101</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_issue_comment_has_no_relative_links</td>
+<td>PASS</td>
+<td style="text-align: right;">0.018394</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_sub_results_are_saved_and_reported</td>
+<td>PASS</td>
+<td style="text-align: right;">0.020383</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
 <td>test_auto_os_uses_windows_venv_interpreter</td>
 <td>PASS</td>
-<td style="text-align: right;">0.000722</td>
+<td style="text-align: right;">0.000333</td>
 </tr>
 <tr>
 <td style="text-align: right;">0</td>
 <td>test_combined_check_remains_available_to_runtime_consumers</td>
 <td>PASS</td>
-<td style="text-align: right;">0.213588</td>
+<td style="text-align: right;">0.119184</td>
 </tr>
 <tr>
 <td style="text-align: right;">0</td>
 <td>test_combined_config_remains_available_to_runtime_consumers</td>
 <td>PASS</td>
-<td style="text-align: right;">0.000727</td>
+<td style="text-align: right;">0.000602</td>
 </tr>
 <tr>
 <td style="text-align: right;">0</td>
 <td>test_configured_time_uses_project_utc_offset</td>
 <td>PASS</td>
-<td style="text-align: right;">0.000719</td>
+<td style="text-align: right;">0.000697</td>
 </tr>
 <tr>
 <td style="text-align: right;">0</td>
 <td>test_os_selection_keeps_system_python</td>
 <td>PASS</td>
-<td style="text-align: right;">0.000748</td>
+<td style="text-align: right;">0.000879</td>
 </tr>
 <tr>
 <td style="text-align: right;">0</td>
 <td>test_os_selection_restarts_with_system_python</td>
 <td>PASS</td>
-<td style="text-align: right;">0.000835</td>
+<td style="text-align: right;">0.001058</td>
 </tr>
 <tr>
 <td style="text-align: right;">0</td>
 <td>test_project_config_is_split_by_environment_and_ollama</td>
 <td>PASS</td>
-<td style="text-align: right;">0.000937</td>
+<td style="text-align: right;">0.000704</td>
 </tr>
 <tr>
 <td style="text-align: right;">0</td>
 <td>test_set_configured_os_updates_only_environment_config</td>
 <td>PASS</td>
-<td style="text-align: right;">0.001218</td>
+<td style="text-align: right;">0.001434</td>
 </tr>
 <tr>
 <td style="text-align: right;">0</td>
 <td>test_split_checks_contain_required_environment_state</td>
 <td>PASS</td>
-<td style="text-align: right;">0.001675</td>
+<td style="text-align: right;">0.001669</td>
 </tr>
 <tr>
 <td style="text-align: right;">0</td>
 <td>test_unix_hosts_use_bin_python</td>
 <td>PASS</td>
-<td style="text-align: right;">0.000211</td>
+<td style="text-align: right;">0.000131</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_auto_platform_detects_linux</td>
+<td>PASS</td>
+<td style="text-align: right;">0.000316</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_auto_platform_detects_macos</td>
+<td>PASS</td>
+<td style="text-align: right;">0.000169</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_auto_platform_detects_windows</td>
+<td>PASS</td>
+<td style="text-align: right;">0.000165</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_config_platform_uses_project_config</td>
+<td>PASS</td>
+<td style="text-align: right;">0.000490</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_cross_platform_selection_is_rejected</td>
+<td>PASS</td>
+<td style="text-align: right;">0.000451</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_serve_returns_success_when_server_is_already_running</td>
+<td>PASS</td>
+<td style="text-align: right;">0.001277</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_setup_does_not_start_background_server</td>
+<td>PASS</td>
+<td style="text-align: right;">0.001182</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_example_extension</td>
+<td>PASS</td>
+<td style="text-align: right;">0.002952</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_catalog_covers_single_and_combined_fixtures</td>
+<td>PASS</td>
+<td style="text-align: right;">0.053429</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_cli_fixture_mode_overrides_marker</td>
+<td>PASS</td>
+<td style="text-align: right;">0.001588</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_connected_releases_parts_in_reverse_order</td>
+<td>PASS</td>
+<td style="text-align: right;">0.000179</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_ct_markers_define_fixture_selection</td>
+<td>PASS</td>
+<td style="text-align: right;">0.179307</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_fixture_meta_defines_tools_and_modes</td>
+<td>PASS</td>
+<td style="text-align: right;">0.000114</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_hil_requires_permission_from_cli_and_marker</td>
+<td>PASS</td>
+<td style="text-align: right;">0.005402</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_legacy_config_catalog_is_not_used</td>
+<td>PASS</td>
+<td style="text-align: right;">0.000127</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_marker_fixture_mode_is_default</td>
+<td>PASS</td>
+<td style="text-align: right;">0.000081</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_mock_does_not_require_hil_permission</td>
+<td>PASS</td>
+<td style="text-align: right;">0.002612</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_mock_implementations_remain_available</td>
+<td>PASS</td>
+<td style="text-align: right;">0.000094</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_test_cases_import_pytest_fixtures</td>
+<td>PASS</td>
+<td style="text-align: right;">0.002139</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_bus_functions_need_the_output_permission</td>
+<td>PASS</td>
+<td style="text-align: right;">0.001580</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_i2c_finds_and_reads_a_device</td>
+<td>PASS</td>
+<td style="text-align: right;">0.190381</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_jtag_reads_the_idcode_and_returns_to_idle</td>
+<td>PASS</td>
+<td style="text-align: right;">0.051238</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_missing_mpsse_answer_is_an_error</td>
+<td>PASS</td>
+<td style="text-align: right;">1.046379</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_status_bytes_are_removed_from_every_packet</td>
+<td>PASS</td>
+<td style="text-align: right;">0.050511</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_index_lists_the_newest_page_first</td>
+<td>PASS</td>
+<td style="text-align: right;">0.017247</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_page_shows_all_results_and_captures</td>
+<td>PASS</td>
+<td style="text-align: right;">0.000347</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_environment_and_os_map_to_github_labels</td>
+<td>PASS</td>
+<td style="text-align: right;">0.006610</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_environment_check_is_detected_from_issue_title</td>
+<td>PASS</td>
+<td style="text-align: right;">0.000704</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_every_issue_result_is_published</td>
+<td>PASS</td>
+<td style="text-align: right;">0.003014</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_github_hosted_rejects_marker_resolved_hil</td>
+<td>PASS</td>
+<td style="text-align: right;">0.000411</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_github_hosted_runner_rejects_pytest_hil</td>
+<td>PASS</td>
+<td style="text-align: right;">0.001671</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_group_is_accepted_and_keeps_the_hil_rules</td>
+<td>PASS</td>
+<td style="text-align: right;">0.003128</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_host_and_runner_os_are_separate</td>
+<td>PASS</td>
+<td style="text-align: right;">0.002957</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_legacy_combined_runner_is_still_readable</td>
+<td>PASS</td>
+<td style="text-align: right;">0.001482</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_local_mcp_is_not_a_github_issue_environment</td>
+<td>PASS</td>
+<td style="text-align: right;">0.000151</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_markdown_and_mkdocs_publication_are_separate_outputs</td>
+<td>PASS</td>
+<td style="text-align: right;">0.002807</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_parse_current_pytest_request</td>
+<td>PASS</td>
+<td style="text-align: right;">0.001446</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_parse_issue_form_markdown</td>
+<td>PASS</td>
+<td style="text-align: right;">0.000083</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_self_hosted_runner_accepts_pytest_hil</td>
+<td>PASS</td>
+<td style="text-align: right;">0.001431</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_unittest_request_is_detected_from_issue_title</td>
+<td>PASS</td>
+<td style="text-align: right;">0.000723</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_unknown_environment_is_rejected</td>
+<td>PASS</td>
+<td style="text-align: right;">0.000090</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_unknown_pytest_id_is_rejected_by_catalog</td>
+<td>PASS</td>
+<td style="text-align: right;">0.001786</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_wsl_runner_needs_self_hosted_windows_without_hil</td>
+<td>PASS</td>
+<td style="text-align: right;">0.001585</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_reason_names_the_longest_stage</td>
+<td>PASS</td>
+<td style="text-align: right;">0.000500</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_section_is_above_the_test_summary_once</td>
+<td>PASS</td>
+<td style="text-align: right;">0.024216</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_section_shows_each_stage</td>
+<td>PASS</td>
+<td style="text-align: right;">0.002009</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_temporary_api_error_is_repeated</td>
+<td>PASS</td>
+<td style="text-align: right;">0.001933</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_pending_progress_prints_numeric_state</td>
+<td>PASS</td>
+<td style="text-align: right;">0.000549</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_pending_results_use_test_id_and_execution_id</td>
+<td>PASS</td>
+<td style="text-align: right;">0.018074</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_pending_unittest_uses_execution_id_without_test_id</td>
+<td>PASS</td>
+<td style="text-align: right;">0.010778</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_publish_latest_copies_markdown</td>
+<td>PASS</td>
+<td style="text-align: right;">0.003184</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_repeated_failure_is_reported_as_escalation</td>
+<td>PASS</td>
+<td style="text-align: right;">0.064363</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_unittest_report_does_not_call_local_llm</td>
+<td>PASS</td>
+<td style="text-align: right;">0.010793</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_analysis_retries_invalid_json_and_writes_diagnostic_log</td>
+<td>PASS</td>
+<td style="text-align: right;">0.008581</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_environment_model_is_configurable</td>
+<td>PASS</td>
+<td style="text-align: right;">0.002419</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_explicit_model_has_highest_priority</td>
+<td>PASS</td>
+<td style="text-align: right;">0.001728</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_installed_model_accepts_ollama_inventory_fields</td>
+<td>PASS</td>
+<td style="text-align: right;">0.000087</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_internal_json_model_is_used_when_environment_is_missing</td>
+<td>PASS</td>
+<td style="text-align: right;">0.002937</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_internal_json_url_is_used_when_environment_is_missing</td>
+<td>PASS</td>
+<td style="text-align: right;">0.003031</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_missing_configured_model_is_rejected</td>
+<td>PASS</td>
+<td style="text-align: right;">0.001748</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_non_empty_test_prompt_overrides_default_prompt</td>
+<td>PASS</td>
+<td style="text-align: right;">0.002408</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_object_preset_supports_extensible_model_metadata</td>
+<td>PASS</td>
+<td style="text-align: right;">0.000132</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_project_config_selected_model</td>
+<td>PASS</td>
+<td style="text-align: right;">0.000079</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_numeric_error_metric_is_not_failure_log</td>
+<td>PASS</td>
+<td style="text-align: right;">0.000138</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_markdown_first_report_contains_required_sections</td>
+<td>PASS</td>
+<td style="text-align: right;">0.010160</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_mkdocs_publish_preserves_each_execution</td>
+<td>PASS</td>
+<td style="text-align: right;">0.072775</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_unittest_markdown_lists_failed_functions</td>
+<td>PASS</td>
+<td style="text-align: right;">0.000478</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_warning_count_controls_severity</td>
+<td>PASS</td>
+<td style="text-align: right;">0.000102</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_each_rule_file_is_a_command</td>
+<td>PASS</td>
+<td style="text-align: right;">0.008437</td>
 </tr>
 <tr>
 <td style="text-align: right;">0</td>
 <td>test_hil_requires_explicit_pytest_opt_in</td>
 <td>PASS</td>
-<td style="text-align: right;">0.003116</td>
+<td style="text-align: right;">0.004275</td>
 </tr>
 <tr>
 <td style="text-align: right;">0</td>
 <td>test_mkdocs_update_requires_explicit_opt_in</td>
 <td>PASS</td>
-<td style="text-align: right;">0.001471</td>
+<td style="text-align: right;">0.001390</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_ollama_test_plan_reports_progress_for_each_request</td>
+<td>PASS</td>
+<td style="text-align: right;">0.003126</td>
 </tr>
 <tr>
 <td style="text-align: right;">0</td>
 <td>test_ollama_test_plan_uses_allowlisted_targets_and_reports</td>
 <td>PASS</td>
-<td style="text-align: right;">0.005108</td>
+<td style="text-align: right;">0.002043</td>
 </tr>
 <tr>
 <td style="text-align: right;">0</td>
 <td>test_pytest_command_uses_allowlisted_arguments_without_a_shell</td>
 <td>PASS</td>
-<td style="text-align: right;">0.000206</td>
+<td style="text-align: right;">0.000091</td>
 </tr>
 <tr>
 <td style="text-align: right;">0</td>
 <td>test_pytest_list_exposes_allowlisted_ids_and_hil_gate</td>
 <td>PASS</td>
-<td style="text-align: right;">0.002791</td>
+<td style="text-align: right;">0.004681</td>
 </tr>
 <tr>
 <td style="text-align: right;">0</td>
 <td>test_rejects_unknown_test_id_before_starting_process</td>
 <td>PASS</td>
-<td style="text-align: right;">0.001024</td>
+<td style="text-align: right;">0.001679</td>
 </tr>
 <tr>
 <td style="text-align: right;">0</td>
 <td>test_unittest_list_exposes_extension_scopes</td>
 <td>PASS</td>
-<td style="text-align: right;">0.020097</td>
+<td style="text-align: right;">0.014334</td>
 </tr>
 <tr>
 <td style="text-align: right;">0</td>
 <td>test_client_discovers_and_calls_test_inventory</td>
 <td>PASS</td>
-<td style="text-align: right;">0.219764</td>
+<td style="text-align: right;">0.115169</td>
 </tr>
 <tr>
 <td style="text-align: right;">0</td>
 <td>test_server_advertises_the_workspace_logo</td>
 <td>PASS</td>
-<td style="text-align: right;">0.010190</td>
+<td style="text-align: right;">0.003831</td>
 </tr>
 <tr>
 <td style="text-align: right;">0</td>
 <td>test_stdio_client_launches_external_server_process</td>
-<td>FAIL</td>
-<td style="text-align: right;">0.000289</td>
+<td>SKIP</td>
+<td style="text-align: right;">0.000126</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_digilent_measures_usb_transfer</td>
+<td>PASS</td>
+<td style="text-align: right;">0.000120</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_digilent_requires_connection</td>
+<td>PASS</td>
+<td style="text-align: right;">0.000146</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_network_packet_loopback</td>
+<td>PASS</td>
+<td style="text-align: right;">0.000108</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_network_validates_port</td>
+<td>PASS</td>
+<td style="text-align: right;">0.000123</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_uart_loopback_and_lifecycle</td>
+<td>PASS</td>
+<td style="text-align: right;">0.000110</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_uart_requires_connection</td>
+<td>PASS</td>
+<td style="text-align: right;">0.000090</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_usb_packetized_loopback</td>
+<td>PASS</td>
+<td style="text-align: right;">0.000103</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_usb_requires_connection</td>
+<td>PASS</td>
+<td style="text-align: right;">0.000087</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_outputs_need_permission_before_any_device_call</td>
+<td>PASS</td>
+<td style="text-align: right;">0.014856</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_additional_docx_args_exclude_dynamic_report_paths</td>
+<td>PASS</td>
+<td style="text-align: right;">0.000314</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_docx_conversion_uses_reference_document</td>
+<td>PASS</td>
+<td style="text-align: right;">0.002657</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_html_conversion_does_not_use_reference_document</td>
+<td>PASS</td>
+<td style="text-align: right;">0.002158</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_latest_markdown_searches_nested_report_groups</td>
+<td>PASS</td>
+<td style="text-align: right;">0.002695</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_pandoc_falls_back_to_the_windows_per_user_install</td>
+<td>PASS</td>
+<td style="text-align: right;">0.001222</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_pandoc_rejects_unknown_format</td>
+<td>PASS</td>
+<td style="text-align: right;">0.000146</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_pytest_output_is_grouped_under_test_cases</td>
+<td>PASS</td>
+<td style="text-align: right;">0.000133</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_reference_document_is_stored_outside_test_reports</td>
+<td>PASS</td>
+<td style="text-align: right;">0.000100</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_reference_manifest_describes_the_editable_document</td>
+<td>PASS</td>
+<td style="text-align: right;">0.000306</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_unittest_output_is_grouped_separately</td>
+<td>PASS</td>
+<td style="text-align: right;">0.000124</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_environment_comment_contains_detected_runner_values</td>
+<td>PASS</td>
+<td style="text-align: right;">0.001753</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_github_reporter_reuses_canonical_markdown</td>
+<td>PASS</td>
+<td style="text-align: right;">0.003009</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_issue_comment_contains_summary_and_evidence</td>
+<td>PASS</td>
+<td style="text-align: right;">0.004331</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_pytest_comment_uses_test_cases_markdown_path</td>
+<td>PASS</td>
+<td style="text-align: right;">0.001776</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_unittest_comment_uses_unittest_paths_without_llm</td>
+<td>PASS</td>
+<td style="text-align: right;">0.000333</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_configuration_structure</td>
+<td>PASS</td>
+<td style="text-align: right;">0.000562</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_docs_test_structure</td>
+<td>PASS</td>
+<td style="text-align: right;">0.014900</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_pytest_case_structure</td>
+<td>PASS</td>
+<td style="text-align: right;">0.002288</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_pytest_fixture_structure</td>
+<td>PASS</td>
+<td style="text-align: right;">0.000361</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_report_structure</td>
+<td>PASS</td>
+<td style="text-align: right;">0.000862</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_role_specific_tool_packages</td>
+<td>PASS</td>
+<td style="text-align: right;">0.000399</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_top_level_structure</td>
+<td>PASS</td>
+<td style="text-align: right;">0.000410</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_unittest_structure</td>
+<td>PASS</td>
+<td style="text-align: right;">0.000234</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_junit_normalization</td>
+<td>PASS</td>
+<td style="text-align: right;">0.000902</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_result_preserves_mock_hil_modes</td>
+<td>PASS</td>
+<td style="text-align: right;">0.000765</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_result_rejects_unknown_status</td>
+<td>PASS</td>
+<td style="text-align: right;">0.000571</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_result_rejects_unknown_test_mode</td>
+<td>PASS</td>
+<td style="text-align: right;">0.001255</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_result_store_creates_canonical_result_and_logs</td>
+<td>PASS</td>
+<td style="text-align: right;">0.011969</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_test_envs_is_the_first_json_section</td>
+<td>PASS</td>
+<td style="text-align: right;">0.011147</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_unittest_result_uses_flat_execution_files</td>
+<td>PASS</td>
+<td style="text-align: right;">0.007913</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_duplicate_test_ids_are_rejected</td>
+<td>PASS</td>
+<td style="text-align: right;">0.004393</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_generated_catalog_matches_python_ct_markers</td>
+<td>PASS</td>
+<td style="text-align: right;">0.045152</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_static_consumers_match_catalog_test_ids</td>
+<td>PASS</td>
+<td style="text-align: right;">0.026417</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_bench_requires_recovery_and_rejects_missing_measurements</td>
+<td>PASS</td>
+<td style="text-align: right;">0.000654</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_hil_timeout_recovers_under_lock_with_same_firmware</td>
+<td>PASS</td>
+<td style="text-align: right;">0.208996</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_qemu_failure_blocks_flash_and_bench_lock</td>
+<td>PASS</td>
+<td style="text-align: right;">0.005655</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_qemu_requires_exact_console_line[stderr-CT_READY-FAIL]</td>
+<td>PASS</td>
+<td style="text-align: right;">0.070867</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_qemu_requires_exact_console_line[stdout-CT_READY-PASS]</td>
+<td>PASS</td>
+<td style="text-align: right;">0.072341</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_qemu_requires_exact_console_line[stdout-CT_READY_AND_EXTRA-FAIL]</td>
+<td>PASS</td>
+<td style="text-align: right;">0.070731</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_saleae_uses_sample_timing_and_keeps_decoded_csv</td>
+<td>PASS</td>
+<td style="text-align: right;">0.008239</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_visa_releases_power_after_failed_scope_query</td>
+<td>PASS</td>
+<td style="text-align: right;">0.000235</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_equipment_configuration</td>
+<td>PASS</td>
+<td style="text-align: right;">0.000900</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_interface_configuration_fits_the_interfaces</td>
+<td>PASS</td>
+<td style="text-align: right;">0.001527</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_linux_device_is_found_by_its_serial_number</td>
+<td>PASS</td>
+<td style="text-align: right;">0.009601</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_wrong_configuration_is_rejected</td>
+<td>PASS</td>
+<td style="text-align: right;">0.002976</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_ai_agent_ollama_task_uses_registered_rule_picker</td>
+<td>PASS</td>
+<td style="text-align: right;">0.001678</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_fixture_mode_picker_supports_override</td>
+<td>PASS</td>
+<td style="text-align: right;">0.001641</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_git_tasks_remain_shell_commands</td>
+<td>PASS</td>
+<td style="text-align: right;">0.001481</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_launch_setup_delegates_to_foreground_tasks</td>
+<td>PASS</td>
+<td style="text-align: right;">0.001305</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_ollama_server_task_is_foreground_process</td>
+<td>PASS</td>
+<td style="text-align: right;">0.001278</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_python_setup_uses_platform_picker</td>
+<td>PASS</td>
+<td style="text-align: right;">0.001282</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_python_tasks_run_as_managed_processes</td>
+<td>PASS</td>
+<td style="text-align: right;">0.001305</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_report_tasks_include_html_and_docx</td>
+<td>PASS</td>
+<td style="text-align: right;">0.001276</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_selected_preset_has_model_name</td>
+<td>PASS</td>
+<td style="text-align: right;">0.001283</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_setup_1_uses_system_python</td>
+<td>PASS</td>
+<td style="text-align: right;">0.001330</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_task_setup_uses_internal_model_config</td>
+<td>PASS</td>
+<td style="text-align: right;">0.001396</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_test_case_id_picker_matches_ct_markers</td>
+<td>PASS</td>
+<td style="text-align: right;">0.004144</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_test_case_tasks_support_all_and_test_id</td>
+<td>PASS</td>
+<td style="text-align: right;">0.001286</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_vscode_json_contains_no_os_metadata</td>
+<td>PASS</td>
+<td style="text-align: right;">0.001371</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td>test_vscode_testing_uses_project_venv_and_pytest</td>
+<td>PASS</td>
+<td style="text-align: right;">0.001278</td>
 </tr>
 </tbody>
 </table>
@@ -982,7 +1951,7 @@
 <tbody>
 <tr>
 <td>Commit</td>
-<td>41ad1b4fbfe9a29aa2446566bda29c27ad0db618</td>
+<td>aed90871b8122418b343b3872218174120e66204</td>
 </tr>
 <tr>
 <td>Branch</td>
@@ -1001,11 +1970,11 @@
 <tbody>
 <tr>
 <td>Result log</td>
-<td>20261024_195815_112408_result.log</td>
+<td>20261225_200228_443594_result.log</td>
 </tr>
 <tr>
 <td>Result json</td>
-<td>20261024_195815_112408_result.json</td>
+<td>20261225_200228_443594_result.json</td>
 </tr>
 </tbody>
 </table>

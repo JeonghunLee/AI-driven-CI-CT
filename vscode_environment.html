@@ -819,6 +819,18 @@
           </label>
 <ul class="md-nav__list" data-md-scrollfix="">
 <li class="md-nav__item">
+<a class="md-nav__link" href="tests/groups/index.html">
+<span class="md-ellipsis">
+    
+  
+    Group Results
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="tests/pytest/index.html">
 <span class="md-ellipsis">
     
@@ -1664,11 +1676,10 @@ This page explains the configuration. To run tests, see <a href="test-operation/
 <span class="w">            </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pickString"</span><span class="p">,</span>
 <span class="w">            </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Fixture mode"</span><span class="p">,</span>
 <span class="w">            </span><span class="nt">"options"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">                </span><span class="s2">"marker"</span><span class="p">,</span>
 <span class="w">                </span><span class="s2">"mock"</span><span class="p">,</span>
 <span class="w">                </span><span class="s2">"hil"</span>
 <span class="w">            </span><span class="p">],</span>
-<span class="w">            </span><span class="nt">"default"</span><span class="p">:</span><span class="w"> </span><span class="s2">"marker"</span>
+<span class="w">            </span><span class="nt">"default"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mock"</span>
 <span class="w">        </span><span class="p">},</span>
 <span class="w">        </span><span class="p">{</span>
 <span class="w">            </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ollamaTestCommand"</span><span class="p">,</span>
@@ -1818,8 +1829,8 @@ This page explains the configuration. To run tests, see <a href="test-operation/
 <span class="w">      </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fixtureMode"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pickString"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Fixture mode"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"options"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"marker"</span><span class="p">,</span><span class="w"> </span><span class="s2">"mock"</span><span class="p">,</span><span class="w"> </span><span class="s2">"hil"</span><span class="p">],</span>
-<span class="w">      </span><span class="nt">"default"</span><span class="p">:</span><span class="w"> </span><span class="s2">"marker"</span>
+<span class="w">      </span><span class="nt">"options"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"mock"</span><span class="p">,</span><span class="w"> </span><span class="s2">"hil"</span><span class="p">],</span>
+<span class="w">      </span><span class="nt">"default"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mock"</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">  </span><span class="p">]</span>
 <span class="p">}</span>
@@ -1975,7 +1986,7 @@ Use Run Tasks for normal report generation and Run and Debug when breakpoints or
 <tbody>
 <tr>
 <td><code>fixtureMode</code></td>
-<td><code>marker</code>, <code>mock</code>, <code>hil</code></td>
+<td><code>mock</code>, <code>hil</code></td>
 <td>Declared in <code>launch.json</code>, but no current launch configuration references it</td>
 </tr>
 </tbody>
@@ -2218,8 +2229,8 @@ Run Tasks is the normal execution path; Run and Debug uses <code>debugpy</code> 
 <tr>
 <td><code>fixtureMode</code></td>
 <td><code>pickString</code></td>
-<td><code>marker</code>, <code>mock</code>, <code>hil</code></td>
-<td><code>marker</code></td>
+<td><code>mock</code>, <code>hil</code></td>
+<td><code>mock</code></td>
 <td>Both TEST CASE Tasks</td>
 </tr>
 <tr>
