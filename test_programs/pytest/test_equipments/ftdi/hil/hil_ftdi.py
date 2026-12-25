@@ -5,11 +5,13 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 from typing import Any
 
+from ...output_permission import require_output_permission
+from ..buses import FTDIBuses
 from ..mpsse import Channel, MPSSESession
 
 
-class HILFTDIController:
-    """FT2232H through D2XX on Windows and libusb on Linux. Every pin stays an input."""
+class HILFTDIController(FTDIBuses):
+    """FT2232H through D2XX on Windows and libusb on Linux. Only the bus functions drive pins."""
 
     def __init__(self) -> None:
         self.connected = False
@@ -33,6 +35,21 @@ class HILFTDIController:
         self.channels = ()
         self._channels = {}
         self.connected = False
+
+    def _permit(self, function: str) -> None:
+        require_output_permission(function)
+
+    def uart_loopback(self, channel: str, data: bytes, baudrate: int) -> bytes:
+        """Send data on TXD and return the bytes that arrive on RXD of the same channel."""
+        self._permit("FTDI UART")
+        if channel not in self._channels:
+            raise RuntimeError(f"FTDI channel is not connected: {channel}")
+        if sys.platform != "win32":
+            raise RuntimeError("The FTDI UART function supports Windows only")
+        with self._open(channel) as opened:
+            opened.set_uart(baudrate)
+            opened.write(data)
+            return opened.read(len(data))
 
     @contextmanager
     def _open(self, name: str) -> Iterator[Channel]:

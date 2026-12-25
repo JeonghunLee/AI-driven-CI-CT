@@ -117,11 +117,16 @@ These tests check the connected equipment itself. **No target board is needed.**
 | `CT-FTDI-009` | Measure the round trip time of one byte | None. All pins stay inputs |
 | `CT-FTDI-010` | Use channels A and B at the same time with different data | None. All pins stay inputs |
 | `CT-FTDI-011` | Open and close each channel 10 times | None. All pins stay inputs |
+| `CT-FTDI-012` | GPIO: drive all 16 pins of each channel and read them back | Output. Leave all pins open |
+| `CT-FTDI-013` | SPI: transfers from 100 kHz to 30 MHz, with the loopback inside the chip | Output. Leave ADBUS0 to 3 open |
+| `CT-FTDI-014` | I2C: line levels and device scan | Output. Leave the pins open, or connect 3.3 V I2C devices to ADBUS0 (SCL) and ADBUS1 (SDA) |
+| `CT-FTDI-015` | JTAG: data through the TAP states, with the loopback inside the chip | Output. Leave ADBUS0 to 3 open |
+| `CT-FTDI-016` | UART: 9600 to 3000000 baud | Output. ADBUS0 (TXD) to ADBUS1 (RXD) of channel A |
 
 | Permission | Allows |
 | --- | --- |
 | `PYTEST_HIL_ALLOW=true` | Opening the real equipment |
-| `EQUIPMENT_OUTPUT_ALLOW=true` | Driving a pin or a supply: `CT-DIGILENT-004` to `018` and `020` to `026` |
+| `EQUIPMENT_OUTPUT_ALLOW=true` | Driving a pin or a supply: `CT-DIGILENT-004` to `018`, `020` to `026`, and `CT-FTDI-012` to `016` |
 
 ```powershell
 $env:PYTEST_HIL_ALLOW = "true"
@@ -199,7 +204,7 @@ The whole FPGA flow can stay in Python:
 | `pyvcd` | Writes and parses VCD files, and writes `.gtkw` view files (`vcd.gtkw`) | `mock` | [pyvcd](https://pyvcd.readthedocs.io/) |
 | `matplotlib` | Plots the waveform as an image for the report | `mock` | [matplotlib](https://matplotlib.org/) |
 | `pyserial` | Controls the physical FPGA over UART (already in `requirements.txt`) | `hil` | [pySerial](https://pyserial.readthedocs.io/) |
-| `pyftdi` | Controls SPI, I2C, and GPIO through an FTDI adapter. See [FTDI](#ftdi) | `hil` | [PyFtdi](https://eblot.github.io/pyftdi/) |
+| FTDI equipment | Controls SPI, I2C, GPIO, and JTAG through an FT2232H. See [FTDI](#ftdi-bus-functions) | `hil` | - |
 | GTKWave | Views the waveform; scripted with Tcl (`gtkwave -S script.tcl`), not a Python library | Manual review | [GTKWave](https://gtkwave.github.io/gtkwave/) |
 
 !!! info "GTKWave has no Python API"
@@ -221,7 +226,7 @@ and follows the [Equipment Extension](../pytest_framework.md#equipment-extension
 test_programs/pytest/
 ├── test_equipments/fpga/
 │   ├── mock/      # cocotb simulation, vcdvcd/pyvcd analysis, .gtkw and matplotlib output
-│   └── hil/       # Physical FPGA over JTAG, pyserial UART, pyftdi SPI/I2C/GPIO
+│   └── hil/       # Physical FPGA over JTAG, pyserial UART, FTDI SPI/I2C/GPIO
 ├── fixtures/fixture_004_jtag_fpga.py          # existing fixture
 └── test_cases/test_fixture_004_fpga_waveform.py   # planned CT case
 ```
@@ -231,7 +236,8 @@ test_programs/pytest/
 <br/>
 
 `FIXTURE-012` checks both channels of an FT2232H in `mock` and `hil` mode.
-The loopback stays inside the chip, so the check needs no wiring and every pin stays an input.
+`CT-FTDI-001` to `011` keep the loopback inside the chip, so they need no wiring and every pin stays an input.
+`CT-FTDI-012` to `016` check the bus functions and drive pins.
 
 | Function | TEST ID |
 | --- | --- |
@@ -240,21 +246,81 @@ The loopback stays inside the chip, so the check needs no wiring and every pin s
 | Shift clock from 10 kHz to 30 MHz | `CT-FTDI-006`, `007` |
 | Throughput and round trip time | `CT-FTDI-008`, `009` |
 | Both channels at the same time | `CT-FTDI-010` |
+| [GPIO, SPI, I2C, JTAG, UART](#ftdi-bus-functions) | `CT-FTDI-012` to `016` |
 
 | Source in `test_equipments/ftdi/` | Role |
 | --- | --- |
 | `mpsse.py` | MPSSE commands, used by both modes |
+| `buses.py` | GPIO, SPI, I2C, and JTAG on the MPSSE pins, used by both modes |
 | `hil/` | D2XX driver on Windows, `pyusb` on Linux |
 | `mock/` | Simulated MPSSE engine |
 
-#### FTDI bus functions (Planned)
+#### FTDI bus functions
 
 <br/>
 
-!!! tip "Planned: control of the DUT buses"
-    The bus functions are not implemented yet. An FTDI USB adapter with the MPSSE engine (FT232H, FT2232H, FT4232H) gives Python direct control of
-    **SPI**, **I2C**, **GPIO**, **UART**, and **JTAG** on the DUT or FPGA board.
-    It acts as control equipment: it drives reset and boot pins, reads registers, programs the FPGA, and checks bus responses.
+The MPSSE engine gives Python direct control of the DUT buses.
+The functions use the FTDI driver of the equipment check; they need no `pyftdi`.
+
+| Function | Call | Use |
+| --- | --- | --- |
+| GPIO | `ftdi.gpio(channel)`: `write(value, outputs)`, `read()` | Toggle DUT reset, select the boot mode, read a status pin |
+| SPI | `ftdi.spi(channel, frequency)`: `transfer(data)` | Read an ID register, write SPI flash. Mode 0 only |
+| I2C | `ftdi.i2c(channel)`: `scan()`, `write(address, data)`, `read(address, count)` | Read a sensor or EEPROM, scan the bus |
+| JTAG | `ftdi.jtag(channel)`: `read_idcode()`, `scan_dr(data)`, `reset()` | Read the IDCODE of an FPGA or CPU |
+| UART | `ftdi.uart_loopback(channel, data, baudrate)` | Check the TXD and RXD pins. Windows only |
+
+| Pin | GPIO | SPI | I2C | JTAG | UART |
+| --- | --- | --- | --- | --- | --- |
+| `ADBUS0` | Bit 0 | SCK | SCL | TCK | TXD |
+| `ADBUS1` | Bit 1 | MOSI | SDA | TDI | RXD |
+| `ADBUS2` | Bit 2 | MISO | - | TDO | - |
+| `ADBUS3` | Bit 3 | CS | - | TMS | - |
+
+Channel B uses `BDBUS` in the same way.
+
+```python
+ftdi = fixture_012.ftdi
+with ftdi.i2c(ftdi.channels[0]) as i2c:
+    addresses = i2c.scan()
+with ftdi.jtag(ftdi.channels[0]) as jtag:
+    idcode = jtag.read_idcode()
+```
+
+```mermaid
+---
+config:
+  flowchart:
+    curve: step
+---
+flowchart LR
+    TEST["**Test case** <br/> CT-FTDI-012 to 016"] --> FTDI["FTDI equipment <br/> buses.py, mpsse.py"]
+    FTDI --> GPIO["GPIO <br/> Reset, boot, status"]
+    FTDI --> SPI["SPI <br/> Register, flash"]
+    FTDI --> I2C["I2C <br/> Sensor, EEPROM"]
+    FTDI --> JTAG["JTAG <br/> IDCODE"]
+    FTDI --> UART["UART <br/> Console"]
+    GPIO --> REC["**ct_result** <br/> Sub Test Result"]
+    SPI --> REC
+    I2C --> REC
+    JTAG --> REC
+    UART --> REC
+
+    classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
+    classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a
+    classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
+    class TEST entry
+    class FTDI,GPIO,SPI,I2C,JTAG,UART result
+    class REC focus
+```
+
+!!! info "What the checks prove without a target board"
+    The SPI and JTAG checks keep the data inside the chip, so they do not check the pins or a device.
+    The GPIO check reads the real level of its own pins. The I2C check reads the real line levels, and an empty bus gives no address.
+
+!!! warning "Before you connect a device"
+    The FT2232H uses 3.3 V levels. I2C needs pull-up resistors; the weak ones inside the chip are enough only for open pins.
+    Disconnect the UART wire before the GPIO, SPI, or JTAG check, because it connects two outputs.
 
 !!! info "Blog: FTDI and JTAG"
     | Post | Topic |
@@ -264,87 +330,10 @@ The loopback stays inside the chip, so the check needs no wiring and every pin s
     | [ESP32 OpenOCD 설정 과 VS Code 설정](https://ahyuo79.blogspot.com/2021/08/esp32-openocd-gdb-on-window.html) | OpenOCD debugging from VS Code on Windows |
     | [Raspberry-Pi3 관련프로젝트 및 OpenOCD 자료수집](https://ahyuo79.blogspot.com/2018/04/raspberry-pi3-test.html) | JTAG and OpenOCD references |
 
-| FTDI function | pyftdi API | Example use |
-| --- | --- | --- |
-| SPI master | `pyftdi.spi.SpiController` | Read the FPGA ID register, write SPI flash |
-| I2C master | `pyftdi.i2c.I2cController` | Read a sensor or EEPROM on the DUT, scan the bus |
-| GPIO | `pyftdi.gpio.GpioAsyncController` (or the GPIO port of the SPI/I2C controller) | Toggle DUT reset, select boot mode, read a status pin |
-| UART | `pyftdi.serialext` (`ftdi://` URL with pySerial) | Console of the DUT or FPGA soft core |
-| JTAG | `pyftdi.jtag` (basic TAP control: IR/DR shift), or OpenOCD / openFPGALoader with the FTDI cable | Read the IDCODE, program the FPGA, boundary scan, CPU debug |
-| Device URL | `ftdi://ftdi:232h/1`, `ftdi://ftdi:2232h/2` | Select the adapter and its port |
-
-| FTDI mode | Behavior | Use |
-| --- | --- | --- |
-| `mock` | Records each SPI, I2C, GPIO, and JTAG transaction and returns scripted responses | Check the test logic without hardware |
-| `hil` | Opens the FTDI adapter through `pyftdi` (libusb via `pyusb`) | Real bus traffic to the DUT |
-
-```mermaid
-flowchart LR
-    TEST["**Test case**"] --> FTDI["FTDI adapter <br/> pyftdi · MPSSE"]
-    FTDI -->|SPI| SPI["FPGA register <br/> SPI flash"]
-    FTDI -->|I2C| I2C["Sensor <br/> EEPROM"]
-    FTDI -->|GPIO| GPIO["Reset · boot <br/> status pins"]
-    FTDI -->|JTAG| JTAG["**FPGA / CPU** <br/> IDCODE · program · debug"]
-    SPI --> REC["**ct_result** <br/> metrics · statistics"]
-    I2C --> REC
-    GPIO --> REC
-    JTAG --> REC
-
-    classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
-    classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a
-    classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
-    class TEST entry
-    class SPI,I2C,GPIO,JTAG result
-    class REC focus
-```
-
-| Check | Example `ct_result` value |
-| --- | --- |
-| SPI ID register matches the expected value | `spi_id_match` |
-| I2C devices answer at the expected addresses | `i2c_addresses` |
-| DUT comes out of reset and sets its ready pin | `ready_after_reset_ms` |
-| Bytes written over SPI or I2C read back unchanged | `bus_readback_errors` |
-| JTAG IDCODE matches the expected FPGA or CPU | `jtag_idcode_match` |
-| FPGA programs over JTAG and reports done | `fpga_program_ok` |
-
-#### FTDI JTAG
-
-<br/>
-
-Many FPGA boards and JTAG cables use an FT2232H or FT232H as the JTAG adapter.
-The same FTDI device can then program the FPGA in `hil` mode and back the existing JTAG interface.
-
-| Tool | Use from Python | Reference |
-| --- | --- | --- |
-| `pyftdi.jtag` | Direct TAP control: reset, shift IR/DR, read the IDCODE | [PyFtdi](https://eblot.github.io/pyftdi/) |
-| OpenOCD | Run with `subprocess` and an `adapter driver ftdi` interface file; program, boundary scan, CPU debug | [OpenOCD](https://openocd.org/doc/html/Debug-Adapter-Configuration.html) · [Blog: FT2232 OpenOCD](https://ahyuo79.blogspot.com/2020/02/openocd-ftdi-jtag.html) |
-| openFPGALoader | Run with `subprocess` to load a bitstream through an FTDI cable | [openFPGALoader](https://github.com/trabucayre/openFPGALoader) |
-
-!!! info "Connects to the existing JTAG interface"
-    `test_programs/pytest/test_interfaces/jtag/` already has `mock/` and `hil/` folders.
-    An FTDI JTAG handler is a natural `hil` implementation for it, and `FIXTURE-004` (JTAG + FPGA) can use it to program the FPGA.
-
-!!! warning "One owner per FTDI channel"
-    A JTAG channel cannot be shared: close `pyftdi` before starting OpenOCD or openFPGALoader on the same channel.
-    On an FT2232H, use channel A for JTAG and channel B for UART or SPI.
-
-!!! warning "USB driver for pyftdi"
-    `pyftdi` talks to the adapter through libusb (`pyusb` is already in `requirements.txt`), not through the FTDI virtual COM port driver.
-    On Windows, replace the driver of the FTDI interface with WinUSB or libusbK (for example with Zadig);
-    on Linux, add a udev rule so the runner user can open the device.
-
-!!! info "Equipment or interface?"
-    FTDI is listed here as control equipment. For a CT case where SPI or I2C is the protocol under test,
-    the same `pyftdi` code can sit under `test_interfaces/` instead, following the [Test Interface](test-interface.md) contract.
-
-Planned additions to the existing folders:
-
-```text
-test_programs/pytest/
-└── test_equipments/ftdi/
-    ├── mock/      # + Recorded SPI/I2C/GPIO transactions and scripted responses
-    └── hil/       # + pyftdi SpiController, I2cController, GpioAsyncController, JTAG
-```
+!!! info "Program an FPGA or debug a CPU"
+    The JTAG function reads and shifts data. Use [OpenOCD](https://openocd.org/doc/html/Debug-Adapter-Configuration.html) or
+    [openFPGALoader](https://github.com/trabucayre/openFPGALoader) with the same adapter to load a bitstream or to debug.
+    Only one program can use a channel at a time.
 
 ### Wireshark (Planned)
 

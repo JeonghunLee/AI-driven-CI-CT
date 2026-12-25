@@ -361,6 +361,11 @@ test_programs/
 | 45 | `fixture_012_ftdi.py` | `test_fixture_012_ftdi_latency.py` | `CT-FTDI-009` |
 | 46 | `fixture_012_ftdi.py` | `test_fixture_012_ftdi_both_channels.py` | `CT-FTDI-010` |
 | 47 | `fixture_012_ftdi.py` | `test_fixture_012_ftdi_reopen.py` | `CT-FTDI-011` |
+| 48 | `fixture_012_ftdi.py` | `test_fixture_012_ftdi_gpio.py` | `CT-FTDI-012` |
+| 49 | `fixture_012_ftdi.py` | `test_fixture_012_ftdi_spi.py` | `CT-FTDI-013` |
+| 50 | `fixture_012_ftdi.py` | `test_fixture_012_ftdi_i2c.py` | `CT-FTDI-014` |
+| 51 | `fixture_012_ftdi.py` | `test_fixture_012_ftdi_jtag.py` | `CT-FTDI-015` |
+| 52 | `fixture_012_ftdi.py` | `test_fixture_012_ftdi_uart.py` | `CT-FTDI-016` |
 
 | Fixture mode source | Priority |
 |---|---:|
