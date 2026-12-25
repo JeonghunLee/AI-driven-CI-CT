@@ -165,6 +165,19 @@ If a self-hosted job stays queued, check the runner’s status and labels under 
 ### Review results
 
 Read the result in the issue comments.
+The comment shows the measured waveforms and links to the full result page on this site.
+The new page can need a few minutes to appear after the comment.
+
+| Place | Contents | Kept |
+|---|---|---|
+| Issue comment | Report, Sub Test Results, SVG captures | With the Issue |
+| Result page on this site | The same report, history of the TEST ID | Yes |
+| `ct-results` branch | Markdown reports and SVG captures | Yes |
+| Workflow artifact | Result JSON, logs, all reports | 1 day |
+
+Clear **MkDocs Markdown** in the request to skip the result page.
+The comment then has no waveforms; they are only in the artifact.
+
 Open the run in **Actions** to see the step logs and the `test-request-<run-id>` artifact.
 The artifact contains the outputs generated for the request, such as result JSON, test logs, reports, and HTML coverage.
 [Report Pipeline](../architecture/report-pipeline.md)
@@ -174,8 +187,9 @@ The artifact contains the outputs generated for the request, such as result JSON
 Use the separate deployment workflow to publish the site. [Deploy (mkdocs) to GitHub Pages](https://github.com/JeonghunLee/AI-driven-CI-CT/actions/workflows/github_pages.yaml)
 Manual runs and `v*` tag pushes run `mkdocs build --strict` before deploying.
 Tag runs also attach the documentation ZIP to the GitHub Release.
+An Issue request deploys the latest `v*` tag again with the new result. It does not publish documentation changes that have no tag yet.
 [Blog: Github Pages/Mkdocs/ReadMe 정리2](https://ahyuo79.blogspot.com/2026/01/github-pagesmkdocsreadme-2.html) · [Blog: Github Action 기본사용법](https://ahyuo79.blogspot.com/2023/11/github-action.html)
 
 !!! success "Browse published test results"
-    The website includes the latest 20 executions per test type.
+    The website includes the latest 20 executions per test type and all results of GitHub requests.
     [Pytest Results](../tests/pytest/index.md) · [Unittest Results](../tests/unittest/index.md)

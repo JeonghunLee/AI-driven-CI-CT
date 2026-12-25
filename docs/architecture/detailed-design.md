@@ -442,6 +442,7 @@ Test Execution
 │   ├── test_src
 │   ├── test_result
 │   └── test_analysis
+├── <execution-id>_<sub-test>.svg    # Optional capture of a sub test
 └── <execution-id>_test.log
     ├── Test
     ├── Stdout
@@ -785,14 +786,15 @@ flowchart TD
     PIPE --> DOCS["mkdocs_reporter <br/> MkDocs Markdown"]
     PIPE --> PANDOC["pandoc_reporter <br/> HTML, DOCX"]
     PIPE --> ART["upload-artifact <br/> Test evidence, Coverage"]
-    PIPE --> ISSUE["github_reporter <br/> Issue comment"]
+    ART --> PUB["publish job, result_site <br/> ct-results branch, GitHub Pages"]
+    PUB --> ISSUE["github_reporter <br/> Issue comment"]
     ENV --> ISSUE
 
     classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
     classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a
     classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
     class CHECK,REQ entry
-    class ENV,PIPE,DOCS,PANDOC,ART result
+    class ENV,PIPE,DOCS,PANDOC,ART,PUB result
     class ISSUE focus
 ```
 
@@ -804,6 +806,7 @@ flowchart TD
 | Unittest request | `.github/ISSUE_TEMPLATE/unittest_request.yml`; Unittest scope is present only here |
 | Environment check request | `.github/ISSUE_TEMPLATE/test_check.yml`; user selects Test Environment and OS separately |
 | Environment check result | Workflow detects host type, OS, Python, and Ollama and posts them through `github_reporter` |
+| Result publication | The `publish` job on `ubuntu-latest` alone has `contents: write`; it commits the report to `ct-results`, deploys the latest `v*` tag with all results, then posts the comment |
 | Unified workflow | `.github/workflows/continuous-test.yml` (`Test Request`) |
 | Automatic trigger | Request Issue opened, edited, or reopened |
 | Duplicate-run rule | `labeled` is not subscribed; workflow-applied labels do not start another run |
@@ -866,6 +869,7 @@ Excluded from GitHub Issue:
 | `.github/workflows/continuous-test.yml` | Unified request parsing, runner routing, test, report, Issue update, and artifact workflow |
 | `test_envs/tool_github/issue_parser.py` | Issue Form and manual input normalization |
 | `test_envs/tool_github/github_reporter/` | Result and workflow-error Issue comments |
+| `test_envs/tool_github/result_site.py` | Issue results on the `ct-results` branch and the site |
 | `test_envs/mcp_server/` | Local `stdio` MCP tools for allowlisted execution, result lookup, and GitHub MCP request payload processing |
 
 ```text
@@ -919,7 +923,8 @@ Excluded from GitHub Issue:
 │   │       └── common/
 │   ├── tool_github/
 │   │   ├── github_reporter/
-│   │   └── issue_parser.py
+│   │   ├── issue_parser.py
+│   │   └── result_site.py
 │   ├── mcp_server/
 │   │   ├── runner.py
 │   │   └── server.py

@@ -157,7 +157,7 @@ flowchart TD
 
     subgraph Publish["GitHub"]
         direction TB
-        PAGES["GitHub Pages <br/> Committed docs/tests <br/> version tag"]
+        PAGES["GitHub Pages <br/> version tag <br/> Issue results"]
         COMMENT["github_reporter <br/> Issue comment"]
         ARTIFACT["Workflow artifact <br/> Evidence, Coverage"]
     end
@@ -307,7 +307,7 @@ Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process
 │   │   └── check_ollama.json
 │   ├── tests/
 │   ├── mcp_server/{runner.py,server.py}
-│   ├── tool_github/{github_reporter,issue_parser.py}
+│   ├── tool_github/{github_reporter,issue_parser.py,result_site.py}
 │   ├── test_pipeline/{environment_setup.py,pipeline.py}
 │   └── tools/
 └── test_reports/

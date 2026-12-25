@@ -31,7 +31,7 @@ flowchart LR
 | Normalize | Store CT measurements and status, or each unit test's status and failures, as JSON. |
 | Analyze | Analyze Pytest CT results and logs with Ollama. If the model is unreachable, use rule-based analysis. Unittest reports use the saved results for each function. |
 | Markdown | Save the original report for each run to `test_reports/markdown/pytest/test_cases/<test-id>/` or `test_reports/markdown/unittest/`. |
-| MkDocs | If publishing is enabled, copy run reports into `docs/tests/` and update the indexes. The site builds the latest 20 execution pages per test type. |
+| MkDocs | If publishing is enabled, copy run reports into `docs/tests/` and update the indexes. The site builds the latest 20 execution pages per test type and all results of GitHub requests. |
 | Pandoc | Convert Markdown to HTML, DOCX, or PDF. DOCX uses `docx/reference/reference.docx` for default styling. PDF requires a PDF engine. |
 
 From the repository root, generate reports for existing results.

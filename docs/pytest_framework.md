@@ -494,6 +494,17 @@ ct_result.metrics.update(measurement.metrics())
 ct_result.statistics.update(measurement.statistics())
 ```
 
+Use `sub_test` to report one part of a test separately and to attach an SVG capture:
+
+```python
+svg = scope_svg(capture, "W1 sine wave, 1 kHz, 1 V", channels=(0,))
+with ct_result.sub_test("Sine wave", svg):
+    assert capture.amplitude(0) == pytest.approx(1.0, rel=0.1)
+```
+
+A failed assertion in the block marks the sub test as `FAIL` and stops the test. The capture is saved in both cases.
+`test_envs.tools.capture_svg` draws the charts: `line_chart` for analog signals and `logic_chart` for digital signals.
+
 After the test call, the fixture creates a normalized `ResultRecord`.
 
 | Result section | Contents |
@@ -502,7 +513,7 @@ After the test call, the fixture creates a normalized `ResultRecord`.
 | `test_configs` | CT marker fields except `test_id` and `description` |
 | `fixture_configs` | Fixture ID, effective modes, tools, mode declarations |
 | `test_src` | Git commit and branch |
-| `test_result` | Execution ID, timestamp, metrics, statistics, log name |
+| `test_result` | Execution ID, timestamp, metrics, statistics, sub results with their capture files, log name |
 
 !!! info "Status and environment"
     Status is `PASS`, `FAIL`, or `SKIP` from the pytest call report.

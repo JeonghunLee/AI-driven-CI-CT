@@ -208,5 +208,5 @@ Unittest reports aggregate statuses by test function.
 [Mock / QEMU / HIL](../architecture/mock-qemu-hil.md)
 
 !!! success "Browse published test results"
-    The website includes the latest 20 executions per test type.
+    The website includes the latest 20 executions per test type and all results of GitHub requests.
     [Pytest Results](../tests/pytest/index.md) · [Unittest Results](../tests/unittest/index.md)

@@ -187,7 +187,7 @@ flowchart TD
 
     subgraph Publish["GitHub"]
         direction TB
-        PAGES["GitHub Pages <br/> Committed docs/tests <br/> version tag"]
+        PAGES["GitHub Pages <br/> version tag <br/> Issue results"]
         COMMENT["github_reporter <br/> Issue comment"]
         ARTIFACT["Workflow artifact <br/> Evidence, Coverage"]
     end
@@ -348,19 +348,22 @@ flowchart LR
     ISSUE --> PARSER
     PARSER --> HOSTED
     PARSER --> SELF
-    PIPE --> COMMENT
     PIPE --> ART
+    ART --> PUB["Publish job <br/> ct-results branch"]
+    PUB --> COMMENT
+    PUB --> SITE["**Result page** <br/> GitHub Pages"]
+    COMMENT -.->|link| SITE
 
     classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
     classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a
     classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
     class ISSUE entry
-    class PIPE,ART result
-    class COMMENT focus
+    class PIPE,ART,PUB result
+    class COMMENT,SITE focus
     style Host fill:#ffffff00,stroke:#343a40,stroke-width:3px
 ```
 
-A version tag deploys the documentation site in a separate workflow. The site shows only the results committed to `docs/tests/`; the results of an Issue request are not published automatically.
+A version tag deploys the documentation site in a separate workflow. The site shows the results committed to `docs/tests/` and the results of the Issue requests. An Issue request deploys the documentation of the latest version tag again with its new result, so unreleased documentation stays off the site.
 
 ```mermaid
 ---
@@ -370,13 +373,14 @@ config:
 ---
 flowchart LR
     TESTS["Committed results <br/> docs/tests"] --> BUILD
+    ISSUES["Issue results <br/> ct-results branch"] --> BUILD
     TAG["**Version tag** <br/> or manual run"] --> BUILD["mkdocs build <br/> strict"] --> PAGES["**GitHub Pages**"]
     BUILD --> REL["GitHub Release <br/> Site ZIP, tag only"]
 
     classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
     classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a
     classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
-    class TAG,TESTS entry
+    class TAG,TESTS,ISSUES entry
     class BUILD,REL result
     class PAGES focus
 ```

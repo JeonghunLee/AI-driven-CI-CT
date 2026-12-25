@@ -162,7 +162,7 @@ Find the JSON results and logs in `test_reports/results/`.
 Generate Markdown, HTML, or DOCX reports with the [`REPORT` tasks](#report-and-documentation).
 
 !!! success "Browse published test results"
-    The website includes the latest 20 executions per test type.
+    The website includes the latest 20 executions per test type and all results of GitHub requests.
     [Pytest Results](../tests/pytest/index.md) · [Unittest Results](../tests/unittest/index.md)
 
 The project also documents the VS Code test explorer.
