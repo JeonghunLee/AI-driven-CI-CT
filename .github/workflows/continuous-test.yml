@@ -242,7 +242,8 @@ jobs:
         uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-          cache: pip
+          # A self-hosted runner keeps the installed environment, so it needs no pip cache.
+          cache: ${{ needs.request.outputs.execution_host == 'GitHub-hosted Runner' && 'pip' || '' }}
 
       - name: Create project environment
         if: env.REQUEST_KIND == 'test'
