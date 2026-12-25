@@ -247,6 +247,33 @@ flowchart LR
 !!! warning "Keep `ct-results` and `gh-pages`"
     Do not merge, edit, or delete these branches. `ct-results` holds the only permanent copy of these Test Results, and the captures in the Issue comments link to it.
 
+#### Test Results branches
+
+This table lists every branch that stores Test Results. Update it when you add or close a branch.
+
+| Branch | Stores | Tests | Since | State | On the site |
+|---|---|---|---|---|---|
+| [`ct-results`](https://github.com/JeonghunLee/AI-driven-CI-CT/tree/ct-results/docs/tests) | All GitHub requests | Pytest, Unittest, groups | 2026-12-25 | **Active** | Yes |
+| `ct-results_01` | The next results, when `ct-results` becomes too large | Same | - | Planned | - |
+
+| State | Meaning |
+|---|---|
+| **Active** | GitHub Actions saves new results here. Only one branch is active |
+| Archived | Read only. Keep it, because Issue comments link to its captures |
+| Planned | Does not exist yet |
+
+Check the branches on GitHub from any PC:
+
+| Goal | Command |
+|---|---|
+| List the branches | `git ls-remote --heads origin "ct-results*"` |
+| Show the latest results | `git fetch origin ct-results`, then `git log --oneline -10 origin/ct-results` |
+| List the stored files | `git ls-tree -r --name-only origin/ct-results` |
+
+!!! tip "Planned: more than one branch"
+    Today `test_envs/tool_github/result_site.py` saves to and reads from `ct-results` only.
+    Before `ct-results_01` can be used, it must save to the active branch and add the results of all branches to the site.
+
 !!! note "Local preview"
     `mkdocs serve` shows only the files of your working folder. The Test Results of the GitHub requests are on this site: [Group](../tests/groups/index.md) · [Pytest](../tests/pytest/index.md) · [Unittest](../tests/unittest/index.md).
 
