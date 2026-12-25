@@ -614,10 +614,10 @@
     </label>
 <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
 <li class="md-nav__item">
-<a class="md-nav__link" href="#results-by-branch">
+<a class="md-nav__link" href="#results-by-db-branch">
 <span class="md-ellipsis">
       
-        Results by branch
+        Results by DB Branch
       
     </span>
 </a>
@@ -632,29 +632,38 @@
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#result-branches">
+<a class="md-nav__link" href="#db-branches">
 <span class="md-ellipsis">
       
-        Result branches
+        DB Branches
       
     </span>
 </a>
-<nav aria-label="Result branches" class="md-nav">
+<nav aria-label="DB Branches" class="md-nav">
 <ul class="md-nav__list">
 <li class="md-nav__item">
-<a class="md-nav__link" href="#add-a-result-branch">
+<a class="md-nav__link" href="#why-use-a-db-branch">
 <span class="md-ellipsis">
       
-        Add a result branch
+        Why use a DB Branch
       
     </span>
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#manage-the-branches-remotely">
+<a class="md-nav__link" href="#add-a-db-branch">
 <span class="md-ellipsis">
       
-        Manage the branches remotely
+        Add a DB Branch
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#manage-the-db-branches-remotely">
+<span class="md-ellipsis">
+      
+        Manage the DB Branches remotely
       
     </span>
 </a>
@@ -793,10 +802,10 @@
     </label>
 <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
 <li class="md-nav__item">
-<a class="md-nav__link" href="#results-by-branch">
+<a class="md-nav__link" href="#results-by-db-branch">
 <span class="md-ellipsis">
       
-        Results by branch
+        Results by DB Branch
       
     </span>
 </a>
@@ -811,29 +820,38 @@
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#result-branches">
+<a class="md-nav__link" href="#db-branches">
 <span class="md-ellipsis">
       
-        Result branches
+        DB Branches
       
     </span>
 </a>
-<nav aria-label="Result branches" class="md-nav">
+<nav aria-label="DB Branches" class="md-nav">
 <ul class="md-nav__list">
 <li class="md-nav__item">
-<a class="md-nav__link" href="#add-a-result-branch">
+<a class="md-nav__link" href="#why-use-a-db-branch">
 <span class="md-ellipsis">
       
-        Add a result branch
+        Why use a DB Branch
       
     </span>
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#manage-the-branches-remotely">
+<a class="md-nav__link" href="#add-a-db-branch">
 <span class="md-ellipsis">
       
-        Manage the branches remotely
+        Add a DB Branch
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#manage-the-db-branches-remotely">
+<span class="md-ellipsis">
+      
+        Manage the DB Branches remotely
       
     </span>
 </a>
@@ -852,12 +870,12 @@
 <p><br/></p>
 <div class="admonition abstract">
 <p class="admonition-title">Test Results</p>
-<p>GitHub is the database for the results of the GitHub requests. New results go to their own branch, separate from the source. Older results are on <code>main</code>.
-This site shows the results of all branches together. <a href="../test-operation/github-actions.html#site-branches">How the site is built</a></p>
+<p>GitHub is the database for the results of the GitHub requests. New results go to a <strong>DB Branch</strong>, separate from the source. <a href="#why-use-a-db-branch">Why?</a> Older results are in the DB Branch <code>main</code>.
+This site shows the results of all DB Branches together. <a href="../test-operation/github-actions.html#site-branches">How the site is built</a></p>
 </div>
-<h2 id="results-by-branch">Results by branch</h2>
+<h2 id="results-by-db-branch">Results by DB Branch</h2>
 <p><br/></p>
-<p>Select an ID to see its results.</p>
+<p>Select an <strong>ID (DB Branch)</strong> to see its results.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio"/><input id="__tabbed_1_2" name="__tabbed_1" type="radio"/><div class="tabbed-labels"><label for="__tabbed_1_1">ct-result_0000</label><label for="__tabbed_1_2">main</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -1485,13 +1503,37 @@ This site shows the results of all branches together. <a href="../test-operation
 </tr>
 </tbody>
 </table>
-<h2 id="result-branches">Result branches</h2>
+<h2 id="db-branches">DB Branches</h2>
 <p><br/></p>
-<p>Each branch is the <strong>ID</strong> of one result store. Update this table when a branch is added.</p>
+<p>A <strong>DB Branch</strong> is a Git branch that stores Test Results, like a database. Its name is the ID of the store. Update this table when a DB Branch is added.</p>
+<div class="admonition note">
+<p class="admonition-title">DB Branch and Branch</p>
 <table>
 <thead>
 <tr>
-<th>ID (branch)</th>
+<th>Name</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>DB Branch</strong></td>
+<td>Where the result is stored</td>
+<td><code>ct-result_0000</code></td>
+</tr>
+<tr>
+<td>Branch</td>
+<td>Source that was tested, shown under <strong>Test Source</strong> in a result</td>
+<td><code>main</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<table>
+<thead>
+<tr>
+<th>ID (DB Branch)</th>
 <th>Remote / Local</th>
 <th>Runner</th>
 <th>Stores</th>
@@ -1564,11 +1606,11 @@ This site shows the results of all branches together. <a href="../test-operation
 </tr>
 <tr>
 <td><strong>Active</strong></td>
-<td>The branch with the highest number. GitHub Actions saves new results here</td>
+<td>The DB Branch with the highest number. GitHub Actions saves new results here</td>
 </tr>
 <tr>
 <td>Archived</td>
-<td>An older <code>ct-result</code> branch. Keep it: the site shows its results, and the Issue comments link to its captures</td>
+<td>An older <code>ct-result</code> DB Branch. Keep it: the site shows its results, and the Issue comments link to its captures</td>
 </tr>
 <tr>
 <td>Next</td>
@@ -1576,8 +1618,51 @@ This site shows the results of all branches together. <a href="../test-operation
 </tr>
 </tbody>
 </table>
-<h3 id="add-a-result-branch">Add a result branch</h3>
-<p>Start the workflow <a href="https://github.com/JeonghunLee/AI-driven-CI-CT/actions/workflows/result_branch.yml">Add a Test Results branch</a> with <strong>Run workflow</strong>. GitHub Actions does the rest:</p>
+<h3 id="why-use-a-db-branch">Why use a DB Branch</h3>
+<p>GitHub Actions saves a result after every request. A DB Branch keeps these automatic commits away from the source.</p>
+<table>
+<thead>
+<tr>
+<th>Reason</th>
+<th>With a DB Branch</th>
+<th>If every result went to <code>main</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Source history</strong></td>
+<td>Only source commits on <code>main</code></td>
+<td>One more commit for each request between the source commits</td>
+</tr>
+<tr>
+<td><strong>Daily work</strong></td>
+<td><code>git push</code> works as usual</td>
+<td><code>git pull</code> before almost every push</td>
+</tr>
+<tr>
+<td><strong>Size</strong></td>
+<td>Close a full DB Branch and start the next one</td>
+<td>The working folder grows with every result</td>
+</tr>
+<tr>
+<td><strong>No server</strong></td>
+<td>GitHub stores the results, with their history</td>
+<td>The same</td>
+</tr>
+<tr>
+<td><strong>Remote access</strong></td>
+<td>Any PC or browser reads the results on GitHub</td>
+<td>The same</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition info">
+<p class="admonition-title">What it costs</p>
+<p>The results of the DB Branches <code>ct-result_NNNN</code> are not in the working folder, so <code>mkdocs serve</code> does not show them.
+The deployment adds them to the site: <a href="../test-operation/github-actions.html#site-branches">Site branches</a>.</p>
+</div>
+<h3 id="add-a-db-branch">Add a DB Branch</h3>
+<p>Start the workflow <a href="https://github.com/JeonghunLee/AI-driven-CI-CT/actions/workflows/result_branch.yml">Add a DB Branch</a> with <strong>Run workflow</strong>. GitHub Actions does the rest:</p>
 <table>
 <thead>
 <tr>
@@ -1591,15 +1676,15 @@ This site shows the results of all branches together. <a href="../test-operation
 <td>Developer, from any browser</td>
 </tr>
 <tr>
-<td>Create the next ID, such as <code>ct-result_0001</code></td>
+<td>Create the next ID (DB Branch), such as <code>ct-result_0001</code></td>
 <td>GitHub Actions</td>
 </tr>
 <tr>
-<td>Save new results to the branch with the highest number</td>
+<td>Save new results to the DB Branch with the highest number</td>
 <td>GitHub Actions</td>
 </tr>
 <tr>
-<td>Show the results of all <code>ct-result</code> branches on this site</td>
+<td>Show the results of all <code>ct-result</code> DB Branches on this site</td>
 <td>GitHub Actions</td>
 </tr>
 <tr>
@@ -1608,7 +1693,7 @@ This site shows the results of all branches together. <a href="../test-operation
 </tr>
 </tbody>
 </table>
-<h3 id="manage-the-branches-remotely">Manage the branches remotely</h3>
+<h3 id="manage-the-db-branches-remotely">Manage the DB Branches remotely</h3>
 <p>These commands work from any PC with a clone of the repository:</p>
 <table>
 <thead>
@@ -1619,7 +1704,7 @@ This site shows the results of all branches together. <a href="../test-operation
 </thead>
 <tbody>
 <tr>
-<td>List the result branches</td>
+<td>List the DB Branches</td>
 <td><code>git ls-remote --heads origin "ct-result_*"</code></td>
 </tr>
 <tr>
