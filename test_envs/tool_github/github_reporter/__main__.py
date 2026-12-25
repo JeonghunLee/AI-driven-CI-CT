@@ -48,8 +48,12 @@ def main() -> None:
         return
     reported = load_reported(args.reports_root) if args.all else []
     if len(reported) > 1:
+        latency = Path(args.reports_root) / "request_latency.md"
         comment = render_group_comment(
-            reported, os.getenv("GITHUB_REPOSITORY", "owner/repository"), args.results_commit
+            reported,
+            os.getenv("GITHUB_REPOSITORY", "owner/repository"),
+            args.results_commit,
+            latency.read_text(encoding="utf-8") if latency.is_file() else "",
         )
         if args.dry_run:
             print(comment)

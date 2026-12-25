@@ -448,6 +448,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
+      actions: read
       contents: write
       issues: write
     env:
@@ -478,6 +479,13 @@ jobs:
         with:
           name: test-request-${{ github.run_id }}
           path: evidence
+
+      - name: Add the request latency to the reports
+        if: steps.evidence.outcome == 'success'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m test_envs.tool_github.latency --reports-root evidence/test_reports
 
       - name: Save result on the ct-results branch
         id: publish

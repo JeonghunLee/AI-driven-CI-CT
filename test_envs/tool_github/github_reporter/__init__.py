@@ -57,7 +57,9 @@ def load_reported(reports_root: str | Path) -> list[ResultRecord]:
     return sorted(reported, key=lambda item: (item.test_id, item.execution_id))
 
 
-def render_group_comment(results: list[ResultRecord], repository: str, results_commit: str = "") -> str:
+def render_group_comment(
+    results: list[ResultRecord], repository: str, results_commit: str = "", latency: str = ""
+) -> str:
     """Summarize the results of one group request; the captures are folded for each test."""
     failed = [item for item in results if item.status != "PASS"]
     base = f"{site_url(repository)}/tests"
@@ -81,6 +83,9 @@ def render_group_comment(results: list[ResultRecord], repository: str, results_c
     return f"""# Test Result: {len(results) - len(failed)} of {len(results)} passed
 
 Go to the [Pytest TEST All Index]({base}/pytest/index.html)
+
+{latency}
+## Test Summary
 
 | Test ID | Description | Result | Time (s) |
 |---|---|---|---:|
