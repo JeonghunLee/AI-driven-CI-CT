@@ -791,12 +791,19 @@ Every entry point uses the same repository tests and result format. The TEST ID 
 <p><br/></p>
 <p>Every entry point runs the same tests, and one report pipeline turns the results into documents.</p>
 <pre class="mermaid"><code>flowchart LR
-    VS["**VS Code** &lt;br/&gt; CLI"] --&gt; RUN["pytest &lt;br/&gt; Unittest"]
-    MCP["**AI Agent** &lt;br/&gt; Local MCP"] --&gt; RUN
-    GHA["**GitHub** &lt;br/&gt; Actions"] --&gt; RUN
-    RUN --&gt; REC["Result JSON &lt;br/&gt; Test Log"]
-    REC --&gt; PIPE["Report &lt;br/&gt; Pipeline"]
-    PIPE --&gt; MD["**Markdown**"]
+    VS["**VS Code** &lt;br/&gt; CLI"]
+    MCP["**AI Agent** &lt;br/&gt; Local MCP"]
+    GHA["**GitHub** &lt;br/&gt; Actions"]
+
+    subgraph Host["Execution Host: Local PC, GitHub-hosted Runner, or Self-hosted Runner (Windows, Linux)"]
+        RUN["pytest &lt;br/&gt; Unittest"] --&gt; REC["Result JSON &lt;br/&gt; Test Log"]
+        REC --&gt; PIPE["Report &lt;br/&gt; Pipeline"]
+        PIPE --&gt; MD["**Markdown**"]
+    end
+
+    VS --&gt; RUN
+    MCP --&gt; RUN
+    GHA --&gt; RUN
     MD --&gt; DOCS["**MkDocs**"]
     MD --&gt; PANDOC["Pandoc"]
     MD --&gt; ISSUE["**GitHub Issue** &lt;br/&gt; comment"]
@@ -806,7 +813,8 @@ Every entry point uses the same repository tests and result format. The TEST ID 
     classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
     class VS,MCP,GHA entry
     class REC,MD,PANDOC result
-    class DOCS,ISSUE focus</code></pre>
+    class DOCS,ISSUE focus
+    style Host fill:#ffffff00,stroke:#343a40,stroke-width:3px</code></pre>
 <h2 id="overall-architecture">Overall Architecture</h2>
 <p><br/></p>
 <p>The full diagram shows the parts of each group and how they connect.</p>
@@ -837,109 +845,116 @@ flowchart TD
         direction TB
         FORM["Issue Forms &lt;br/&gt; pytest, unittest, test check"]
         PARSER["continuous-test.yml &lt;br/&gt; issue_parser"]
-        HOSTED["GitHub-hosted Runner &lt;br/&gt; Ubuntu, Windows"]
-        SELF["Self-hosted Runner &lt;br/&gt; hw-test, HIL allowed"]
         FORM --&gt; PARSER
-        PARSER --&gt; HOSTED
-        PARSER --&gt; SELF
     end
 
-    subgraph Env["Test Environment"]
-        direction LR
-        CONFIG["Configuration &lt;br/&gt; config_env.json &lt;br/&gt; config_ollama.json"]
-        VENV["Python &lt;br/&gt; .venv or runner Python &lt;br/&gt; requirements.txt"]
-        CHECK["Environment check &lt;br/&gt; check_envs.json &lt;br/&gt; check_ollama.json"]
-        CONFIG --&gt; VENV --&gt; CHECK
+    subgraph Host["Execution Host"]
+        LOCAL["Local PC &lt;br/&gt; Windows, Linux, macOS &lt;br/&gt; Mock, HIL"]
+        HOSTED["GitHub-hosted Runner &lt;br/&gt; Windows, Ubuntu &lt;br/&gt; Mock only"]
+        SELF["Self-hosted Runner &lt;br/&gt; Windows, Ubuntu &lt;br/&gt; Mock, HIL"]
+
+        subgraph Env["Test Environment"]
+            direction LR
+            CONFIG["Configuration &lt;br/&gt; config_env.json &lt;br/&gt; config_ollama.json"]
+            VENV["Python &lt;br/&gt; .venv or runner Python &lt;br/&gt; requirements.txt"]
+            CHECK["Environment check &lt;br/&gt; check_envs.json &lt;br/&gt; check_ollama.json"]
+            CONFIG --&gt; VENV --&gt; CHECK
+        end
+
+        subgraph Tests["Test Execution"]
+            direction TB
+            CATALOG["test_catalog.json &lt;br/&gt; TEST ID catalog"]
+            C1["CT-UART-001 &lt;br/&gt; timing"]
+            C2["CT-USB-001 &lt;br/&gt; communication"]
+            C3["CT-NETWORK-001 &lt;br/&gt; communication"]
+            F1["Fixture 001 &lt;br/&gt; UART, Saleae"]
+            F2["Fixture 002 &lt;br/&gt; USB, Digilent"]
+            F3["Fixture 003 &lt;br/&gt; Network"]
+            F4["Fixture 004, 005 &lt;br/&gt; JTAG and FPGA, Full HIL"]
+            UNIT["unittest &lt;br/&gt; CT framework, Python &lt;br/&gt; C/C++, Firmware"]
+            MOCK["Mock Tools &lt;br/&gt; UART, USB, JTAG, Network &lt;br/&gt; FPGA, Saleae, Digilent"]
+            CATALOG --&gt; C1 --&gt; F1
+            CATALOG --&gt; C2 --&gt; F2
+            CATALOG --&gt; C3 --&gt; F3
+            F1 &amp; F2 &amp; F3 &amp; F4 --&gt;|mock| MOCK
+        end
+
+        subgraph Tiered["Tiered Runner"]
+            direction TB
+            STAGE["Firmware build or copy &lt;br/&gt; SHA-256"]
+            HOSTT["Tier 1 &lt;br/&gt; unittest, Mock CT"]
+            QEMU["Tier 1 &lt;br/&gt; QEMU boot, ready_line"]
+            FLASH["Tier 2 &lt;br/&gt; Device lock, Flash"]
+            MEASURE["Tier 2 &lt;br/&gt; HIL measurement, limits"]
+            RECOVER["Recovery &lt;br/&gt; Power cycle or Reset"]
+            STAGE --&gt; HOSTT --&gt;|pass| QEMU --&gt;|pass| FLASH --&gt; MEASURE
+            FLASH --&gt;|failure| RECOVER
+            MEASURE --&gt;|session failure| RECOVER
+        end
+
+        subgraph Hardware["HIL Bench"]
+            direction TB
+            IFACE["Test Interface &lt;br/&gt; UART, USB &lt;br/&gt; JTAG, Network"]
+            SALEAE["Saleae &lt;br/&gt; Logic 2"]
+            DIGILENT["Digilent &lt;br/&gt; WaveForms"]
+            FPGA["FPGA"]
+            VISA["VISA instrument &lt;br/&gt; PyVISA, Power"]
+            BOARD["Target Board &lt;br/&gt; DUT"]
+            IFACE --- BOARD
+            SALEAE -.-|measure| BOARD
+            DIGILENT -.-|measure| BOARD
+            FPGA -.- BOARD
+            VISA -.-|power| BOARD
+        end
+
+        subgraph Results["Test Results"]
+            direction TB
+            PJSON["pytest Result JSON &lt;br/&gt; TEST ID, Execution ID &lt;br/&gt; Measurement, Statistics"]
+            UJSON["unittest Result JSON &lt;br/&gt; Execution ID &lt;br/&gt; Function status"]
+            LOG["Test Log &lt;br/&gt; stdout, stderr &lt;br/&gt; Equipment, Interface"]
+        end
+
+        TREP["Tiered Report &lt;br/&gt; test_reports/tiered &lt;br/&gt; result.json, report.md &lt;br/&gt; JUnit XML, Saleae CSV &lt;br/&gt; analysis.json"]
+
+        subgraph Pipeline["Report Pipeline"]
+            direction TB
+            LOAD["result_normalizer &lt;br/&gt; log_parser"]
+            PROMPT["Analysis input &lt;br/&gt; test_prompt or default_prompt &lt;br/&gt; Source diff"]
+            LLM["Ollama, Local LLM &lt;br/&gt; Test, Log, Warning analysis &lt;br/&gt; Source review"]
+            FALLBACK["Rule-based analysis"]
+            ESC["codex_escalation &lt;br/&gt; Confidence, Repeated failure"]
+            CODEX["Codex &lt;br/&gt; Complex failure"]
+            REPORTER["mkdocs_reporter &lt;br/&gt; Markdown generation"]
+            LOAD --&gt;|pytest| PROMPT --&gt; LLM --&gt; ESC
+            LLM --&gt;|offline| FALLBACK --&gt; ESC
+            ESC --&gt; REPORTER
+            ESC -.-&gt;|escalation flag| CODEX
+            LOAD --&gt;|unittest| REPORTER
+        end
+
+        MD["Canonical Markdown &lt;br/&gt; test_reports/markdown &lt;br/&gt; pytest, unittest"]
+
+        subgraph Outputs["Report Files"]
+            direction TB
+            DOCS["MkDocs &lt;br/&gt; docs/tests, Result index"]
+            PANDOC["pandoc_reporter &lt;br/&gt; HTML, DOCX, PDF"]
+        end
     end
 
-    subgraph Tests["Test Execution"]
+    subgraph Publish["GitHub"]
         direction TB
-        CATALOG["test_catalog.json &lt;br/&gt; TEST ID catalog"]
-        C1["CT-UART-001 &lt;br/&gt; timing"]
-        C2["CT-USB-001 &lt;br/&gt; communication"]
-        C3["CT-NETWORK-001 &lt;br/&gt; communication"]
-        F1["Fixture 001 &lt;br/&gt; UART, Saleae"]
-        F2["Fixture 002 &lt;br/&gt; USB, Digilent"]
-        F3["Fixture 003 &lt;br/&gt; Network"]
-        F4["Fixture 004, 005 &lt;br/&gt; JTAG and FPGA, Full HIL"]
-        UNIT["unittest &lt;br/&gt; CT framework, Python &lt;br/&gt; C/C++, Firmware"]
-        MOCK["Mock Tools &lt;br/&gt; UART, USB, JTAG, Network &lt;br/&gt; FPGA, Saleae, Digilent"]
-        CATALOG --&gt; C1 --&gt; F1
-        CATALOG --&gt; C2 --&gt; F2
-        CATALOG --&gt; C3 --&gt; F3
-        F1 &amp; F2 &amp; F3 &amp; F4 --&gt;|mock| MOCK
-    end
-
-    subgraph Tiered["Tiered Runner"]
-        direction TB
-        STAGE["Firmware build or copy &lt;br/&gt; SHA-256"]
-        HOSTT["Tier 1 &lt;br/&gt; unittest, Mock CT"]
-        QEMU["Tier 1 &lt;br/&gt; QEMU boot, ready_line"]
-        FLASH["Tier 2 &lt;br/&gt; Device lock, Flash"]
-        MEASURE["Tier 2 &lt;br/&gt; HIL measurement, limits"]
-        RECOVER["Recovery &lt;br/&gt; Power cycle or Reset"]
-        STAGE --&gt; HOSTT --&gt;|pass| QEMU --&gt;|pass| FLASH --&gt; MEASURE
-        FLASH --&gt;|failure| RECOVER
-        MEASURE --&gt;|session failure| RECOVER
-    end
-
-    subgraph Hardware["HIL Bench"]
-        direction TB
-        IFACE["Test Interface &lt;br/&gt; UART, USB &lt;br/&gt; JTAG, Network"]
-        SALEAE["Saleae &lt;br/&gt; Logic 2"]
-        DIGILENT["Digilent &lt;br/&gt; WaveForms"]
-        FPGA["FPGA"]
-        VISA["VISA instrument &lt;br/&gt; PyVISA, Power"]
-        BOARD["Target Board &lt;br/&gt; DUT"]
-        IFACE --- BOARD
-        SALEAE -.-|measure| BOARD
-        DIGILENT -.-|measure| BOARD
-        FPGA -.- BOARD
-        VISA -.-|power| BOARD
-    end
-
-    subgraph Results["Test Results"]
-        direction TB
-        PJSON["pytest Result JSON &lt;br/&gt; TEST ID, Execution ID &lt;br/&gt; Measurement, Statistics"]
-        UJSON["unittest Result JSON &lt;br/&gt; Execution ID &lt;br/&gt; Function status"]
-        LOG["Test Log &lt;br/&gt; stdout, stderr &lt;br/&gt; Equipment, Interface"]
-    end
-
-    TREP["Tiered Report &lt;br/&gt; test_reports/tiered &lt;br/&gt; result.json, report.md &lt;br/&gt; JUnit XML, Saleae CSV &lt;br/&gt; analysis.json"]
-
-    subgraph Pipeline["Report Pipeline"]
-        direction TB
-        LOAD["result_normalizer &lt;br/&gt; log_parser"]
-        PROMPT["Analysis input &lt;br/&gt; test_prompt or default_prompt &lt;br/&gt; Source diff"]
-        LLM["Ollama, Local LLM &lt;br/&gt; Test, Log, Warning analysis &lt;br/&gt; Source review"]
-        FALLBACK["Rule-based analysis"]
-        ESC["codex_escalation &lt;br/&gt; Confidence, Repeated failure"]
-        CODEX["Codex &lt;br/&gt; Complex failure"]
-        REPORTER["mkdocs_reporter &lt;br/&gt; Markdown generation"]
-        LOAD --&gt;|pytest| PROMPT --&gt; LLM --&gt; ESC
-        LLM --&gt;|offline| FALLBACK --&gt; ESC
-        ESC --&gt; REPORTER
-        ESC -.-&gt;|escalation flag| CODEX
-        LOAD --&gt;|unittest| REPORTER
-    end
-
-    MD["Canonical Markdown &lt;br/&gt; test_reports/markdown &lt;br/&gt; pytest, unittest"]
-
-    subgraph Outputs["Documentation and Reports"]
-        direction TB
-        DOCS["MkDocs &lt;br/&gt; docs/tests, Result index"]
-        PAGES["GitHub Pages"]
-        PANDOC["pandoc_reporter &lt;br/&gt; reference.docx"]
-        FILES["HTML, DOCX, PDF &lt;br/&gt; test_reports/pandocs"]
+        PAGES["GitHub Pages &lt;br/&gt; version tag"]
         COMMENT["github_reporter &lt;br/&gt; Issue comment"]
         ARTIFACT["Workflow artifact &lt;br/&gt; Evidence, Coverage"]
-        DOCS --&gt; PAGES
-        PANDOC --&gt; FILES
     end
 
-    VSCode --&gt; Env
-    Agent --&gt; Env
-    GitHub --&gt; Env
+    VSCode --&gt; LOCAL
+    Agent --&gt; LOCAL
+    GitHub --&gt; HOSTED
+    GitHub --&gt; SELF
+    LOCAL --&gt; Env
+    HOSTED --&gt; Env
+    SELF --&gt; Env
     Env --&gt; Tests
     Env --&gt;|Task or CLI| Tiered
     Tests --&gt;|hil| Hardware
@@ -949,18 +964,21 @@ flowchart TD
     Results --&gt; Pipeline
     Pipeline --&gt; MD
     MD --&gt; Outputs
+    Outputs --&gt; Publish
 
     classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
     classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a
     classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
     classDef target fill:#f3f0ff,stroke:#7048e8,stroke-width:2px,color:#3b2a8c
-    class RD,TESTING,TTEST,TREPORT,HOST,RULES,MCP,FORM,PARSER,HOSTED,SELF entry
-    class PJSON,UJSON,LOG,TREP,DOCS,PAGES,PANDOC,FILES,COMMENT,ARTIFACT result
+    class RD,TESTING,TTEST,TREPORT,HOST,RULES,MCP,FORM,PARSER,LOCAL,HOSTED,SELF entry
+    class PJSON,UJSON,LOG,TREP,DOCS,PAGES,PANDOC,COMMENT,ARTIFACT result
     class LLM,MD focus
     class IFACE,SALEAE,DIGILENT,FPGA,VISA,BOARD target
     style VSCode fill:#1c7ed611,stroke:#1c7ed6,stroke-dasharray:5 5
     style Agent fill:#1c7ed611,stroke:#1c7ed6,stroke-dasharray:5 5
     style GitHub fill:#1c7ed611,stroke:#1c7ed6,stroke-dasharray:5 5
+    style Host fill:#ffffff00,stroke:#343a40,stroke-width:3px
+    style Publish fill:#2f9e4411,stroke:#2f9e44,stroke-dasharray:5 5
     style Env fill:#868e9611,stroke:#868e96,stroke-dasharray:5 5
     style Tests fill:#868e9611,stroke:#868e96,stroke-dasharray:5 5
     style Tiered fill:#868e9611,stroke:#868e96,stroke-dasharray:5 5
