@@ -499,10 +499,37 @@
     </label>
 <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
 <li class="md-nav__item">
+<a class="md-nav__link" href="#what-a-fixture-combines">
+<span class="md-ellipsis">
+      
+        What a fixture combines
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#how-the-parts-are-combined">
+<span class="md-ellipsis">
+      
+        How the parts are combined
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="#test-and-fixture-mapping">
 <span class="md-ellipsis">
       
         Test and fixture mapping
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#combine-more-parts">
+<span class="md-ellipsis">
+      
+        Combine more parts
       
     </span>
 </a>
@@ -738,10 +765,37 @@
     </label>
 <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
 <li class="md-nav__item">
+<a class="md-nav__link" href="#what-a-fixture-combines">
+<span class="md-ellipsis">
+      
+        What a fixture combines
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#how-the-parts-are-combined">
+<span class="md-ellipsis">
+      
+        How the parts are combined
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="#test-and-fixture-mapping">
 <span class="md-ellipsis">
       
         Test and fixture mapping
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#combine-more-parts">
+<span class="md-ellipsis">
+      
+        Combine more parts
       
     </span>
 </a>
@@ -784,25 +838,176 @@
 <p><br/></p>
 <div class="admonition abstract">
 <p class="admonition-title">Fixtures</p>
-<p>Fixtures combine the communication <strong>interfaces</strong> and <strong>instruments</strong> required by a test.
-They pass connected objects to the test and release the resources when the test finishes.
-The test exchanges data through those objects, checks the results, and records its evidence.
+<p>A fixture combines several parts into <strong>one ready-to-use test set</strong>: the communication interfaces, the instruments, and the mode.
+The test asks for one fixture and receives every part already created, wired together, and connected.
 <a href="test-interface.html">Test Interface</a> · <a href="test-equipment.html">Test Equipment</a></p>
 </div>
 <pre class="mermaid"><code>flowchart LR
-    TEST["**test_fixture_001_uart_timing.py** &lt;br/&gt; fixture_id=FIXTURE-001"] --&gt;|requests| FIX["**fixture_001** &lt;br/&gt; FIXTURE_META"]
-    FIX --&gt;|connect| IF["UART interface"]
-    FIX --&gt;|connect| EQ["Saleae equipment"]
-    IF --&gt; RUN["Test runs &lt;br/&gt; and records evidence"]
-    EQ --&gt; RUN
-    RUN --&gt;|finally| CLEAN["**disconnect** &lt;br/&gt; resources"]
+    IF["**Interface** &lt;br/&gt; UART, USB, Network &lt;br/&gt; Talks to the DUT"] --&gt; FIX
+    EQ["**Equipment** &lt;br/&gt; Saleae, Digilent &lt;br/&gt; Measures the signal"] --&gt; FIX
+    MODE["**Mode** &lt;br/&gt; mock or hil"] --&gt; FIX
+    FIX["**Fixture** &lt;br/&gt; One test set"] --&gt; TEST["Test case &lt;br/&gt; Uses the set"]
+    TEST --&gt; REC["Result &lt;br/&gt; metrics, statistics"]
+
+    classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
+    classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a
+    classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
+    class IF,EQ,MODE entry
+    class TEST,REC result
+    class FIX focus</code></pre>
+<h2 id="what-a-fixture-combines">What a fixture combines</h2>
+<p><br/></p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Answers</th>
+<th>Number in one fixture</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Interface</td>
+<td>How does the test talk to the DUT?</td>
+<td>None, one, or several</td>
+<td><code>uart</code></td>
+</tr>
+<tr>
+<td>Equipment</td>
+<td>What measures or controls the DUT?</td>
+<td>None, one, or several</td>
+<td><code>saleae</code></td>
+</tr>
+<tr>
+<td>Mode</td>
+<td>Simulated or real parts?</td>
+<td>One</td>
+<td><code>mock</code></td>
+</tr>
+</tbody>
+</table>
+<p>The test receives all parts in one object, so it needs only one argument:</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">test_uart_timing</span><span class="p">(</span><span class="n">fixture_001</span><span class="p">:</span> <span class="n">Fixture001</span><span class="p">,</span> <span class="n">ct_result</span><span class="p">:</span> <span class="n">CTResultRecorder</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">uart</span> <span class="o">=</span> <span class="n">fixture_001</span><span class="o">.</span><span class="n">uart</span>        <span class="c1"># interface</span>
+    <span class="n">saleae</span> <span class="o">=</span> <span class="n">fixture_001</span><span class="o">.</span><span class="n">saleae</span>    <span class="c1"># equipment</span>
+    <span class="n">uart</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">b</span><span class="s2">"CI/CT timing probe"</span><span class="p">)</span>
+    <span class="n">measurement</span> <span class="o">=</span> <span class="n">saleae</span><span class="o">.</span><span class="n">measure_uart</span><span class="p">()</span>
+</code></pre></div>
+<div class="admonition info">
+<p class="admonition-title">Why not create the parts in the test?</p>
+<p>The test keeps only the scenario and the checks.
+Setup, wiring, and cleanup stay in one place, and other tests can reuse the same set.</p>
+</div>
+<h2 id="how-the-parts-are-combined">How the parts are combined</h2>
+<p><br/></p>
+<p><code>FIXTURE-001</code> combines a UART interface and a Saleae analyzer. The analyzer receives the UART object, so it measures the same traffic that the test sends.</p>
+<pre class="mermaid"><code>flowchart LR
+    subgraph Set["fixture_001"]
+        UART["uart &lt;br/&gt; MockUARTInterface"] --&gt;|passed to| SAL["saleae &lt;br/&gt; MockSaleaeController"]
+    end
+    TEST["**CT-UART-001**"] --&gt;|write, read| UART
+    TEST --&gt;|measure_uart| SAL
+    UART --&gt; MET["Loopback check"]
+    SAL --&gt; STAT["**Baud rate, jitter**"]
 
     classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
     classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a
     classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
     class TEST entry
-    class IF,EQ result
-    class CLEAN focus</code></pre>
+    class UART,SAL,MET result
+    class STAT focus
+    style Set fill:#868e9611,stroke:#868e96,stroke-dasharray:5 5</code></pre>
+<p>The fixture runs these steps around the test:</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Code in <code>fixture_001</code></th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Select</td>
+<td><code>effective_fixture_mode(request)</code></td>
+<td>Decide <code>mock</code> or <code>hil</code></td>
+</tr>
+<tr>
+<td>Create</td>
+<td><code>uart = MockUARTInterface()</code></td>
+<td>Create the interface</td>
+</tr>
+<tr>
+<td><strong>Combine</strong></td>
+<td><code>saleae = MockSaleaeController(uart)</code></td>
+<td>Give the interface to the instrument</td>
+</tr>
+<tr>
+<td>Connect</td>
+<td><code>uart.connect()</code>, then <code>saleae.connect()</code></td>
+<td>Interface first, instrument second</td>
+</tr>
+<tr>
+<td>Hand over</td>
+<td><code>yield Fixture001(uart=uart, saleae=saleae, mode=mode)</code></td>
+<td>The test runs here</td>
+</tr>
+<tr>
+<td>Clean up</td>
+<td><code>saleae.disconnect()</code>, then <code>uart.disconnect()</code></td>
+<td>Reverse order, even when the test fails</td>
+</tr>
+</tbody>
+</table>
+<details class="example">
+<summary>Source: fixture_001_uart_saleae.py</summary>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Iterator</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">pytest</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">test_programs.pytest.conftest</span><span class="w"> </span><span class="kn">import</span> <span class="n">effective_fixture_mode</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">test_programs.pytest.test_equipments.saleae.mock</span><span class="w"> </span><span class="kn">import</span> <span class="n">MockSaleaeController</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">test_programs.pytest.test_interfaces.uart.mock</span><span class="w"> </span><span class="kn">import</span> <span class="n">MockUARTInterface</span>
+
+<span class="n">FIXTURE_META</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"fixture_id"</span><span class="p">:</span> <span class="s2">"FIXTURE-001"</span><span class="p">,</span>
+    <span class="s2">"interfaces"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"UART"</span><span class="p">],</span>
+    <span class="s2">"equipments"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Saleae"</span><span class="p">],</span>
+    <span class="s2">"modes"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"mock"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"enabled"</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span>
+        <span class="s2">"hil"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"enabled"</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span>
+    <span class="p">},</span>
+<span class="p">}</span>
+
+
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Fixture001</span><span class="p">:</span>
+    <span class="n">uart</span><span class="p">:</span> <span class="n">MockUARTInterface</span>
+    <span class="n">saleae</span><span class="p">:</span> <span class="n">MockSaleaeController</span>
+    <span class="n">mode</span><span class="p">:</span> <span class="nb">str</span>
+
+
+<span class="nd">@pytest</span><span class="o">.</span><span class="n">fixture</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">fixture_001</span><span class="p">(</span><span class="n">request</span><span class="p">:</span> <span class="n">pytest</span><span class="o">.</span><span class="n">FixtureRequest</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Iterator</span><span class="p">[</span><span class="n">Fixture001</span><span class="p">]:</span>
+    <span class="n">mode</span> <span class="o">=</span> <span class="n">effective_fixture_mode</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="s2">"hil"</span><span class="p">:</span>
+        <span class="n">pytest</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span>
+            <span class="s2">"FIXTURE-001 HIL implementation is required in fixture_001_uart_saleae.py"</span><span class="p">,</span>
+            <span class="n">pytrace</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="n">uart</span> <span class="o">=</span> <span class="n">MockUARTInterface</span><span class="p">()</span>
+    <span class="n">saleae</span> <span class="o">=</span> <span class="n">MockSaleaeController</span><span class="p">(</span><span class="n">uart</span><span class="p">)</span>
+    <span class="n">uart</span><span class="o">.</span><span class="n">connect</span><span class="p">()</span>
+    <span class="n">saleae</span><span class="o">.</span><span class="n">connect</span><span class="p">()</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">yield</span> <span class="n">Fixture001</span><span class="p">(</span><span class="n">uart</span><span class="o">=</span><span class="n">uart</span><span class="p">,</span> <span class="n">saleae</span><span class="o">=</span><span class="n">saleae</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="n">mode</span><span class="p">)</span>
+    <span class="k">finally</span><span class="p">:</span>
+        <span class="n">saleae</span><span class="o">.</span><span class="n">disconnect</span><span class="p">()</span>
+        <span class="n">uart</span><span class="o">.</span><span class="n">disconnect</span><span class="p">()</span>
+</code></pre></div>
+</details>
 <h2 id="test-and-fixture-mapping">Test and fixture mapping</h2>
 <p><br/></p>
 <p><code>test_fixture_001_uart_timing.py</code> declares <code>fixture_id="FIXTURE-001"</code> in its CT marker and accepts <code>fixture_001</code> as a function argument.</p>
@@ -814,25 +1019,33 @@ The test exchanges data through those objects, checks the results, and records i
 <thead>
 <tr>
 <th>Fixture</th>
-<th>Interface and equipment</th>
+<th>Combined parts</th>
+<th>Objects in the set</th>
 <th>Test</th>
+<th>What the set checks</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>FIXTURE-001</code></td>
 <td>UART + Saleae</td>
+<td><code>uart</code>, <code>saleae</code>, <code>mode</code></td>
 <td><code>CT-UART-001</code></td>
+<td>Loopback data, baud rate error, jitter</td>
 </tr>
 <tr>
 <td><code>FIXTURE-002</code></td>
 <td>USB + Digilent</td>
+<td><code>usb</code>, <code>digilent</code>, <code>mode</code></td>
 <td><code>CT-USB-001</code></td>
+<td>256-byte loopback, packet count, bus voltage</td>
 </tr>
 <tr>
 <td><code>FIXTURE-003</code></td>
-<td>Network</td>
+<td>Network only</td>
+<td><code>network</code>, <code>mode</code></td>
 <td><code>CT-NETWORK-001</code></td>
+<td>Packet loopback, latency</td>
 </tr>
 </tbody>
 </table>
@@ -840,8 +1053,146 @@ The test exchanges data through those objects, checks the results, and records i
 <div class="admonition note">
 <p class="admonition-title">Extension fixtures</p>
 <p><code>FIXTURE-004</code> supplies mock JTAG and FPGA components. <code>FIXTURE-005</code> checks HIL enablement.
-Both extension fixtures are currently unassigned to CT cases.</p>
+Both extension fixtures are currently unassigned to CT cases.
+<code>FIXTURE-004</code> does not combine its parts yet: <code>jtag</code> and <code>fpga</code> are two separate fixtures.</p>
 </div>
+<h2 id="combine-more-parts">Combine more parts</h2>
+<p><br/></p>
+<p><strong>One fixture may hold several interfaces and several instruments.</strong> <code>interfaces</code> and <code>equipments</code> in <code>FIXTURE_META</code> are lists, and the result records every name in them.</p>
+<table>
+<thead>
+<tr>
+<th>Combination</th>
+<th><code>interfaces</code></th>
+<th><code>equipments</code></th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One interface</td>
+<td><code>["Network"]</code></td>
+<td><code>[]</code></td>
+<td><code>FIXTURE-003</code></td>
+</tr>
+<tr>
+<td>One interface, one instrument</td>
+<td><code>["UART"]</code></td>
+<td><code>["Saleae"]</code></td>
+<td><code>FIXTURE-001</code></td>
+</tr>
+<tr>
+<td>One interface, several instruments</td>
+<td><code>["UART"]</code></td>
+<td><code>["Saleae", "Digilent"]</code></td>
+<td>Allowed, not used yet</td>
+</tr>
+<tr>
+<td>Several interfaces, one instrument</td>
+<td><code>["UART", "USB"]</code></td>
+<td><code>["Saleae"]</code></td>
+<td>Allowed, not used yet</td>
+</tr>
+<tr>
+<td><strong>Several interfaces, several instruments</strong></td>
+<td><code>["UART", "USB"]</code></td>
+<td><code>["Saleae", "Digilent"]</code></td>
+<td>Allowed, example below</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">The mode applies to the whole fixture</p>
+<p>All parts run in <code>mock</code> or all parts run in <code>hil</code>. One fixture cannot mix the two.</p>
+</div>
+<p>The example checks two links of one DUT in the same test: UART with Saleae, and USB with Digilent.</p>
+<pre class="mermaid"><code>flowchart LR
+    subgraph Set["fixture_010"]
+        UART["uart"] --&gt; SAL["saleae"]
+        USB["usb"] --&gt; DIG["digilent"]
+    end
+    TEST["**One test case**"] --&gt; UART
+    TEST --&gt; USB
+    SAL --&gt; REC["**One result**"]
+    DIG --&gt; REC
+
+    classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
+    classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a
+    classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
+    class TEST entry
+    class UART,USB,SAL,DIG result
+    class REC focus
+    style Set fill:#868e9611,stroke:#868e96,stroke-dasharray:5 5</code></pre>
+<div class="admonition note">
+<p class="admonition-title">Example only</p>
+<p><code>FIXTURE-010</code> is not in the repository. Use the next free number for a real fixture.</p>
+</div>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Iterator</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">contextlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">ExitStack</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">pytest</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">test_programs.pytest.conftest</span><span class="w"> </span><span class="kn">import</span> <span class="n">effective_fixture_mode</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">test_programs.pytest.test_equipments.digilent.mock</span><span class="w"> </span><span class="kn">import</span> <span class="n">MockDigilentController</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">test_programs.pytest.test_equipments.saleae.mock</span><span class="w"> </span><span class="kn">import</span> <span class="n">MockSaleaeController</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">test_programs.pytest.test_interfaces.uart.mock</span><span class="w"> </span><span class="kn">import</span> <span class="n">MockUARTInterface</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">test_programs.pytest.test_interfaces.usb.mock</span><span class="w"> </span><span class="kn">import</span> <span class="n">MockUSBInterface</span>
+
+<span class="n">FIXTURE_META</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"fixture_id"</span><span class="p">:</span> <span class="s2">"FIXTURE-010"</span><span class="p">,</span>
+    <span class="s2">"interfaces"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"UART"</span><span class="p">,</span> <span class="s2">"USB"</span><span class="p">],</span>
+    <span class="s2">"equipments"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Saleae"</span><span class="p">,</span> <span class="s2">"Digilent"</span><span class="p">],</span>
+    <span class="s2">"modes"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"mock"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"enabled"</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span> <span class="s2">"hil"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"enabled"</span><span class="p">:</span> <span class="kc">False</span><span class="p">}},</span>
+<span class="p">}</span>
+
+
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Fixture010</span><span class="p">:</span>
+    <span class="n">uart</span><span class="p">:</span> <span class="n">MockUARTInterface</span>
+    <span class="n">usb</span><span class="p">:</span> <span class="n">MockUSBInterface</span>
+    <span class="n">saleae</span><span class="p">:</span> <span class="n">MockSaleaeController</span>
+    <span class="n">digilent</span><span class="p">:</span> <span class="n">MockDigilentController</span>
+    <span class="n">mode</span><span class="p">:</span> <span class="nb">str</span>
+
+
+<span class="nd">@pytest</span><span class="o">.</span><span class="n">fixture</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">fixture_010</span><span class="p">(</span><span class="n">request</span><span class="p">:</span> <span class="n">pytest</span><span class="o">.</span><span class="n">FixtureRequest</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Iterator</span><span class="p">[</span><span class="n">Fixture010</span><span class="p">]:</span>
+    <span class="n">mode</span> <span class="o">=</span> <span class="n">effective_fixture_mode</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
+    <span class="n">uart</span><span class="p">,</span> <span class="n">usb</span> <span class="o">=</span> <span class="n">MockUARTInterface</span><span class="p">(),</span> <span class="n">MockUSBInterface</span><span class="p">()</span>
+    <span class="n">saleae</span><span class="p">,</span> <span class="n">digilent</span> <span class="o">=</span> <span class="n">MockSaleaeController</span><span class="p">(</span><span class="n">uart</span><span class="p">),</span> <span class="n">MockDigilentController</span><span class="p">(</span><span class="n">usb</span><span class="p">)</span>
+    <span class="k">with</span> <span class="n">ExitStack</span><span class="p">()</span> <span class="k">as</span> <span class="n">stack</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">part</span> <span class="ow">in</span> <span class="p">(</span><span class="n">uart</span><span class="p">,</span> <span class="n">usb</span><span class="p">,</span> <span class="n">saleae</span><span class="p">,</span> <span class="n">digilent</span><span class="p">):</span>
+            <span class="n">part</span><span class="o">.</span><span class="n">connect</span><span class="p">()</span>
+            <span class="n">stack</span><span class="o">.</span><span class="n">callback</span><span class="p">(</span><span class="n">part</span><span class="o">.</span><span class="n">disconnect</span><span class="p">)</span>
+        <span class="k">yield</span> <span class="n">Fixture010</span><span class="p">(</span><span class="n">uart</span><span class="o">=</span><span class="n">uart</span><span class="p">,</span> <span class="n">usb</span><span class="o">=</span><span class="n">usb</span><span class="p">,</span> <span class="n">saleae</span><span class="o">=</span><span class="n">saleae</span><span class="p">,</span> <span class="n">digilent</span><span class="o">=</span><span class="n">digilent</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="n">mode</span><span class="p">)</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>List every part in <code>FIXTURE_META</code></td>
+<td>The result JSON and the report take the interface and equipment names from it</td>
+</tr>
+<tr>
+<td>Connect interfaces before instruments</td>
+<td>The instrument measures the traffic of the interface</td>
+</tr>
+<tr>
+<td>Register each cleanup right after <code>connect()</code></td>
+<td>If a later part fails to connect, <code>ExitStack</code> still releases the earlier parts in reverse order</td>
+</tr>
+<tr>
+<td>Create a new fixture for a new combination</td>
+<td>Tests that use the existing set do not change</td>
+</tr>
+</tbody>
+</table>
 <h2 id="mode-selection">Mode selection</h2>
 <p><br/></p>
 <p><code>FIXTURE_META</code> in <code>test_programs/pytest/fixtures/fixture_*.py</code> declares the fixture ID, interfaces, instruments, and supported modes.</p>
