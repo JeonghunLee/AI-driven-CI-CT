@@ -18,6 +18,7 @@ nav:
     - Test Pipeline: architecture/test-pipeline.md
     - Mock / QEMU / HIL: architecture/mock-qemu-hil.md
     - Report Pipeline: architecture/report-pipeline.md
+    - Detailed Design: architecture/detailed-design.md
   - Getting Started:
     - Quick Start: getting-started/quick-start.md
     - Python: python_environment.md

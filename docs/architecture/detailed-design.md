@@ -1,85 +1,15 @@
-# AI-driven Continuous Testing Architecture
+# Detailed Design
 
-## 1. Core Principles
+<br/>
 
-| Item | Definition |
-|---|---|
-| Development front-end | VS Code |
-| Python runtime | Project-local `.venv` |
-| Unit test | `unittest` |
-| Continuous test | `pytest` |
-| Local LLM runtime | Ollama |
-| Primary model | Configurable Ollama model |
-| Escalation agent | Codex |
-| Human-readable result | Markdown |
-| Web documentation | MkDocs |
-| Document conversion | Pandoc |
-| External test control | Local MCP `stdio` server with allowlisted tools |
-| General automation | GitHub-hosted runner |
-| Special environment | Optional self-hosted runner |
+!!! abstract "Detailed Design"
+    Contracts, schemas, and rules behind each component: VS Code entry points, tests, result data, reports, analysis, and GitHub automation.
+    Start with the overview in [System Architecture](system-architecture.md).
+    [Test Pipeline](test-pipeline.md) · [Report Pipeline](report-pipeline.md) · [Repository Structure](../developer-guide/repository-structure.md)
 
-```text
-CT = Test + Analysis + Documentation
-```
+## VS Code Run and Debug
 
-## 2. Overall Architecture
-
-```text
-VS Code
-├── Run and Debug
-│   ├── Setup Task Delegation
-│   ├── Check Task Delegation
-│   ├── Extension Module
-│   ├── Latest Markdown Report
-│   ├── Current Python Debug
-│   └── Current pytest Debug
-├── Testing
-│   ├── test_programs/pytest
-│   └── test_programs/unittest
-└── Tasks
-    ├── Setup / Check
-    ├── Foreground Ollama Server
-    ├── Test
-    ├── Report
-    ├── MkDocs
-    └── Pandoc
-          │
-          ▼
-        .venv
-          │
-          ▼
-unittest / pytest
-          │
-          ▼
-Result + Log + Measurement + Warning
-          │
-          ▼
-Ollama + Local LLM
-          │
-          ├── Test Analysis
-          ├── Log Analysis
-          ├── Warning Analysis
-          ├── Source Review
-          └── Result Documentation
-          │
-          ▼
-Markdown
-├── test_reports/markdown/pytest/test_cases
-├── test_reports/markdown/unittest
-├── test_reports/pandocs/pytest/test_cases
-├── test_reports/pandocs/unittest
-├── docx/reference/reference.docx
-├── MkDocs
-├── Pandoc
-└── GitHub Issue
-
-Complex Failure
-      │
-      ▼
-    Codex
-```
-
-## 3. VS Code Run and Debug
+<br/>
 
 Source: `.vscode/launch.json`
 
@@ -133,38 +63,39 @@ Source: `.vscode/launch.json`
 | OS-specific path | `.vscode/settings.json` only |
 | Testing interpreter sync | Setup 1 → `.vscode/settings.json` |
 
-### 3.1 Python Environment Setup
+### Python Environment Setup
 
-```text
-System Python
-    │
-    ▼
-python -m venv .venv
-    │
-    ▼
-.venv Python
-    │
-    ├── ensurepip
-    ├── pip upgrade
-    └── requirements.txt install
+```mermaid
+flowchart LR
+    SYS["System Python"] --> VENV["python -m venv .venv"]
+    VENV --> PIP["ensurepip <br/> pip upgrade"]
+    PIP --> REQ["requirements.txt <br/> installed in .venv"]
+
+    classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
+    classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a
+    classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
+    class SYS entry
+    class VENV,PIP result
+    class REQ focus
 ```
 
-### 3.2 Ollama and Local LLM Setup
+### Ollama and Local LLM Setup
 
-```text
-Ollama executable check
-├── Found
-│   └── Server health check
-└── Not found
-    ├── Windows: winget
-    ├── macOS: Homebrew
-    └── Linux: official installer
-          │
-          ▼
-Foreground Ollama server check
-          │
-          ├── Ready: ollama pull <selected-model>
-          └── Not ready: setup stop
+```mermaid
+flowchart TD
+    EXE["Ollama executable check"]
+    EXE -->|found| HEALTH["Foreground Ollama <br/> server check"]
+    EXE -->|not found| INST["Install <br/> Windows: winget <br/> macOS: Homebrew <br/> Linux: official installer"]
+    INST --> HEALTH
+    HEALTH -->|ready| PULL["ollama pull <br/> selected model"]
+    HEALTH -->|not ready| STOP["Setup stop"]
+
+    classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
+    classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a
+    classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
+    class EXE entry
+    class INST,HEALTH result
+    class PULL focus
 ```
 
 | Server state before setup | Setup behavior | Server state after setup |
@@ -179,7 +110,7 @@ Foreground Ollama server check
 | Linux | `https://ollama.com/install.sh` | `sh` |
 | macOS | `brew install ollama` | Homebrew |
 
-### 3.3 Extension Module Contract
+### Extension Module Contract
 
 ```python
 def main() -> int | None:
@@ -195,7 +126,9 @@ test_envs.tools.extension_runner
     └── execute main()
 ```
 
-## 4. VS Code Testing
+## VS Code Testing
+
+<br/>
 
 Source: `.vscode/settings.json`
 
@@ -224,7 +157,9 @@ Constraint:
 - Selected adapter: pytest
 - unittest compatibility: pytest discovery + native unittest task
 
-## 5. VS Code Tasks
+## VS Code Tasks
+
+<br/>
 
 Source: `.vscode/tasks.json`
 
@@ -258,7 +193,9 @@ Source: `.vscode/tasks.json`
 | MkDocs | `${config:python.defaultInterpreterPath} -m mkdocs` |
 | Platform-specific activation script | None |
 
-## 6. Test Architecture
+## Test Architecture
+
+<br/>
 
 | Interface | Mock | CT ID | Category |
 |---|---|---|---|
@@ -329,7 +266,7 @@ test_programs/
     └── common/
 ```
 
-### 6.1 Test Scope
+### Test Scope
 
 | Directory | Scope |
 |---|---|
@@ -340,7 +277,7 @@ test_programs/
 | `test_programs/unittest/firmware` | Firmware unit-test extension |
 | `test_programs/unittest/common` | Shared unit-test assets |
 
-### 6.2 Fixture-to-Test Mapping
+### Fixture-to-Test Mapping
 
 | Order | Fixture composition | Test case | TEST ID |
 |---:|---|---|---|
@@ -350,10 +287,10 @@ test_programs/
 
 | Fixture mode source | Priority |
 |---|---:|
-| CLI `--fixture-mode=mock|hil` | 1 |
+| CLI `--fixture-mode=mock\|hil` | 1 |
 | Marker `fixture_mode` | 2 |
 
-### 6.3 Equipment and Interface Separation
+### Equipment and Interface Separation
 
 | Layer | Meaning | Examples |
 |---|---|---|
@@ -361,13 +298,20 @@ test_programs/
 | Test Interface | DUT communication transport | USB, UART, JTAG, Network |
 | Test Case | Scenario and assertions | Timing, throughput, stability |
 
-```text
-pytest Test Case
-├── Test Interface ──► DUT
-└── Test Equipment ──► DUT
+```mermaid
+flowchart LR
+    CASE["pytest Test Case"] --> IFACE["Test Interface"] --> DUT["DUT"]
+    CASE --> EQUIP["Test Equipment"] --> DUT
+
+    classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
+    classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a
+    classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
+    class CASE entry
+    class IFACE,EQUIP result
+    class DUT focus
 ```
 
-### 6.4 Interface Contract
+### Interface Contract
 
 ```python
 connect()
@@ -377,9 +321,11 @@ write()
 execute()
 ```
 
-## 7. Test Execution Data
+## Test Execution Data
 
-### 7.1 Identifier Definitions
+<br/>
+
+### Identifier Definitions
 
 | Identifier | Scope | Definition | Purpose | Format | Example |
 |---|---|---|---|---|---|
@@ -421,7 +367,7 @@ Execution ID
 | UTC offset | `test_envs/configs/config_env.json` → `time.utc_offset_hours` | SeoulTime correction |
 | Date·Time | `configured_now()` | Config value required |
 
-### 7.2 Execution Artifacts
+### Execution Artifacts
 
 ```text
 Test Execution
@@ -446,7 +392,9 @@ Test Execution
     └── Interface
 ```
 
-## 8. Test Result Generation
+## Test Result Generation
+
+<br/>
 
 Entry point: `python -m test_envs.tools.test_result`
 
@@ -476,31 +424,26 @@ Execution rule:
 - MkDocs navigation: manual `mkdocs.yml` configuration
 - Optional source review: `--source-review`
 
-```text
-Latest result.json
-      +
-Latest execution logs
-      │
-      ▼
-Local LLM Analysis
-      │
-      ▼
-pytest   : test_reports/markdown/pytest/test_cases/<test-id>/<execution-id>_result.md
-unittest : test_reports/markdown/unittest/<execution-id>_result.md
-      │
-      ├── test_reports/pandocs/pytest/test_cases/<test-id>/<execution-id>_result.<format>
-      └── test_reports/pandocs/unittest/<execution-id>_result.<format>
-      ├── docs/tests/pytest/  [--docs]
-      │   ├── <test-id>.md
-      │   └── <test-id>__<execution-id>.md
-      └── docs/tests/unittest/  [--docs]
-          └── <execution-id>.md
-      │
-      ├── docs/tests/pytest/index.md           # Auto-generated pytest index
-      └── docs/tests/unittest/index.md         # Auto-generated unittest index
+```mermaid
+flowchart TD
+    IN["Latest result.json <br/> Latest execution logs"] --> LLM["Local LLM analysis <br/> pytest only"]
+    IN -->|unittest| MD["Canonical Markdown <br/> test_reports/markdown"]
+    LLM --> MD
+    MD --> PANDOC["Pandoc <br/> test_reports/pandocs"]
+    MD -->|--docs| DOCS["MkDocs pages <br/> docs/tests/pytest <br/> docs/tests/unittest"]
+    DOCS --> INDEX["Auto-generated index.md <br/> for pytest and unittest"]
+
+    classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
+    classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a
+    classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
+    class IN entry
+    class LLM,PANDOC,DOCS,INDEX result
+    class MD focus
 ```
 
-## 9. Markdown Report Schema
+## Markdown Report Schema
+
+<br/>
 
 ```text
 # <Test ID> Test Result
@@ -602,7 +545,9 @@ test_functions[]
 | Ollama request | Not used |
 | Local LLM log | Not generated |
 
-## 10. Local LLM Analysis
+## Local LLM Analysis
+
+<br/>
 
 | Component | Value |
 |---|---|
@@ -708,7 +653,9 @@ Analysis outputs:
 | 4–5 | `HIGH` |
 | 6+ | `CRITICAL` |
 
-## 11. Codex Escalation
+## Codex Escalation
+
+<br/>
 
 Trigger conditions:
 
@@ -721,13 +668,22 @@ Trigger conditions:
 - Architecture change
 - Explicit source fix request
 
-```text
-Local LLM
-├── Resolved ──► Complete
-└── Escalation required ──► Codex
+```mermaid
+flowchart LR
+    LLM["Local LLM"] -->|resolved| DONE["Complete"]
+    LLM -->|escalation required| CODEX["Codex"]
+
+    classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
+    classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a
+    classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
+    class LLM entry
+    class DONE result
+    class CODEX focus
 ```
 
-## 12. Documentation Outputs
+## Documentation Outputs
+
+<br/>
 
 | Output | Source | Destination |
 |---|---|---|
@@ -753,46 +709,32 @@ Local LLM
 | PDF | Canonical Markdown | `test_reports/pandocs/{pytest/test_cases/<test-id>,unittest}/<execution-id>_result.pdf` |
 | HTML | Canonical Markdown | `test_reports/pandocs/{pytest/test_cases/<test-id>,unittest}/<execution-id>_result.html` |
 
-## 13. GitHub Automation
+## GitHub Automation
 
 <br/>
 
-```text
-test_check.yml Issue
-        |
-        v
-continuous-test.yml --> selected runner --> automatic environment detection
-                                                |
-                                                v
-                                       github_reporter --> Issue comment
+```mermaid
+flowchart TD
+    CHECK["test_check.yml <br/> Issue"] --> WF["continuous-test.yml <br/> request job, issue_parser"]
+    REQ["pytest_request.yml <br/> unittest_request.yml <br/> Issue"] --> WF
+    WF --> RUNNER["Selected runner <br/> GitHub-hosted or Self-hosted <br/> Ubuntu or Windows"]
+    RUNNER -->|check| ENV["Automatic environment <br/> detection"]
+    RUNNER -->|pytest| CT["TEST ID <br/> marker, mock, or hil <br/> Local LLM"]
+    RUNNER -->|unittest| UT["Unittest scope <br/> No Local LLM"]
+    CT --> PIPE["Normalized result <br/> test_pipeline.pipeline"]
+    UT --> PIPE
+    PIPE --> DOCS["mkdocs_reporter <br/> MkDocs Markdown"]
+    PIPE --> PANDOC["pandoc_reporter <br/> HTML, DOCX"]
+    PIPE --> ART["upload-artifact <br/> Test evidence, Coverage"]
+    PIPE --> ISSUE["github_reporter <br/> Issue comment"]
+    ENV --> ISSUE
 
-pytest_request.yml or unittest_request.yml Issue
-        |
-        v
-continuous-test.yml: request job
-        |
-        v
-test_envs.tool_github.issue_parser
-        |
-        +-- GitHub-hosted Runner + Ubuntu ---> ubuntu-latest --------------------+
-        +-- GitHub-hosted Runner + Windows --> windows-latest -------------------+
-        +-- Self-hosted Runner + Ubuntu ------> [self-hosted, linux, hw-test] -----+--> continuous-test.yml: test job
-        +-- Self-hosted Runner + Windows -----> [self-hosted, windows, hw-test] ---+
-        |
-        +-- Pytest ------> TEST ID + marker/mock/hil --> Local LLM
-        |
-        +-- Unittest ----> Unittest scope ----------> No Local LLM
-        |
-        v
-Explicit normalized result
-        |
-        v
-test_envs.test_pipeline.pipeline
-        |
-        +-- mkdocs_reporter ------> MkDocs Markdown
-        +-- pandoc_reporter ------> HTML / DOCX
-        +-- github_reporter ------> Request Issue comment
-        +-- upload-artifact ------> Test evidence / Coverage
+    classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
+    classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a
+    classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
+    class CHECK,REQ entry
+    class ENV,PIPE,DOCS,PANDOC,ART result
+    class ISSUE focus
 ```
 
 <br/>
@@ -851,7 +793,7 @@ Excluded from GitHub Issue:
 
 <br/>
 
-## 14. Repository Structure
+## Repository Structure
 
 <br/>
 
@@ -883,7 +825,7 @@ Excluded from GitHub Issue:
 ├── docs/
 │   ├── index.md                     # Manual system overview
 │   ├── overview/                    # Core features
-│   ├── architecture/                # System, AI Agent & MCP, pipelines, Mock/QEMU/HIL
+│   ├── architecture/                # System, AI Agent & MCP, pipelines, Mock/QEMU/HIL, detailed design
 │   ├── getting-started/             # Quick start
 │   ├── python_environment.md        # Python environment
 │   ├── vscode_environment.md        # VS Code environment
@@ -935,43 +877,11 @@ Excluded from GitHub Issue:
 │   ├── markdown/{pytest/test_cases,unittest}/
 │   ├── pandocs/{pytest/test_cases,unittest}/
 │   └── local_llm/
-├── DESIGN.md
+├── AGENTS.md                      # Agent guide and architecture (single source)
+├── CLAUDE.md                      # Imports AGENTS.md for Claude Code
 ├── RULE_MKDOCS.md                 # MkDocs writing rules
 ├── mkdocs.yml
 ├── pytest.ini
 ├── requirements.txt
 └── README.md
-```
-
-## 15. Final Workflow
-
-```text
-Tasks: Environment Setup
-              │
-              ▼
-            .venv
-              │
-              ▼
-VS Code Testing
-├── test_programs/pytest
-└── test_programs/unittest
-              │
-              ▼
-Result + Log + Measurement + Warning
-              │
-              ▼
-test_envs.tools.test_result: Latest Result Selection
-              │
-              ▼
-Ollama + Local LLM
-              │
-              ▼
-Markdown
-├── Latest Report
-├── MkDocs
-├── Pandoc
-└── GitHub Issue
-              │
-              ▼
-Codex [Escalation Only]
 ```

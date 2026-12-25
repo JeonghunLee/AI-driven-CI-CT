@@ -51,7 +51,7 @@ Content…
 Before renaming a heading, search for links to it:
 
 ```bash
-grep -rn "page.md#old-anchor" docs README.md DESIGN.md
+grep -rn "page.md#old-anchor" docs README.md AGENTS.md
 ```
 
 ---
@@ -134,31 +134,92 @@ Indent the body by 4 spaces.
 
 ## 6. Mermaid diagrams
 
-Draw flows with Mermaid, not with `↓` text arrows.
+Draw flows with Mermaid, not with `↓` text arrows. There are two types; choose one before drawing.
+
+| | General diagram | Functional diagram |
+|---|---|---|
+| Shows | One flow, from start to result | How the functions of a system are grouped and connected |
+| Use for | The overview at the top of a page, a procedure | System architecture, or several components with their own parts |
+| Direction | `flowchart LR`; `flowchart TD` for many steps | `flowchart TD` |
+| `subgraph` | No | One for each functional group |
+| Classes | `entry`, `result`, `focus` | The same three, and `target` |
+| Example | `docs/architecture/test-pipeline.md` | The template below |
+
+Use the general diagram by default. Use the functional diagram only when the groups matter to the reader.
+
+### Common rules
 
 | Rule | Example |
 |---|---|
+| Quote every label | `NODE["label"]` |
 | Break long labels with `<br/>` | `["Checkout requested revision <br/> Set up Python 3.12"]` |
 | Emphasize key words with `**…**` | `["**Self-hosted Runner** <br/> Remote Test"]` |
-| Quote every label | `NODE["label"]` |
-| Do not use `<`, `>`, or `*` patterns inside labels | `{execution-id}` instead of `<execution-id>` |
-| Color nodes with the three shared classes below | — |
+| Do not use `<`, `>`, or `*` patterns inside labels, except `<br/>` and `**…**` | `{execution-id}` instead of `<execution-id>` |
+| Color nodes with the shared classes below, not with new colors | `class START entry` |
+| Do not use `layout: elk`; this site does not load ELK | — |
 
-| Class | Color | Use for |
-|---|---|---|
-| `entry` | Blue | Where the flow starts: VS Code, AI Agent, GitHub Issue |
-| `result` | Green | Intermediate results: JSON, logs, reports |
-| `focus` | Yellow, thick border | The outcome the reader cares about: MkDocs, Issue comment, artifact |
+| Class | Color | Use for | Type |
+|---|---|---|---|
+| `entry` | Blue | Where the flow starts: VS Code, AI Agent, GitHub Issue | Both |
+| `result` | Green | Intermediate results: JSON, logs, reports | Both |
+| `focus` | Yellow, thick border | The outcome the reader cares about: MkDocs, Issue comment, artifact | Both |
+| `target` | Purple | Hardware: test interface, target board, test equipment | Functional |
 
-Copy this block to the end of every diagram:
+### General diagram
+
+Keep it to one flow and emphasize one or two nodes with `focus`.
 
 ```text
+flowchart LR
+    START["Start"] --> MIDDLE["Step"] --> END["Result"]
+
     classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
     classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a
     classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
     class START entry
     class MIDDLE result
     class END focus
+```
+
+### Functional diagram
+
+| Rule | Example |
+|---|---|
+| Put each functional group in a titled `subgraph` | `subgraph Target["Target Board"]` |
+| Give each group a dashed border and a transparent fill (`11`) in the color of its nodes | `style Target fill:#7048e811,…` |
+| Connect a line to the group when it is for all of its nodes, so it does not cross the title | `PIPE --> Target` |
+| Use `focus` only for the one to three key nodes | `class PIPE focus` |
+| Label a line only when its meaning is not clear; use a dotted line for a physical connection such as power | `-.->\|power / measure\|` |
+
+```text
+flowchart TD
+    subgraph Entry["Entry Points"]
+        E1["VS Code"]
+        E2["AI Agent"]
+    end
+
+    PIPE["Test Pipeline"]
+    LOG["JSON, logs"]
+
+    subgraph Target["Target Board"]
+        T1["SoC"]
+        T2["MCU"]
+    end
+
+    E1 & E2 -->|TEST ID| PIPE
+    PIPE --> Target
+    PIPE --> LOG
+
+    classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
+    classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a
+    classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
+    classDef target fill:#f3f0ff,stroke:#7048e8,stroke-width:2px,color:#3b2a8c
+    class E1,E2 entry
+    class LOG result
+    class PIPE focus
+    class T1,T2 target
+    style Entry fill:#1c7ed611,stroke:#1c7ed6,stroke-dasharray:5 5
+    style Target fill:#7048e811,stroke:#7048e8,stroke-dasharray:5 5
 ```
 
 ---
@@ -170,7 +231,7 @@ Copy this block to the end of every diagram:
 | Use relative links to `.md` files | `[Fixtures](../test-framework/fixtures.md)` |
 | Getting Started pages explain setup; Test Operation pages explain use. Link each to the other | `How to use: [Test Operation: Tasks](test-operation/vscode.md#tasks)` |
 | Add every new page to `nav` in `mkdocs.yml` | `- GitHub: github_environment.md` |
-| Update the `docs/` trees in `README.md` and `DESIGN.md` when files move | — |
+| Update the `docs/` trees in `README.md` and `docs/architecture/detailed-design.md` when files move | — |
 | Keep names identical to `.vscode/tasks.json`, `launch.json`, and workflows | `REPORT-Pandoc: Convert Latest Markdown to HTML` |
 
 ---

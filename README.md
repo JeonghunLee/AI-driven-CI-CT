@@ -11,8 +11,95 @@
 | Web documentation | MkDocs |
 | Document conversion | Pandoc |
 | External test control | Local MCP `stdio` server |
-| Design | [DESIGN.md](DESIGN.md) |
+| Architecture / Agent guide | [AGENTS.md](AGENTS.md) |
 | Documentation rules | [RULE_MKDOCS.md](RULE_MKDOCS.md) |
+
+## 전체 아키텍처
+
+<br/>
+
+```mermaid
+flowchart TD
+    subgraph Entry["Entry Points"]
+        VS["VS Code <br/> CLI"]
+        AGENT["AI Agent <br/> Local MCP"]
+        GH["GitHub Issue <br/> Actions Runner"]
+    end
+
+    subgraph Tests["Test Execution"]
+        CT["pytest <br/> CT: Mock / HIL"]
+        UNIT["unittest"]
+    end
+
+    TIER["Tiered Runner <br/> Host, QEMU, HIL"]
+
+    subgraph Hardware["HIL Bench"]
+        BENCH["Test Interface <br/> Test Equipment"]
+        BOARD["Target Board"]
+    end
+
+    DATA["Result JSON <br/> Test Log"]
+    PIPE["Report Pipeline"]
+    LLM["Ollama <br/> Local LLM"]
+    TREP["Tiered Report <br/> test_reports/tiered"]
+
+    MD["Markdown"]
+
+    subgraph Outputs["Reports"]
+        DOCS["MkDocs"]
+        PANDOC["Pandoc <br/> HTML, DOCX, PDF"]
+        ISSUE["Issue Comment"]
+    end
+
+    Entry --> Tests
+    VS --> TIER
+    TIER -->|Tier 1| Tests
+    TIER -->|Tier 2| Hardware
+    CT -->|HIL mode| Hardware
+    BENCH --- BOARD
+    Tests --> DATA --> PIPE
+    PIPE <-->|pytest only| LLM
+    PIPE --> MD --> Outputs
+    TIER --> TREP
+
+    classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
+    classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a
+    classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
+    classDef target fill:#f3f0ff,stroke:#7048e8,stroke-width:2px,color:#3b2a8c
+    class VS,AGENT,GH entry
+    class DATA,TREP,MD,DOCS,PANDOC,ISSUE result
+    class PIPE,LLM focus
+    class BENCH,BOARD target
+    style Entry fill:#1c7ed611,stroke:#1c7ed6,stroke-dasharray:5 5
+    style Hardware fill:#7048e811,stroke:#7048e8,stroke-dasharray:5 5
+    style Outputs fill:#2f9e4411,stroke:#2f9e44,stroke-dasharray:5 5
+    style Tests fill:#868e9611,stroke:#868e96,stroke-dasharray:5 5
+```
+
+### 핵심 규칙
+
+| 항목 | 내용 |
+|---|---|
+| TEST ID | pytest 전용, `CT-<TARGET>-<NNN>` |
+| Execution ID | pytest / unittest 공통, `YYYYMMDD_HHMMSS_ffffff` |
+| Fixture mode 우선순위 | CLI `--fixture-mode` → Marker |
+| 원본 리포트 | `test_reports/markdown/`의 Markdown |
+| Local LLM | pytest 결과만 분석 |
+| GitHub HIL | Self-hosted Runner에서만 실행 |
+
+전체 규칙과 명령: [AGENTS.md](AGENTS.md)
+
+### 상세 설계 보기
+
+| 주제 | 문서 |
+|---|---|
+| 전체 상세 설계 | [Detailed Design](docs/architecture/detailed-design.md) |
+| VS Code | [Run and Debug](docs/architecture/detailed-design.md#vs-code-run-and-debug) · [Testing](docs/architecture/detailed-design.md#vs-code-testing) · [Tasks](docs/architecture/detailed-design.md#vs-code-tasks) |
+| 테스트 구조 | [Test Architecture](docs/architecture/detailed-design.md#test-architecture) |
+| 결과 데이터 | [Test Execution Data](docs/architecture/detailed-design.md#test-execution-data) · [Test Result Generation](docs/architecture/detailed-design.md#test-result-generation) |
+| AI 분석 | [Local LLM Analysis](docs/architecture/detailed-design.md#local-llm-analysis) · [Codex Escalation](docs/architecture/detailed-design.md#codex-escalation) |
+| GitHub 자동화 | [GitHub Automation](docs/architecture/detailed-design.md#github-automation) |
+| 단계별 검증 | [Mock / QEMU / HIL](docs/architecture/mock-qemu-hil.md) |
 
 ## Setup Python venv  
 
@@ -54,6 +141,7 @@ Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process
 │   ├── overview/core-features.md
 │   ├── architecture/
 │   │   ├── system-architecture.md
+│   │   ├── detailed-design.md
 │   │   ├── ai-agent-mcp.md
 │   │   ├── test-pipeline.md
 │   │   ├── mock-qemu-hil.md
