@@ -31,9 +31,9 @@ Equipment implementations live in the `mock/` and `hil/` folders under
 | Equipment | Mock behavior | Fixture | Source | Reference |
 | --- | --- | --- | --- | --- |
 | [Saleae](#saleae) | Calculates baud-rate error and jitter from a UART transmission. | `FIXTURE-001` | [`saleae/`](https://github.com/JeonghunLee/AI-driven-CI-CT/tree/main/test_programs/pytest/test_equipments/saleae) | [Logic 2 Automation](https://docs.saleae.com/automation/guides/getting-started) |
-| [Digilent](#digilent) | Provides USB byte and packet counts, voltage, and integrity data. | `FIXTURE-002`, `007`, `008`, `010`, `011` | [`digilent/`](https://github.com/JeonghunLee/AI-driven-CI-CT/tree/main/test_programs/pytest/test_equipments/digilent) | [WaveForms SDK Manual](https://digilent.com/reference/_media/waveforms_sdk_reference_manual.pdf) |
+| [Digilent](#digilent) | Provides USB byte and packet counts, voltage, and integrity data; simulates the Analog Discovery 2 functions for the [equipment check](#equipment-check). | `FIXTURE-002`, `007`, `008`, `010`, `011` | [`digilent/`](https://github.com/JeonghunLee/AI-driven-CI-CT/tree/main/test_programs/pytest/test_equipments/digilent) | [WaveForms SDK Manual](https://digilent.com/reference/_media/waveforms_sdk_reference_manual.pdf) |
 | [FPGA](#fpga) | Records connection state and the programmed image name. | `FIXTURE-004`, `009`, `010` | [`fpga/`](https://github.com/JeonghunLee/AI-driven-CI-CT/tree/main/test_programs/pytest/test_equipments/fpga) | No vendor SDK connected yet |
-| [FTDI](#ftdi-planned) | Returns loopback data. The bus functions are planned. | `FIXTURE-012` | [`ftdi/`](https://github.com/JeonghunLee/AI-driven-CI-CT/tree/main/test_programs/pytest/test_equipments/ftdi) | [PyFtdi](https://eblot.github.io/pyftdi/) · [Blog: FT2232 OpenOCD](https://ahyuo79.blogspot.com/2020/02/openocd-ftdi-jtag.html) |
+| [FTDI](#ftdi) | Interprets the MPSSE commands like the chip and returns the loopback data. | `FIXTURE-012` | [`ftdi/`](https://github.com/JeonghunLee/AI-driven-CI-CT/tree/main/test_programs/pytest/test_equipments/ftdi) | [PyFtdi](https://eblot.github.io/pyftdi/) · [Blog: FT2232 OpenOCD](https://ahyuo79.blogspot.com/2020/02/openocd-ftdi-jtag.html) |
 | [Wireshark](#wireshark-planned) (Planned) | Replays a saved Network or USB capture file and reports packet statistics. | `FIXTURE-006` planned | `wireshark/` planned | [tshark](https://www.wireshark.org/docs/man-pages/tshark.html) · [tcpdump](https://www.tcpdump.org/manpages/tcpdump.1.html) |
 
 !!! info "Where measurements go"
@@ -199,7 +199,7 @@ The whole FPGA flow can stay in Python:
 | `pyvcd` | Writes and parses VCD files, and writes `.gtkw` view files (`vcd.gtkw`) | `mock` | [pyvcd](https://pyvcd.readthedocs.io/) |
 | `matplotlib` | Plots the waveform as an image for the report | `mock` | [matplotlib](https://matplotlib.org/) |
 | `pyserial` | Controls the physical FPGA over UART (already in `requirements.txt`) | `hil` | [pySerial](https://pyserial.readthedocs.io/) |
-| `pyftdi` | Controls SPI, I2C, and GPIO through an FTDI adapter. See [FTDI](#ftdi-planned) | `hil` | [PyFtdi](https://eblot.github.io/pyftdi/) |
+| `pyftdi` | Controls SPI, I2C, and GPIO through an FTDI adapter. See [FTDI](#ftdi) | `hil` | [PyFtdi](https://eblot.github.io/pyftdi/) |
 | GTKWave | Views the waveform; scripted with Tcl (`gtkwave -S script.tcl`), not a Python library | Manual review | [GTKWave](https://gtkwave.github.io/gtkwave/) |
 
 !!! info "GTKWave has no Python API"
@@ -226,12 +226,33 @@ test_programs/pytest/
 └── test_cases/test_fixture_004_fpga_waveform.py   # planned CT case
 ```
 
-### FTDI bus adapter (Planned) { #ftdi-planned }
+### FTDI
 
 <br/>
 
-!!! tip "Planned: FTDI bus adapter"
-    Only the [equipment checks](#equipment-check) `CT-FTDI-001` to `011` exist. The bus functions are not implemented yet. An FTDI USB adapter with the MPSSE engine (FT232H, FT2232H, FT4232H) gives Python direct control of
+`FIXTURE-012` checks both channels of an FT2232H in `mock` and `hil` mode.
+The loopback stays inside the chip, so the check needs no wiring and every pin stays an input.
+
+| Function | TEST ID |
+| --- | --- |
+| Loopback data, transfer sizes, bit patterns, single bits | `CT-FTDI-001`, `003`, `004`, `005` |
+| MPSSE engine answer, opening the channels again | `CT-FTDI-002`, `011` |
+| Shift clock from 10 kHz to 30 MHz | `CT-FTDI-006`, `007` |
+| Throughput and round trip time | `CT-FTDI-008`, `009` |
+| Both channels at the same time | `CT-FTDI-010` |
+
+| Source in `test_equipments/ftdi/` | Role |
+| --- | --- |
+| `mpsse.py` | MPSSE commands, used by both modes |
+| `hil/` | D2XX driver on Windows, `pyusb` on Linux |
+| `mock/` | Simulated MPSSE engine |
+
+#### FTDI bus functions (Planned) { #ftdi-bus-functions }
+
+<br/>
+
+!!! tip "Planned: control of the DUT buses"
+    The bus functions are not implemented yet. An FTDI USB adapter with the MPSSE engine (FT232H, FT2232H, FT4232H) gives Python direct control of
     **SPI**, **I2C**, **GPIO**, **UART**, and **JTAG** on the DUT or FPGA board.
     It acts as control equipment: it drives reset and boot pins, reads registers, programs the FPGA, and checks bus responses.
 
@@ -316,13 +337,13 @@ The same FTDI device can then program the FPGA in `hil` mode and back the existi
     FTDI is listed here as control equipment. For a CT case where SPI or I2C is the protocol under test,
     the same `pyftdi` code can sit under `test_interfaces/` instead, following the [Test Interface](test-interface.md) contract.
 
-Planned layout (fixture number to be assigned):
+Planned additions to the existing folders:
 
 ```text
 test_programs/pytest/
 └── test_equipments/ftdi/
-    ├── mock/      # Recorded SPI/I2C/GPIO transactions and scripted responses
-    └── hil/       # pyftdi SpiController, I2cController, GpioAsyncController, JTAG
+    ├── mock/      # + Recorded SPI/I2C/GPIO transactions and scripted responses
+    └── hil/       # + pyftdi SpiController, I2cController, GpioAsyncController, JTAG
 ```
 
 ### Wireshark (Planned)

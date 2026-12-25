@@ -380,7 +380,7 @@ flowchart LR
 
 <br/>
 
-FPGA, Saleae, and Digilent are equipment adapters. Each equipment type owns separate `mock/` and `hil/` implementations so a fixture can keep the same Test Case contract while changing the runtime backend.
+FPGA, Saleae, Digilent, and FTDI are equipment adapters. Each equipment type owns separate `mock/` and `hil/` implementations so a fixture can keep the same Test Case contract while changing the runtime backend.
 
 <br/>
 
@@ -389,6 +389,7 @@ test_equipments/
 ├── fpga/{mock,hil}/
 ├── saleae/{mock,hil}/
 ├── digilent/{mock,hil}/
+├── ftdi/{mock,hil}/
 └── wireshark/{mock,hil}/            # Planned extension
 ```
 
@@ -577,8 +578,8 @@ Run from the repository root with the project `.venv` (PowerShell):
 
 <br/>
 
-!!! warning "HIL is not implemented for the current cases"
-    Only `FIXTURE-011` (Digilent) and `FIXTURE-012` (FTDI) run in `hil` mode. For the other fixtures `--fixture-mode=hil` fails and never falls back to Mock.
+!!! info "HIL support"
+    `FIXTURE-011` (Digilent) and `FIXTURE-012` (FTDI) run in `hil` mode on the real equipment. For the other fixtures `--fixture-mode=hil` fails and never falls back to Mock.
 
 <br/>
 
