@@ -203,7 +203,7 @@ A group request such as `CT-FTDI-*` also gets one page with all of its results i
 |---|---|---|
 | Issue comment | Report, Sub Test Results, SVG captures | With the Issue |
 | Result page on this site | The same report, history of the TEST ID | Yes |
-| [`ct-result_00` branch](#site-branches) | Markdown reports and SVG captures | Yes |
+| [`ct-result_0000` branch](#site-branches) | Markdown reports and SVG captures | Yes |
 | Workflow artifact | Result JSON, logs, all reports | 1 day |
 
 An Issue request always creates the result page. For a manual run, clear `report_mkdocs` to skip it.
@@ -221,7 +221,7 @@ The site shows both branches as one. MkDocs reads only the `docs/` folder, so Gi
 ```mermaid
 flowchart LR
     MAIN["**main** <br/> Latest version tag"] -->|Documentation| DOCS["docs/ <br/> in GitHub Actions"]
-    RESULTS[("**ct-result_00** <br/> Test Results")] -->|docs/tests| DOCS
+    RESULTS[("**ct-result_0000** <br/> Test Results")] -->|docs/tests| DOCS
     DOCS --> INDEX["Refresh the <br/> Test Results indexes"] --> BUILD["mkdocs build <br/> strict"]
     BUILD --> PAGES["gh-pages"] --> SITE["**GitHub Pages**"]
 
@@ -236,7 +236,7 @@ flowchart LR
 | Branch | Contents | Updated by |
 |---|---|---|
 | `main` | Source, documentation, and older Test Results | You |
-| `ct-result_00` | **Test Results** database: reports and SVG captures of the GitHub requests | GitHub Actions, after each request with a result |
+| `ct-result_0000` | **Test Results** database: reports and SVG captures of the GitHub requests | GitHub Actions, after each request with a result |
 | `gh-pages` | The built site | GitHub Actions, at each deployment |
 
 | Change | Appears on the site |
@@ -244,35 +244,10 @@ flowchart LR
 | New Test Result | Automatically, when the request ends |
 | Documentation on `main` | With the next `v*` tag |
 
-!!! warning "Keep `ct-result_00` and `gh-pages`"
-    Do not merge, edit, or delete these branches. `ct-result_00` holds the only permanent copy of these Test Results, and the captures in the Issue comments link to it.
+!!! warning "Keep `ct-result_0000` and `gh-pages`"
+    Do not merge, edit, or delete these branches. `ct-result_0000` holds the only permanent copy of these Test Results, and the captures in the Issue comments link to it.
 
-#### Test Results branches
-
-This table lists every branch that stores Test Results. Update it when you add or close a branch.
-
-| Branch | Stores | Tests | Since | State | On the site |
-|---|---|---|---|---|---|
-| [`ct-result_00`](https://github.com/JeonghunLee/AI-driven-CI-CT/tree/ct-result_00/docs/tests) | All GitHub requests | Pytest, Unittest, groups | 2026-12-25 | **Active** | Yes |
-| `ct-result_01` | The next results, when `ct-result_00` becomes too large | Same | - | Planned | - |
-
-| State | Meaning |
-|---|---|
-| **Active** | GitHub Actions saves new results here. Only one branch is active |
-| Archived | Read only. Keep it, because Issue comments link to its captures |
-| Planned | Does not exist yet |
-
-Check the branches on GitHub from any PC:
-
-| Goal | Command |
-|---|---|
-| List the branches | `git ls-remote --heads origin "ct-result_*"` |
-| Show the latest results | `git fetch origin ct-result_00`, then `git log --oneline -10 origin/ct-result_00` |
-| List the stored files | `git ls-tree -r --name-only origin/ct-result_00` |
-
-!!! tip "Planned: more than one branch"
-    Today `test_envs/tool_github/result_site.py` saves to and reads from `ct-result_00` only.
-    Before `ct-result_01` can be used, it must save to the active branch and add the results of all branches to the site.
+All result branches and how to add one: [Test Results Overview](../test-results/overview.md#result-branches)
 
 !!! note "Local preview"
     `mkdocs serve` shows only the files of your working folder. The Test Results of the GitHub requests are on this site: [Group](../tests/groups/index.md) · [Pytest](../tests/pytest/index.md) · [Unittest](../tests/unittest/index.md).

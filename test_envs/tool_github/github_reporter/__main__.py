@@ -26,7 +26,7 @@ def main() -> None:
     parser.add_argument("--all", action="store_true", help="Summarize all results when there is more than one")
     parser.add_argument("--result-path", help="Use one explicit normalized result JSON")
     parser.add_argument("--reports-root", default="test_reports", help="Folder with the results and reports")
-    parser.add_argument("--results-commit", default="", help="Commit on the ct-result_00 branch with this report")
+    parser.add_argument("--results-commit", default="", help="Commit on the ct-result_0000 branch with this report")
     parser.add_argument("--issue", required=True, type=int)
     parser.add_argument("--message", help="Post a workflow error when no normalized result exists")
     parser.add_argument("--environment-check", action="store_true", help="Detect this runner and post its environment")

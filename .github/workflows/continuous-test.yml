@@ -487,7 +487,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: python -m test_envs.tool_github.latency --reports-root evidence/test_reports
 
-      - name: Save result on the ct-result_00 branch
+      - name: Save result on the ct-result_0000 branch
         id: publish
         if: steps.evidence.outcome == 'success' && needs.request.outputs.report_mkdocs == 'true'
         continue-on-error: true

@@ -349,7 +349,7 @@ flowchart LR
     PARSER --> HOSTED
     PARSER --> SELF
     PIPE --> ART
-    ART --> PUB["Publish job <br/> ct-result_00 branch"]
+    ART --> PUB["Publish job <br/> ct-result_0000 branch"]
     PUB --> COMMENT
     PUB --> SITE["**Result page** <br/> GitHub Pages"]
     COMMENT -.->|link| SITE
@@ -373,7 +373,7 @@ config:
 ---
 flowchart LR
     TESTS["Committed results <br/> docs/tests"] --> BUILD
-    ISSUES[("Test Results <br/> ct-result_00 branch")] --> BUILD
+    ISSUES[("Test Results <br/> ct-result_0000 branch")] --> BUILD
     TAG["**Version tag** <br/> or manual run"] --> BUILD["mkdocs build <br/> strict"] --> PAGES["**GitHub Pages**"]
     BUILD --> REL["GitHub Release <br/> Site ZIP, tag only"]
 
