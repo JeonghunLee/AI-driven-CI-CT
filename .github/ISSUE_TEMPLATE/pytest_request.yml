@@ -40,7 +40,27 @@ body:
         - CT-DIGILENT-016
         - CT-DIGILENT-017
         - CT-DIGILENT-018
+        - CT-DIGILENT-019
+        - CT-DIGILENT-020
+        - CT-DIGILENT-021
+        - CT-DIGILENT-022
+        - CT-DIGILENT-023
+        - CT-DIGILENT-024
+        - CT-DIGILENT-025
+        - CT-DIGILENT-026
+        - CT-DIGILENT-027
+        - CT-DIGILENT-028
         - CT-FTDI-001
+        - CT-FTDI-002
+        - CT-FTDI-003
+        - CT-FTDI-004
+        - CT-FTDI-005
+        - CT-FTDI-006
+        - CT-FTDI-007
+        - CT-FTDI-008
+        - CT-FTDI-009
+        - CT-FTDI-010
+        - CT-FTDI-011
       default: 0
     validations:
       required: true

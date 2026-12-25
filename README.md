@@ -620,7 +620,27 @@ test_reports/
 | Digilent | `test_fixture_011_digilent_spi.py` | `CT-DIGILENT-016` |
 | Digilent | `test_fixture_011_digilent_i2c.py` | `CT-DIGILENT-017` |
 | Digilent | `test_fixture_011_digilent_negative_supply.py` | `CT-DIGILENT-018` |
+| Digilent | `test_fixture_011_digilent_info.py` | `CT-DIGILENT-019` |
+| Digilent | `test_fixture_011_digilent_static_io.py` | `CT-DIGILENT-020` |
+| Digilent | `test_fixture_011_digilent_pwm.py` | `CT-DIGILENT-021` |
+| Digilent | `test_fixture_011_digilent_phase.py` | `CT-DIGILENT-022` |
+| Digilent | `test_fixture_011_digilent_fast_pattern.py` | `CT-DIGILENT-023` |
+| Digilent | `test_fixture_011_digilent_slow_pattern.py` | `CT-DIGILENT-024` |
+| Digilent | `test_fixture_011_digilent_logic_rates.py` | `CT-DIGILENT-025` |
+| Digilent | `test_fixture_011_digilent_logic_trigger.py` | `CT-DIGILENT-026` |
+| Digilent | `test_fixture_011_digilent_scope_rates.py` | `CT-DIGILENT-027` |
+| Digilent | `test_fixture_011_digilent_scope_ranges.py` | `CT-DIGILENT-028` |
 | FTDI | `test_fixture_012_ftdi_loopback.py` | `CT-FTDI-001` |
+| FTDI | `test_fixture_012_ftdi_engine.py` | `CT-FTDI-002` |
+| FTDI | `test_fixture_012_ftdi_sizes.py` | `CT-FTDI-003` |
+| FTDI | `test_fixture_012_ftdi_patterns.py` | `CT-FTDI-004` |
+| FTDI | `test_fixture_012_ftdi_bits.py` | `CT-FTDI-005` |
+| FTDI | `test_fixture_012_ftdi_clock.py` | `CT-FTDI-006` |
+| FTDI | `test_fixture_012_ftdi_clock_range.py` | `CT-FTDI-007` |
+| FTDI | `test_fixture_012_ftdi_throughput.py` | `CT-FTDI-008` |
+| FTDI | `test_fixture_012_ftdi_latency.py` | `CT-FTDI-009` |
+| FTDI | `test_fixture_012_ftdi_both_channels.py` | `CT-FTDI-010` |
+| FTDI | `test_fixture_012_ftdi_reopen.py` | `CT-FTDI-011` |
 
 | Interface | Mock implementation | unittest | CT |
 |---|---|---|---|
@@ -690,8 +710,8 @@ test_reports/
 | `CT-GATEWAY-001` | `usb`, `network` | `digilent` |
 | `CT-SOFTCORE-001` | `uart` | `fpga`, `saleae` |
 | `CT-SYSTEM-001` | `uart`, `usb`, `network`, `jtag` | `fpga`, `saleae`, `digilent` |
-| `CT-DIGILENT-001` ~ `018` | None | `digilent` |
-| `CT-FTDI-001` | None | `ftdi` |
+| `CT-DIGILENT-001` ~ `028` | None | `digilent` |
+| `CT-FTDI-001` ~ `011` | None | `ftdi` |
 
 ## GitHub 자동화
 

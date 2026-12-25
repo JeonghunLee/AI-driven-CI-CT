@@ -12,6 +12,8 @@ _DONE = 2
 _SHAPES = {"sine": 1, "square": 2, "triangle": 3}
 _IDLE_HIGH_IMPEDANCE = 3
 _TRIGGER_ANALOG_IN = 2
+_TRIGGER_DIGITAL_IN = 3
+_PULSE_COUNTS = 100
 _IMPEDANCE_W1_DUT_REFERENCE = 0
 
 
@@ -77,6 +79,37 @@ class HILWaveFormsController:
             return dict(zip(("usb_voltage", "usb_current", "temperature"), values, strict=True))
         raise RuntimeError("The device has no USB monitor")
 
+    def _integer(self, name: str, *arguments: object) -> int:
+        value = ctypes.c_int()
+        self._call(name, self._handle, *arguments, ctypes.byref(value))
+        return value.value
+
+    def device_info(self) -> dict[str, int | str]:
+        version = ctypes.create_string_buffer(32)
+        self._call("FDwfGetVersion", version)
+        smallest = ctypes.c_int()
+        return {
+            "sdk_version": version.value.decode(),
+            "scope_channels": self._integer("FDwfAnalogInChannelCount"),
+            "wave_channels": self._integer("FDwfAnalogOutCount"),
+            "digital_inputs": self._integer("FDwfDigitalInBitsInfo"),
+            "digital_outputs": self._integer("FDwfDigitalOutCount"),
+            "scope_buffer": self._integer("FDwfAnalogInBufferSizeInfo", ctypes.byref(smallest)),
+            "logic_buffer": self._integer("FDwfDigitalInBufferSizeInfo"),
+        }
+
+    def drive_pins(self, mask: int, value: int) -> int:
+        """Drive the pins in the mask and return the level of all 16 pins."""
+        require_output_permission(f"Static I/O mask 0x{mask:04X}")
+        self._call("FDwfDigitalIOOutputEnableSet", self._handle, ctypes.c_uint(mask))
+        self._call("FDwfDigitalIOOutputSet", self._handle, ctypes.c_uint(value))
+        self._call("FDwfDigitalIOConfigure", self._handle)
+        time.sleep(0.005)
+        self._call("FDwfDigitalIOStatus", self._handle)
+        levels = ctypes.c_uint()
+        self._call("FDwfDigitalIOInputStatus", self._handle, ctypes.byref(levels))
+        return levels.value
+
     def _wait(self, status_function: str) -> None:
         state = ctypes.c_ubyte()
         deadline = time.monotonic() + 5
@@ -88,7 +121,11 @@ class HILWaveFormsController:
         raise TimeoutError(f"{status_function}: the acquisition did not finish")
 
     def capture_scope(
-        self, samples: int = 8192, sample_rate: float = 1e6, trigger_level: float | None = None
+        self,
+        samples: int = 8192,
+        sample_rate: float = 1e6,
+        trigger_level: float | None = None,
+        voltage_range: float = 10,
     ) -> ScopeCapture:
         """Capture both channels. A trigger level puts a rising channel 1 edge on the middle sample."""
         self._call("FDwfAnalogInReset", self._handle)
@@ -96,7 +133,7 @@ class HILWaveFormsController:
         self._call("FDwfAnalogInBufferSizeSet", self._handle, samples)
         for channel in (0, 1):
             self._call("FDwfAnalogInChannelEnableSet", self._handle, channel, 1)
-            self._call("FDwfAnalogInChannelRangeSet", self._handle, channel, ctypes.c_double(10))
+            self._call("FDwfAnalogInChannelRangeSet", self._handle, channel, ctypes.c_double(voltage_range))
         if trigger_level is not None:
             self._call("FDwfAnalogInTriggerAutoTimeoutSet", self._handle, ctypes.c_double(0))
             self._call("FDwfAnalogInTriggerSourceSet", self._handle, ctypes.c_ubyte(_TRIGGER_ANALOG_IN))
@@ -113,9 +150,14 @@ class HILWaveFormsController:
             buffer = (ctypes.c_double * samples)()
             self._call("FDwfAnalogInStatusData", self._handle, channel, buffer, samples)
             channels.append(tuple(buffer))
-        return ScopeCapture(sample_rate, tuple(channels))
+        actual_rate = ctypes.c_double()
+        self._call("FDwfAnalogInFrequencyGet", self._handle, ctypes.byref(actual_rate))
+        return ScopeCapture(actual_rate.value, tuple(channels))
 
-    def capture_logic(self, samples: int = 4096, sample_rate: float = 1e6) -> LogicCapture:
+    def capture_logic(
+        self, samples: int = 4096, sample_rate: float = 1e6, trigger_pin: int | None = None
+    ) -> LogicCapture:
+        """Capture all pins. A trigger pin puts its rising edge on the middle sample."""
         clock = ctypes.c_double()
         self._call("FDwfDigitalInReset", self._handle)
         self._call("FDwfDigitalInInternalClockInfo", self._handle, ctypes.byref(clock))
@@ -123,7 +165,13 @@ class HILWaveFormsController:
         self._call("FDwfDigitalInDividerSet", self._handle, divider)
         self._call("FDwfDigitalInSampleFormatSet", self._handle, 16)
         self._call("FDwfDigitalInBufferSizeSet", self._handle, samples)
-        self._call("FDwfDigitalInTriggerPositionSet", self._handle, samples)
+        if trigger_pin is None:
+            self._call("FDwfDigitalInTriggerPositionSet", self._handle, samples)
+        else:
+            self._call("FDwfDigitalInTriggerSourceSet", self._handle, ctypes.c_ubyte(_TRIGGER_DIGITAL_IN))
+            self._call("FDwfDigitalInTriggerSet", self._handle, 0, 0, 1 << trigger_pin, 0)
+            self._call("FDwfDigitalInTriggerPositionSet", self._handle, samples // 2)
+            self._call("FDwfDigitalInTriggerPrefillSet", self._handle, samples // 2)
         self._call("FDwfDigitalInConfigure", self._handle, 1, 1)
         self._wait("FDwfDigitalInStatus")
         buffer = (ctypes.c_uint16 * samples)()
@@ -159,6 +207,22 @@ class HILWaveFormsController:
             self._call("FDwfDigitalOutEnableSet", self._handle, pin, 1)
             self._call("FDwfDigitalOutDividerSet", self._handle, pin, round(clock.value / frequency / half / 2))
             self._call("FDwfDigitalOutCounterSet", self._handle, pin, half, half)
+        self._call("FDwfDigitalOutConfigure", self._handle, 1)
+
+    def start_pulses(self, frequency: float, pulses: dict[int, tuple[float, float]]) -> None:
+        """Start pins with a duty and a phase, both as a part of one period."""
+        require_output_permission(f"Pattern generator DIO {', '.join(map(str, pulses))}")
+        clock = ctypes.c_double()
+        self._call("FDwfDigitalOutInternalClockInfo", self._handle, ctypes.byref(clock))
+        for pin, (duty, phase) in pulses.items():
+            high = round(duty * _PULSE_COUNTS)
+            position = round(phase * _PULSE_COUNTS) % _PULSE_COUNTS
+            starts_high = position < high
+            remaining = (high if starts_high else _PULSE_COUNTS) - position
+            self._call("FDwfDigitalOutEnableSet", self._handle, pin, 1)
+            self._call("FDwfDigitalOutDividerSet", self._handle, pin, round(clock.value / frequency / _PULSE_COUNTS))
+            self._call("FDwfDigitalOutCounterSet", self._handle, pin, _PULSE_COUNTS - high, high)
+            self._call("FDwfDigitalOutCounterInitSet", self._handle, pin, int(starts_high), remaining)
         self._call("FDwfDigitalOutConfigure", self._handle, 1)
 
     def uart_loopback(self, data: bytes, baudrate: int, tx: int, rx: int) -> bytes:
@@ -258,6 +322,6 @@ class HILWaveFormsController:
         self._call("FDwfAnalogIOEnableSet", self._handle, 1)
 
     def stop_outputs(self) -> None:
-        for name in ("FDwfAnalogIOReset", "FDwfDigitalOutReset"):
+        for name in ("FDwfAnalogIOReset", "FDwfDigitalOutReset", "FDwfDigitalIOReset"):
             self._call(name, self._handle)
         self._call("FDwfAnalogOutReset", self._handle, -1)

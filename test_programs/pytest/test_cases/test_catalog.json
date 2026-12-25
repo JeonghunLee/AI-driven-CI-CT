@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_date": "2026-12-25T17:52:06+09:00",
+  "generated_date": "2026-12-25T18:13:51+09:00",
   "tests": [
     {
       "test_id": "CT-UART-001",
@@ -211,12 +211,172 @@
       "test_path": "test_programs/pytest/test_cases/test_fixture_011_digilent_negative_supply.py"
     },
     {
+      "test_id": "CT-DIGILENT-019",
+      "category": "functional",
+      "fixture_id": "FIXTURE-011",
+      "default_fixture_mode": "mock",
+      "test_prompt": "",
+      "test_path": "test_programs/pytest/test_cases/test_fixture_011_digilent_info.py"
+    },
+    {
+      "test_id": "CT-DIGILENT-020",
+      "category": "functional",
+      "fixture_id": "FIXTURE-011",
+      "default_fixture_mode": "mock",
+      "test_prompt": "",
+      "test_path": "test_programs/pytest/test_cases/test_fixture_011_digilent_static_io.py"
+    },
+    {
+      "test_id": "CT-DIGILENT-021",
+      "category": "timing",
+      "fixture_id": "FIXTURE-011",
+      "default_fixture_mode": "mock",
+      "test_prompt": "",
+      "test_path": "test_programs/pytest/test_cases/test_fixture_011_digilent_pwm.py"
+    },
+    {
+      "test_id": "CT-DIGILENT-022",
+      "category": "timing",
+      "fixture_id": "FIXTURE-011",
+      "default_fixture_mode": "mock",
+      "test_prompt": "",
+      "test_path": "test_programs/pytest/test_cases/test_fixture_011_digilent_phase.py"
+    },
+    {
+      "test_id": "CT-DIGILENT-023",
+      "category": "timing",
+      "fixture_id": "FIXTURE-011",
+      "default_fixture_mode": "mock",
+      "test_prompt": "",
+      "test_path": "test_programs/pytest/test_cases/test_fixture_011_digilent_fast_pattern.py"
+    },
+    {
+      "test_id": "CT-DIGILENT-024",
+      "category": "timing",
+      "fixture_id": "FIXTURE-011",
+      "default_fixture_mode": "mock",
+      "test_prompt": "",
+      "test_path": "test_programs/pytest/test_cases/test_fixture_011_digilent_slow_pattern.py"
+    },
+    {
+      "test_id": "CT-DIGILENT-025",
+      "category": "timing",
+      "fixture_id": "FIXTURE-011",
+      "default_fixture_mode": "mock",
+      "test_prompt": "",
+      "test_path": "test_programs/pytest/test_cases/test_fixture_011_digilent_logic_rates.py"
+    },
+    {
+      "test_id": "CT-DIGILENT-026",
+      "category": "functional",
+      "fixture_id": "FIXTURE-011",
+      "default_fixture_mode": "mock",
+      "test_prompt": "",
+      "test_path": "test_programs/pytest/test_cases/test_fixture_011_digilent_logic_trigger.py"
+    },
+    {
+      "test_id": "CT-DIGILENT-027",
+      "category": "timing",
+      "fixture_id": "FIXTURE-011",
+      "default_fixture_mode": "mock",
+      "test_prompt": "",
+      "test_path": "test_programs/pytest/test_cases/test_fixture_011_digilent_scope_rates.py"
+    },
+    {
+      "test_id": "CT-DIGILENT-028",
+      "category": "functional",
+      "fixture_id": "FIXTURE-011",
+      "default_fixture_mode": "mock",
+      "test_prompt": "",
+      "test_path": "test_programs/pytest/test_cases/test_fixture_011_digilent_scope_ranges.py"
+    },
+    {
       "test_id": "CT-FTDI-001",
       "category": "communication",
       "fixture_id": "FIXTURE-012",
       "default_fixture_mode": "mock",
       "test_prompt": "",
       "test_path": "test_programs/pytest/test_cases/test_fixture_012_ftdi_loopback.py"
+    },
+    {
+      "test_id": "CT-FTDI-002",
+      "category": "functional",
+      "fixture_id": "FIXTURE-012",
+      "default_fixture_mode": "mock",
+      "test_prompt": "",
+      "test_path": "test_programs/pytest/test_cases/test_fixture_012_ftdi_engine.py"
+    },
+    {
+      "test_id": "CT-FTDI-003",
+      "category": "communication",
+      "fixture_id": "FIXTURE-012",
+      "default_fixture_mode": "mock",
+      "test_prompt": "",
+      "test_path": "test_programs/pytest/test_cases/test_fixture_012_ftdi_sizes.py"
+    },
+    {
+      "test_id": "CT-FTDI-004",
+      "category": "communication",
+      "fixture_id": "FIXTURE-012",
+      "default_fixture_mode": "mock",
+      "test_prompt": "",
+      "test_path": "test_programs/pytest/test_cases/test_fixture_012_ftdi_patterns.py"
+    },
+    {
+      "test_id": "CT-FTDI-005",
+      "category": "communication",
+      "fixture_id": "FIXTURE-012",
+      "default_fixture_mode": "mock",
+      "test_prompt": "",
+      "test_path": "test_programs/pytest/test_cases/test_fixture_012_ftdi_bits.py"
+    },
+    {
+      "test_id": "CT-FTDI-006",
+      "category": "timing",
+      "fixture_id": "FIXTURE-012",
+      "default_fixture_mode": "mock",
+      "test_prompt": "",
+      "test_path": "test_programs/pytest/test_cases/test_fixture_012_ftdi_clock.py"
+    },
+    {
+      "test_id": "CT-FTDI-007",
+      "category": "communication",
+      "fixture_id": "FIXTURE-012",
+      "default_fixture_mode": "mock",
+      "test_prompt": "",
+      "test_path": "test_programs/pytest/test_cases/test_fixture_012_ftdi_clock_range.py"
+    },
+    {
+      "test_id": "CT-FTDI-008",
+      "category": "timing",
+      "fixture_id": "FIXTURE-012",
+      "default_fixture_mode": "mock",
+      "test_prompt": "",
+      "test_path": "test_programs/pytest/test_cases/test_fixture_012_ftdi_throughput.py"
+    },
+    {
+      "test_id": "CT-FTDI-009",
+      "category": "timing",
+      "fixture_id": "FIXTURE-012",
+      "default_fixture_mode": "mock",
+      "test_prompt": "",
+      "test_path": "test_programs/pytest/test_cases/test_fixture_012_ftdi_latency.py"
+    },
+    {
+      "test_id": "CT-FTDI-010",
+      "category": "communication",
+      "fixture_id": "FIXTURE-012",
+      "default_fixture_mode": "mock",
+      "test_prompt": "",
+      "test_path": "test_programs/pytest/test_cases/test_fixture_012_ftdi_both_channels.py"
+    },
+    {
+      "test_id": "CT-FTDI-011",
+      "category": "functional",
+      "fixture_id": "FIXTURE-012",
+      "default_fixture_mode": "mock",
+      "test_prompt": "",
+      "test_path": "test_programs/pytest/test_cases/test_fixture_012_ftdi_reopen.py"
     }
   ]
 }

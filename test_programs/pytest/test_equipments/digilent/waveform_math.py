@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import cmath
 import math
-from collections.abc import Sequence
 from dataclasses import dataclass
+from itertools import pairwise
 from statistics import fmean, pstdev
 
 
@@ -41,6 +41,11 @@ class ScopeCapture:
 
     def amplitude(self, channel: int) -> float:
         return (max(self.channels[channel]) - min(self.channels[channel])) / 2
+
+    def resolution(self, channel: int) -> float:
+        """Return the smallest step between two measured levels."""
+        levels = sorted(set(self.channels[channel]))
+        return min((high - low for low, high in pairwise(levels) if high - low > 1e-9), default=0.0)
 
     def voltage(self, channel: int) -> Voltage:
         dc, ac_rms = self.mean(channel), self.noise(channel)
@@ -94,9 +99,11 @@ class LogicCapture:
         return [word >> pin & 1 for word in self.words]
 
     def frequency(self, pin: int) -> float:
-        levels: Sequence[int] = self.levels(pin)
-        rising = [index for index in range(1, len(levels)) if levels[index] > levels[index - 1]]
-        return _frequency(rising, self.sample_rate)
+        return _frequency(self.rising_edges(pin), self.sample_rate)
+
+    def rising_edges(self, pin: int) -> list[int]:
+        levels = self.levels(pin)
+        return [index for index in range(1, len(levels)) if levels[index] > levels[index - 1]]
 
     def duty(self, pin: int) -> float:
         return fmean(self.levels(pin))

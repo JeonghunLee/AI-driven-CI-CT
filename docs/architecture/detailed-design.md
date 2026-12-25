@@ -340,7 +340,27 @@ test_programs/
 | 24 | `fixture_011_digilent.py` | `test_fixture_011_digilent_spi.py` | `CT-DIGILENT-016` |
 | 25 | `fixture_011_digilent.py` | `test_fixture_011_digilent_i2c.py` | `CT-DIGILENT-017` |
 | 26 | `fixture_011_digilent.py` | `test_fixture_011_digilent_negative_supply.py` | `CT-DIGILENT-018` |
-| 27 | `fixture_012_ftdi.py` | `test_fixture_012_ftdi_loopback.py` | `CT-FTDI-001` |
+| 27 | `fixture_011_digilent.py` | `test_fixture_011_digilent_info.py` | `CT-DIGILENT-019` |
+| 28 | `fixture_011_digilent.py` | `test_fixture_011_digilent_static_io.py` | `CT-DIGILENT-020` |
+| 29 | `fixture_011_digilent.py` | `test_fixture_011_digilent_pwm.py` | `CT-DIGILENT-021` |
+| 30 | `fixture_011_digilent.py` | `test_fixture_011_digilent_phase.py` | `CT-DIGILENT-022` |
+| 31 | `fixture_011_digilent.py` | `test_fixture_011_digilent_fast_pattern.py` | `CT-DIGILENT-023` |
+| 32 | `fixture_011_digilent.py` | `test_fixture_011_digilent_slow_pattern.py` | `CT-DIGILENT-024` |
+| 33 | `fixture_011_digilent.py` | `test_fixture_011_digilent_logic_rates.py` | `CT-DIGILENT-025` |
+| 34 | `fixture_011_digilent.py` | `test_fixture_011_digilent_logic_trigger.py` | `CT-DIGILENT-026` |
+| 35 | `fixture_011_digilent.py` | `test_fixture_011_digilent_scope_rates.py` | `CT-DIGILENT-027` |
+| 36 | `fixture_011_digilent.py` | `test_fixture_011_digilent_scope_ranges.py` | `CT-DIGILENT-028` |
+| 37 | `fixture_012_ftdi.py` | `test_fixture_012_ftdi_loopback.py` | `CT-FTDI-001` |
+| 38 | `fixture_012_ftdi.py` | `test_fixture_012_ftdi_engine.py` | `CT-FTDI-002` |
+| 39 | `fixture_012_ftdi.py` | `test_fixture_012_ftdi_sizes.py` | `CT-FTDI-003` |
+| 40 | `fixture_012_ftdi.py` | `test_fixture_012_ftdi_patterns.py` | `CT-FTDI-004` |
+| 41 | `fixture_012_ftdi.py` | `test_fixture_012_ftdi_bits.py` | `CT-FTDI-005` |
+| 42 | `fixture_012_ftdi.py` | `test_fixture_012_ftdi_clock.py` | `CT-FTDI-006` |
+| 43 | `fixture_012_ftdi.py` | `test_fixture_012_ftdi_clock_range.py` | `CT-FTDI-007` |
+| 44 | `fixture_012_ftdi.py` | `test_fixture_012_ftdi_throughput.py` | `CT-FTDI-008` |
+| 45 | `fixture_012_ftdi.py` | `test_fixture_012_ftdi_latency.py` | `CT-FTDI-009` |
+| 46 | `fixture_012_ftdi.py` | `test_fixture_012_ftdi_both_channels.py` | `CT-FTDI-010` |
+| 47 | `fixture_012_ftdi.py` | `test_fixture_012_ftdi_reopen.py` | `CT-FTDI-011` |
 
 | Fixture mode source | Priority |
 |---|---:|

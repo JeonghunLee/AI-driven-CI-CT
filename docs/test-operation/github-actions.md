@@ -150,7 +150,7 @@ GitHub selects any available runner with all the listed labels. Assign `hw-test`
 !!! warning "HIL"
     HIL requires a self-hosted runner with access to the hardware and a fixture that implements `hil`.
     The workflow passes the repository variable `PYTEST_HIL_ALLOW` to the runner; a HIL request fails unless it is `true`.
-    Only `CT-DIGILENT-*` and `CT-FTDI-001` implement `hil`: they [check the equipment](../test-framework/test-equipment.md#equipment-check) connected to the runner.
+    Only `CT-DIGILENT-*` and `CT-FTDI-*` implement `hil`: they [check the equipment](../test-framework/test-equipment.md#equipment-check) connected to the runner.
     Use the separate tiered pipeline on the bench machine for physical testing.
 
 [Mock / QEMU / HIL](../architecture/mock-qemu-hil.md) · [Fixtures](../test-framework/fixtures.md)

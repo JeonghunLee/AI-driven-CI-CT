@@ -96,12 +96,32 @@ These tests check the connected equipment itself. **No target board is needed.**
 | `CT-DIGILENT-016` | SPI at 1 MHz | Output. DIO 1 to DIO 2. DIO 3 and 4 are outputs |
 | `CT-DIGILENT-017` | I2C bus state and device scan | Output. DIO 5 and DIO 6, each with 4.7 kOhm to V+ |
 | `CT-DIGILENT-018` | V- at -3.3 V, measured on channel 2 | Output. V- to 2+, GND to 2- |
+| `CT-DIGILENT-019` | Read the channels and buffer sizes of the Digilent device | None |
+| `CT-DIGILENT-020` | Drive each digital pin and read the level of all pins back | Output. Leave all DIO pins open |
+| `CT-DIGILENT-021` | Generate four duty cycles and measure them on the same pins | Output. Leave DIO 0 to 3 open |
+| `CT-DIGILENT-022` | Generate two signals with a 90 degree phase and measure the shift | Output. Leave DIO 0 and 1 open |
+| `CT-DIGILENT-023` | Generate 1 MHz and sample it at 100 MHz | Output. Leave DIO 0 open |
+| `CT-DIGILENT-024` | Generate 100 Hz and sample it at 50 kHz | Output. Leave DIO 0 open |
+| `CT-DIGILENT-025` | Measure one 100 kHz pattern at four logic sample rates | Output. Leave DIO 0 open |
+| `CT-DIGILENT-026` | Trigger the logic analyzer on a rising edge of DIO 0 | Output. Leave DIO 0 open |
+| `CT-DIGILENT-027` | Capture both open oscilloscope channels at four sample rates | Leave the inputs open |
+| `CT-DIGILENT-028` | Compare the resolution of the 5 V and 50 V oscilloscope ranges | Leave the inputs open |
 | `CT-FTDI-001` | Both FT2232H channels, with the loopback inside the chip | None. All pins stay inputs |
+| `CT-FTDI-002` | Check that the MPSSE engine of both channels answers invalid commands | None. All pins stay inputs |
+| `CT-FTDI-003` | Loop back transfers around the USB packet limits | None. All pins stay inputs |
+| `CT-FTDI-004` | Loop back fixed and random bit patterns | None. All pins stay inputs |
+| `CT-FTDI-005` | Loop back 1 to 8 single bits | None. All pins stay inputs |
+| `CT-FTDI-006` | Measure the MPSSE shift clock from the transfer time | None. All pins stay inputs |
+| `CT-FTDI-007` | Loop back data from 10 kHz to the 30 MHz maximum clock | None. All pins stay inputs |
+| `CT-FTDI-008` | Measure the loopback throughput at the maximum clock | None. All pins stay inputs |
+| `CT-FTDI-009` | Measure the round trip time of one byte | None. All pins stay inputs |
+| `CT-FTDI-010` | Use channels A and B at the same time with different data | None. All pins stay inputs |
+| `CT-FTDI-011` | Open and close each channel 10 times | None. All pins stay inputs |
 
 | Permission | Allows |
 | --- | --- |
 | `PYTEST_HIL_ALLOW=true` | Opening the real equipment |
-| `EQUIPMENT_OUTPUT_ALLOW=true` | Driving a pin or the V+ supply: `CT-DIGILENT-004` to `018` |
+| `EQUIPMENT_OUTPUT_ALLOW=true` | Driving a pin or a supply: `CT-DIGILENT-004` to `018` and `020` to `026` |
 
 ```powershell
 $env:PYTEST_HIL_ALLOW = "true"
@@ -211,7 +231,7 @@ test_programs/pytest/
 <br/>
 
 !!! tip "Planned: FTDI bus adapter"
-    Only the [equipment check](#equipment-check) `CT-FTDI-001` exists. The bus functions are not implemented yet. An FTDI USB adapter with the MPSSE engine (FT232H, FT2232H, FT4232H) gives Python direct control of
+    Only the [equipment checks](#equipment-check) `CT-FTDI-001` to `011` exist. The bus functions are not implemented yet. An FTDI USB adapter with the MPSSE engine (FT232H, FT2232H, FT4232H) gives Python direct control of
     **SPI**, **I2C**, **GPIO**, **UART**, and **JTAG** on the DUT or FPGA board.
     It acts as control equipment: it drives reset and boot pins, reads registers, programs the FPGA, and checks bus responses.
 

@@ -1,38 +1,11 @@
 from __future__ import annotations
 
 import sys
-import time
 from collections.abc import Iterator
 from contextlib import contextmanager
-from typing import Any, Protocol
+from typing import Any
 
-_BIT_MODE_RESET = 0
-_BIT_MODE_MPSSE = 2
-
-
-class Channel(Protocol):
-    def set_bit_mode(self, mode: int) -> None: ...
-
-    def write(self, data: bytes) -> None: ...
-
-    def read(self, size: int) -> bytes: ...
-
-
-def mpsse_loopback(channel: Channel, data: bytes) -> bytes:
-    """Send data through the MPSSE engine with the loopback inside the chip."""
-    channel.set_bit_mode(_BIT_MODE_RESET)
-    channel.set_bit_mode(_BIT_MODE_MPSSE)
-    time.sleep(0.05)
-    channel.write(b"\xaa")  # An invalid command: a working MPSSE answers FA AA.
-    answer = channel.read(2)
-    if answer != b"\xfa\xaa":
-        raise RuntimeError(f"The MPSSE engine did not answer: {answer.hex() or 'no data'}")
-    # All pins input, internal loopback on, then shift the data and flush the answer.
-    channel.write(b"\x80\x00\x00\x82\x00\x00\x84\x86\x05\x00")
-    channel.write(b"\x39" + (len(data) - 1).to_bytes(2, "little") + data + b"\x87")
-    received = channel.read(len(data))
-    channel.write(b"\x85")
-    return received
+from ..mpsse import Channel, MPSSESession
 
 
 class HILFTDIController:
@@ -75,10 +48,15 @@ class HILFTDIController:
             with open_channel(device, interface) as channel:
                 yield channel
 
-    def loopback(self, channel: str, data: bytes) -> bytes:
+    @contextmanager
+    def session(self, channel: str) -> Iterator[MPSSESession]:
         if channel not in self._channels:
             raise RuntimeError(f"FTDI channel is not connected: {channel}")
-        if not 1 <= len(data) <= 1024:
-            raise ValueError("The loopback size must be between 1 and 1024 bytes")
         with self._open(channel) as opened:
-            return mpsse_loopback(opened, data)
+            session = MPSSESession(opened)
+            yield session
+            session.close()
+
+    def loopback(self, channel: str, data: bytes) -> bytes:
+        with self.session(channel) as session:
+            return session.loopback(data)

@@ -86,7 +86,7 @@ Tasks that need a TEST ID, fixture mode, or rule ask for it in a pick list.
 
 | Input | Options |
 | --- | --- |
-| TEST ID | `CT-UART-001`, `CT-USB-001`, `CT-NETWORK-001`, `CT-FPGA-001`, `CT-BRIDGE-001`, `CT-GATEWAY-001`, `CT-SOFTCORE-001`, `CT-SYSTEM-001`, `CT-DIGILENT-001` to `018`, `CT-FTDI-001` |
+| TEST ID | `CT-UART-001`, `CT-USB-001`, `CT-NETWORK-001`, `CT-FPGA-001`, `CT-BRIDGE-001`, `CT-GATEWAY-001`, `CT-SOFTCORE-001`, `CT-SYSTEM-001`, `CT-DIGILENT-001` to `028`, `CT-FTDI-001` to `011` |
 | Fixture mode | `marker` (default), `mock`, `hil` |
 
 !!! tip "Fixture mode"

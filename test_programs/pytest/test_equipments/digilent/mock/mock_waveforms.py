@@ -22,7 +22,7 @@ class MockWaveFormsController:
         self._wave: tuple[float, float, float] | None = None
         self._wave_shape = "sine"
         self._pair_phase: float | None = None
-        self._patterns: dict[int, float] = {}
+        self._patterns: dict[int, tuple[float, float, float]] = {}
         self._supply = 0.0
 
     def connect(self) -> None:
@@ -41,10 +41,15 @@ class MockWaveFormsController:
         return {"usb_voltage": 5.0, "usb_current": 0.3, "temperature": 35.0}
 
     def capture_scope(
-        self, samples: int = 8192, sample_rate: float = 1e6, trigger_level: float | None = None
+        self,
+        samples: int = 8192,
+        sample_rate: float = 1e6,
+        trigger_level: float | None = None,
+        voltage_range: float = 10,
     ) -> ScopeCapture:
         self._require_connection()
-        noise = [0.002 if index % 2 else -0.002 for index in range(samples)]
+        step = 0.0002 if voltage_range <= 5 else 0.002
+        noise = [step if index % 2 else -step for index in range(samples)]
         frequency, amplitude, offset = self._wave or (0.0, 0.0, 0.0)
         start = 0.0
         if trigger_level is not None:
@@ -68,10 +73,19 @@ class MockWaveFormsController:
             second = first
         return ScopeCapture(sample_rate, (first, second))
 
-    def capture_logic(self, samples: int = 4096, sample_rate: float = 1e6) -> LogicCapture:
+    def capture_logic(
+        self, samples: int = 4096, sample_rate: float = 1e6, trigger_pin: int | None = None
+    ) -> LogicCapture:
         self._require_connection()
+        shift = 0.0
+        if trigger_pin is not None:
+            frequency, _, phase = self._patterns[trigger_pin]
+            shift = (1 - phase) / frequency - samples // 2 / sample_rate
         words = tuple(
-            sum(int(2 * index * frequency / sample_rate) % 2 << pin for pin, frequency in self._patterns.items())
+            sum(
+                int(((index / sample_rate + shift) * frequency + phase + 1e-9) % 1 < duty) << pin
+                for pin, (frequency, duty, phase) in self._patterns.items()
+            )
             for index in range(samples)
         )
         return LogicCapture(sample_rate, words)
@@ -87,7 +101,27 @@ class MockWaveFormsController:
 
     def start_patterns(self, frequencies: dict[int, float]) -> None:
         self._require_connection()
-        self._patterns = dict(frequencies)
+        self._patterns = {pin: (frequency, 0.5, 0.5) for pin, frequency in frequencies.items()}
+
+    def start_pulses(self, frequency: float, pulses: dict[int, tuple[float, float]]) -> None:
+        self._require_connection()
+        self._patterns = {pin: (frequency, duty, phase) for pin, (duty, phase) in pulses.items()}
+
+    def device_info(self) -> dict[str, int | str]:
+        self._require_connection()
+        return {
+            "sdk_version": "Mock",
+            "scope_channels": 2,
+            "wave_channels": 2,
+            "digital_inputs": 16,
+            "digital_outputs": 16,
+            "scope_buffer": 8192,
+            "logic_buffer": 4096,
+        }
+
+    def drive_pins(self, mask: int, value: int) -> int:
+        self._require_connection()
+        return mask & value
 
     def uart_loopback(self, data: bytes, baudrate: int, tx: int, rx: int) -> bytes:
         self._require_connection()

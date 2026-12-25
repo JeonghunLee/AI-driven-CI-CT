@@ -1,7 +1,7 @@
 import unittest
 
-from test_programs.pytest.test_equipments.ftdi.hil.hil_ftdi import mpsse_loopback
 from test_programs.pytest.test_equipments.ftdi.hil.hil_ftdi_linux import LinuxChannel
+from test_programs.pytest.test_equipments.ftdi.mpsse import MPSSESession
 
 
 class FakeDevice:
@@ -31,10 +31,10 @@ class FTDILoopbackTests(unittest.TestCase):
     def test_status_bytes_are_removed_from_every_packet(self) -> None:
         device = FakeDevice()
         data = bytes(range(256)) * 4
-        self.assertEqual(mpsse_loopback(LinuxChannel(device, 1), data), data)
+        self.assertEqual(MPSSESession(LinuxChannel(device, 1)).loopback(data), data)
         # Reset, then MPSSE mode with an all-input mask on channel B.
         self.assertEqual(device.controls, [(0x0B, 0x0000, 2), (0x0B, 0x0200, 2)])
 
     def test_missing_mpsse_answer_is_an_error(self) -> None:
         with self.assertRaisesRegex(RuntimeError, "did not answer"):
-            mpsse_loopback(LinuxChannel(FakeDevice(mpsse=False), 0), b"data")
+            MPSSESession(LinuxChannel(FakeDevice(mpsse=False), 0))

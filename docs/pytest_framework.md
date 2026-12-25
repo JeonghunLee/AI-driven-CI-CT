@@ -171,7 +171,27 @@ flowchart TD
 | `FIXTURE-011` | Digilent | `test_fixture_011_digilent_spi.py` | `CT-DIGILENT-016` | `communication` | `mock` |
 | `FIXTURE-011` | Digilent | `test_fixture_011_digilent_i2c.py` | `CT-DIGILENT-017` | `communication` | `mock` |
 | `FIXTURE-011` | Digilent | `test_fixture_011_digilent_negative_supply.py` | `CT-DIGILENT-018` | `functional` | `mock` |
+| `FIXTURE-011` | Digilent | `test_fixture_011_digilent_info.py` | `CT-DIGILENT-019` | `functional` | `mock` |
+| `FIXTURE-011` | Digilent | `test_fixture_011_digilent_static_io.py` | `CT-DIGILENT-020` | `functional` | `mock` |
+| `FIXTURE-011` | Digilent | `test_fixture_011_digilent_pwm.py` | `CT-DIGILENT-021` | `timing` | `mock` |
+| `FIXTURE-011` | Digilent | `test_fixture_011_digilent_phase.py` | `CT-DIGILENT-022` | `timing` | `mock` |
+| `FIXTURE-011` | Digilent | `test_fixture_011_digilent_fast_pattern.py` | `CT-DIGILENT-023` | `timing` | `mock` |
+| `FIXTURE-011` | Digilent | `test_fixture_011_digilent_slow_pattern.py` | `CT-DIGILENT-024` | `timing` | `mock` |
+| `FIXTURE-011` | Digilent | `test_fixture_011_digilent_logic_rates.py` | `CT-DIGILENT-025` | `timing` | `mock` |
+| `FIXTURE-011` | Digilent | `test_fixture_011_digilent_logic_trigger.py` | `CT-DIGILENT-026` | `functional` | `mock` |
+| `FIXTURE-011` | Digilent | `test_fixture_011_digilent_scope_rates.py` | `CT-DIGILENT-027` | `timing` | `mock` |
+| `FIXTURE-011` | Digilent | `test_fixture_011_digilent_scope_ranges.py` | `CT-DIGILENT-028` | `functional` | `mock` |
 | `FIXTURE-012` | FTDI | `test_fixture_012_ftdi_loopback.py` | `CT-FTDI-001` | `communication` | `mock` |
+| `FIXTURE-012` | FTDI | `test_fixture_012_ftdi_engine.py` | `CT-FTDI-002` | `functional` | `mock` |
+| `FIXTURE-012` | FTDI | `test_fixture_012_ftdi_sizes.py` | `CT-FTDI-003` | `communication` | `mock` |
+| `FIXTURE-012` | FTDI | `test_fixture_012_ftdi_patterns.py` | `CT-FTDI-004` | `communication` | `mock` |
+| `FIXTURE-012` | FTDI | `test_fixture_012_ftdi_bits.py` | `CT-FTDI-005` | `communication` | `mock` |
+| `FIXTURE-012` | FTDI | `test_fixture_012_ftdi_clock.py` | `CT-FTDI-006` | `timing` | `mock` |
+| `FIXTURE-012` | FTDI | `test_fixture_012_ftdi_clock_range.py` | `CT-FTDI-007` | `communication` | `mock` |
+| `FIXTURE-012` | FTDI | `test_fixture_012_ftdi_throughput.py` | `CT-FTDI-008` | `timing` | `mock` |
+| `FIXTURE-012` | FTDI | `test_fixture_012_ftdi_latency.py` | `CT-FTDI-009` | `timing` | `mock` |
+| `FIXTURE-012` | FTDI | `test_fixture_012_ftdi_both_channels.py` | `CT-FTDI-010` | `communication` | `mock` |
+| `FIXTURE-012` | FTDI | `test_fixture_012_ftdi_reopen.py` | `CT-FTDI-011` | `functional` | `mock` |
 
 !!! note "Extension fixtures"
     `FIXTURE-005` is a registered HIL gate scaffold without a CT test case. `FIXTURE-006` is reserved for the planned Wireshark fixture.
@@ -345,8 +365,8 @@ flowchart LR
 | `FIXTURE-008` | Executable as `CT-GATEWAY-001` | Eight USB messages are forwarded to the network | Digilent measures the last USB transfer | Messages, bytes, latency, and bus voltage |
 | `FIXTURE-009` | Executable as `CT-SOFTCORE-001` | UART carries the soft-core console | FPGA records the image; Saleae measures UART | Baudrate error, jitter, and image name |
 | `FIXTURE-010` | Executable as `CT-SYSTEM-001` | UART, USB, Network, and JTAG loopback | FPGA, Saleae, and Digilent | Link count, UART timing, voltage, and latency |
-| `FIXTURE-011` | Executable as `CT-DIGILENT-001` to `018` | No interface | One Digilent function per test | Voltage, frequency, distortion, UART data, and impedance |
-| `FIXTURE-012` | Executable as `CT-FTDI-001` | No interface | FTDI loopback inside the chip | Channels, bytes, and integrity |
+| `FIXTURE-011` | Executable as `CT-DIGILENT-001` to `028` | No interface | One Digilent function per test | Voltage, frequency, distortion, UART data, and impedance |
+| `FIXTURE-012` | Executable as `CT-FTDI-001` to `011` | No interface | FTDI loopback inside the chip | Integrity, clock, throughput, and latency |
 
 <br/>
 
