@@ -383,7 +383,7 @@ Go Back to the [Pytest TEST All Index](./index.md)
                 "Test ID": result.test_id,
                 "Category": result.configuration.get("category", result.category),
                 "Fixture ID": fixture_id,
-                "Fixture mode": result.configuration.get("fixture_mode", result.test_mode),
+                "Fixture mode": result.test_mode,
             },
         )
         fixture_configs = _named_table(

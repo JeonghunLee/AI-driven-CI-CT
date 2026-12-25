@@ -152,6 +152,18 @@ Register each machine that should accept remote tests.
     Copy the `tools` folder of the official [NuGet `python` package](https://www.nuget.org/packages/python)
     to `_work\_tool\Python\<version>\x64`, and create an empty file `x64.complete` next to that folder.
 
+!!! example "Linux runner in WSL"
+    One Windows PC can also host a Linux runner in WSL 2. Give it the same `hw-test` label.
+
+    | Part | Setup |
+    | --- | --- |
+    | Runner | A separate Linux account in the `plugdev` and `dialout` groups, started with `svc.sh` |
+    | Ollama | Its own service. Set `OLLAMA_URL` and `OLLAMA_MODEL` in the runner `.env`. Without a GPU, use a small model such as `qwen2.5:3b` |
+    | USB equipment | [usbipd-win](https://learn.microsoft.com/windows/wsl/connect-usb): `usbipd bind` once as administrator, then `usbipd attach --wsl` |
+    | Analog Discovery 2 | Install the Linux packages of Adept Runtime and WaveForms |
+
+    An attached device is not available in Windows until `usbipd detach`. WSL must be running for the runner to be online.
+
 !!! warning "PowerShell on Ubuntu"
     Every test step uses `shell: pwsh`, so an Ubuntu self-hosted runner also needs PowerShell.
 

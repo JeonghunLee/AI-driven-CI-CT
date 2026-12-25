@@ -102,6 +102,7 @@ python -m pytest test_programs/pytest/test_cases --test-id CT-DIGILENT-001 --fix
 !!! note "Two devices with an FTDI chip"
     Analog Discovery 2 also contains an FTDI chip. The FTDI check opens only the FT2232H (`0403:6010`).
     Close WaveForms and serial terminals first, because only one program can open a device.
+    The check uses the D2XX driver on Windows and `pyusb` on Linux.
 
 ### FPGA
 

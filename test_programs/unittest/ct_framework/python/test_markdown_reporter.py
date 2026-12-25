@@ -30,6 +30,7 @@ class MarkdownReporterTests(unittest.TestCase):
             },
             fixture_id="FIXTURE-001",
             equipment="Saleae",
+            test_mode="hil",
             equipment_mode="mock",
             interface="UART",
             interface_mode="mock",
@@ -71,6 +72,7 @@ class MarkdownReporterTests(unittest.TestCase):
         self.assertIn("| Test Item | Value |", text)
         self.assertIn("| Test ID | CT-MD-001 |", text)
         self.assertIn("| Fixture ID | FIXTURE-001 |", text)
+        self.assertIn("| Fixture mode | hil |", text)
         self.assertIn("<br/>", text)
         self.assertIn("| FIXTURE-001 | Value |", text)
         self.assertIn("| Interface | UART |", text)
