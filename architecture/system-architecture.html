@@ -1283,7 +1283,7 @@ flowchart LR
     class PIPE,ART,PUB result
     class COMMENT,SITE focus
     style Host fill:#ffffff00,stroke:#343a40,stroke-width:3px</code></pre>
-<p>A version tag deploys the documentation site in a separate workflow. The site shows the results committed to <code>docs/tests/</code> and the results of the Issue requests. An Issue request deploys the documentation of the latest version tag again with its new result, so unreleased documentation stays off the site.</p>
+<p>A version tag deploys the documentation site in a separate workflow. The site shows the results committed to <code>docs/tests/</code> and the results of the Issue requests. An Issue request deploys the documentation of the latest version tag again with its new result, so unreleased documentation stays off the site. See <a href="../test-operation/github-actions.html#site-branches">Site branches</a>.</p>
 <pre class="mermaid"><code>---
 config:
   flowchart:
@@ -1291,7 +1291,7 @@ config:
 ---
 flowchart LR
     TESTS["Committed results &lt;br/&gt; docs/tests"] --&gt; BUILD
-    ISSUES["Issue results &lt;br/&gt; ct-results branch"] --&gt; BUILD
+    ISSUES[("Test Results &lt;br/&gt; ct-results branch")] --&gt; BUILD
     TAG["**Version tag** &lt;br/&gt; or manual run"] --&gt; BUILD["mkdocs build &lt;br/&gt; strict"] --&gt; PAGES["**GitHub Pages**"]
     BUILD --&gt; REL["GitHub Release &lt;br/&gt; Site ZIP, tag only"]
 

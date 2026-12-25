@@ -684,6 +684,15 @@
 </a>
 </li>
 <li class="md-nav__item">
+<a class="md-nav__link" href="#site-branches">
+<span class="md-ellipsis">
+      
+        Site branches
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="#deploy-the-documentation">
 <span class="md-ellipsis">
       
@@ -955,6 +964,15 @@
 <span class="md-ellipsis">
       
         Review results
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#site-branches">
+<span class="md-ellipsis">
+      
+        Site branches
       
     </span>
 </a>
@@ -1372,7 +1390,7 @@ The comment shows the measured waveforms and links to the full result page on th
 <td>Yes</td>
 </tr>
 <tr>
-<td><code>ct-results</code> branch</td>
+<td><a href="#site-branches"><code>ct-results</code> branch</a></td>
 <td>Markdown reports and SVG captures</td>
 <td>Yes</td>
 </tr>
@@ -1388,6 +1406,73 @@ The comment then has no waveforms; they are only in the artifact.</p>
 <p>Open the run in <strong>Actions</strong> to see the step logs and the <code>test-request-&lt;run-id&gt;</code> artifact.
 The artifact contains the outputs generated for the request, such as result JSON, test logs, reports, and HTML coverage.
 <a href="../architecture/report-pipeline.html">Report Pipeline</a></p>
+<h3 id="site-branches">Site branches</h3>
+<p>The project uses GitHub as its database: the source and the test results stay in separate branches, so test runs do not fill the source history.
+The site shows both branches as one. MkDocs reads only the <code>docs/</code> folder, so GitHub Actions puts the files of both branches there before the build.</p>
+<pre class="mermaid"><code>flowchart LR
+    MAIN["**main** &lt;br/&gt; Latest version tag"] --&gt;|Documentation| DOCS["docs/ &lt;br/&gt; in GitHub Actions"]
+    RESULTS[("**ct-results** &lt;br/&gt; Test Results")] --&gt;|docs/tests| DOCS
+    DOCS --&gt; INDEX["Refresh the &lt;br/&gt; Test Results indexes"] --&gt; BUILD["mkdocs build &lt;br/&gt; strict"]
+    BUILD --&gt; PAGES["gh-pages"] --&gt; SITE["**GitHub Pages**"]
+
+    classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
+    classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a
+    classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
+    class MAIN,RESULTS entry
+    class DOCS,INDEX,BUILD,PAGES result
+    class SITE focus</code></pre>
+<table>
+<thead>
+<tr>
+<th>Branch</th>
+<th>Contents</th>
+<th>Updated by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>main</code></td>
+<td>Source, documentation, and older Test Results</td>
+<td>You</td>
+</tr>
+<tr>
+<td><code>ct-results</code></td>
+<td><strong>Test Results</strong> database: reports and SVG captures of the GitHub requests</td>
+<td>GitHub Actions, after each request with a result</td>
+</tr>
+<tr>
+<td><code>gh-pages</code></td>
+<td>The built site</td>
+<td>GitHub Actions, at each deployment</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Change</th>
+<th>Appears on the site</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>New Test Result</td>
+<td>Automatically, when the request ends</td>
+</tr>
+<tr>
+<td>Documentation on <code>main</code></td>
+<td>With the next <code>v*</code> tag</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Keep <code>ct-results</code> and <code>gh-pages</code></p>
+<p>Do not merge, edit, or delete these branches. <code>ct-results</code> holds the only permanent copy of these Test Results, and the captures in the Issue comments link to it.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Local preview</p>
+<p><code>mkdocs serve</code> shows only the files of your working folder. The Test Results of the GitHub requests are on this site: <a href="../tests/groups/index.html">Group</a> · <a href="../tests/pytest/index.html">Pytest</a> · <a href="../tests/unittest/index.html">Unittest</a>.</p>
+</div>
 <h3 id="deploy-the-documentation">Deploy the documentation</h3>
 <p>Use the separate deployment workflow to publish the site. <a href="https://github.com/JeonghunLee/AI-driven-CI-CT/actions/workflows/github_pages.yaml">Deploy (mkdocs) to GitHub Pages</a>
 Manual runs and <code>v*</code> tag pushes run <code>mkdocs build --strict</code> before deploying.
