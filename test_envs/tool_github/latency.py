@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import time
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -152,8 +153,16 @@ def _get(path: str) -> dict[str, Any]:
         f"https://api.github.com/repos/{os.environ['GITHUB_REPOSITORY']}/actions/{path}",
         headers={"Authorization": f"Bearer {os.environ['GH_TOKEN']}", "Accept": "application/vnd.github+json"},
     )
-    with urlopen(request, timeout=20) as response:
-        return json.load(response)
+    for wait in (2, 5, 10, 0):
+        try:
+            with urlopen(request, timeout=20) as response:
+                return json.load(response)
+        except OSError:
+            # GitHub sometimes answers 404 for a run that is still active.
+            if not wait:
+                raise
+            time.sleep(wait)
+    raise AssertionError("unreachable")
 
 
 def main() -> None:

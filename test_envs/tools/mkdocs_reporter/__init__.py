@@ -41,11 +41,11 @@ PYTEST_ISSUE_NOTE = _github_issue_note(
     "Pytest Request",
     "[PYTEST-REQUEST]",
     {
-        52: "`CT-DIGILENT-*`: 15 of 15 checks of the Analog Discovery 2 passed",
-        47: "`CT-FTDI-008`: throughput of the FT2232H, with captures",
+        52: "**Digilent ALL** (`CT-DIGILENT-*`): 15 of 15 passed",
+        51: "**FTDI ALL** (`CT-FTDI-*`): 14 of 15 passed",
     },
 )
-UNITTEST_ISSUE_NOTE = _github_issue_note("Unittest Request", "[UNITTEST-REQUEST]", {18: "A completed request"})
+UNITTEST_ISSUE_NOTE = _github_issue_note("Unittest Request", "[UNITTEST-REQUEST]", {53: "**Unittest ALL**: a completed request"})
 
 
 def _safe(value: Any) -> str:
@@ -656,7 +656,7 @@ Go Back to the [Pytest TEST All Index](./index.md)
         )
         function_rows = "\n".join(
             f"| {path_indexes[function_paths[id(item)]]} | {_safe(item.get('function', 'unknown'))} | "
-            f"{'PASS' if item.get('pass') else 'FAIL'} | "
+            f"{'PASS' if item.get('pass') else _safe(item.get('status') or 'FAIL')} | "
             f"{float(item.get('duration', 0.0)):.6f} |"
             for item in result.test_functions
         ) or "| - | - | - | 0.000000 |"

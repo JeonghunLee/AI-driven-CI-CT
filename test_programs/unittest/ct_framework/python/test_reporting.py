@@ -80,6 +80,7 @@ class ReportingTests(unittest.TestCase):
             "REQUESTED_TEST_ENVIRONMENT": "GitHub-hosted Runner",
             "REQUESTED_TEST_OS": "ubuntu",
             "TEST_ENVIRONMENT": "github_hosted_runner",
+            "TEST_HOST_OS": "ubuntu",
             "TEST_OS": "ubuntu",
             "TEST_REQUEST": "github_issue",
             "RUNNER_NAME": "GitHub Actions 1",

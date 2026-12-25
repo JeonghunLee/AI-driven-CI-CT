@@ -1,10 +1,13 @@
+import io
 import shutil
 import unittest
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from unittest.mock import patch
+from urllib.error import HTTPError
 
 from test_envs.tool_github.github_reporter import load_markdown_report
-from test_envs.tool_github.latency import add_to_reports, from_api
+from test_envs.tool_github.latency import _get, add_to_reports, from_api
 from test_envs.tools.local_llm import Analysis
 from test_envs.tools.mkdocs_reporter import MarkdownReporter
 from test_envs.tools.result_normalizer import ResultRecord, ResultStore
@@ -42,6 +45,16 @@ class LatencyTests(unittest.TestCase):
         self.assertIn("no free runner", latency(2400, 5, label="ubuntu-latest").reason())
         self.assertIn("installed the Python environment (1 min 30 s)", latency(5, 90).reason())
         self.assertEqual(latency(5, 3).reason(), "No delay.")
+
+    def test_temporary_api_error_is_repeated(self) -> None:
+        answers = [HTTPError("url", 404, "Not Found", None, None), io.BytesIO(b'{"id": 1}')]
+        environment = {"GITHUB_REPOSITORY": "owner/repo", "GH_TOKEN": "token"}
+        with (
+            patch.dict("os.environ", environment),
+            patch("test_envs.tool_github.latency.urlopen", side_effect=answers),
+            patch("test_envs.tool_github.latency.time.sleep"),
+        ):
+            self.assertEqual(_get("runs/1"), {"id": 1})
 
     def test_section_shows_each_stage(self) -> None:
         section = latency(2400, 90, others=1).render()
