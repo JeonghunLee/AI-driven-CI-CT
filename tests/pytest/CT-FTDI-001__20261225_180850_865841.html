@@ -8,7 +8,7 @@
 <meta content="AI-driven continuous testing, architecture, and execution history" name="description"/>
 <link href="../../imgs/logo.jpg" rel="icon"/>
 <meta content="mkdocs-1.6.1, mkdocs-material-9.8.3" name="generator"/>
-<title>CT-USB-001 Test Result - AI-driven CI/CT</title>
+<title>CT-FTDI-001 Test Result - AI-driven CI/CT</title>
 <link href="../../assets/stylesheets/main.57a0d79d.min.css" rel="stylesheet"/>
 <link href="../../assets/stylesheets/palette.fb2fffe2.min.css" rel="stylesheet"/>
 <script src="https://unpkg.com/iframe-worker/shim"></script>
@@ -27,7 +27,7 @@
 <input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
 <label class="md-overlay" for="__drawer"></label>
 <div data-md-component="skip">
-<a class="md-skip" href="#ct-usb-001-test-result">
+<a class="md-skip" href="#ct-ftdi-001-test-result">
           Skip to content
         </a>
 </div>
@@ -51,7 +51,7 @@
 <div class="md-header__topic" data-md-component="header-topic">
 <span class="md-ellipsis">
             
-              CT-USB-001 Test Result
+              CT-FTDI-001 Test Result
             
           </span>
 </div>
@@ -802,7 +802,7 @@
 </div>
 <div class="md-content" data-md-component="content">
 <article class="md-content__inner md-typeset">
-<h1 id="ct-usb-001-test-result">CT-USB-001 Test Result</h1>
+<h1 id="ct-ftdi-001-test-result">CT-FTDI-001 Test Result</h1>
 <p>Go Back to the <a href="index.html">Pytest TEST All Index</a> </p>
 <p><br/> </p>
 <h2 id="test-summary">Test Summary</h2>
@@ -817,7 +817,7 @@
 <tbody>
 <tr>
 <td>Description</td>
-<td>test_usb_bulk_loopback</td>
+<td>Check both FT2232H channels with the loopback inside the chip</td>
 </tr>
 <tr>
 <td>Category</td>
@@ -825,7 +825,15 @@
 </tr>
 <tr>
 <td>Environment</td>
-<td>local</td>
+<td>Self-hosted Runner</td>
+</tr>
+<tr>
+<td>Host OS</td>
+<td>Windows</td>
+</tr>
+<tr>
+<td>Test OS</td>
+<td>Ubuntu (WSL)</td>
 </tr>
 <tr>
 <td>Result</td>
@@ -837,11 +845,11 @@
 </tr>
 <tr>
 <td>Execution date</td>
-<td>2026-10-25T00:40:16.376884+09:00</td>
+<td>2026-12-25T18:08:50.865946+09:00</td>
 </tr>
 <tr>
 <td>Execution ID</td>
-<td>20261025_004016_376705</td>
+<td>20261225_180850_865841</td>
 </tr>
 </tbody>
 </table>
@@ -855,20 +863,24 @@
 </thead>
 <tbody>
 <tr>
-<td>test_os</td>
+<td>host_os</td>
 <td>windows</td>
 </tr>
 <tr>
+<td>test_os</td>
+<td>ubuntu (WSL)</td>
+</tr>
+<tr>
 <td>test_name</td>
-<td>local_01</td>
+<td>jhlee-wsl-01</td>
 </tr>
 <tr>
 <td>test_environment</td>
-<td>local</td>
+<td>self_hosted_runner</td>
 </tr>
 <tr>
 <td>test_request</td>
-<td>local_vscode</td>
+<td>github_issue</td>
 </tr>
 </tbody>
 </table>
@@ -885,7 +897,7 @@
 <tbody>
 <tr>
 <td>Test ID</td>
-<td>CT-USB-001</td>
+<td>CT-FTDI-001</td>
 </tr>
 <tr>
 <td>Category</td>
@@ -893,7 +905,7 @@
 </tr>
 <tr>
 <td>Fixture ID</td>
-<td>FIXTURE-002</td>
+<td>FIXTURE-012</td>
 </tr>
 <tr>
 <td>Fixture mode</td>
@@ -905,18 +917,18 @@
 <table>
 <thead>
 <tr>
-<th>FIXTURE-002</th>
+<th>FIXTURE-012</th>
 <th>Value</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Interface</td>
-<td>USB</td>
+<td>None</td>
 </tr>
 <tr>
 <td>Equipment</td>
-<td>Digilent</td>
+<td>FTDI</td>
 </tr>
 <tr>
 <td>Equipment mode</td>
@@ -940,11 +952,11 @@
 <tbody>
 <tr>
 <td>Commit</td>
-<td>024a39a1b5ac8fc9e2655b0e216ae999de1aede9</td>
+<td>2bca98b04fe6b2b92b4e388f52e6fd3babf9e013</td>
 </tr>
 <tr>
 <td>Branch</td>
-<td>main</td>
+<td>feat/svg-captures</td>
 </tr>
 </tbody>
 </table>
@@ -960,20 +972,12 @@
 </thead>
 <tbody>
 <tr>
-<td>bytes_transferred</td>
-<td>256</td>
+<td>channels</td>
+<td>2</td>
 </tr>
 <tr>
-<td>packet_count</td>
-<td>4</td>
-</tr>
-<tr>
-<td>max_packet_size</td>
-<td>64</td>
-</tr>
-<tr>
-<td>bus_voltage</td>
-<td>5.0</td>
+<td>bytes_per_channel</td>
+<td>1024</td>
 </tr>
 <tr>
 <td>integrity_error</td>
@@ -993,12 +997,8 @@
 </thead>
 <tbody>
 <tr>
-<td>endpoint</td>
-<td>1</td>
-</tr>
-<tr>
-<td>transfer_count</td>
-<td>1</td>
+<td>channel_names</td>
+<td>Mock A, Mock B</td>
 </tr>
 </tbody>
 </table>
@@ -1007,7 +1007,7 @@
 <p><br/></p>
 <ul>
 <li>Path:  <br/>
-  test_reports/results/pytest/test_cases/CT-USB-001</li>
+  test_reports/results/pytest/test_cases/CT-FTDI-001</li>
 </ul>
 <p><br/></p>
 <table>
@@ -1020,11 +1020,11 @@
 <tbody>
 <tr>
 <td>Test log</td>
-<td>20261025_004016_376705_test.log</td>
+<td>20261225_180850_865841_test.log</td>
 </tr>
 <tr>
 <td>Test Result</td>
-<td>20261025_004016_376705_result.json</td>
+<td>20261225_180850_865841_result.json</td>
 </tr>
 </tbody>
 </table>
@@ -1041,7 +1041,7 @@
 <tbody>
 <tr>
 <td>Classification</td>
-<td>passed</td>
+<td>PASS</td>
 </tr>
 <tr>
 <td>Confidence</td>
@@ -1049,11 +1049,11 @@
 </tr>
 <tr>
 <td>Analyzer</td>
-<td>deterministic-fallback</td>
+<td>ollama/qwen2.5:3b</td>
 </tr>
 <tr>
 <td>Status</td>
-<td>disabled</td>
+<td>enabled</td>
 </tr>
 </tbody>
 </table>
@@ -1104,15 +1104,15 @@
 <tbody>
 <tr>
 <td>Summary</td>
-<td>CT-USB-001 passed in 0.001s.</td>
+<td>The test CT-FTDI-001 executed successfully on a Windows host and Ubuntu test environment with a test request from GitHub Issue. The test case checked both FT2232H channels with a loopback inside the chip, and it was marked as PASS. No warnings or errors were reported during the test execution, and the source code was from commit 2bca98b04fe6b2b92b4e388f52e6fd3babf9e013 on branch feat/svg-captures.</td>
 </tr>
 <tr>
 <td>Failure Analysis</td>
-<td>Not applicable</td>
+<td>The test execution was successful with no reported issues. However, there are no logs or errors to analyze for failure analysis.</td>
 </tr>
 <tr>
 <td>Source Review</td>
-<td>Not requested</td>
+<td>The source code was taken from commit 2bca98b04fe6b2b92b4e388f52e6fd3babf9e013 on branch feat/svg-captures. The source diff is empty, indicating no changes compared to the previous commit.</td>
 </tr>
 <tr>
 <td>Warnings</td>
@@ -1120,7 +1120,7 @@
 </tr>
 <tr>
 <td>Recommendations</td>
-<td>No action required.</td>
+<td>No recommendations are needed based on the test result as the test execution was successful with no issues.</td>
 </tr>
 </tbody>
 </table>
