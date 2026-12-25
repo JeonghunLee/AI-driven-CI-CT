@@ -8,7 +8,7 @@
 <meta content="AI-driven continuous testing, architecture, and execution history" name="description"/>
 <link href="../../imgs/logo.jpg" rel="icon"/>
 <meta content="mkdocs-1.6.1, mkdocs-material-9.8.3" name="generator"/>
-<title>CT-NETWORK-001 Test Result - AI-driven CI/CT</title>
+<title>CT-DIGILENT-001 Test Result - AI-driven CI/CT</title>
 <link href="../../assets/stylesheets/main.57a0d79d.min.css" rel="stylesheet"/>
 <link href="../../assets/stylesheets/palette.fb2fffe2.min.css" rel="stylesheet"/>
 <script src="https://unpkg.com/iframe-worker/shim"></script>
@@ -27,7 +27,7 @@
 <input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
 <label class="md-overlay" for="__drawer"></label>
 <div data-md-component="skip">
-<a class="md-skip" href="#ct-network-001-test-result">
+<a class="md-skip" href="#ct-digilent-001-test-result">
           Skip to content
         </a>
 </div>
@@ -51,7 +51,7 @@
 <div class="md-header__topic" data-md-component="header-topic">
 <span class="md-ellipsis">
             
-              CT-NETWORK-001 Test Result
+              CT-DIGILENT-001 Test Result
             
           </span>
 </div>
@@ -744,6 +744,15 @@
 </a>
 </li>
 <li class="md-nav__item">
+<a class="md-nav__link" href="#sub-test-result">
+<span class="md-ellipsis">
+      
+        Sub Test Result
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="#logs">
 <span class="md-ellipsis">
       
@@ -802,7 +811,7 @@
 </div>
 <div class="md-content" data-md-component="content">
 <article class="md-content__inner md-typeset">
-<h1 id="ct-network-001-test-result">CT-NETWORK-001 Test Result</h1>
+<h1 id="ct-digilent-001-test-result">CT-DIGILENT-001 Test Result</h1>
 <p>Go Back to the <a href="index.html">Pytest TEST All Index</a> </p>
 <p><br/> </p>
 <h2 id="test-summary">Test Summary</h2>
@@ -817,15 +826,15 @@
 <tbody>
 <tr>
 <td>Description</td>
-<td>test_network_packet_loopback</td>
+<td>Read the USB supply and temperature of the Digilent device</td>
 </tr>
 <tr>
 <td>Category</td>
-<td>communication</td>
+<td>functional</td>
 </tr>
 <tr>
 <td>Environment</td>
-<td>local</td>
+<td>github_local_runner</td>
 </tr>
 <tr>
 <td>Result</td>
@@ -833,15 +842,15 @@
 </tr>
 <tr>
 <td>Execution time</td>
-<td>0.001 seconds</td>
+<td>1.018 seconds</td>
 </tr>
 <tr>
 <td>Execution date</td>
-<td>2026-10-24T20:23:20.099691+09:00</td>
+<td>2026-12-25T18:02:41.887643+09:00</td>
 </tr>
 <tr>
 <td>Execution ID</td>
-<td>20261024_202320_099505</td>
+<td>20261225_180241_886572</td>
 </tr>
 </tbody>
 </table>
@@ -855,20 +864,24 @@
 </thead>
 <tbody>
 <tr>
+<td>host_os</td>
+<td>windows</td>
+</tr>
+<tr>
 <td>test_os</td>
 <td>windows</td>
 </tr>
 <tr>
 <td>test_name</td>
-<td>local_01</td>
+<td>jhlee-hw-01</td>
 </tr>
 <tr>
 <td>test_environment</td>
-<td>local</td>
+<td>self_hosted_runner</td>
 </tr>
 <tr>
 <td>test_request</td>
-<td>local_vscode</td>
+<td>github_issue</td>
 </tr>
 </tbody>
 </table>
@@ -885,19 +898,19 @@
 <tbody>
 <tr>
 <td>Test ID</td>
-<td>CT-NETWORK-001</td>
+<td>CT-DIGILENT-001</td>
 </tr>
 <tr>
 <td>Category</td>
-<td>communication</td>
+<td>functional</td>
 </tr>
 <tr>
 <td>Fixture ID</td>
-<td>FIXTURE-003</td>
+<td>FIXTURE-011</td>
 </tr>
 <tr>
 <td>Fixture mode</td>
-<td>mock</td>
+<td>hil</td>
 </tr>
 </tbody>
 </table>
@@ -905,26 +918,26 @@
 <table>
 <thead>
 <tr>
-<th>FIXTURE-003</th>
+<th>FIXTURE-011</th>
 <th>Value</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Interface</td>
-<td>Network</td>
-</tr>
-<tr>
-<td>Equipment</td>
 <td>None</td>
 </tr>
 <tr>
+<td>Equipment</td>
+<td>Digilent</td>
+</tr>
+<tr>
 <td>Equipment mode</td>
-<td>none</td>
+<td>hil</td>
 </tr>
 <tr>
 <td>Interface mode</td>
-<td>mock</td>
+<td>hil</td>
 </tr>
 </tbody>
 </table>
@@ -940,11 +953,11 @@
 <tbody>
 <tr>
 <td>Commit</td>
-<td>1bb917fcd0f0b09178f60f2a2c405c14a1f58dc2</td>
+<td>c9e2f7780c1641b21145811b29dd2622e7bf1626</td>
 </tr>
 <tr>
 <td>Branch</td>
-<td>main</td>
+<td>feat/svg-captures</td>
 </tr>
 </tbody>
 </table>
@@ -960,20 +973,16 @@
 </thead>
 <tbody>
 <tr>
-<td>bytes_transferred</td>
-<td>33</td>
+<td>usb_voltage</td>
+<td>5.130000000000001</td>
 </tr>
 <tr>
-<td>packet_count</td>
-<td>1</td>
+<td>usb_current</td>
+<td>0.30446769230769233</td>
 </tr>
 <tr>
-<td>latency_ms</td>
-<td>1.25</td>
-</tr>
-<tr>
-<td>integrity_error</td>
-<td>0.0</td>
+<td>temperature</td>
+<td>47.0</td>
 </tr>
 </tbody>
 </table>
@@ -989,21 +998,46 @@
 </thead>
 <tbody>
 <tr>
-<td>host</td>
-<td>127.0.0.1</td>
+<td>device</td>
+<td>Analog Discovery 2</td>
 </tr>
 <tr>
-<td>port</td>
-<td>9000</td>
+<td>samples</td>
+<td>20</td>
 </tr>
 </tbody>
 </table>
+<p><br/></p>
+<h3 id="sub-test-result">Sub Test Result</h3>
+<p><br/></p>
+<table>
+<thead>
+<tr>
+<th>Sub test</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>USB voltage</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Temperature</td>
+<td>PASS</td>
+</tr>
+</tbody>
+</table>
+<p><strong>USB voltage</strong></p>
+<p><img alt="USB voltage" src="20261225_180241_886572_usb_voltage.svg"/></p>
+<p><strong>Temperature</strong></p>
+<p><img alt="Temperature" src="20261225_180241_886572_temperature.svg"/></p>
 <p><br/></p>
 <h3 id="logs">Logs</h3>
 <p><br/></p>
 <ul>
 <li>Path:  <br/>
-  test_reports/results/pytest/test_cases/CT-NETWORK-001</li>
+  test_reports/results/pytest/test_cases/CT-DIGILENT-001</li>
 </ul>
 <p><br/></p>
 <table>
@@ -1016,11 +1050,11 @@
 <tbody>
 <tr>
 <td>Test log</td>
-<td>20261024_202320_099505_test.log</td>
+<td>20261225_180241_886572_test.log</td>
 </tr>
 <tr>
 <td>Test Result</td>
-<td>20261024_202320_099505_result.json</td>
+<td>20261225_180241_886572_result.json</td>
 </tr>
 </tbody>
 </table>
@@ -1037,19 +1071,19 @@
 <tbody>
 <tr>
 <td>Classification</td>
-<td>passed</td>
+<td>functional</td>
 </tr>
 <tr>
 <td>Confidence</td>
-<td>1.00</td>
+<td>0.95</td>
 </tr>
 <tr>
 <td>Analyzer</td>
-<td>deterministic-fallback</td>
+<td>ollama/deepseek-r1:7b</td>
 </tr>
 <tr>
 <td>Status</td>
-<td>disabled</td>
+<td>enabled</td>
 </tr>
 </tbody>
 </table>
@@ -1079,7 +1113,7 @@
 </tr>
 <tr>
 <td><strong>Warnings</strong></td>
-<td>0</td>
+<td>1</td>
 </tr>
 <tr>
 <td><strong>Needs Escalation</strong></td>
@@ -1100,23 +1134,23 @@
 <tbody>
 <tr>
 <td>Summary</td>
-<td>CT-NETWORK-001 passed in 0.001s.</td>
+<td>The test was executed successfully in Hilbert mode, but the fixture configuration is marked as mock. The test only validates USB voltage, current, and temperature.</td>
 </tr>
 <tr>
 <td>Failure Analysis</td>
-<td>Not applicable</td>
+<td>The test completed successfully, so no failures were analyzed.</td>
 </tr>
 <tr>
 <td>Source Review</td>
-<td>Not requested</td>
+<td>No source changes or additional information was provided for analysis.</td>
 </tr>
 <tr>
 <td>Warnings</td>
-<td>None</td>
+<td>The fixture is configured as 'mock' but the test was run in Hilbert mode. This inconsistency should be resolved to ensure accurate test results.</td>
 </tr>
 <tr>
 <td>Recommendations</td>
-<td>No action required.</td>
+<td>1. Switch the fixture configuration to Hilbert mode to align with the test environment. 2. Add additional test cases to validate more functionalities of the Digilent device.</td>
 </tr>
 </tbody>
 </table>
