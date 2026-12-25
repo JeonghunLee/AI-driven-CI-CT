@@ -204,6 +204,8 @@ jobs:
     needs: request
     runs-on: ${{ fromJSON(needs.request.outputs.runner_labels) }}
     timeout-minutes: 60
+    outputs:
+      result_found: ${{ steps.result.outputs.found }}
     env:
       REQUEST_KIND: ${{ needs.request.outputs.request_kind }}
       REQUESTED_TEST_ENVIRONMENT: ${{ needs.request.outputs.execution_host }}
@@ -378,17 +380,6 @@ jobs:
         run: |
           & $env:VENV_PYTHON -m test_envs.tools.pandoc_reporter --latest --format docx
 
-      - name: Update Issue with test result
-        if: always() && env.ISSUE_NUMBER != '' && steps.result.outputs.found == 'true'
-        shell: pwsh
-        env:
-          GH_TOKEN: ${{ github.token }}
-          RESULT_PATH: ${{ steps.result.outputs.path }}
-        run: |
-          & $env:VENV_PYTHON -m test_envs.tool_github.github_reporter `
-            --result-path $env:RESULT_PATH `
-            --issue $env:ISSUE_NUMBER
-
       - name: Update Issue when no result was captured
         if: always() && env.REQUEST_KIND == 'test' && env.ISSUE_NUMBER != '' && steps.result.outputs.found != 'true'
         shell: pwsh
@@ -436,3 +427,77 @@ jobs:
             docs/tests/unittest/
             .coverage
             htmlcov/
+
+  # Write permission stays on a GitHub-hosted runner; the test job only reads the repository.
+  publish:
+    name: Publish result to the site and the Issue
+    needs: [request, test]
+    if: always() && needs.test.outputs.result_found == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      issues: write
+    env:
+      ISSUE_NUMBER: ${{ github.event.issue.number || inputs.issue_number }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - name: Checkout publishing tools
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install -r requirements.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+      - name: Download test evidence
+        id: evidence
+        continue-on-error: true
+        uses: actions/download-artifact@v7
+        with:
+          name: test-request-${{ github.run_id }}
+          path: evidence
+
+      - name: Save result on the ct-results branch
+        id: publish
+        if: steps.evidence.outcome == 'success' && needs.request.outputs.report_mkdocs == 'true'
+        continue-on-error: true
+        run: python -m test_envs.tool_github.result_site publish --reports-root evidence/test_reports
+
+      - name: Deploy the latest documentation release with the results
+        id: deploy
+        if: steps.publish.outcome == 'success'
+        continue-on-error: true
+        run: |
+          tag=$(git tag --list 'v*' --sort=-v:refname | head -n 1)
+          python -m test_envs.tool_github.result_site deploy --docs-ref "$tag"
+
+      - name: Update Issue with test result
+        if: always() && env.ISSUE_NUMBER != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULTS_COMMIT: ${{ steps.publish.outputs.commit }}
+        run: |
+          if [ "${{ steps.evidence.outcome }}" = "success" ]; then
+            python -m test_envs.tool_github.github_reporter --latest \
+              --reports-root evidence/test_reports \
+              --results-commit "$RESULTS_COMMIT" \
+              --issue "$ISSUE_NUMBER"
+          else
+            python -m test_envs.tool_github.github_reporter \
+              --message "The test ended, but its result could not be downloaded. Review the workflow run: $RUN_URL" \
+              --issue "$ISSUE_NUMBER"
+          fi
+
+      - name: Report a failed publication
+        if: steps.publish.outcome == 'failure' || steps.deploy.outcome == 'failure'
+        run: exit 1

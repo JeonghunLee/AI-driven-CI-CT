@@ -2,6 +2,7 @@ import pytest
 
 from test_programs.pytest.conftest import CTResultRecorder
 from test_programs.pytest.fixtures.fixture_011_digilent import Fixture011, fixture_011
+from test_programs.pytest.test_equipments.digilent.captures import logic_svg
 
 
 @pytest.mark.ct(
@@ -16,5 +17,6 @@ def test_digilent_logic(fixture_011: Fixture011, ct_result: CTResultRecorder) ->
     capture = fixture_011.digilent.capture_logic(samples=4096)
     ct_result.metrics.update({"samples": len(capture.words), "sample_rate": capture.sample_rate})
     ct_result.statistics.update({"last_word": f"0x{capture.words[-1]:04X}"})
-    assert len(capture.words) == 4096
-    assert capture.sample_rate == pytest.approx(1e6, rel=0.01)
+    with ct_result.sub_test("Digital inputs", logic_svg(capture, "Digital inputs DIO 0 to 15", range(16))):
+        assert len(capture.words) == 4096
+        assert capture.sample_rate == pytest.approx(1e6, rel=0.01)

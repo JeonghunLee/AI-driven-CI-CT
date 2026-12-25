@@ -2,6 +2,7 @@ import pytest
 
 from test_programs.pytest.conftest import CTResultRecorder
 from test_programs.pytest.fixtures.fixture_011_digilent import Fixture011, fixture_011
+from test_programs.pytest.test_equipments.digilent.captures import scope_svg, spectrum_svg
 
 
 @pytest.mark.ct(
@@ -18,7 +19,9 @@ def test_digilent_spectrum(fixture_011: Fixture011, ct_result: CTResultRecorder)
     level = capture.level(0, 1_000)
     ct_result.metrics["level_v"] = level
     ct_result.statistics.update({"wiring": "W1 to 1+, GND to 1-"})
-    assert level == pytest.approx(1.0, rel=0.1)
+    with ct_result.sub_test("Level at 1 kHz", spectrum_svg(capture, "Spectrum of W1, 1 kHz sine wave")):
+        assert level == pytest.approx(1.0, rel=0.1)
     distortion = capture.distortion(0, 1_000)
     ct_result.metrics["distortion"] = distortion
-    assert distortion < 0.02
+    with ct_result.sub_test("Distortion", scope_svg(capture, "W1 sine wave, 1 kHz, 1 V", (0,))):
+        assert distortion < 0.02

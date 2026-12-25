@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import re
+import shutil
 from pathlib import Path, PurePosixPath
 from typing import Any
 
@@ -46,6 +47,34 @@ def _table(values: dict[str, Any]) -> str:
     return f"| Item | Value |\n|---|---|\n{rows or '| - | None |'}"
 
 
+def _capture_names(result: ResultRecord) -> list[str]:
+    return [str(item["capture"]) for item in result.sub_results if item.get("capture")]
+
+
+def _sub_results(result: ResultRecord) -> str:
+    if not result.sub_results:
+        return ""
+    rows = "\n".join(f"| {_safe(item['name'])} | {_safe(item['status'])} |" for item in result.sub_results)
+    captures = "\n\n".join(
+        f"**{_safe(item['name'])}**\n\n![{_safe(item['name'])}](./{item['capture']})"
+        for item in result.sub_results
+        if item.get("capture")
+    )
+    return f"""### Sub Test Result
+
+<br/>
+
+| Sub test | Result |
+|---|---|
+{rows}
+
+{captures}
+
+<br/>
+
+"""
+
+
 def _named_table(name: Any, values: dict[str, Any]) -> str:
     rows = "\n".join(f"| {_safe(key)} | {_safe(value)} |" for key, value in values.items())
     return f"| {_safe(name)} | Value |\n|---|---|\n{rows or '| - | None |'}"
@@ -78,6 +107,40 @@ def _warning_severity(warning_count: int) -> str:
 #            - CT-UART-001.md , CT-USB-001.md , CT-NETWORK-001.md,                               
 #       B. docs/tests/unittest/index.md
 #
+def _table_values(path: Path) -> dict[str, str]:
+    """Read the first value of each `| Item | Value |` row of a published report."""
+    values: dict[str, str] = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        cells = [cell.strip() for cell in line.split("|")]
+        if len(cells) == 4 and cells[1]:
+            values.setdefault(cells[1], cells[2])
+    return values
+
+
+def _record_from_page(test_id: str, execution_id: str, path: Path) -> ResultRecord:
+    """Restore the index fields from a report whose result JSON is not on this computer."""
+    values = _table_values(path)
+    mode = values.get("Fixture mode", "none")
+    status = values.get("Result", "ERROR")
+    try:
+        duration = float(values.get("Execution time", "0").split()[0])
+    except (IndexError, ValueError):
+        duration = 0.0
+    return ResultRecord(
+        test_id=test_id,
+        status=status if status in {"PASS", "FAIL", "ERROR", "SKIP"} else "ERROR",
+        category=values.get("Category", "unknown"),
+        duration=duration,
+        environment=values.get("Environment", "unknown"),
+        test_mode=mode if mode in {"mock", "hil"} else "none",
+        commit=values.get("Commit", "unknown"),
+        branch=values.get("Branch", "unknown"),
+        execution_id=execution_id,
+        timestamp=values.get("Execution date", "unknown"),
+        test_envs={},
+    )
+
+
 class MarkdownReporter:
     """Create the canonical human-readable report and optionally publish it to MkDocs."""
 
@@ -103,6 +166,10 @@ class MarkdownReporter:
         destination.write_text(
             self.render(result, analysis, important_logs, escalation_required), encoding="utf-8"
         )
+        for name in _capture_names(result):
+            source = self.store.report_dir(result) / name
+            if source.is_file():
+                shutil.copyfile(source, destination.parent / name)
         if publish_docs:
             self.publish(destination, result)
         return destination
@@ -119,6 +186,8 @@ class MarkdownReporter:
         latest_target = target_dir / f"{result.test_id}.md"
 
         canonical_dir = self.store.root / "markdown" / "pytest" / "test_cases" / result.test_id
+        for capture in canonical_dir.glob("*.svg"):
+            shutil.copyfile(capture, target_dir / capture.name)
         for canonical in canonical_dir.glob("*_result.md"):
             execution_id = canonical.stem.removesuffix("_result")
             (target_dir / f"{result.test_id}__{execution_id}.md").write_text(
@@ -139,11 +208,34 @@ class MarkdownReporter:
         self.update_indexes()
         return target_dir / f"{result.test_id}__{result.execution_id}.md"
 
+    def refresh(self) -> None:
+        """Rebuild the history of each TEST ID and the indexes from the published reports."""
+        target_dir = self.docs_root / "tests" / "pytest"
+        for test_id in sorted({path.stem.split("__", 1)[0] for path in target_dir.glob("*__*.md")}):
+            (target_dir / f"{test_id}.md").write_text(
+                f"{self.render_history(test_id, target_dir)}\n", encoding="utf-8"
+            )
+        self.update_indexes()
+
+    def _published_records(self, test_id: str, target_dir: Path) -> list[ResultRecord]:
+        """Return one record for each published report, from the result JSON when it exists."""
+        stored: dict[str, ResultRecord] = {}
+        for path in self.store.result_paths(test_id):
+            try:
+                record = self.store.load(path)
+            except (ValueError, TypeError):
+                continue
+            stored[record.execution_id] = record
+        records = []
+        for path in sorted(target_dir.glob(f"{test_id}__*.md")):
+            execution_id = path.stem.split("__", 1)[1]
+            records.append(stored.get(execution_id) or _record_from_page(test_id, execution_id, path))
+        return records
+
     def update_indexes(self) -> tuple[Path, Path]:
         test_root = self.docs_root / "tests"
         ct_rows: list[str] = []
         ct_execution_rows: list[tuple[str, str, str, str]] = []
-        execution_categories: dict[tuple[str, str], str] = {}
         unit_execution_rows: list[tuple[str, str, int, int, int, str, str]] = []
         unittest_dir = test_root / "unittest"
         seen_unit_executions: set[str] = set()
@@ -152,7 +244,6 @@ class MarkdownReporter:
                 stored_result = self.store.load(result_path)
             except (ValueError, TypeError):
                 continue
-            execution_categories[(stored_result.test_id, stored_result.execution_id)] = stored_result.category
             if stored_result.category.lower() == "unit":
                 link = f"{stored_result.execution_id}.md"
                 if stored_result.execution_id in seen_unit_executions or not (unittest_dir / link).is_file():
@@ -174,21 +265,32 @@ class MarkdownReporter:
         pytest_dir = test_root / "pytest"
         pytest_dir.mkdir(parents=True, exist_ok=True)
         unittest_dir.mkdir(parents=True, exist_ok=True)
+        for path in unittest_dir.glob("*.md"):
+            if path.name == "index.md" or path.stem in seen_unit_executions:
+                continue
+            values = _table_values(path)
+            try:
+                total, passed, failed, errors = (
+                    int(values[key]) for key in ("Total", "Passed", "Failed", "Errors")
+                )
+            except (KeyError, ValueError):
+                continue
+            unit_execution_rows.append(
+                (path.stem, values.get("Pass", "-"), total, passed, failed + errors, path.name, values.get("Latest", "-"))
+            )
         for path in sorted(pytest_dir.glob("*.md")):
             if path.name == "index.md":
                 continue
             link = path.name
             if "__" in path.stem:
-                test_id, execution_id = path.stem.split("__", 1)
-                category = execution_categories.get((test_id, execution_id), "unknown")
-                ct_execution_rows.append((execution_id, category, test_id, link))
                 continue
             test_id = path.stem
-            count = len(list(pytest_dir.glob(f"{test_id}__*.md")))
-            result_paths = self.store.result_paths(test_id)
-            latest_result = (
-                self.store.load(max(result_paths, key=lambda item: item.name)) if result_paths else None
-            )
+            published = self._published_records(test_id, pytest_dir)
+            count = len(published)
+            ct_execution_rows += [
+                (item.execution_id, item.category, test_id, f"{test_id}__{item.execution_id}.md") for item in published
+            ]
+            latest_result = max(published, key=lambda item: execution_sort_key(item.execution_id), default=None)
             mode = latest_result.test_mode if latest_result else "unknown"
             category = latest_result.category if latest_result else "unknown"
             latest_date = latest_result.timestamp.partition("T")[0] if latest_result else "unknown"
@@ -295,17 +397,10 @@ Unittest Function Count : Tests
 #       - CT-UART-001.md , CT-USB-001.md , CT-NETWORK-001.md,          
 #
     def render_history(self, test_id: str, target_dir: Path) -> str:
-        records: list[ResultRecord] = []
-        for path in self.store.result_paths(test_id):
-            try:
-                records.append(self.store.load(path))
-            except (ValueError, TypeError):
-                continue
+        records = self._published_records(test_id, target_dir)
         rows: dict[str, str] = {}
         for item in sorted(records, key=lambda value: value.timestamp, reverse=True):
             execution_file = f"{test_id}__{item.execution_id}.md"
-            if not (target_dir / execution_file).is_file():
-                continue
             date, separator, time = item.timestamp.partition("T")
             if not separator:
                 date, time = item.timestamp, "unknown"
@@ -479,7 +574,7 @@ Go Back to the [Pytest TEST All Index](./index.md)
 
 <br/>
 
-### Logs
+{_sub_results(result)}### Logs
 
 <br/>
 

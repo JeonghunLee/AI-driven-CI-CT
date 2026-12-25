@@ -24,6 +24,7 @@ _PYTEST = PurePosixPath("tests/pytest")
 _UNITTEST = PurePosixPath("tests/unittest")
 _RESULT_FOLDERS = {_PYTEST, _UNITTEST}
 _EXECUTION_ID = re.compile(r"\d{8}[-_]\d{6}(?:_\d{6})*")
+_GITHUB_REQUEST = re.compile(r"^\| test_request \| github_issue \|", re.MULTILINE)
 _REPORT_LINK = re.compile(r"\]\(([^()]+\.md)\)")
 
 
@@ -55,7 +56,9 @@ def on_files(files: Files, *, config: MkDocsConfig) -> Files:
     for entries in executions.values():
         entries.sort(key=lambda entry: (entry[0], entry[1].src_uri), reverse=True)
         for _, file in entries[RECENT_EXECUTION_LIMIT:]:
-            files.remove(file)
+            # An Issue comment links to its result page, so that page stays on the site.
+            if not _GITHUB_REQUEST.search(file.content_string):
+                files.remove(file)
     return files
 
 

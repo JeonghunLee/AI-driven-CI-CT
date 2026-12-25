@@ -1,5 +1,6 @@
 import pytest
 
+from test_envs.tools.capture_svg import line_chart
 from test_programs.pytest.conftest import CTResultRecorder
 from test_programs.pytest.fixtures.fixture_011_digilent import Fixture011, fixture_011
 
@@ -13,13 +14,19 @@ from test_programs.pytest.fixtures.fixture_011_digilent import Fixture011, fixtu
     test_prompt="",
 )
 def test_digilent_network(fixture_011: Fixture011, ct_result: CTResultRecorder) -> None:
+    frequencies = (100, 1_000, 10_000, 100_000)
     ct_result.statistics.update({"wiring": "W1 to 1+ and 2+, GND to 1- and 2-"})
-    for frequency in (100, 1_000, 10_000, 100_000):
+    levels = []
+    for frequency in frequencies:
         fixture_011.digilent.start_wave(frequency=frequency, amplitude=1.0)
         capture = fixture_011.digilent.capture_scope(samples=8_000, sample_rate=frequency * 500)
-        level = capture.level(0, frequency)
-        ct_result.metrics[f"level_{frequency}hz_v"] = level
-        assert level == pytest.approx(1.0, rel=0.1)
-        gain = capture.level(1, frequency) / level
-        ct_result.metrics[f"gain_{frequency}hz"] = gain
-        assert gain == pytest.approx(1.0, abs=0.05)
+        levels.append([capture.level(channel, frequency) for channel in (0, 1)])
+        ct_result.metrics[f"level_{frequency}hz_v"] = levels[-1][0]
+    series = [(f"Channel {channel + 1}", frequencies, [level[channel] for level in levels]) for channel in (0, 1)]
+    svg = line_chart("Frequency response", "Frequency (Hz)", "Level (V)", series, log_x=True)
+    with ct_result.sub_test("Input level", svg):
+        assert [level[0] for level in levels] == pytest.approx([1.0] * len(levels), rel=0.1)
+    with ct_result.sub_test("Flat gain"):
+        for frequency, (first, second) in zip(frequencies, levels, strict=True):
+            ct_result.metrics[f"gain_{frequency}hz"] = second / first
+            assert second / first == pytest.approx(1.0, abs=0.05), f"{frequency} Hz"

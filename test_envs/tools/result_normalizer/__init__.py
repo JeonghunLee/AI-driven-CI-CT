@@ -131,6 +131,7 @@ class ResultRecord:
     statistics: Mapping[str, Any] = field(default_factory=dict)
     logs: Mapping[str, str] = field(default_factory=lambda: {"main": "test.log"})
     test_functions: tuple[Mapping[str, Any], ...] = ()
+    sub_results: tuple[Mapping[str, Any], ...] = ()
 
     def __post_init__(self) -> None:
         self.status = self.status.upper()
@@ -205,6 +206,7 @@ class ResultRecord:
                 "timestamp": self.timestamp,
                 "metrics": dict(self.metrics),
                 "statistics": dict(self.statistics),
+                "sub_results": [dict(item) for item in self.sub_results],
                 "logs": dict(self.logs),
             },
         }
@@ -260,7 +262,7 @@ class ResultStore:
         self.root = Path(root)
 
     def save(self, record: ResultRecord) -> Path:
-        report_dir = self._report_dir(record)
+        report_dir = self.report_dir(record)
         report_dir.mkdir(parents=True, exist_ok=True)
         log_suffix = "result" if record.category.lower() == "unit" else "test"
         record.logs = {"main": f"{record.execution_id}_{log_suffix}.log"}
@@ -291,7 +293,7 @@ class ResultStore:
         paths = pytest_paths + unit_paths + legacy_unit_paths
         return list(dict.fromkeys(paths))
 
-    def _report_dir(self, record: ResultRecord) -> Path:
+    def report_dir(self, record: ResultRecord) -> Path:
         if record.category.lower() == "unit":
             return self.root / "results" / "unittest"
         return self.root / "results" / "pytest" / "test_cases" / record.test_id

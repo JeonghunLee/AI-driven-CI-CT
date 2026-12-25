@@ -3,6 +3,9 @@ from __future__ import annotations
 import os
 import importlib
 import pkgutil
+import re
+from collections.abc import Iterator
+from contextlib import contextmanager
 from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
@@ -142,6 +145,27 @@ def pytest_collection_modifyitems(config: pytest.Config, items: list[pytest.Item
 class CTResultRecorder:
     metrics: dict[str, Any] = field(default_factory=dict)
     statistics: dict[str, Any] = field(default_factory=dict)
+    sub_tests: list[dict[str, str]] = field(default_factory=list)
+
+    @contextmanager
+    def sub_test(self, name: str, capture: str = "") -> Iterator[None]:
+        """Record the checks in this block as one sub test, with an optional SVG capture."""
+        entry = {"name": name, "status": "FAIL", "svg": capture}
+        self.sub_tests.append(entry)
+        yield
+        entry["status"] = "PASS"
+
+    def save_captures(self, directory: Path, execution_id: str) -> tuple[dict[str, str], ...]:
+        directory.mkdir(parents=True, exist_ok=True)
+        results = []
+        for entry in self.sub_tests:
+            file_name = ""
+            if entry["svg"]:
+                slug = re.sub(r"[^a-z0-9]+", "_", entry["name"].lower()).strip("_")
+                file_name = f"{execution_id}_{slug}.svg"
+                (directory / file_name).write_text(entry["svg"], encoding="utf-8")
+            results.append({"name": entry["name"], "status": entry["status"], "capture": file_name})
+        return tuple(results)
 
 
 @pytest.hookimpl(tryfirst=True, hookwrapper=True)
@@ -188,6 +212,7 @@ def ct_result(request: pytest.FixtureRequest) -> CTResultRecorder:
         statistics=recorder.statistics,
     )
     store = ResultStore()
+    result.sub_results = recorder.save_captures(store.report_dir(result), result.execution_id)
     result_path = store.save(result)
     report_dir = result_path.parent
     detail = str(report.longrepr) if report is not None and report.failed else ""

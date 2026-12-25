@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 from pathlib import Path
 from typing import Any
 from urllib.request import Request, urlopen
@@ -33,6 +34,44 @@ def load_markdown_report(result: ResultRecord, root: str | Path = "test_reports/
     if not path.is_file():
         raise FileNotFoundError(f"Canonical Markdown report does not exist: {path}")
     return path.read_text(encoding="utf-8")
+
+
+def capture_names(result: ResultRecord) -> list[str]:
+    return [Path(str(item["capture"])).name for item in result.sub_results if item.get("capture")]
+
+
+def page_name(result: ResultRecord) -> str:
+    """Return the MkDocs source path of one result, relative to docs/tests."""
+    if result.category.lower() == "unit":
+        return f"unittest/{result.execution_id}.md"
+    return f"pytest/{result.test_id}__{result.execution_id}.md"
+
+
+def site_url(repository: str) -> str:
+    owner, _, name = repository.partition("/")
+    return f"https://{owner.lower()}.github.io/{name}"
+
+
+def with_absolute_links(report: str, result: ResultRecord, repository: str, results_commit: str = "") -> str:
+    """Replace the relative MkDocs links, which do not work in an Issue comment.
+
+    `results_commit` is the commit on the results branch that holds the report and its captures.
+    """
+    page = page_name(result)
+    folder = page.partition("/")[0]
+    tests_url = f"{site_url(repository)}/tests"
+    report = report.replace("](./index.md)", f"]({tests_url}/{folder}/index.html)")
+    for name in capture_names(result):
+        if results_commit:
+            url = f"https://raw.githubusercontent.com/{repository}/{results_commit}/docs/tests/{folder}/{name}"
+            report = report.replace(f"](./{name})", f"]({url})")
+        else:
+            report = re.sub(rf"!\[[^]]*\]\(\./{re.escape(name)}\)", f"`{name}` is in the workflow artifact.", report)
+    if results_commit:
+        link = f"[Open this result on the documentation site]({tests_url}/{page.removesuffix('.md')}.html)"
+        title, separator, rest = report.partition("\n")
+        report = f"{title}\n\n**{link}**\n{separator}{rest}"
+    return report
 
 
 def render_environment_comment(
@@ -185,6 +224,9 @@ def post_comment(issue: int, body: str, repository: str | None = None, token: st
 
 
 __all__ = [
+    "capture_names",
+    "page_name",
+    "with_absolute_links",
     "load_markdown_report",
     "markdown_report_path",
     "post_comment",

@@ -2,6 +2,7 @@ import pytest
 
 from test_programs.pytest.conftest import CTResultRecorder
 from test_programs.pytest.fixtures.fixture_011_digilent import Fixture011, fixture_011
+from test_programs.pytest.test_equipments.digilent.captures import scope_svg
 
 
 @pytest.mark.ct(
@@ -17,6 +18,8 @@ def test_digilent_shapes(fixture_011: Fixture011, ct_result: CTResultRecorder) -
     ct_result.statistics.update({"wiring": "W1 to 1+, GND to 1-"})
     for shape, rms in expected.items():
         fixture_011.digilent.start_wave(frequency=1_000, amplitude=1.0, shape=shape)
-        measured = fixture_011.digilent.capture_scope(samples=8_000).voltage(0).ac_rms
+        capture = fixture_011.digilent.capture_scope(samples=8_000)
+        measured = capture.voltage(0).ac_rms
         ct_result.metrics[f"{shape}_rms_v"] = measured
-        assert measured == pytest.approx(rms, rel=0.05), shape
+        with ct_result.sub_test(shape.capitalize(), scope_svg(capture, f"W1 {shape} wave, 1 kHz, 1 V", (0,))):
+            assert measured == pytest.approx(rms, rel=0.05), shape
