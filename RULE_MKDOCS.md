@@ -158,6 +158,8 @@ Use the general diagram by default. Use the functional diagram only when the gro
 | Color nodes with the shared classes below, not with new colors | `class START entry` |
 | In an architecture diagram, wrap everything that runs in one `Execution Host` group with a solid border, and name the hosts and operating systems; a general diagram may use this one group | `subgraph Host["Execution Host"]` + `style Host fill:#ffffff00,stroke:#343a40,stroke-width:3px` |
 | Show the simulated and the real target separately: `DUT (Mock)` inside `Execution Host`, `DUT (HIL)` outside it | `subgraph Target["DUT (HIL)"]` |
+| Draw all lines right-angled. The site does this by default, so a diagram in `docs/` needs no setting | `curve: "step"` in `docs/javascripts/mermaid-init.js` |
+| GitHub does not read the site setting; in `README.md`, `AGENTS.md`, and copies of their diagram, set `curve: step` at the top | See below |
 | Do not use `layout: elk`; this site does not load ELK | — |
 | Dark mode draws diagrams on a light panel, so the shared colors stay readable; do not add dark variants | `docs/stylesheets/5_mermaid.css` |
 
@@ -192,11 +194,10 @@ flowchart LR
 | Give each group a dashed border and a transparent fill (`11`) in the color of its nodes | `style Target fill:#7048e811,…` |
 | Connect a line to the group when it is for all of its nodes, so it does not cross the title | `PIPE --> Target` |
 | Use `focus` only for the one to three key nodes | `class PIPE focus` |
-| Use right-angled lines when the diagram has many groups; set `curve: step` at the top | See below |
 | Set `direction TB` in a group to keep its unlinked nodes side by side | `subgraph Entry["Entry Points"]` + `direction TB` |
 | Label a line only when its meaning is not clear; use a dotted line for a physical connection such as power | `-.->\|power / measure\|` |
 
-For a complex architecture, start the diagram with this block. It needs no ELK; `README.md` has a full example.
+For a diagram shown on GitHub, start with this block. It needs no ELK; `README.md` has a full example.
 
 ```text
 ---
