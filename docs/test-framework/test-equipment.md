@@ -330,6 +330,37 @@ flowchart LR
     | [ESP32 OpenOCD 설정 과 VS Code 설정](https://ahyuo79.blogspot.com/2021/08/esp32-openocd-gdb-on-window.html) | OpenOCD debugging from VS Code on Windows |
     | [Raspberry-Pi3 관련프로젝트 및 OpenOCD 자료수집](https://ahyuo79.blogspot.com/2018/04/raspberry-pi3-test.html) | JTAG and OpenOCD references |
 
+#### FTDI FIFO for FPGA and CPLD (Planned)
+
+<br/>
+
+!!! tip "Planned: parallel data link"
+    Not implemented yet. The FT2232H can act as an 8-bit parallel FIFO between the PC and an FPGA or CPLD.
+    It moves test vectors and captured data much faster than SPI or UART.
+
+| Mode | Channels | Maximum rate | Needs |
+| --- | --- | --- | --- |
+| Asynchronous 245 FIFO | A and B | About 8 MB/s | FIFO mode in the adapter EEPROM |
+| Synchronous 245 FIFO | A only; channel B cannot be used at the same time | About 40 MB/s, 60 MHz clock from the FT2232H | FIFO mode in the adapter EEPROM |
+
+| Pins in synchronous mode | Role |
+| --- | --- |
+| `ADBUS0` to `7` | 8-bit data |
+| `ACBUS0` RXF#, `ACBUS1` TXE# | Data available, space available |
+| `ACBUS2` RD#, `ACBUS3` WR#, `ACBUS6` OE# | Driven by the FPGA |
+| `ACBUS5` CLKOUT | 60 MHz clock to the FPGA |
+
+| Possible check | FPGA or CPLD logic | Result |
+| --- | --- | --- |
+| Loopback | Returns every byte | Byte errors, throughput |
+| Test pattern | Counter or PRBS generator | Lost and wrong bytes |
+| Test vectors | Applies the inputs and returns the outputs | Function check of the logic |
+| Capture | Samples internal signals | Waveform as an SVG capture |
+
+!!! warning "The EEPROM change stays in the adapter"
+    FIFO mode is a setting in the EEPROM of the adapter. Save the original contents before a change.
+    While it is set, the channel no longer works as a UART.
+
 !!! info "Program an FPGA or debug a CPU"
     The JTAG function reads and shifts data. Use [OpenOCD](https://openocd.org/doc/html/Debug-Adapter-Configuration.html) or
     [openFPGALoader](https://github.com/trabucayre/openFPGALoader) with the same adapter to load a bitstream or to debug.
