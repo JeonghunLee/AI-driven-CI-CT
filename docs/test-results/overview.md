@@ -24,7 +24,7 @@ This table lists every branch that stores Test Results. Update it when a branch 
 
 | Branch | Stores | Saved by | Since | Until | State | On this site |
 |---|---|---|---|---|---|---|
-| [`main`](https://github.com/JeonghunLee/AI-driven-CI-CT/tree/main/docs/tests) | Older results, committed with the source | You | 2026-08-18 | 2026-10-25 | **In use** | Latest 20 runs per test type |
+| [`main`](https://github.com/JeonghunLee/AI-driven-CI-CT/tree/main/docs/tests) | Older results, committed with the source | Developer, with `git push` | 2026-08-18 | 2026-10-25 | **In use** | Latest 20 runs per test type |
 | [`ct-result_0000`](https://github.com/JeonghunLee/AI-driven-CI-CT/tree/ct-result_0000/docs/tests) | All GitHub requests: Pytest, Unittest, groups | GitHub Actions | 2026-12-25 | - | **Active** | All |
 | `ct-result_0001` | The requests after `ct-result_0000` is closed | GitHub Actions | - | - | Planned | - |
 

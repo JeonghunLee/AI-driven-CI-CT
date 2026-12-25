@@ -235,7 +235,7 @@ flowchart LR
 
 | Branch | Contents | Updated by |
 |---|---|---|
-| `main` | Source, documentation, and older Test Results | You |
+| `main` | Source, documentation, and older Test Results | Developer, with `git push` |
 | `ct-result_0000` | **Test Results** database: reports and SVG captures of the GitHub requests | GitHub Actions, after each request with a result |
 | `gh-pages` | The built site | GitHub Actions, at each deployment |
 

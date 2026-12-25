@@ -9,10 +9,10 @@
 
 ```mermaid
 flowchart LR
-    YOU["**You** <br/> Edit the settings"] --> EQ["test_equipments.toml"]
-    YOU --> IF["test_interface.toml"]
-    YOU --> RULE["test_rules/ <br/> uart.toml, all.toml"]
-    YOU --> ENV["config_env.json <br/> config_ollama.json"]
+    DEV["**Developer** <br/> Edit the settings"] --> EQ["test_equipments.toml"]
+    DEV --> IF["test_interface.toml"]
+    DEV --> RULE["test_rules/ <br/> uart.toml, all.toml"]
+    DEV --> ENV["config_env.json <br/> config_ollama.json"]
     EQ --> HIL["HIL equipment check <br/> Digilent, FTDI"]
     IF --> MOCK["Mock interfaces <br/> UART, USB, Network"]
     RULE --> AGENT["AI Agent <br/> VS Code Task, MCP"]
@@ -26,7 +26,7 @@ flowchart LR
     classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
     classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a
     classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
-    class YOU entry
+    class DEV entry
     class EQ,IF,RULE,ENV,HIL,MOCK,AGENT,REPORT result
     class RESULT focus
 ```
@@ -57,12 +57,12 @@ AI-driven-CI-CT/
 
 | File | What it is for | Who changes it | Read by |
 | --- | --- | --- | --- |
-| [`test_equipments.toml`](#test_equipmentstoml) | Which USB equipment to use | You | HIL equipment checks |
-| [`test_interface.toml`](#test_interfacetoml) | Interface values of the tests | You | Fixtures in Mock mode |
-| [`test_rules/*.toml`](#test_rules) | Which tests the AI Agent runs | You | AI Agent (MCP) and its VS Code Task |
+| [`test_equipments.toml`](#test_equipmentstoml) | Which USB equipment to use | Developer | HIL equipment checks |
+| [`test_interface.toml`](#test_interfacetoml) | Interface values of the tests | Developer | Fixtures in Mock mode |
+| [`test_rules/*.toml`](#test_rules) | Which tests the AI Agent runs | Developer | AI Agent (MCP) and its VS Code Task |
 | [`config_env.json`](#config_envjson) | Operating system and time zone | `SETUP 1`, or you | Setup and all reports |
-| [`config_ollama.json`](#config_ollamajson) | Local LLM | You | Analysis of the test results |
-| `check_envs.json`, `check_ollama.json` | What was found on this PC | `CHECK 1` only | You, to find a problem |
+| [`config_ollama.json`](#config_ollamajson) | Local LLM | Developer | Analysis of the test results |
+| `check_envs.json`, `check_ollama.json` | What was found on this PC | `CHECK 1` only | Developer, to find a problem |
 | [`ct.example.json`](#firmware-and-bench-profile) | Example for firmware tests | Copy it to `ct.local.json` | Tiered Runner |
 
 !!! info "TOML and JSON"
