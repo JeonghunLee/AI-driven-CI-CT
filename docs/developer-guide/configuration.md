@@ -1,11 +1,11 @@
-# Test Envs
+# Configuration
 
 <br/>
 
-!!! abstract "Test Envs"
+!!! abstract "Configuration"
     `test_envs/` runs the tests, and **`test_envs/configs/`** holds all of its settings.
     Change a setting here, and the next test uses it.
-    [Test Equipment](test-equipment.md) · [Test Interface](test-interface.md) · [AI Agent](../test-operation/ai-agent.md)
+    [Test Equipment](../test-framework/test-equipment.md) · [Test Interface](../test-framework/test-interface.md) · [AI Agent](../test-operation/ai-agent.md)
 
 ```mermaid
 flowchart LR

@@ -285,7 +285,6 @@ Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process
 │   ├── pytest_framework.md
 │   ├── unittest_framework.md
 │   ├── test-framework/
-│   │   ├── test-envs.md
 │   │   ├── test-interface.md
 │   │   ├── test-equipment.md
 │   │   └── fixtures.md
@@ -296,6 +295,7 @@ Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process
 │   │   ├── ai-agent.md
 │   │   └── github-actions.md
 │   ├── developer-guide/
+│   │   ├── configuration.md
 │   │   ├── repository-structure.md
 │   │   └── extension-guide.md
 │   └── tests/{pytest,unittest}/

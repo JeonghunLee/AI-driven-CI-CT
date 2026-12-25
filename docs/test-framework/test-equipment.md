@@ -619,4 +619,4 @@ In the tiered pipeline, `HardwareBench` connects to the configured instruments a
     A physical runner needs the VISA backend, WaveForms SDK, or Logic 2 automation server appropriate to the installed instruments.
     The local bench profile defines the instruments and measurement limits.
 
-[Test Envs](test-envs.md) · [Mock / QEMU / HIL](../architecture/mock-qemu-hil.md)
+[Configuration](../developer-guide/configuration.md) · [Mock / QEMU / HIL](../architecture/mock-qemu-hil.md)

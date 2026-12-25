@@ -180,7 +180,7 @@ An HTTP endpoint needs all of the following before it is safe to expose:
     Every rule uses `selected_model` in `config_ollama.json`.
     Edit or add the rules in `test_envs/configs/test_rules/`.
 
-[Test Envs](../test-framework/test-envs.md)
+[Configuration](../developer-guide/configuration.md)
 
 VS Code offers the same rules through `TEST AI Agent: Ollama MCP Workflow`.
 With `.venv` active, use the following command for the UART rule.

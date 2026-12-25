@@ -269,5 +269,5 @@ flowchart TD
 | Full contracts and schemas | [Detailed Design](docs/architecture/detailed-design.md) |
 | Repository layout | [Repository Structure](docs/architecture/detailed-design.md#repository-structure) |
 | Add a test, interface, or instrument | [Extension Guide](docs/developer-guide/extension-guide.md) |
-| Configuration files | [Test Envs](docs/test-framework/test-envs.md) |
+| Configuration files | [Configuration](docs/developer-guide/configuration.md) |
 | Documentation style | [RULE_MKDOCS.md](RULE_MKDOCS.md) |
