@@ -929,10 +929,10 @@ Change a setting here, and the next test uses it.
 <a href="../test-framework/test-equipment.html">Test Equipment</a> · <a href="../test-framework/test-interface.html">Test Interface</a> · <a href="../test-operation/ai-agent.html">AI Agent</a></p>
 </div>
 <pre class="mermaid"><code>flowchart LR
-    YOU["**You** &lt;br/&gt; Edit the settings"] --&gt; EQ["test_equipments.toml"]
-    YOU --&gt; IF["test_interface.toml"]
-    YOU --&gt; RULE["test_rules/ &lt;br/&gt; uart.toml, all.toml"]
-    YOU --&gt; ENV["config_env.json &lt;br/&gt; config_ollama.json"]
+    DEV["**Developer** &lt;br/&gt; Edit the settings"] --&gt; EQ["test_equipments.toml"]
+    DEV --&gt; IF["test_interface.toml"]
+    DEV --&gt; RULE["test_rules/ &lt;br/&gt; uart.toml, all.toml"]
+    DEV --&gt; ENV["config_env.json &lt;br/&gt; config_ollama.json"]
     EQ --&gt; HIL["HIL equipment check &lt;br/&gt; Digilent, FTDI"]
     IF --&gt; MOCK["Mock interfaces &lt;br/&gt; UART, USB, Network"]
     RULE --&gt; AGENT["AI Agent &lt;br/&gt; VS Code Task, MCP"]
@@ -946,7 +946,7 @@ Change a setting here, and the next test uses it.
     classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
     classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a
     classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
-    class YOU entry
+    class DEV entry
     class EQ,IF,RULE,ENV,HIL,MOCK,AGENT,REPORT result
     class RESULT focus</code></pre>
 <h2 id="file-structure">File structure</h2>
@@ -982,19 +982,19 @@ Change a setting here, and the next test uses it.
 <tr>
 <td><a href="#test_equipmentstoml"><code>test_equipments.toml</code></a></td>
 <td>Which USB equipment to use</td>
-<td>You</td>
+<td>Developer</td>
 <td>HIL equipment checks</td>
 </tr>
 <tr>
 <td><a href="#test_interfacetoml"><code>test_interface.toml</code></a></td>
 <td>Interface values of the tests</td>
-<td>You</td>
+<td>Developer</td>
 <td>Fixtures in Mock mode</td>
 </tr>
 <tr>
 <td><a href="#test_rules"><code>test_rules/*.toml</code></a></td>
 <td>Which tests the AI Agent runs</td>
-<td>You</td>
+<td>Developer</td>
 <td>AI Agent (MCP) and its VS Code Task</td>
 </tr>
 <tr>
@@ -1006,14 +1006,14 @@ Change a setting here, and the next test uses it.
 <tr>
 <td><a href="#config_ollamajson"><code>config_ollama.json</code></a></td>
 <td>Local LLM</td>
-<td>You</td>
+<td>Developer</td>
 <td>Analysis of the test results</td>
 </tr>
 <tr>
 <td><code>check_envs.json</code>, <code>check_ollama.json</code></td>
 <td>What was found on this PC</td>
 <td><code>CHECK 1</code> only</td>
-<td>You, to find a problem</td>
+<td>Developer, to find a problem</td>
 </tr>
 <tr>
 <td><a href="#firmware-and-bench-profile"><code>ct.example.json</code></a></td>
