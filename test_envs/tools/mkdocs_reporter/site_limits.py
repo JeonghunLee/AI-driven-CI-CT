@@ -14,10 +14,11 @@ if TYPE_CHECKING:
 
 RECENT_EXECUTION_LIMIT = 20
 RECENT_EXECUTION_NOTE = f"""!!! note "Why show only {RECENT_EXECUTION_LIMIT} executions?"
-    The site publishes the latest {RECENT_EXECUTION_LIMIT} Pytest executions and
-    the latest {RECENT_EXECUTION_LIMIT} Unittest executions. This keeps the result
-    pages and search index smaller. The full Markdown archive is in `docs/tests/`
-    in the repository.
+    This page lists the latest {RECENT_EXECUTION_LIMIT} executions of all branches together.
+    To see the results of one branch, such as `main`, select it in the
+    [Test Results Overview](../../test-results/overview.md#results-by-branch).
+    The site keeps the latest {RECENT_EXECUTION_LIMIT} executions of `main` and all results of GitHub requests.
+    The full Markdown archive of `main` is in `docs/tests/` in the repository.
 """
 
 _PYTEST = PurePosixPath("tests/pytest")
@@ -50,15 +51,14 @@ def on_files(files: Files, *, config: MkDocsConfig) -> Files:
     for file in files:
         path = PurePosixPath(file.src_uri)
         key = _execution_key(path)
-        if key is not None and file.inclusion.is_included():
+        # An Issue comment links to its result page, so that page stays on the site and does not count.
+        if key is not None and file.inclusion.is_included() and not _GITHUB_REQUEST.search(file.content_string):
             executions[path.parent].append((key, file))
 
     for entries in executions.values():
         entries.sort(key=lambda entry: (entry[0], entry[1].src_uri), reverse=True)
         for _, file in entries[RECENT_EXECUTION_LIMIT:]:
-            # An Issue comment links to its result page, so that page stays on the site.
-            if not _GITHUB_REQUEST.search(file.content_string):
-                files.remove(file)
+            files.remove(file)
     return files
 
 

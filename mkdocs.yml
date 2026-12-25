@@ -55,6 +55,7 @@ plugins:
 
 hooks:
   - test_envs/tools/mkdocs_reporter/site_limits.py
+  - test_envs/tools/mkdocs_reporter/result_tabs.py
 
 # Material theme configuration
 # https://squidfunk.github.io/mkdocs-material/

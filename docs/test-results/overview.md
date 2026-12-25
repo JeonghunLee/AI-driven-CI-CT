@@ -6,6 +6,14 @@
     GitHub is the database for the results of the GitHub requests. New results go to their own branch, separate from the source. Older results are on `main`.
     This site shows the results of all branches together. [How the site is built](../test-operation/github-actions.md#site-branches)
 
+## Results by branch
+
+<br/>
+
+Select an ID to see its results.
+
+<!-- result-tabs -->
+
 ## Result pages
 
 <br/>

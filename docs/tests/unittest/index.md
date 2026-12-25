@@ -41,10 +41,11 @@ Unittest Function Count : Tests
 ### Recent Executions
 
 !!! note "Why show only 20 executions?"
-    The site publishes the latest 20 Pytest executions and
-    the latest 20 Unittest executions. This keeps the result
-    pages and search index smaller. The full Markdown archive is in `docs/tests/`
-    in the repository.
+    This page lists the latest 20 executions of all branches together.
+    To see the results of one branch, such as `main`, select it in the
+    [Test Results Overview](../../test-results/overview.md#results-by-branch).
+    The site keeps the latest 20 executions of `main` and all results of GitHub requests.
+    The full Markdown archive of `main` is in `docs/tests/` in the repository.
 
 
 | Execution ID | Result | Tests | Passed | Failed |
