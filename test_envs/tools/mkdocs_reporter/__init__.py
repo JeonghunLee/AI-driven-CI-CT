@@ -42,7 +42,7 @@ PYTEST_ISSUE_NOTE = _github_issue_note(
     "[PYTEST-REQUEST]",
     {
         52: "**Digilent ALL** (`CT-DIGILENT-*`): 15 of 15 passed",
-        51: "**FTDI ALL** (`CT-FTDI-*`): 14 of 15 passed",
+        54: "**FTDI ALL** (`CT-FTDI-*`): 15 of 15 passed",
     },
 )
 UNITTEST_ISSUE_NOTE = _github_issue_note("Unittest Request", "[UNITTEST-REQUEST]", {53: "**Unittest ALL**: a completed request"})

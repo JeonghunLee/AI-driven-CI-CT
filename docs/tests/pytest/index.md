@@ -13,7 +13,7 @@
     |---|---|
     | [All Pytest Request issues](https://github.com/JeonghunLee/AI-driven-CI-CT/issues?q=is%3Aissue+in%3Atitle+%22%5BPYTEST-REQUEST%5D%22) | Each request and its result comment |
     | [Example #52](https://github.com/JeonghunLee/AI-driven-CI-CT/issues/52) | **Digilent ALL** (`CT-DIGILENT-*`): 15 of 15 passed |
-    | [Example #51](https://github.com/JeonghunLee/AI-driven-CI-CT/issues/51) | **FTDI ALL** (`CT-FTDI-*`): 14 of 15 passed |
+    | [Example #54](https://github.com/JeonghunLee/AI-driven-CI-CT/issues/54) | **FTDI ALL** (`CT-FTDI-*`): 15 of 15 passed |
     | [New request](https://github.com/JeonghunLee/AI-driven-CI-CT/issues/new/choose) | Open a new Pytest Request |
 
 
