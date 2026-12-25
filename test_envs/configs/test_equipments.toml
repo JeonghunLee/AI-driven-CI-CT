@@ -5,6 +5,11 @@
 name = "Analog Discovery 2"
 usb_id = "0403:6014"
 
-[ftdi]
+[ft2232]
 name = "FT2232H"
 usb_id = "0403:6010"
+board = "ESP-Prog"
+
+# Pins that the board drives. The checks never use them as outputs.
+[ft2232.input_only_pins]
+ADBUS2 = "The TDO buffer of the ESP-Prog drives this pin"

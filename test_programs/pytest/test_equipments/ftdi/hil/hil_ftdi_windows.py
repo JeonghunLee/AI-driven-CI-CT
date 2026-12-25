@@ -64,7 +64,7 @@ class WindowsChannel:
 
 def list_channels() -> dict[str, None]:
     library = _library()
-    vendor, product = equipment_usb_numbers("ftdi")
+    vendor, product = equipment_usb_numbers("ft2232")
     count = ctypes.c_uint32()
     _check(library, "FT_CreateDeviceInfoList", ctypes.byref(count))
     channels: dict[str, None] = {}

@@ -42,6 +42,22 @@ def equipment_config(name: str) -> dict[str, str]:
     return {"name": str(entry["name"]), "usb_id": usb_id}
 
 
+def equipment_board(name: str) -> tuple[str, dict[str, str]]:
+    """Return the board name and the pins that the board drives, each with the reason."""
+    entry = _section(EQUIPMENTS_PATH, name)
+    pins = {str(pin): str(reason) for pin, reason in dict(entry.get("input_only_pins", {})).items()}
+    wrong = [pin for pin in pins if not re.fullmatch(r"[AB][DC]BUS[0-7]", pin)]
+    if wrong:
+        raise RuntimeError(f"{EQUIPMENTS_PATH.name}: [{name}] unknown pins: {', '.join(wrong)}")
+    return str(entry.get("board", "")), pins
+
+
+def equipment_label(name: str) -> str:
+    """Return the equipment name with its board, such as FT2232H (ESP-Prog)."""
+    board = equipment_board(name)[0]
+    return equipment_config(name)["name"] + (f" ({board})" if board else "")
+
+
 def equipment_usb_numbers(name: str) -> tuple[int, int]:
     """Return the vendor and the product number of one equipment."""
     vendor, product = equipment_config(name)["usb_id"].split(":")
@@ -57,4 +73,4 @@ def equipment_status() -> dict[str, dict[str, Any]]:
 
 if __name__ == "__main__":
     for name, entry in equipment_status().items():
-        print(f"{name}: {entry['name']} ({entry['usb_id']}), connected: {entry['connected']}")
+        print(f"{name}: {equipment_label(name)} ({entry['usb_id']}), connected: {entry['connected']}")

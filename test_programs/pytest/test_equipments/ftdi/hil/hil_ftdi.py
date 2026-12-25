@@ -32,7 +32,7 @@ class HILFTDIController(FTDIBuses):
         if not self._channels:
             raise RuntimeError("No FT2232H was found: connect the adapter")
         self.channels = tuple(self._channels)
-        self.usb_id = equipment_config("ftdi")["usb_id"]  # Only devices with this ID are listed.
+        self.usb_id = equipment_config("ft2232")["usb_id"]  # Only devices with this ID are listed.
         self.connected = True
 
     def disconnect(self) -> None:

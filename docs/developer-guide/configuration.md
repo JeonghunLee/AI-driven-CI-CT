@@ -87,16 +87,23 @@ The USB equipment on the bench. Windows and Linux use the same file.
 name = "Analog Discovery 2"
 usb_id = "0403:6014"
 
-[ftdi]
+[ft2232]
 name = "FT2232H"
 usb_id = "0403:6010"
+board = "ESP-Prog"
+
+# Pins that the board drives. The checks never use them as outputs.
+[ft2232.input_only_pins]
+ADBUS2 = "The TDO buffer of the ESP-Prog drives this pin"
 ```
 
 | Key | Meaning |
 | --- | --- |
-| `[digilent]`, `[ftdi]` | One section for each equipment |
+| `[digilent]`, `[ft2232]` | One section for each equipment |
 | `name` | Name of the device. For Digilent, the check opens the device with this name |
-| `usb_id` | `vendor:product`. For FTDI, the check opens the device with this ID. For Digilent, a different ID stops the test |
+| `usb_id` | `vendor:product`. For FT2232H, the check opens the device with this ID. For Digilent, a different ID stops the test |
+| `board` | Optional. Board that carries the chip. The report shows it, for example `FT2232H (ESP-Prog)` |
+| `[ft2232.input_only_pins]` | Optional. Pins that the board drives, each with the reason. `CT-FTDI-012` does not drive them |
 
 The report shows this ID as **USB ID**. Find out what is connected now:
 
@@ -106,7 +113,7 @@ python -m test_envs.tools.configuration.devices
 
 ```text
 digilent: Analog Discovery 2 (0403:6014), connected: 1
-ftdi: FT2232H (0403:6010), connected: 1
+ft2232: FT2232H (ESP-Prog) (0403:6010), connected: 1
 ```
 
 ### test_interface.toml

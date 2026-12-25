@@ -117,11 +117,11 @@ These tests check the connected equipment itself. **No target board is needed.**
 | `CT-FTDI-009` | Measure the round trip time of one byte | None. All pins stay inputs |
 | `CT-FTDI-010` | Use channels A and B at the same time with different data | None. All pins stay inputs |
 | `CT-FTDI-011` | Open and close each channel 10 times | None. All pins stay inputs |
-| `CT-FTDI-012` | GPIO: check that no open pin is low, then drive all 16 pins of each channel and read them back | Output. Leave all pins open |
+| `CT-FTDI-012` | GPIO: check that no open pin is low, then drive the free pins of both channels and read them back | Output. Leave all pins open |
 | `CT-FTDI-013` | SPI: transfers from 100 kHz to 30 MHz, with the loopback inside the chip | Output. Leave ADBUS0 to 3 open |
-| `CT-FTDI-014` | I2C: line levels and device scan | Output. Leave the pins open, or connect 3.3 V I2C devices to ADBUS0 (SCL) and ADBUS1 (SDA) |
+| `CT-FTDI-014` | I2C: line levels and device scan | Output. Leave the pins open. [ESP-Prog](#esp-prog-board) cannot connect I2C devices to channel A |
 | `CT-FTDI-015` | JTAG: data through the TAP states, with the loopback inside the chip | Output. Leave ADBUS0 to 3 open |
-| `CT-FTDI-016` | UART: 9600 to 3000000 baud | Output. ADBUS0 (TXD) to ADBUS1 (RXD) of channel A |
+| `CT-FTDI-016` | UART: 9600 to 3000000 baud | Output. BDBUS0 (TXD) to BDBUS1 (RXD) of channel B |
 
 | Permission | Allows |
 | --- | --- |
@@ -162,9 +162,14 @@ The report shows the USB ID of the device that the test used.
 name = "Analog Discovery 2"
 usb_id = "0403:6014"
 
-[ftdi]
+[ft2232]
 name = "FT2232H"
 usb_id = "0403:6010"
+board = "ESP-Prog"
+
+# Pins that the board drives. The checks never use them as outputs.
+[ft2232.input_only_pins]
+ADBUS2 = "The TDO buffer of the ESP-Prog drives this pin"
 ```
 
 !!! note "Two devices with an FTDI chip"
@@ -309,7 +314,7 @@ test_programs/pytest/
 | --- | --- | --- | --- |
 | `CT-FTDI-001` to `011` | Required | Not needed | Not used |
 | `CT-FTDI-012` to `015` | Required | Required | Leave open |
-| `CT-FTDI-016` | Required | Required | `ADBUS0` to `ADBUS1` |
+| `CT-FTDI-016` | Required | Required | `BDBUS0` to `BDBUS1` |
 
 !!! success "Measured on a real FT2232H"
     Values from the Windows self-hosted runner on 2026-12-25.
@@ -321,6 +326,33 @@ test_programs/pytest/
     | Throughput, channel B | 2122 KiB/s | More than 50 KiB/s | [#47](https://github.com/JeonghunLee/AI-driven-CI-CT/issues/47) |
 
     The time includes USB and Python, so it is lower than the limit of the chip.
+
+#### ESP-Prog board
+
+<br/>
+
+The FT2232H of the test bench is on an Espressif ESP-Prog, a debug adapter for the ESP32.
+A buffer (74AHC125) between the chip and the JTAG header gives each JTAG pin one direction.
+
+| Pin | Connection on the board | As output |
+| --- | --- | --- |
+| `ADBUS0`, `ADBUS1`, `ADBUS3` | Through the buffer to TCK, TDI, and TMS | Yes |
+| **`ADBUS2`** | **From TDO: the buffer drives this pin** | **No** |
+| `BDBUS0` (TXD), `BDBUS1` (RXD) | Directly to pins 5 and 3 of the Program header | Yes |
+| `BDBUS2` (RTS), `BDBUS4` (DTR) | Reset and boot mode of the ESP32 | Yes, without an ESP32 |
+
+`CT-FTDI-012` does not drive `ADBUS2` and shows the reason in the result.
+
+!!! note "General FT2232H board"
+    This limit comes from the buffer of the ESP-Prog, not from the FT2232H. A board that connects the chip pins directly to its headers does not have it.
+    For such a board, change `board` and delete `[ft2232.input_only_pins]` in `test_equipments.toml`. `CT-FTDI-012` then drives all 32 pins.
+
+!!! danger "Never connect TCK to TDI"
+    On the JTAG header, TCK (`ADBUS0`) and TDI (`ADBUS1`) are both buffer outputs. A wire between them shorts two outputs.
+    For the UART check, use only pins 3 and 5 of the 6-pin Program header.
+
+!!! info "Schematic"
+    [ESP32-PROG V2.1](https://dl.espressif.com/dl/schematics/SCH_ESP32-PROG_V2.1_20190709.pdf)
 
 #### FTDI bus functions
 
@@ -344,7 +376,7 @@ The functions use the FTDI driver of the equipment check; they need no `pyftdi`.
 | `ADBUS2` | Bit 2 | MISO | - | TDO | - |
 | `ADBUS3` | Bit 3 | CS | - | TMS | - |
 
-Channel B uses `BDBUS` in the same way.
+Channel B uses `BDBUS` in the same way. On the ESP-Prog, use channel A for JTAG and channel B for the UART.
 
 ```python
 ftdi = fixture_012.ftdi
@@ -369,7 +401,7 @@ flowchart LR
     DRV -.->|Planned| FIFO["FIFO <br/> FPGA, CPLD"]
     MPSSE --> LOOP["Loopback inside the chip <br/> 001 to 011 <br/> SPI 013, JTAG 015"]
     MPSSE --> PINS["Real pins <br/> GPIO 012, I2C 014"]
-    UART --> WIRE["Wire <br/> ADBUS0 to ADBUS1"]
+    UART --> WIRE["Wire <br/> BDBUS0 to BDBUS1"]
     MOCK --> REC["**ct_result** <br/> Metrics, Sub Test Result"]
     LOOP --> REC
     PINS --> REC
@@ -406,8 +438,8 @@ Each channel of the FT2232H is also a normal serial port (`COM` port) while MPSS
 
 | Use | Wires | How |
 | --- | --- | --- |
-| **Check the adapter**, `CT-FTDI-016` | `ADBUS0` (TXD) to `ADBUS1` (RXD) | 256 bytes at 9600, 115200, 460800, 921600, and 3000000 baud |
-| Console of a target board | `ADBUS0` to board RX, `ADBUS1` to board TX, GND to GND | Serial terminal or `pyserial` on the `COM` port |
+| **Check the adapter**, `CT-FTDI-016` | `BDBUS0` (TXD) to `BDBUS1` (RXD): pins 5 and 3 of the ESP-Prog Program header | 256 bytes at 9600, 115200, 460800, 921600, and 3000000 baud |
+| Console of a target board | `BDBUS0` to board RX, `BDBUS1` to board TX, GND to GND | Serial terminal or `pyserial` on the `COM` port |
 
 | Rule | Detail |
 | --- | --- |
@@ -419,7 +451,7 @@ Each channel of the FT2232H is also a normal serial port (`COM` port) while MPSS
 | Operating system | `CT-FTDI-016` runs in `hil` mode on Windows only |
 
 !!! warning "Remove the wire after the UART check"
-    The GPIO, SPI, and JTAG checks drive both `ADBUS0` and `ADBUS1`. With the wire, two outputs work against each other.
+    The GPIO check drives both `BDBUS0` and `BDBUS1`. With the wire, two outputs work against each other.
 
 #### FTDI FIFO for FPGA and CPLD (Planned)
 

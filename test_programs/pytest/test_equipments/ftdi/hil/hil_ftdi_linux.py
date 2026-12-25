@@ -53,7 +53,7 @@ class LinuxChannel:
 
 
 def list_channels() -> dict[str, tuple[Any, int]]:
-    vendor, product = equipment_usb_numbers("ftdi")
+    vendor, product = equipment_usb_numbers("ft2232")
     devices = list(usb.core.find(find_all=True, idVendor=vendor, idProduct=product))
     return {
         f"FT2232H {device.bus}-{device.address} {name}": (device, interface)

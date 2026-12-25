@@ -11,13 +11,13 @@ from test_programs.pytest.fixtures.fixture_012_ftdi import Fixture012, fixture_0
     fixture_mode="mock",
     description="Send UART data from TXD to RXD at five baud rates",
     test_prompt="",
-    wiring="ADBUS0 (TXD) to ADBUS1 (RXD)",
+    wiring="BDBUS0 (TXD) to BDBUS1 (RXD)",
 )
 def test_ftdi_uart(fixture_012: Fixture012, ct_result: CTResultRecorder) -> None:
     ftdi = fixture_012.ftdi
     data = bytes(range(256))
-    ct_result.statistics["wiring"] = "ADBUS0 (TXD) to ADBUS1 (RXD)"
+    ct_result.statistics["wiring"] = "BDBUS0 (TXD) to BDBUS1 (RXD)"
     for baudrate in (9_600, 115_200, 460_800, 921_600, 3_000_000):
         with ct_result.sub_test(f"{baudrate} baud"):
-            assert ftdi.uart_loopback(ftdi.channels[0], data, baudrate) == data
+            assert ftdi.uart_loopback(ftdi.channels[1], data, baudrate) == data
     ct_result.metrics["bytes_per_rate"] = len(data)
