@@ -17,6 +17,11 @@ def test_ftdi_gpio(fixture_012: Fixture012, ct_result: CTResultRecorder) -> None
     values = [1 << pin for pin in range(16)] + [0x0000, 0xFFFF, 0x5555, 0xAAAA]
     for channel in ftdi.channels:
         with ct_result.sub_test(channel), ftdi.gpio(channel) as gpio:
+            gpio.write(0, outputs=0)
+            levels = gpio.read()
+            held = [f"{'AC' if pin > 7 else 'AD'}BUS{pin % 8}" for pin in range(16) if not levels >> pin & 1]
+            # An open input is high. Driving a pin that something else holds low would short two outputs.
+            assert not held, f"Held low from outside, so no pin was driven: {', '.join(held)}"
             for value in values:
                 gpio.write(value)
                 levels = gpio.read()
