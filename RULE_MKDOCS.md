@@ -189,7 +189,22 @@ flowchart LR
 | Give each group a dashed border and a transparent fill (`11`) in the color of its nodes | `style Target fill:#7048e811,…` |
 | Connect a line to the group when it is for all of its nodes, so it does not cross the title | `PIPE --> Target` |
 | Use `focus` only for the one to three key nodes | `class PIPE focus` |
+| Use right-angled lines when the diagram has many groups; set `curve: step` at the top | See below |
+| Set `direction TB` in a group to keep its unlinked nodes side by side | `subgraph Entry["Entry Points"]` + `direction TB` |
 | Label a line only when its meaning is not clear; use a dotted line for a physical connection such as power | `-.->\|power / measure\|` |
+
+For a complex architecture, start the diagram with this block. It needs no ELK; `README.md` has a full example.
+
+```text
+---
+config:
+  flowchart:
+    curve: step
+---
+flowchart TD
+```
+
+Template:
 
 ```text
 flowchart TD
