@@ -5,8 +5,10 @@ import math
 import sys
 import time
 
+from test_programs.pytest.config import equipment_config
+
 from ...output_permission import require_output_permission
-from ...usb_id import configured, usb_id_of
+from ...usb_id import usb_id_of
 from ..waveform_math import Impedance, LogicCapture, ScopeCapture
 
 _DONE = 2
@@ -31,7 +33,7 @@ class HILWaveFormsController:
     """Analog Discovery 2 through the WaveForms SDK."""
 
     def __init__(self) -> None:
-        self.device_name = configured("digilent")["name"]
+        self.device_name = equipment_config("digilent")["name"]
         self.connected = False
         self.usb_id = ""
         self._handle = ctypes.c_int(0)
@@ -53,9 +55,9 @@ class HILWaveFormsController:
                 serial = ctypes.create_string_buffer(32)
                 self._call("FDwfEnumSN", index, serial)
                 self.usb_id = usb_id_of(serial.value.decode().removeprefix("SN:"))
-                expected = configured("digilent")["usb_id"]
+                expected = equipment_config("digilent")["usb_id"]
                 if self.usb_id and self.usb_id != expected:
-                    raise RuntimeError(f"{self.device_name} has USB ID {self.usb_id}, but equipment.toml has {expected}")
+                    raise RuntimeError(f"{self.device_name} has USB ID {self.usb_id}, but test_equipments.toml has {expected}")
                 self._call("FDwfDeviceOpen", index, ctypes.byref(self._handle))
                 self.connected = True
                 return

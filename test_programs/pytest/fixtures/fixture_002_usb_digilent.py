@@ -6,6 +6,7 @@ import pytest
 from test_programs.pytest.conftest import effective_fixture_mode
 from test_programs.pytest.test_equipments.digilent.mock import MockDigilentController
 from test_programs.pytest.test_interfaces.usb.mock import MockUSBInterface
+from test_programs.pytest.config import interface_config
 
 FIXTURE_META = {
     "fixture_id": "FIXTURE-002",
@@ -33,7 +34,7 @@ def fixture_002(request: pytest.FixtureRequest) -> Iterator[Fixture002]:
             "FIXTURE-002 HIL implementation is required in fixture_002_usb_digilent.py",
             pytrace=False,
         )
-    usb = MockUSBInterface()
+    usb = MockUSBInterface(**interface_config("usb"))
     digilent = MockDigilentController(usb)
     usb.connect()
     digilent.connect()

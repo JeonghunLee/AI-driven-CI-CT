@@ -154,7 +154,7 @@ python -m pytest test_programs/pytest/test_cases --test-id "CT-FTDI-*" --fixture
 !!! warning "Before an output test"
     Disconnect everything except the listed wires. A wrong connection can damage the equipment or a board.
 
-The name and USB ID of each device are in `test_envs/configs/equipment.toml`, for Windows and Linux.
+The name and USB ID of each device are in `test_programs/pytest/config/test_equipments.toml`, for Windows and Linux.
 The report shows the USB ID of the device that the test used.
 
 ```toml

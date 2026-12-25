@@ -8,6 +8,7 @@ from test_programs.pytest.fixtures.compose import connected
 from test_programs.pytest.test_equipments.digilent.mock import MockDigilentController
 from test_programs.pytest.test_interfaces.network.mock import MockNetworkInterface
 from test_programs.pytest.test_interfaces.usb.mock import MockUSBInterface
+from test_programs.pytest.config import interface_config
 
 FIXTURE_META = {
     "fixture_id": "FIXTURE-008",
@@ -31,8 +32,8 @@ class Fixture008:
 @pytest.fixture
 def fixture_008(request: pytest.FixtureRequest) -> Iterator[Fixture008]:
     mode = effective_fixture_mode(request)
-    usb = MockUSBInterface()
-    network = MockNetworkInterface()
+    usb = MockUSBInterface(**interface_config("usb"))
+    network = MockNetworkInterface(**interface_config("network"))
     digilent = MockDigilentController(usb)
     with connected(usb, network, digilent):
         yield Fixture008(usb=usb, network=network, digilent=digilent, mode=mode)

@@ -12,6 +12,7 @@ from test_programs.pytest.test_interfaces.jtag.mock import MockJTAGInterface
 from test_programs.pytest.test_interfaces.network.mock import MockNetworkInterface
 from test_programs.pytest.test_interfaces.uart.mock import MockUARTInterface
 from test_programs.pytest.test_interfaces.usb.mock import MockUSBInterface
+from test_programs.pytest.config import interface_config
 
 FIXTURE_META = {
     "fixture_id": "FIXTURE-010",
@@ -39,9 +40,9 @@ class Fixture010:
 @pytest.fixture
 def fixture_010(request: pytest.FixtureRequest) -> Iterator[Fixture010]:
     mode = effective_fixture_mode(request)
-    uart = MockUARTInterface()
-    usb = MockUSBInterface()
-    network = MockNetworkInterface()
+    uart = MockUARTInterface(**interface_config("uart"))
+    usb = MockUSBInterface(**interface_config("usb"))
+    network = MockNetworkInterface(**interface_config("network"))
     jtag = MockJTAGInterface()
     fpga = MockFPGAController()
     saleae = MockSaleaeController(uart)

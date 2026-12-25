@@ -9,6 +9,7 @@ from test_programs.pytest.test_equipments.digilent.mock import MockDigilentContr
 from test_programs.pytest.test_equipments.saleae.mock import MockSaleaeController
 from test_programs.pytest.test_interfaces.uart.mock import MockUARTInterface
 from test_programs.pytest.test_interfaces.usb.mock import MockUSBInterface
+from test_programs.pytest.config import interface_config
 
 FIXTURE_META = {
     "fixture_id": "FIXTURE-007",
@@ -33,8 +34,8 @@ class Fixture007:
 @pytest.fixture
 def fixture_007(request: pytest.FixtureRequest) -> Iterator[Fixture007]:
     mode = effective_fixture_mode(request)
-    uart = MockUARTInterface()
-    usb = MockUSBInterface()
+    uart = MockUARTInterface(**interface_config("uart"))
+    usb = MockUSBInterface(**interface_config("usb"))
     saleae = MockSaleaeController(uart)
     digilent = MockDigilentController(usb)
     with connected(uart, usb, saleae, digilent):

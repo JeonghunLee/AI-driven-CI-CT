@@ -1,36 +1,14 @@
-"""USB IDs of the equipment: the configured ones, and the ones of the connected devices."""
+"""Find the USB ID of connected equipment without opening it."""
 
 from __future__ import annotations
 
 import ctypes
 import re
 import sys
-import tomllib
 from pathlib import Path
 
-from test_envs.tools.configuration import CONFIG_DIR
-
-EQUIPMENT_CONFIG = CONFIG_DIR / "equipment.toml"
 _LINUX_DEVICES = Path("/sys/bus/usb/devices")
 _FILTER = 0x101  # Devices of one enumerator that are present now.
-
-
-def configured(equipment: str) -> dict[str, str]:
-    """Return the name and the USB ID of one equipment from `equipment.toml`."""
-    try:
-        entry = tomllib.loads(EQUIPMENT_CONFIG.read_text(encoding="utf-8"))[equipment]
-        name, usb_id = entry["name"], entry["usb_id"].lower()
-    except (OSError, tomllib.TOMLDecodeError, KeyError) as error:
-        raise RuntimeError(f"Invalid equipment configuration: {EQUIPMENT_CONFIG}: {equipment}: {error}") from error
-    if not re.fullmatch(r"[0-9a-f]{4}:[0-9a-f]{4}", usb_id):
-        raise RuntimeError(f"The USB ID of {equipment} must look like 0403:6010: {usb_id}")
-    return {"name": name, "usb_id": usb_id}
-
-
-def configured_numbers(equipment: str) -> tuple[int, int]:
-    """Return the vendor and the product number of one equipment."""
-    vendor, product = configured(equipment)["usb_id"].split(":")
-    return int(vendor, 16), int(product, 16)
 
 
 def _windows_devices() -> list[tuple[str, str]]:

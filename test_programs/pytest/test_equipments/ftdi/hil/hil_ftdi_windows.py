@@ -7,7 +7,7 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 from typing import Any
 
-from ...usb_id import configured_numbers
+from test_programs.pytest.config import equipment_usb_numbers
 
 _OPENED = 1
 _OPEN_BY_DESCRIPTION = 2
@@ -64,7 +64,7 @@ class WindowsChannel:
 
 def list_channels() -> dict[str, None]:
     library = _library()
-    vendor, product = configured_numbers("ftdi")
+    vendor, product = equipment_usb_numbers("ftdi")
     count = ctypes.c_uint32()
     _check(library, "FT_CreateDeviceInfoList", ctypes.byref(count))
     channels: dict[str, None] = {}

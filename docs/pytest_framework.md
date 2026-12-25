@@ -116,6 +116,9 @@ flowchart TD
     │   │   ├── uart/{mock,hil}/
     │   │   ├── jtag/{mock,hil}/
     │   │   └── network/{mock,hil}/
+    │   ├── config/
+    │   │   ├── test_equipments.toml
+    │   │   └── test_interface.toml
     │   └── conftest.py
     └── unittest/
         ├── ct_framework/

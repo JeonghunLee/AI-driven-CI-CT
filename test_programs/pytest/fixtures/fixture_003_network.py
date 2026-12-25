@@ -5,6 +5,7 @@ import pytest
 
 from test_programs.pytest.conftest import effective_fixture_mode
 from test_programs.pytest.test_interfaces.network.mock import MockNetworkInterface
+from test_programs.pytest.config import interface_config
 
 FIXTURE_META = {
     "fixture_id": "FIXTURE-003",
@@ -31,7 +32,7 @@ def fixture_003(request: pytest.FixtureRequest) -> Iterator[Fixture003]:
             "FIXTURE-003 HIL implementation is required in fixture_003_network.py",
             pytrace=False,
         )
-    network = MockNetworkInterface()
+    network = MockNetworkInterface(**interface_config("network"))
     network.connect()
     try:
         yield Fixture003(network=network, mode=mode)

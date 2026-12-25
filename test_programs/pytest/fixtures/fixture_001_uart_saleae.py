@@ -6,6 +6,7 @@ import pytest
 from test_programs.pytest.conftest import effective_fixture_mode
 from test_programs.pytest.test_equipments.saleae.mock import MockSaleaeController
 from test_programs.pytest.test_interfaces.uart.mock import MockUARTInterface
+from test_programs.pytest.config import interface_config
 
 FIXTURE_META = {
     "fixture_id": "FIXTURE-001",
@@ -33,7 +34,7 @@ def fixture_001(request: pytest.FixtureRequest) -> Iterator[Fixture001]:
             "FIXTURE-001 HIL implementation is required in fixture_001_uart_saleae.py",
             pytrace=False,
         )
-    uart = MockUARTInterface()
+    uart = MockUARTInterface(**interface_config("uart"))
     saleae = MockSaleaeController(uart)
     uart.connect()
     saleae.connect()

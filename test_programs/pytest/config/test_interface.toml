@@ -1,0 +1,14 @@
+# Interfaces between the test and the DUT. The fixtures read these values.
+# Only Mock uses them now: the HIL interfaces need a target board.
+# JTAG has no setting.
+
+[uart]
+baudrate = 921600
+
+[usb]
+endpoint = 1
+max_packet_size = 64
+
+[network]
+host = "127.0.0.1"
+port = 9000

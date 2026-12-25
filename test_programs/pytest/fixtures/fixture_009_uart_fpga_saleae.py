@@ -8,6 +8,7 @@ from test_programs.pytest.fixtures.compose import connected
 from test_programs.pytest.test_equipments.fpga.mock import MockFPGAController
 from test_programs.pytest.test_equipments.saleae.mock import MockSaleaeController
 from test_programs.pytest.test_interfaces.uart.mock import MockUARTInterface
+from test_programs.pytest.config import interface_config
 
 FIXTURE_META = {
     "fixture_id": "FIXTURE-009",
@@ -31,7 +32,7 @@ class Fixture009:
 @pytest.fixture
 def fixture_009(request: pytest.FixtureRequest) -> Iterator[Fixture009]:
     mode = effective_fixture_mode(request)
-    uart = MockUARTInterface()
+    uart = MockUARTInterface(**interface_config("uart"))
     fpga = MockFPGAController()
     saleae = MockSaleaeController(uart)
     with connected(uart, fpga, saleae):

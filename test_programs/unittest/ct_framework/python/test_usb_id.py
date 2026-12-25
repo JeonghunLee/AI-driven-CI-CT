@@ -3,7 +3,11 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+from test_programs.pytest import config
 from test_programs.pytest.test_equipments import usb_id
+from test_programs.pytest.test_interfaces.network import MockNetworkInterface
+from test_programs.pytest.test_interfaces.uart import MockUARTInterface
+from test_programs.pytest.test_interfaces.usb import MockUSBInterface
 
 ROOT = Path("test_programs/.tmp/ct_framework/usb_id")
 
@@ -14,17 +18,24 @@ class UsbIdTests(unittest.TestCase):
         ROOT.mkdir(parents=True)
 
     def test_equipment_configuration(self) -> None:
-        self.assertEqual(usb_id.configured("digilent"), {"name": "Analog Discovery 2", "usb_id": "0403:6014"})
-        self.assertEqual(usb_id.configured_numbers("ftdi"), (0x0403, 0x6010))
+        self.assertEqual(
+            config.equipment_config("digilent"), {"name": "Analog Discovery 2", "usb_id": "0403:6014"}
+        )
+        self.assertEqual(config.equipment_usb_numbers("ftdi"), (0x0403, 0x6010))
+
+    def test_interface_configuration_fits_the_interfaces(self) -> None:
+        self.assertEqual(MockUARTInterface(**config.interface_config("uart")).baudrate, 921_600)
+        self.assertEqual(MockUSBInterface(**config.interface_config("usb")).max_packet_size, 64)
+        self.assertEqual(MockNetworkInterface(**config.interface_config("network")).port, 9000)
 
     def test_wrong_configuration_is_rejected(self) -> None:
-        path = ROOT / "equipment.toml"
+        path = ROOT / "test_equipments.toml"
         path.write_text('[ftdi]\nname = "FT2232H"\nusb_id = "6010"\n', encoding="utf-8")
-        with patch.object(usb_id, "EQUIPMENT_CONFIG", path):
-            with self.assertRaisesRegex(RuntimeError, "must look like"):
-                usb_id.configured("ftdi")
+        with patch.object(config, "EQUIPMENTS_PATH", path):
+            with self.assertRaisesRegex(RuntimeError, "such as 0403:6010"):
+                config.equipment_config("ftdi")
             with self.assertRaisesRegex(RuntimeError, "digilent"):
-                usb_id.configured("digilent")
+                config.equipment_config("digilent")
 
     def test_linux_device_is_found_by_its_serial_number(self) -> None:
         device = ROOT / "1-2"

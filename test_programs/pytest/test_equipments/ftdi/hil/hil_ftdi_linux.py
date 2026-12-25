@@ -10,7 +10,7 @@ from typing import Any
 import usb.core
 import usb.util
 
-from ...usb_id import configured_numbers
+from test_programs.pytest.config import equipment_usb_numbers
 
 _VENDOR_OUT = 0x40
 _RESET, _SET_LATENCY, _SET_BIT_MODE = 0x00, 0x09, 0x0B
@@ -53,7 +53,7 @@ class LinuxChannel:
 
 
 def list_channels() -> dict[str, tuple[Any, int]]:
-    vendor, product = configured_numbers("ftdi")
+    vendor, product = equipment_usb_numbers("ftdi")
     devices = list(usb.core.find(find_all=True, idVendor=vendor, idProduct=product))
     return {
         f"FT2232H {device.bus}-{device.address} {name}": (device, interface)

@@ -5,8 +5,9 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 from typing import Any
 
+from test_programs.pytest.config import equipment_config
+
 from ...output_permission import require_output_permission
-from ...usb_id import configured
 from ..buses import FTDIBuses
 from ..mpsse import Channel, MPSSESession
 
@@ -31,7 +32,7 @@ class HILFTDIController(FTDIBuses):
         if not self._channels:
             raise RuntimeError("No FT2232H was found: connect the adapter")
         self.channels = tuple(self._channels)
-        self.usb_id = configured("ftdi")["usb_id"]  # Only devices with this ID are listed.
+        self.usb_id = equipment_config("ftdi")["usb_id"]  # Only devices with this ID are listed.
         self.connected = True
 
     def disconnect(self) -> None:
