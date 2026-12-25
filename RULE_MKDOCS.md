@@ -157,6 +157,7 @@ Use the general diagram by default. Use the functional diagram only when the gro
 | Do not use `<`, `>`, or `*` patterns inside labels, except `<br/>` and `**…**` | `{execution-id}` instead of `<execution-id>` |
 | Color nodes with the shared classes below, not with new colors | `class START entry` |
 | In an architecture diagram, wrap everything that runs in one `Execution Host` group with a solid border, and name the hosts and operating systems; a general diagram may use this one group | `subgraph Host["Execution Host"]` + `style Host fill:#ffffff00,stroke:#343a40,stroke-width:3px` |
+| Show the simulated and the real target separately: `DUT (Mock)` inside `Execution Host`, `DUT (HIL)` outside it | `subgraph Target["DUT (HIL)"]` |
 | Do not use `layout: elk`; this site does not load ELK | — |
 | Dark mode draws diagrams on a light panel, so the shared colors stay readable; do not add dark variants | `docs/stylesheets/5_mermaid.css` |
 

@@ -105,11 +105,9 @@ flowchart TD
             F3["Fixture 003 <br/> Network"]
             F4["Fixture 004, 005 <br/> JTAG and FPGA, Full HIL"]
             UNIT["unittest <br/> CT framework, Python <br/> C/C++, Firmware"]
-            MOCK["Mock Tools <br/> UART, USB, JTAG, Network <br/> FPGA, Saleae, Digilent"]
             CATALOG --> C1 --> F1
             CATALOG --> C2 --> F2
             CATALOG --> C3 --> F3
-            F1 & F2 & F3 & F4 -->|mock| MOCK
         end
 
         subgraph Tiered["Tiered Runner"]
@@ -125,19 +123,13 @@ flowchart TD
             MEASURE -->|session failure| RECOVER
         end
 
-        subgraph Hardware["HIL Bench"]
+        subgraph MockBench["Mock Bench"]
             direction TB
-            IFACE["Test Interface <br/> UART, USB <br/> JTAG, Network"]
-            SALEAE["Saleae <br/> Logic 2"]
-            DIGILENT["Digilent <br/> WaveForms"]
-            FPGA["FPGA"]
-            VISA["VISA instrument <br/> PyVISA, Power"]
-            BOARD["Target Board <br/> DUT"]
-            IFACE --- BOARD
-            SALEAE -.-|measure| BOARD
-            DIGILENT -.-|measure| BOARD
-            FPGA -.- BOARD
-            VISA -.-|power| BOARD
+            MIFACE["Mock Interface <br/> UART, USB <br/> JTAG, Network"]
+            MEQUIP["Mock Equipment <br/> FPGA, Saleae <br/> Digilent"]
+            MDUT["DUT (Mock) <br/> Simulated in software"]
+            MIFACE --- MDUT
+            MEQUIP -.- MDUT
         end
 
         subgraph Results["Test Results"]
@@ -145,6 +137,13 @@ flowchart TD
             PJSON["pytest Result JSON <br/> TEST ID, Execution ID <br/> Measurement, Statistics"]
             UJSON["unittest Result JSON <br/> Execution ID <br/> Function status"]
             LOG["Test Log <br/> stdout, stderr <br/> Equipment, Interface"]
+        end
+
+        subgraph Hardware["HIL Bench"]
+            direction TB
+            IFACE["Test Interface <br/> UART, USB <br/> JTAG, Network"]
+            EQUIP["Test Equipment <br/> FPGA, Saleae Logic 2 <br/> Digilent WaveForms"]
+            VISA["VISA instrument <br/> PyVISA, Power"]
         end
 
         TREP["Tiered Report <br/> test_reports/tiered <br/> result.json, report.md <br/> JUnit XML, Saleae CSV <br/> analysis.json"]
@@ -174,6 +173,10 @@ flowchart TD
         end
     end
 
+    subgraph Target["DUT (HIL)"]
+        BOARD["Target Board <br/> Real hardware, Firmware"]
+    end
+
     subgraph Publish["GitHub"]
         direction TB
         PAGES["GitHub Pages <br/> version tag"]
@@ -190,10 +193,12 @@ flowchart TD
     SELF --> Env
     Env --> Tests
     Env -->|Task or CLI| Tiered
+    Tests --> Results
+    Tests -->|mock| MockBench
     Tests -->|hil| Hardware
+    Hardware -.-|signal, measure, power| Target
     Tiered -->|Tier 2| Hardware
     Tiered --> TREP
-    Tests --> Results
     Results --> Pipeline
     Pipeline --> MD
     MD --> Outputs
@@ -206,7 +211,7 @@ flowchart TD
     class RD,TESTING,TTEST,TREPORT,HOST,RULES,MCP,FORM,PARSER,LOCAL,HOSTED,SELF entry
     class PJSON,UJSON,LOG,TREP,DOCS,PAGES,PANDOC,COMMENT,ARTIFACT result
     class LLM,MD focus
-    class IFACE,SALEAE,DIGILENT,FPGA,VISA,BOARD target
+    class IFACE,EQUIP,VISA,BOARD target
     style VSCode fill:#1c7ed611,stroke:#1c7ed6,stroke-dasharray:5 5
     style Agent fill:#1c7ed611,stroke:#1c7ed6,stroke-dasharray:5 5
     style GitHub fill:#1c7ed611,stroke:#1c7ed6,stroke-dasharray:5 5
@@ -215,6 +220,8 @@ flowchart TD
     style Env fill:#868e9611,stroke:#868e96,stroke-dasharray:5 5
     style Tests fill:#868e9611,stroke:#868e96,stroke-dasharray:5 5
     style Tiered fill:#868e9611,stroke:#868e96,stroke-dasharray:5 5
+    style MockBench fill:#868e9611,stroke:#868e96,stroke-dasharray:5 5
+    style Target fill:#7048e811,stroke:#7048e8,stroke-width:3px
     style Hardware fill:#7048e811,stroke:#7048e8,stroke-dasharray:5 5
     style Results fill:#2f9e4411,stroke:#2f9e44,stroke-dasharray:5 5
     style Pipeline fill:#f08c0011,stroke:#f08c00,stroke-dasharray:5 5
@@ -226,7 +233,8 @@ flowchart TD
 | VS Code, AI Agent, GitHub | Select the test and environment | [Run and Debug](docs/architecture/detailed-design.md#vs-code-run-and-debug), [Testing](docs/architecture/detailed-design.md#vs-code-testing), [Tasks](docs/architecture/detailed-design.md#vs-code-tasks), [GitHub](docs/architecture/detailed-design.md#github-automation) |
 | Test Execution | Run pytest CT and unittest in the project `.venv` | [Test Architecture](docs/architecture/detailed-design.md#test-architecture) |
 | Tiered Runner | Run host tests, QEMU boot, then HIL with the same firmware image; writes its own report | [Mock / QEMU / HIL](docs/architecture/mock-qemu-hil.md) |
-| HIL Bench | Connect to and measure the target board; explicit HIL permission required | [Equipment and Interface Separation](docs/architecture/detailed-design.md#equipment-and-interface-separation) |
+| Mock Bench | Simulate the interface, equipment, and DUT in software | [Mock / QEMU / HIL](docs/architecture/mock-qemu-hil.md) |
+| HIL Bench and DUT (HIL) | Connect to and measure the real target board outside the host; explicit HIL permission required | [Equipment and Interface Separation](docs/architecture/detailed-design.md#equipment-and-interface-separation) |
 | Report Pipeline | Convert the result JSON and log to canonical Markdown | [Execution Data](docs/architecture/detailed-design.md#test-execution-data), [Result Generation](docs/architecture/detailed-design.md#test-result-generation), [Report Schema](docs/architecture/detailed-design.md#markdown-report-schema) |
 | Ollama and Codex | Analyze pytest results; rule-based fallback without Ollama; flag complex failures for Codex | [Local LLM](docs/architecture/detailed-design.md#local-llm-analysis), [Codex](docs/architecture/detailed-design.md#codex-escalation) |
 | Documentation and Reports | Publish or convert the canonical Markdown | [Documentation Outputs](docs/architecture/detailed-design.md#documentation-outputs) |
