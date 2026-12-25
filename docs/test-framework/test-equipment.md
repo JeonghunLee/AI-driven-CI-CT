@@ -247,7 +247,7 @@ The loopback stays inside the chip, so the check needs no wiring and every pin s
 | `hil/` | D2XX driver on Windows, `pyusb` on Linux |
 | `mock/` | Simulated MPSSE engine |
 
-#### FTDI bus functions (Planned) { #ftdi-bus-functions }
+#### FTDI bus functions (Planned)
 
 <br/>
 
