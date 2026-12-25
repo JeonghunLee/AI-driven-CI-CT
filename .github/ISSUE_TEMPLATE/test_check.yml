@@ -25,6 +25,7 @@ body:
     id: test_os
     attributes:
       label: Operating System
+      description: "Caution: Self-hosted Ubuntu runs in WSL and is limited."
       options:
         - Ubuntu
         - Windows

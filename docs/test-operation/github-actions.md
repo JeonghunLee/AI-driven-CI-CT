@@ -110,6 +110,16 @@ Either OS supports Mock CT, Unittest, and the **Test Environment Check** issue.
 
 #### Self-hosted runners
 
+!!! warning "Linux (WSL) is limited"
+    The current Ubuntu self-hosted runner runs in WSL on the Windows bench PC. Use the **Windows** runner to test real equipment.
+
+    | Limit in WSL | Effect |
+    | --- | --- |
+    | No direct USB access | A device must first be attached with `usbipd`, and is then missing in Windows |
+    | Analog Discovery 2 | Not set up on Linux |
+    | No GPU on this PC | Ollama uses the small `qwen2.5:3b` model |
+    | WSL must be running | The runner is offline after a restart until WSL starts |
+
 !!! success "Self-hosted Runner = Remote Test"
     The request from a GitHub Issue or a manual workflow run runs on a registered Ubuntu or Windows machine,
     such as a lab PC or a server on your network, and the result returns to the issue.
