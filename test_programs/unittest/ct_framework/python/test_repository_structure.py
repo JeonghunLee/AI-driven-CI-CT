@@ -20,12 +20,14 @@ class RepositoryStructureTests(unittest.TestCase):
         self.assertTrue((root / "config_env.json").is_file())
         self.assertTrue((root / "config_ollama.json").is_file())
         self.assertFalse((root / "config.json").exists())
-        self.assertTrue((root / "check_envs.json").is_file())
-        self.assertTrue((root / "check_ollama.json").is_file())
         self.assertTrue((root / "test_equipments.toml").is_file())
         self.assertTrue((root / "test_interface.toml").is_file())
         self.assertEqual({path.suffix for path in (root / "test_rules").iterdir()}, {".toml"})
-        self.assertFalse((root / "check.json").exists())
+        names = {path.name for path in root.iterdir()}
+        self.assertEqual(
+            names,
+            {"config_env.json", "config_ollama.json", "test_equipments.toml", "test_interface.toml", "test_rules"},
+        )
         self.assertFalse((root / "unittest").exists())
         self.assertFalse((root / "pytest").exists())
 

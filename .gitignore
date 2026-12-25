@@ -20,5 +20,8 @@ test_reports/markdown/unittest/*
 !test_reports/markdown/unittest/.gitkeep
 test_reports/local_llm/*
 test_reports/tiered/
-test_envs/configs/ct.local.json
+test_envs/test_pipeline/ct.local.json
 !test_reports/**/.gitkeep
+
+# Results of the environment checks
+test_reports/checks/

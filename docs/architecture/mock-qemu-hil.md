@@ -32,7 +32,7 @@ flowchart LR
 
 <br/>
 
-Use `test_envs/configs/ct.example.json` as a starting point for
+Use `test_envs/test_pipeline/ct.example.json` as a starting point for
 `ct.local.json`. Set the firmware path, QEMU machine and console options,
 instrument addresses, flash commands, and measurement limits for the target
 board. Supply the build, QEMU, and flash commands as argument arrays. Use
@@ -40,7 +40,7 @@ board. Supply the build, QEMU, and flash commands as argument arrays. Use
 
 ```sh
 python -m test_envs.test_pipeline.tiered
-python -m test_envs.test_pipeline.tiered --config test_envs/configs/ct.local.json
+python -m test_envs.test_pipeline.tiered --config test_envs/test_pipeline/ct.local.json
 ```
 
 !!! warning "Running the hardware bench"

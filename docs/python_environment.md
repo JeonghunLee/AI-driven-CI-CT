@@ -88,8 +88,8 @@ See [VS Code Environment](vscode_environment.md) for Settings, Run and Debug, Ru
 
 <br/>
 
-`test_envs/configs/check_envs.json` records detected OS and Python runtime status.
-Ollama status is written separately to `test_envs/configs/check_ollama.json`.
+`test_reports/checks/check_envs.json` records detected OS and Python runtime status.
+Ollama status is written separately to `test_reports/checks/check_ollama.json`.
 
 | Section | Recorded status |
 |---|---|
@@ -276,8 +276,6 @@ The authoritative package versions are defined in `requirements.txt`.
     ├── configs/
     │   ├── config_env.json             # Selected OS and timezone
     │   ├── config_ollama.json          # Ollama settings
-    │   ├── check_envs.json             # Detected OS and Python status
-    │   ├── check_ollama.json           # Detected Ollama status
     │   ├── test_equipments.toml        # Test equipment and USB IDs
     │   ├── test_interface.toml         # UART, USB, Network settings
     │   └── test_rules/                 # AI Agent TOML rules

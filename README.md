@@ -305,8 +305,7 @@ Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process
 │   │   ├── test_equipments.toml
 │   │   ├── test_interface.toml
 │   │   ├── config_ollama.json
-│   │   ├── check_envs.json
-│   │   └── check_ollama.json
+│   │   └── test_rules/
 │   ├── tests/
 │   ├── mcp_server/{runner.py,server.py}
 │   ├── tool_github/{github_reporter,issue_parser.py,result_site.py}
@@ -419,8 +418,7 @@ test_envs/configs/
 ├── test_equipments.toml
 ├── test_interface.toml
 ├── config_ollama.json
-├── check_envs.json
-└── check_ollama.json
+└── test_rules/
 ```
 
 ### `test_envs/configs/config_env.json` and `config_ollama.json`
@@ -466,7 +464,7 @@ test_envs/configs/
 | 3 | `test_envs/configs/config_ollama.json` |
 | Missing | Configuration error |
 
-### `test_envs/configs/check_envs.json` and `check_ollama.json`
+### `test_reports/checks/check_envs.json` and `check_ollama.json`
 
 | Check | Field |
 |---|---|
@@ -773,8 +771,8 @@ python -m test_envs.test_pipeline.tiered
 #### Tier 1: Host Test + QEMU
 
 ```powershell
-Copy-Item test_envs/configs/ct.example.json `
-          test_envs/configs/ct.local.json
+Copy-Item test_envs/test_pipeline/ct.example.json `
+          test_envs/test_pipeline/ct.local.json
 ```
 
 * Firmware 및 Build 환경 설정
@@ -783,7 +781,7 @@ Copy-Item test_envs/configs/ct.example.json `
 
 ```powershell
 python -m test_envs.test_pipeline.tiered `
-    --config test_envs/configs/ct.local.json
+    --config test_envs/test_pipeline/ct.local.json
 ```
 
 #### Tier 2: HIL Test
@@ -792,13 +790,13 @@ python -m test_envs.test_pipeline.tiered `
 $env:PYTEST_HIL_ALLOW = 'true'
 
 python -m test_envs.test_pipeline.tiered `
-    --config test_envs/configs/ct.local.json `
+    --config test_envs/test_pipeline/ct.local.json `
     --hil
 ```
 
 ### Firmware 관리
 
-* 설정 파일: [ct.example.json](test_envs/configs/ct.example.json)
+* 설정 파일: [ct.example.json](test_envs/test_pipeline/ct.example.json)
 * 실행 명령과 인수는 JSON 배열로 구성
 * `build` 설정
     * 설정 존재: `{firmware}` 경로에 이미지 생성
@@ -921,6 +919,6 @@ python -m pip install -r requirements.txt
 ### Git 관리
 
 * Git 추적 제외 항목
-    * `test_envs/configs/ct.local.json`
+    * `test_envs/test_pipeline/ct.local.json`
     * `test_reports/tiered/` 실행 산출물
 

@@ -17,8 +17,9 @@ WORKSPACE_ROOT = ROOT.parent
 CONFIG_DIR = ROOT / "configs"
 ENV_CONFIG_PATH = CONFIG_DIR / "config_env.json"
 OLLAMA_CONFIG_PATH = CONFIG_DIR / "config_ollama.json"
-CHECK_ENVS_PATH = CONFIG_DIR / "check_envs.json"
-CHECK_OLLAMA_PATH = CONFIG_DIR / "check_ollama.json"
+CHECKS_DIR = WORKSPACE_ROOT / "test_reports" / "checks"
+CHECK_ENVS_PATH = CHECKS_DIR / "check_envs.json"
+CHECK_OLLAMA_PATH = CHECKS_DIR / "check_ollama.json"
 VSCODE_SETTINGS_PATH = WORKSPACE_ROOT / ".vscode" / "settings.json"
 SUPPORTED_OS = ("auto", "windows", "linux", "macos")
 
@@ -213,6 +214,7 @@ def build_check() -> dict[str, Any]:
 
 def write_checks() -> dict[str, Path]:
     CONFIG_DIR.mkdir(parents=True, exist_ok=True)
+    CHECKS_DIR.mkdir(parents=True, exist_ok=True)
     CHECK_ENVS_PATH.write_text(json.dumps(build_envs_check(), indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     CHECK_OLLAMA_PATH.write_text(json.dumps(build_ollama_check(), indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return {"envs": CHECK_ENVS_PATH, "ollama": CHECK_OLLAMA_PATH}

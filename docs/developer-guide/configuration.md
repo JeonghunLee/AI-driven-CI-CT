@@ -20,8 +20,11 @@
 | **`test_rules/*.toml`** | [Tests and reports of an Ollama workflow](#ollama-test-rules) |
 | `config_env.json` | Execution OS and result time zone. Repository defaults are `auto` and `Asia/Seoul` |
 | `config_ollama.json` | Ollama URL, model, default analysis prompt, timeout, and retries |
-| `check_envs.json`, `check_ollama.json` | Results of the environment and Ollama checks. Do not edit |
-| `ct.example.json` | Example profile for firmware staging, QEMU boot, flashing, and physical measurements |
+
+| Other place | Contents |
+| --- | --- |
+| `test_reports/checks/` | Results of the environment and Ollama checks. Git ignores them; do not edit |
+| `test_envs/test_pipeline/ct.example.json` | Example profile for firmware staging, QEMU boot, flashing, and physical measurements |
 
 ## Test equipment and interfaces
 

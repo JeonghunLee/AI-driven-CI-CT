@@ -23,7 +23,7 @@
 | Analysis target | Pytest CT result and logs |
 | Unittest analysis | Not used |
 | Configuration | `test_envs/configs/config_ollama.json` |
-| Runtime status | `test_envs/configs/check_ollama.json` → `ollama` |
+| Runtime status | `test_reports/checks/check_ollama.json` → `ollama` |
 | Analysis log | `test_reports/local_llm/<execution-id>_local_llm.log` |
 
 <br/>
@@ -120,7 +120,7 @@ Source: `test_envs/configs/config_ollama.json`
 
 <br/>
 
-Source: `test_envs/configs/check_ollama.json`
+Source: `test_reports/checks/check_ollama.json`
 
 | Field | Meaning |
 |---|---|
@@ -334,8 +334,7 @@ flowchart TD
     ├── configs/
     │   ├── config_env.json             # Selected OS and timezone
     │   ├── config_ollama.json          # Endpoint, model, prompt, timeout, and retry
-    │   ├── check_envs.json             # OS and Python runtime status
-    │   └── check_ollama.json           # Ollama executable, server, and model inventory status
+    │   └── test_rules/
     ├── test_pipeline/
     │   └── environment_setup.py        # Install Ollama, run server, and pull model
     └── tools/

@@ -642,7 +642,7 @@ test_functions[]
 | Configured model | `test_envs/configs/config_ollama.json` → `selected_model` |
 | Model variable | `OLLAMA_MODEL` |
 | Project configuration | `test_envs/configs/config_env.json`, `test_envs/configs/config_ollama.json` |
-| Environment checks | `test_envs/configs/check_envs.json`, `test_envs/configs/check_ollama.json` |
+| Environment checks | `test_reports/checks/check_envs.json`, `test_reports/checks/check_ollama.json` |
 | Selection priority | CLI → Environment → Config |
 | Missing model | Configuration error |
 | Config selection | `ollama.selected_model` |
@@ -684,8 +684,8 @@ test_envs/configs/config_ollama.json
 Environment check schema:
 
 ```text
-test_envs/configs/check_envs.json
-test_envs/configs/check_ollama.json
+test_reports/checks/check_envs.json
+test_reports/checks/check_ollama.json
 ├── generated_at
 ├── os
 │   ├── configured
@@ -939,8 +939,7 @@ Excluded from GitHub Issue:
 │   │   ├── test_equipments.toml
 │   │   ├── test_interface.toml
 │   │   ├── config_ollama.json
-│   │   ├── check_envs.json
-│   │   └── check_ollama.json
+│   │   └── test_rules/
 │   ├── tests/
 │   │   ├── pytest/
 │   │   └── unittest/
