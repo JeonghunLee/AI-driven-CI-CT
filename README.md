@@ -924,3 +924,6 @@ python -m pip install -r requirements.txt
     * `test_envs/test_pipeline/ct.local.json`
     * `test_reports/tiered/` 실행 산출물
 
+## License
+
+Copyright © 2026 Jeonghun Lee. 이 프로젝트는 [GNU General Public License v3.0](LICENSE) (`GPL-3.0-only`)을 따릅니다.
