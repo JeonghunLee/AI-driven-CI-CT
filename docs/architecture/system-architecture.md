@@ -376,7 +376,7 @@ flowchart LR
     TESTS["Committed results <br/> docs/tests"] --> BUILD
     ISSUES[("Test Results <br/> ct-result branches")] --> BUILD
     TAG["**Version tag** <br/> or manual run"] --> BUILD["mkdocs build <br/> strict"] --> PAGES["**GitHub Pages**"]
-    BUILD --> REL["GitHub Release <br/> Site ZIP, tag only"]
+    BUILD --> REL["GitHub Release <br/> tag only"]
 
     classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
     classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a

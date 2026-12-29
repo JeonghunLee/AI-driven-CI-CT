@@ -52,7 +52,7 @@ flowchart LR
 | `ISSUE_TEMPLATE/unittest_request.yml` | Issue form for a Unittest scope. Title prefix `[UNITTEST-REQUEST]` | [GitHub Issues](test-operation/github-actions.md#github-issues) |
 | `ISSUE_TEMPLATE/test_check.yml` | Issue form for a runner environment check. Title prefix `[TEST-ENV-CHECK]` | [Check the remote environment](test-operation/github-actions.md#check-the-remote-environment) |
 | `workflows/continuous-test.yml` | Parses the issue or manual input, runs the test on the selected runner, saves the result in the DB Branch, deploys the site, comments the result, and uploads artifacts | [GitHub Actions](test-operation/github-actions.md#github-actions) |
-| `workflows/github_pages.yaml` | Builds MkDocs with `--strict`, deploys to GitHub Pages, and attaches the site ZIP to a tag release | [Deploy the documentation](test-operation/github-actions.md#deploy-the-documentation) |
+| `workflows/github_pages.yaml` | Builds MkDocs with `--strict`, deploys to GitHub Pages, and creates the release of a tag | [Deploy the documentation](test-operation/github-actions.md#deploy-the-documentation) |
 | `workflows/result_branch.yml` | Creates the next DB Branch (`ct-result_NNNN`) for the Test Results. Started by hand | [Test Results Overview](test-results/overview.md#add-a-db-branch) |
 
 <br/>

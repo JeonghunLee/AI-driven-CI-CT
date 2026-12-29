@@ -41,42 +41,31 @@ jobs:
       - name: Build site (MkDocs)
         run: mkdocs build --strict
 
-      - name: Zip Documentation
-        run: |
-          cd site
-          zip -r ../mkdocs-site.zip .            
-          cd ..
-          python scripts/make_html_site.py site mkdocs-site.html
-        
       - name: Deploy to GitHub Pages
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: mkdocs gh-deploy --force
 
       # 
-      #  Automation for GitHub Release (Tag Push 시, 자동으로 Release 생성 및 Build 업로드)
+      #  Automation for GitHub Release (Tag Push 시, 자동으로 Release 생성)
       #    
-      - name: Create GitHub Release and upload build
+      - name: Create GitHub Release
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ github.ref_name }}
-          name: ${{ github.ref_name }}
-          files: |
-            mkdocs-site.zip
-            mkdocs-site.html
-          body: |
-            🚀 Release
-            ------------------------------------------
-            * **Project**: ${{ github.event.repository.name }}
-            * **Version**: ${{ github.ref_name }}
-            * **Date**: ${{ github.event.head_commit.timestamp }}
-            * **Commit**: ${{ github.sha }}
-            * **CI Build Number**: ${{ github.run_number }}      
-            
-            <br/>
-
-            📄 **Documentation: (Supported Mkdocs)**           
+          name: AI-driven CI/CT ${{ github.ref_name }}
           generate_release_notes: true
+          body: |
+            🚀 AI-driven CI/CT Release
+            ------------------------------------------
+            * **Version**: ${{ github.ref_name }}
+            * **Release Date**: ${{ github.event.head_commit.timestamp }}
+            * **Commit**: ${{ github.sha }}
+
+            📄 **Documentation**
+            * [GitHub Pages](https://jeonghunlee.github.io/AI-driven-CI-CT/)
+
+            <br/>
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

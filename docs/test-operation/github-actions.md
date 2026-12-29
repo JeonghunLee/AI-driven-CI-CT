@@ -256,7 +256,7 @@ All DB Branches and how to add one: [Test Results Overview](../test-results/over
 
 Use the separate deployment workflow to publish the site. [Deploy (mkdocs) to GitHub Pages](https://github.com/JeonghunLee/AI-driven-CI-CT/actions/workflows/github_pages.yaml)
 Manual runs and `v*` tag pushes run `mkdocs build --strict` before deploying.
-Tag runs also attach the documentation ZIP to the GitHub Release.
+Tag runs also create the GitHub Release, with its version, the documentation, and the changes.
 An Issue request deploys the latest `v*` tag again with the new result. It does not publish documentation changes that have no tag yet.
 [Blog: Github Pages/Mkdocs/ReadMe 정리2](https://ahyuo79.blogspot.com/2026/01/github-pagesmkdocsreadme-2.html) · [Blog: Github Action 기본사용법](https://ahyuo79.blogspot.com/2023/11/github-action.html)
 
