@@ -281,6 +281,18 @@
             "problemMatcher": []
         },
         {
+            "label": "MkDocs: One HTML File",
+            "type": "process",
+            "command": "${config:python.defaultInterpreterPath}",
+            "args": [
+                "scripts/make_html_site.py",
+                "site",
+                "mkdocs-site.html"
+            ],
+            "dependsOn": "MkDocs: Build",
+            "problemMatcher": []
+        },
+        {
             "label": "Git: Show Local Config",
             "type": "shell",
             "command": "git config --local --list",

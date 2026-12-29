@@ -25,3 +25,6 @@ test_envs/test_pipeline/ct.local.json
 
 # Results of the environment checks
 test_reports/checks/
+
+# The site in one HTML file
+/mkdocs-site.html

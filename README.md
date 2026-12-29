@@ -269,7 +269,7 @@ Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process
 │       └── result_branch.yml
 ├── AGENTS.md, CLAUDE.md
 ├── .claude/skills/, .agents/skills/
-├── scripts/{check_docs.py,site_pages.py}
+├── scripts/{check_docs.py,make_html_site.py,site_pages.py}
 ├── docs/
 │   ├── SKILL.md
 │   ├── index.md

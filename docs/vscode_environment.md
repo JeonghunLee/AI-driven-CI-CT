@@ -389,6 +389,18 @@ Connected VS Code feature: [Run Tasks](#run-tasks) ·
                 "problemMatcher": []
             },
             {
+                "label": "MkDocs: One HTML File",
+                "type": "process",
+                "command": "${config:python.defaultInterpreterPath}",
+                "args": [
+                    "scripts/make_html_site.py",
+                    "site",
+                    "mkdocs-site.html"
+                ],
+                "dependsOn": "MkDocs: Build",
+                "problemMatcher": []
+            },
+            {
                 "label": "Git: Show Local Config",
                 "type": "shell",
                 "command": "git config --local --list",
@@ -825,6 +837,7 @@ Both Tasks disable the pytest cache provider and execute `test_programs/pytest/t
 | `MkDocs: Serve Remote ` | `mkdocs serve -a 0.0.0.0:8000` | All interfaces, port 8000 |
 | `MkDocs: Build` | `mkdocs build` | Generates the static site |
 | `MkDocs: Build Strict` | `mkdocs build --strict` | Treats build warnings as errors |
+| `MkDocs: One HTML File` | `python scripts/make_html_site.py site mkdocs-site.html` | Puts the whole site into one file that needs no web server and no internet |
 | `MkDocs: Check Documents` | `python scripts/check_docs.py` | Finds pages that do not follow `docs/SKILL.md` |
 
 !!! note

@@ -112,6 +112,7 @@ These tasks use the stored results, and never run a test again:
 | `MkDocs: Serve 8001` | Serves the site at `0.0.0.0:8001` |
 | `MkDocs: Serve Remote` | Serves the site at `0.0.0.0:8000` |
 | `MkDocs: Build` / `MkDocs: Build Strict` | Builds the site; `Strict` fails on warnings |
+| `MkDocs: One HTML File` | Puts the whole site into `mkdocs-site.html`, to send it to somebody |
 | `MkDocs: Check Documents` | Finds pages that do not follow `docs/SKILL.md` |
 | `Git: Show Local Config` / `Git: Show Remotes` | Shows the local Git config or remotes |
 

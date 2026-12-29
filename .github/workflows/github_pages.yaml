@@ -45,6 +45,8 @@ jobs:
         run: |
           cd site
           zip -r ../mkdocs-site.zip .            
+          cd ..
+          python scripts/make_html_site.py site mkdocs-site.html
         
       - name: Deploy to GitHub Pages
         env:
@@ -62,6 +64,7 @@ jobs:
           name: ${{ github.ref_name }}
           files: |
             mkdocs-site.zip
+            mkdocs-site.html
           body: |
             🚀 Release
             ------------------------------------------
