@@ -54,7 +54,7 @@ jobs:
         uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ github.ref_name }}
-          name: AI-driven CI/CT ${{ github.ref_name }}
+          name: ${{ github.ref_name }}
           generate_release_notes: true
           body: |
             🚀 AI-driven CI/CT Release
