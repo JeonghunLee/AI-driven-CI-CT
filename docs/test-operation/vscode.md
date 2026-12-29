@@ -65,6 +65,8 @@ Tasks that need a TEST ID, fixture mode, or rule ask for it in a pick list.
 
 ### Setup and check
 
+Run these once, and after a change of the environment:
+
 | Task | Function |
 | --- | --- |
 | `SETUP 1: Select Operating System` | Selects the OS profile for the environment configuration |
@@ -76,6 +78,8 @@ Tasks that need a TEST ID, fixture mode, or rule ask for it in a pick list.
 | `CHECK 3: Run Ollama Server (Foreground)` | Runs the Ollama server in a dedicated terminal |
 
 ### Test
+
+Each task asks for its input:
 
 | Task | Input | Function |
 | --- | --- | --- |
@@ -97,6 +101,8 @@ Tasks that need a TEST ID, fixture mode, or rule ask for it in a pick list.
 
 ### Report and documentation
 
+These tasks use the stored results, and never run a test again:
+
 | Task | Function |
 | --- | --- |
 | `REPORT-Mkdocs: Generate Markdown to Pytest/Unittest` | Generates pending Markdown reports and copies them to `docs/tests/` |
@@ -106,6 +112,7 @@ Tasks that need a TEST ID, fixture mode, or rule ask for it in a pick list.
 | `MkDocs: Serve 8001` | Serves the site at `0.0.0.0:8001` |
 | `MkDocs: Serve Remote` | Serves the site at `0.0.0.0:8000` |
 | `MkDocs: Build` / `MkDocs: Build Strict` | Builds the site; `Strict` fails on warnings |
+| `MkDocs: Check Documents` | Finds pages that do not follow `docs/SKILL.md` |
 | `Git: Show Local Config` / `Git: Show Remotes` | Shows the local Git config or remotes |
 
 !!! note "Report order"

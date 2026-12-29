@@ -32,13 +32,20 @@
 
 ```mermaid
 flowchart TD
-    REG["**Register** <br/> CT markers in test_catalog.json"] --> COL["Collect <br/> CT Test Cases"]
-    COL --> VAL["Validate TEST ID, Fixture ID, <br/> marker, and Fixture metadata"]
-    VAL --> SEL["Apply optional <br/> --test-id selection"]
-    SEL --> MODE["Resolve <br/> mock or hil mode"]
-    MODE --> CON["Connect Fixture <br/> interfaces and equipment"]
-    CON --> EXE["Execute Test Case <br/> record metrics/statistics"]
-    EXE --> DIS["Disconnect <br/> Fixture resources"]
+    subgraph Select["Select the Test"]
+        REG["**Register** <br/> CT markers in test_catalog.json"] --> COL["Collect <br/> CT Test Cases"]
+        COL --> VAL["Validate TEST ID, Fixture ID, <br/> marker, and Fixture metadata"]
+        VAL --> SEL["Apply optional <br/> --test-id selection"]
+        SEL --> MODE["Resolve <br/> mock or hil mode"]
+    end
+
+    subgraph Run["Run It"]
+        CON["Connect Fixture <br/> interfaces and equipment"]
+        CON --> EXE["Execute Test Case <br/> record metrics/statistics"]
+        EXE --> DIS["Disconnect <br/> Fixture resources"]
+    end
+
+    MODE --> Run
     DIS --> OUT["**Write Result JSON** <br/> and Test Log"]
 
     classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
@@ -47,6 +54,8 @@ flowchart TD
     class REG entry
     class EXE result
     class OUT focus
+    style Select fill:#1c7ed611,stroke:#1c7ed6,stroke-dasharray:5 5
+    style Run fill:#2f9e4411,stroke:#2f9e44,stroke-dasharray:5 5
 ```
 
 <br/>

@@ -380,6 +380,15 @@ Connected VS Code feature: [Run Tasks](#run-tasks) ·
                 ]
             },
             {
+                "label": "MkDocs: Check Documents",
+                "type": "process",
+                "command": "${config:python.defaultInterpreterPath}",
+                "args": [
+                    "scripts/check_docs.py"
+                ],
+                "problemMatcher": []
+            },
+            {
                 "label": "Git: Show Local Config",
                 "type": "shell",
                 "command": "git config --local --list",
@@ -704,7 +713,7 @@ How to use: [Test Operation: Run and Debug](test-operation/vscode.md#run-and-deb
 
 <br/>
 
-### Run and Debug-Inputs
+#### Run and Debug-Inputs
 
 <br/>
 
@@ -816,13 +825,14 @@ Both Tasks disable the pytest cache provider and execute `test_programs/pytest/t
 | `MkDocs: Serve Remote ` | `mkdocs serve -a 0.0.0.0:8000` | All interfaces, port 8000 |
 | `MkDocs: Build` | `mkdocs build` | Generates the static site |
 | `MkDocs: Build Strict` | `mkdocs build --strict` | Treats build warnings as errors |
+| `MkDocs: Check Documents` | `python scripts/check_docs.py` | Finds pages that do not follow `docs/SKILL.md` |
 
 !!! note
     The `MkDocs: Serve Remote ` source label currently contains a trailing space.
 
 <br/>
 
-### Tasks-Inputs
+#### Tasks-Inputs
 
 <br/>
 

@@ -1,4 +1,4 @@
-# unittest Framework
+# Unittest Framework
 
 <br/>
 
@@ -110,6 +110,8 @@ flowchart TD
 
 ### VS Code Testing
 
+The settings are in `.vscode/settings.json`:
+
 | Setting | Value |
 |---|---|
 | Adapter | pytest |
@@ -173,6 +175,8 @@ The `pytest_runtest_logreport` hook accepts only node IDs under `test_programs/u
 <br/>
 
 ### Session result
+
+The result of the whole run comes from its functions:
 
 | Field | Derivation |
 |---|---|
@@ -331,6 +335,8 @@ flowchart TD
 
 ### Index columns
 
+Each column of the index comes from the stored results:
+
 | Section | Column | Source |
 |---|---|---|
 | Local Test → Unit Tests | Test Function Count | Latest `summary.total` |
@@ -345,6 +351,8 @@ flowchart TD
 <br/>
 
 ## Pytest CT Comparison
+
+Both run with pytest, but record different things:
 
 | Capability | unittest | pytest CT |
 |---|---:|---:|
@@ -361,9 +369,11 @@ flowchart TD
 
 ## Related Documents
 
+Continue here:
+
 | Scope | Document |
 |---|---|
-| Unittest operation | [unittest_operation.md](unittest_operation.md) |
+| Unittest operation | [Unittest Operation](unittest_operation.md) |
 | Unittest results | [tests/unittest/index.md](tests/unittest/index.md) |
 | Pytest CT comparison | [pytest_framework.md](pytest_framework.md) |
 
