@@ -1327,7 +1327,7 @@ flowchart LR
     TESTS["Committed results &lt;br/&gt; docs/tests"] --&gt; BUILD
     ISSUES[("Test Results &lt;br/&gt; ct-result branches")] --&gt; BUILD
     TAG["**Version tag** &lt;br/&gt; or manual run"] --&gt; BUILD["mkdocs build &lt;br/&gt; strict"] --&gt; PAGES["**GitHub Pages**"]
-    BUILD --&gt; REL["GitHub Release &lt;br/&gt; Site ZIP, tag only"]
+    BUILD --&gt; REL["GitHub Release &lt;br/&gt; tag only"]
 
     classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
     classDef result fill:#ebfbee,stroke:#2f9e44,stroke-width:2px,color:#1b4d2a

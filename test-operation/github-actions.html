@@ -1451,7 +1451,7 @@ The site shows all branches as one. MkDocs reads only the <code>docs/</code> fol
 <h3 id="deploy-the-documentation">Deploy the documentation</h3>
 <p>Use the separate deployment workflow to publish the site. <a href="https://github.com/JeonghunLee/AI-driven-CI-CT/actions/workflows/github_pages.yaml">Deploy (mkdocs) to GitHub Pages</a>
 Manual runs and <code>v*</code> tag pushes run <code>mkdocs build --strict</code> before deploying.
-Tag runs also attach the documentation ZIP to the GitHub Release.
+Tag runs also create the GitHub Release, with its version, the documentation, and the changes.
 An Issue request deploys the latest <code>v*</code> tag again with the new result. It does not publish documentation changes that have no tag yet.
 <a href="https://ahyuo79.blogspot.com/2026/01/github-pagesmkdocsreadme-2.html">Blog: Github Pages/Mkdocs/ReadMe 정리2</a> · <a href="https://ahyuo79.blogspot.com/2023/11/github-action.html">Blog: Github Action 기본사용법</a></p>
 <div class="admonition success">
