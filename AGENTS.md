@@ -12,7 +12,7 @@ Read this section first. This file holds only the core rules. Open the [Detailed
 | Run Tier 1 host tests | `python -m test_envs.test_pipeline.tiered` |
 | Regenerate the TEST ID catalog | `python -m test_envs.tools.test_catalog` |
 | Generate the latest report | `python -m test_envs.tools.test_result` |
-| Check the documentation site | `python -m mkdocs build --strict` |
+| Check the documentation site | `python -m mkdocs build --strict` and `python scripts/check_docs.py` |
 
 | Rule | Detail |
 |---|---|
@@ -20,9 +20,19 @@ Read this section first. This file holds only the core rules. Open the [Detailed
 | Never enable HIL without the user's explicit request | HIL drives real hardware; `PYTEST_HIL_ALLOW` is `false` by default |
 | Regenerate the catalog after changing `@pytest.mark.ct` | It also updates the VS Code, Issue Form, and workflow choices |
 | Do not edit generated files by hand | `test_catalog.json`, `docs/tests/`, `test_reports/` |
-| Read `RULE_MKDOCS.md` before editing `docs/` | Page layout, admonitions, Mermaid style |
+| Read `docs/SKILL.md` before editing `docs/` | Skill `write-docs`: page layout, headings, boxes, tabs, tables, Mermaid, links |
 | Keep the full architecture diagram identical in three files | `AGENTS.md`, `README.md`, `docs/architecture/system-architecture.md` (Overall Architecture) |
 | Keep this file short | `CLAUDE.md` loads it in every session; put details in the Detailed Design page |
+
+## Skills
+
+A skill is a file `SKILL.md`: the steps and rules for one kind of work. Claude Code and Codex read the whole file before they start such work.
+
+| Skill | Read it before you | File |
+|---|---|---|
+| `write-docs`: how to write a page of the site | add, change, rename, or split a page in `docs/` | [docs/SKILL.md](docs/SKILL.md) |
+
+The entries for the agents are `.claude/skills/write-docs/SKILL.md` and `.agents/skills/write-docs/SKILL.md`; the text is only in `docs/SKILL.md`.
 
 ## Core Principles
 
@@ -270,4 +280,4 @@ flowchart TD
 | Repository layout | [Repository Structure](docs/architecture/detailed-design.md#repository-structure) |
 | Add a test, interface, or instrument | [Extension Guide](docs/developer-guide/extension-guide.md) |
 | Configuration files | [Configuration](docs/developer-guide/configuration.md) |
-| Documentation style | [RULE_MKDOCS.md](RULE_MKDOCS.md) |
+| Documentation style | [docs/SKILL.md](docs/SKILL.md) |

@@ -21,22 +21,24 @@ nav:
     - Detailed Design: architecture/detailed-design.md
   - Getting Started:
     - Quick Start: getting-started/quick-start.md
-    - Python: python_environment.md
-    - VS Code: vscode_environment.md
-    - Ollama: local_llm_environment.md
-    - MCP: mcp_environment.md
-    - GitHub: github_environment.md
+    - Python Environment: python_environment.md
+    - VS Code Environment: vscode_environment.md
+    - Local LLM Environment: local_llm_environment.md
+    - MCP Environment: mcp_environment.md
+    - GitHub Environment: github_environment.md
   - Test Framework:
     - Pytest:
       - Overview: pytest_framework.md
       - Test Interface: test-framework/test-interface.md
       - Test Equipment: test-framework/test-equipment.md
       - Fixtures: test-framework/fixtures.md
-    - Unittest: unittest_framework.md
+    - Unittest Framework: unittest_framework.md
   - Test Operation:
     - VS Code: test-operation/vscode.md
     - AI Agent: test-operation/ai-agent.md
-    - GitHub: test-operation/github-actions.md
+    - Pytest Operation: pytest_operation.md
+    - Unittest Operation: unittest_operation.md
+    - GitHub Actions: test-operation/github-actions.md
   - Test Results:
     - Overview: test-results/overview.md
     - Group Results: tests/groups/index.md
@@ -53,7 +55,12 @@ plugins:
   - mermaid2
   - offline
 
+# docs/SKILL.md has the rules for the writers, and is not a page
+exclude_docs: |
+  SKILL.md
+
 hooks:
+  - scripts/site_pages.py                                 # Old addresses, and no empty line below a heading
   - test_envs/tools/mkdocs_reporter/site_limits.py
   - test_envs/tools/mkdocs_reporter/result_tabs.py
 
@@ -99,6 +106,8 @@ theme:
     #- toc.integrate         # 이 줄이 TOC(Table of Contents)를 왼쪽 내비(sidebar)로 통합해줌 
 
 markdown_extensions:
+  - toc:
+      toc_depth: 3          # On this page: one screen, so details (####) are not in it
   - admonition              # 
   - pymdownx.arithmatex
   - pymdownx.betterem:
@@ -119,6 +128,9 @@ markdown_extensions:
       alternate_style: true
   - pymdownx.tilde
   - md_in_html  
+  - pymdownx.snippets:      # Sections of README.md in a page
+      base_path: ["."]
+      check_paths: true
   - pymdownx.superfences:
       custom_fences:
         - name: mermaid
@@ -131,6 +143,8 @@ extra_javascript:
   - https://unpkg.com/mermaid@11.12.0/dist/mermaid.min.js
 # mermaid2 setup   
   - javascripts/mermaid-init.js  
+# A long table shows its first rows, and a button for the others
+  - javascripts/long-tables.js
 
 extra_css:
 #
@@ -141,6 +155,7 @@ extra_css:
   - stylesheets/3_admonition.css  
   - stylesheets/4_numbering.css   
   - stylesheets/5_mermaid.css
+  - stylesheets/5_header.css
 
 
 copyright: >

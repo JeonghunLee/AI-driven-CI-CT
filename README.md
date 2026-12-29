@@ -12,7 +12,7 @@
 | Document conversion | Pandoc |
 | External test control | Local MCP `stdio` server |
 | Architecture / Agent guide | [AGENTS.md](AGENTS.md) |
-| Documentation rules | [RULE_MKDOCS.md](RULE_MKDOCS.md) |
+| Documentation rules | [docs/SKILL.md](docs/SKILL.md) |
 
 ## 전체 아키텍처
 
@@ -267,7 +267,11 @@ Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process
 │       ├── continuous-test.yml
 │       ├── github_pages.yaml
 │       └── result_branch.yml
+├── AGENTS.md, CLAUDE.md
+├── .claude/skills/, .agents/skills/
+├── scripts/{check_docs.py,site_pages.py}
 ├── docs/
+│   ├── SKILL.md
 │   ├── index.md
 │   ├── overview/core-features.md
 │   ├── architecture/

@@ -1,8 +1,8 @@
-# GitHub
+# GitHub Actions
 
 <br/>
 
-!!! abstract "GitHub"
+!!! abstract "GitHub Actions"
     Use **GitHub Issues** to request a test or check a runner.
     **GitHub Actions** executes the request and provides job logs and artifacts.
     [GitHub setup](../github_environment.md)

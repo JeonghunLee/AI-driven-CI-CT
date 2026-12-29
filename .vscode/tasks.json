@@ -272,6 +272,15 @@
             ]
         },
         {
+            "label": "MkDocs: Check Documents",
+            "type": "process",
+            "command": "${config:python.defaultInterpreterPath}",
+            "args": [
+                "scripts/check_docs.py"
+            ],
+            "problemMatcher": []
+        },
+        {
             "label": "Git: Show Local Config",
             "type": "shell",
             "command": "git config --local --list",

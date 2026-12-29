@@ -301,6 +301,8 @@ test_programs/
 
 ### Test Scope
 
+Each folder has its own kind of tests:
+
 | Directory | Scope |
 |---|---|
 | `test_programs/pytest` | Integration, functional, hardware, interface, regression |
@@ -311,6 +313,8 @@ test_programs/
 | `test_programs/unittest/common` | Shared unit-test assets |
 
 ### Fixture-to-Test Mapping
+
+Each numbered fixture belongs to one test case:
 
 | Order | Fixture composition | Test case | TEST ID |
 |---:|---|---|---|
@@ -374,6 +378,8 @@ test_programs/
 
 ### Equipment and Interface Separation
 
+A fixture combines these layers, and each one can be changed alone:
+
 | Layer | Meaning | Examples |
 |---|---|---|
 | Test Equipment | Measurement/control device | FPGA, Saleae, Digilent, FTDI |
@@ -393,7 +399,7 @@ flowchart LR
     class DUT focus
 ```
 
-### Interface Contract
+#### Interface Contract
 
 ```python
 connect()
@@ -407,7 +413,9 @@ execute()
 
 <br/>
 
-### Identifier Definitions
+#### Identifier Definitions
+
+These names find a test and its results:
 
 | Identifier | Scope | Definition | Purpose | Format | Example |
 |---|---|---|---|---|---|
@@ -606,6 +614,8 @@ flowchart TD
 | Mode | pytest only |
 
 ### unittest Result Contract
+
+A result of unittest has fewer fields than one of pytest:
 
 | Field | Rule |
 |---|---|
@@ -992,7 +1002,6 @@ Excluded from GitHub Issue:
 │   └── local_llm/
 ├── AGENTS.md                      # Agent guide and architecture (single source)
 ├── CLAUDE.md                      # Imports AGENTS.md for Claude Code
-├── RULE_MKDOCS.md                 # MkDocs writing rules
 ├── mkdocs.yml
 ├── pytest.ini
 ├── requirements.txt

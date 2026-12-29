@@ -5,6 +5,7 @@
 !!! abstract "System Architecture"
     AI-driven CI/CT connects **test execution**, **result analysis**, and **documentation**.
     Every entry point uses the same repository tests and result format. The TEST ID lets you compare runs of the same scenario.
+    [Detailed Design](detailed-design.md) · [Test Pipeline](test-pipeline.md) · [Report Pipeline](report-pipeline.md)
 
 ## Introduction
 
