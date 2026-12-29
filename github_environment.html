@@ -10,7 +10,7 @@
 <link href="pytest_framework.html" rel="next"/>
 <link href="imgs/logo.jpg" rel="icon"/>
 <meta content="mkdocs-1.6.1, mkdocs-material-9.8.3" name="generator"/>
-<title>GitHub - AI-driven CI/CT</title>
+<title>GitHub Environment - AI-driven CI/CT</title>
 <link href="assets/stylesheets/main.57a0d79d.min.css" rel="stylesheet"/>
 <link href="assets/stylesheets/palette.fb2fffe2.min.css" rel="stylesheet"/>
 <script src="https://unpkg.com/iframe-worker/shim"></script>
@@ -22,6 +22,7 @@
 <link href="stylesheets/3_admonition.css" rel="stylesheet"/>
 <link href="stylesheets/4_numbering.css" rel="stylesheet"/>
 <link href="stylesheets/5_mermaid.css" rel="stylesheet"/>
+<link href="stylesheets/5_header.css" rel="stylesheet"/>
 <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
 </head>
 <body data-md-color-accent="indigo" data-md-color-primary="indigo" data-md-color-scheme="default" dir="ltr">
@@ -53,7 +54,7 @@
 <div class="md-header__topic" data-md-component="header-topic">
 <span class="md-ellipsis">
             
-              GitHub
+              GitHub Environment
             
           </span>
 </div>
@@ -329,7 +330,7 @@
 <span class="md-ellipsis">
     
   
-    Python
+    Python Environment
   
 
     
@@ -341,7 +342,7 @@
 <span class="md-ellipsis">
     
   
-    VS Code
+    VS Code Environment
   
 
     
@@ -353,7 +354,7 @@
 <span class="md-ellipsis">
     
   
-    Ollama
+    Local LLM Environment
   
 
     
@@ -365,7 +366,7 @@
 <span class="md-ellipsis">
     
   
-    MCP
+    MCP Environment
   
 
     
@@ -378,7 +379,7 @@
 <span class="md-ellipsis">
     
   
-    GitHub
+    GitHub Environment
   
 
     
@@ -389,7 +390,7 @@
 <span class="md-ellipsis">
     
   
-    GitHub
+    GitHub Environment
   
 
     
@@ -580,7 +581,7 @@
 <span class="md-ellipsis">
     
   
-    Unittest
+    Unittest Framework
   
 
     
@@ -638,11 +639,35 @@
 </a>
 </li>
 <li class="md-nav__item">
+<a class="md-nav__link" href="pytest_operation.html">
+<span class="md-ellipsis">
+    
+  
+    Pytest Operation
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="unittest_operation.html">
+<span class="md-ellipsis">
+    
+  
+    Unittest Operation
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="test-operation/github-actions.html">
 <span class="md-ellipsis">
     
   
-    GitHub
+    GitHub Actions
   
 
     
@@ -893,7 +918,6 @@
 <div class="md-content" data-md-component="content">
 <article class="md-content__inner md-typeset">
 <h1 id="github-environment">GitHub Environment</h1>
-<p><br/></p>
 <div class="admonition abstract">
 <p class="admonition-title">GitHub in this project</p>
 <p>Set up the repository once so that <strong>GitHub Issues</strong> and <strong>GitHub Actions</strong> can run tests and publish the documentation.
@@ -916,9 +940,7 @@ To request and review tests, see <a href="test-operation/github-actions.html">Te
     class ISSUE,TAG entry
     class HOSTED,SELF,DB result
     class COMMENT,PAGES focus</code></pre>
-<p><br/></p>
 <h2 id="github-files">GitHub Files</h2>
-<p><br/></p>
 <div class="highlight"><pre><span></span><code>.github/
 ├── ISSUE_TEMPLATE/
 │   ├── pytest_request.yml      # Pytest Request form
@@ -941,7 +963,7 @@ To request and review tests, see <a href="test-operation/github-actions.html">Te
 <tbody>
 <tr>
 <td><code>ISSUE_TEMPLATE/pytest_request.yml</code></td>
-<td>Issue form for one Pytest CT case, or a group such as <code>CT-FTDI-*</code>, by Test ID and Fixture Mode. Title prefix <code>[PYTEST-REQUEST]</code></td>
+<td>Issue form for one Pytest CT case, or a group such as <code class="id">CT-FTDI-*</code>, by Test ID and Fixture Mode. Title prefix <code>[PYTEST-REQUEST]</code></td>
 <td><a href="test-operation/github-actions.html#github-issues">GitHub Issues</a></td>
 </tr>
 <tr>
@@ -971,9 +993,7 @@ To request and review tests, see <a href="test-operation/github-actions.html">Te
 </tr>
 </tbody>
 </table>
-<p><br/></p>
 <h2 id="repository-settings">Repository Settings</h2>
-<p><br/></p>
 <table>
 <thead>
 <tr>
@@ -1051,9 +1071,7 @@ Pages must serve that branch.</p>
 </tr>
 </tbody>
 </table>
-<p><br/></p>
 <h3 id="issue-labels">Issue labels</h3>
-<p><br/></p>
 <div class="admonition tip">
 <p class="admonition-title">Labels are created automatically</p>
 <p>The Test Request workflow creates both labels when a change to the issue forms or the workflow is pushed to <code>main</code>.
@@ -1077,9 +1095,7 @@ It also creates and adds the label when an issue title starts with a request pre
 </tr>
 </tbody>
 </table>
-<p><br/></p>
 <h2 id="runners">Runners</h2>
-<p><br/></p>
 <p>GitHub-hosted runners need no setup.</p>
 <div class="admonition success">
 <p class="admonition-title">Self-hosted Runner = Remote Test</p>
@@ -1111,9 +1127,7 @@ The requester does not need access to that machine.</p>
 </tr>
 </tbody>
 </table>
-<p><br/></p>
 <h3 id="register-a-self-hosted-runner">Register a self-hosted runner</h3>
-<p><br/></p>
 <p>Register each machine that should accept remote tests.</p>
 <ol>
 <li>Open <strong>Settings → Actions → Runners → New self-hosted runner</strong> and follow the steps for the machine's OS.</li>
@@ -1212,15 +1226,11 @@ An attached device is not available in Windows until <code>usbipd detach</code>.
 <p>Every test step uses <code>shell: pwsh</code>, so an Ubuntu self-hosted runner also needs PowerShell.</p>
 </div>
 <p><a href="https://docs.github.com/en/actions/reference/runners/self-hosted-runners">Self-hosted runners</a> · <a href="https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/apply-labels">Assigning runner labels</a></p>
-<p><br/></p>
 <h2 id="local-git">Local Git</h2>
-<p><br/></p>
 <p>The VS Code tasks <code>Git: Show Local Config</code> and <code>Git: Show Remotes</code> show the local Git settings.
 <a href="https://ahyuo79.blogspot.com/2025/09/vscode-github-2-window.html">Blog: VSCode Github 의 계정 2개 설정 (Window)</a>
 <a href="test-operation/vscode.html#tasks">VS Code Tasks</a></p>
-<p><br/></p>
 <h2 id="next-steps">Next Steps</h2>
-<p><br/></p>
 <table>
 <thead>
 <tr>
@@ -1288,7 +1298,7 @@ An attached device is not available in Windows until <code>usbipd detach</code>.
 </main>
 <footer class="md-footer">
 <nav aria-label="Footer" class="md-footer__inner md-grid">
-<a aria-label="Previous: MCP" class="md-footer__link md-footer__link--prev" href="mcp_environment.html">
+<a aria-label="Previous: MCP Environment" class="md-footer__link md-footer__link--prev" href="mcp_environment.html">
 <div class="md-footer__button md-icon">
 <svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
 </div>
@@ -1297,7 +1307,7 @@ An attached device is not available in Windows until <code>usbipd detach</code>.
                 Previous
               </span>
 <div class="md-ellipsis">
-                MCP
+                MCP Environment
               </div>
 </div>
 </a>
@@ -1319,7 +1329,7 @@ An attached device is not available in Windows until <code>usbipd detach</code>.
 <div class="md-footer-meta__inner md-grid">
 <div class="md-copyright">
 <div class="md-copyright__highlight">
-      © 2026 Jeonghun Lee. <br/> All rights reserved.
+      © 2026 Jeonghun Lee. <br/> Licensed under the <a href="https://github.com/JeonghunLee/AI-driven-CI-CT/blob/main/LICENSE">GNU General Public License v3.0</a>.
 
     </div>
   
@@ -1342,5 +1352,6 @@ An attached device is not available in Windows until <code>usbipd detach</code>.
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-MML-AM_CHTML"></script>
 <script src="https://unpkg.com/mermaid@11.12.0/dist/mermaid.min.js"></script>
 <script src="javascripts/mermaid-init.js"></script>
+<script src="javascripts/long-tables.js"></script>
 </body>
 </html>

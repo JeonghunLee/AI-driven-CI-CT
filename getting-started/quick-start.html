@@ -22,6 +22,7 @@
 <link href="../stylesheets/3_admonition.css" rel="stylesheet"/>
 <link href="../stylesheets/4_numbering.css" rel="stylesheet"/>
 <link href="../stylesheets/5_mermaid.css" rel="stylesheet"/>
+<link href="../stylesheets/5_header.css" rel="stylesheet"/>
 <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
 </head>
 <body data-md-color-accent="indigo" data-md-color-primary="indigo" data-md-color-scheme="default" dir="ltr">
@@ -385,7 +386,7 @@
 <span class="md-ellipsis">
     
   
-    Python
+    Python Environment
   
 
     
@@ -397,7 +398,7 @@
 <span class="md-ellipsis">
     
   
-    VS Code
+    VS Code Environment
   
 
     
@@ -409,7 +410,7 @@
 <span class="md-ellipsis">
     
   
-    Ollama
+    Local LLM Environment
   
 
     
@@ -421,7 +422,7 @@
 <span class="md-ellipsis">
     
   
-    MCP
+    MCP Environment
   
 
     
@@ -433,7 +434,7 @@
 <span class="md-ellipsis">
     
   
-    GitHub
+    GitHub Environment
   
 
     
@@ -545,7 +546,7 @@
 <span class="md-ellipsis">
     
   
-    Unittest
+    Unittest Framework
   
 
     
@@ -603,11 +604,35 @@
 </a>
 </li>
 <li class="md-nav__item">
+<a class="md-nav__link" href="../pytest_operation.html">
+<span class="md-ellipsis">
+    
+  
+    Pytest Operation
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../unittest_operation.html">
+<span class="md-ellipsis">
+    
+  
+    Unittest Operation
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="../test-operation/github-actions.html">
 <span class="md-ellipsis">
     
   
-    GitHub
+    GitHub Actions
   
 
     
@@ -823,10 +848,9 @@
 <div class="md-content" data-md-component="content">
 <article class="md-content__inner md-typeset">
 <h1 id="quick-start">Quick Start</h1>
-<p><br/></p>
 <div class="admonition abstract">
 <p class="admonition-title">Quick Start</p>
-<p>Create a Python virtual environment from the repository root and run <code>CT-UART-001</code> in <strong>Mock</strong> mode.
+<p>Create a Python virtual environment from the repository root and run <code class="id">CT-UART-001</code> in <strong>Mock</strong> mode.
 Python 3.12 matches the GitHub Actions test workflow.</p>
 </div>
 <div class="admonition tip">
@@ -908,7 +932,7 @@ python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </sp
 <tbody>
 <tr>
 <td>Tasks</td>
-<td>Run <code>TEST CASE: TEST ID</code>, then select <code>CT-UART-001</code> and <code>mock</code></td>
+<td>Run <code>TEST CASE: TEST ID</code>, then select <code class="id">CT-UART-001</code> and <code>mock</code></td>
 </tr>
 <tr>
 <td>Testing</td>
@@ -984,13 +1008,13 @@ to view the documentation and published test history locally.</p>
               </div>
 </div>
 </a>
-<a aria-label="Next: Python" class="md-footer__link md-footer__link--next" href="../python_environment.html">
+<a aria-label="Next: Python Environment" class="md-footer__link md-footer__link--next" href="../python_environment.html">
 <div class="md-footer__title">
 <span class="md-footer__direction">
                 Next
               </span>
 <div class="md-ellipsis">
-                Python
+                Python Environment
               </div>
 </div>
 <div class="md-footer__button md-icon">
@@ -1002,7 +1026,7 @@ to view the documentation and published test history locally.</p>
 <div class="md-footer-meta__inner md-grid">
 <div class="md-copyright">
 <div class="md-copyright__highlight">
-      © 2026 Jeonghun Lee. <br/> All rights reserved.
+      © 2026 Jeonghun Lee. <br/> Licensed under the <a href="https://github.com/JeonghunLee/AI-driven-CI-CT/blob/main/LICENSE">GNU General Public License v3.0</a>.
 
     </div>
   
@@ -1025,5 +1049,6 @@ to view the documentation and published test history locally.</p>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-MML-AM_CHTML"></script>
 <script src="https://unpkg.com/mermaid@11.12.0/dist/mermaid.min.js"></script>
 <script src="../javascripts/mermaid-init.js"></script>
+<script src="../javascripts/long-tables.js"></script>
 </body>
 </html>

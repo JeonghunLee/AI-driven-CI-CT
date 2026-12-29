@@ -22,6 +22,7 @@
 <link href="../stylesheets/3_admonition.css" rel="stylesheet"/>
 <link href="../stylesheets/4_numbering.css" rel="stylesheet"/>
 <link href="../stylesheets/5_mermaid.css" rel="stylesheet"/>
+<link href="../stylesheets/5_header.css" rel="stylesheet"/>
 <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
 </head>
 <body data-md-color-accent="indigo" data-md-color-primary="indigo" data-md-color-scheme="default" dir="ltr">
@@ -329,7 +330,7 @@
 <span class="md-ellipsis">
     
   
-    Python
+    Python Environment
   
 
     
@@ -341,7 +342,7 @@
 <span class="md-ellipsis">
     
   
-    VS Code
+    VS Code Environment
   
 
     
@@ -353,7 +354,7 @@
 <span class="md-ellipsis">
     
   
-    Ollama
+    Local LLM Environment
   
 
     
@@ -365,7 +366,7 @@
 <span class="md-ellipsis">
     
   
-    MCP
+    MCP Environment
   
 
     
@@ -377,7 +378,7 @@
 <span class="md-ellipsis">
     
   
-    GitHub
+    GitHub Environment
   
 
     
@@ -489,7 +490,7 @@
 <span class="md-ellipsis">
     
   
-    Unittest
+    Unittest Framework
   
 
     
@@ -547,11 +548,35 @@
 </a>
 </li>
 <li class="md-nav__item">
+<a class="md-nav__link" href="../pytest_operation.html">
+<span class="md-ellipsis">
+    
+  
+    Pytest Operation
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../unittest_operation.html">
+<span class="md-ellipsis">
+    
+  
+    Unittest Operation
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="../test-operation/github-actions.html">
 <span class="md-ellipsis">
     
   
-    GitHub
+    GitHub Actions
   
 
     
@@ -867,14 +892,12 @@
 <div class="md-content" data-md-component="content">
 <article class="md-content__inner md-typeset">
 <h1 id="test-results-overview">Test Results Overview</h1>
-<p><br/></p>
 <div class="admonition abstract">
 <p class="admonition-title">Test Results</p>
 <p>GitHub is the database for the results of the GitHub requests. New results go to a <strong>DB Branch</strong>, separate from the source. <a href="#why-use-a-db-branch">Why?</a> Older results are in the DB Branch <code>main</code>.
 This site shows the results of all DB Branches together. <a href="../test-operation/github-actions.html#site-branches">How the site is built</a></p>
 </div>
 <h2 id="results-by-db-branch">Results by DB Branch</h2>
-<p><br/></p>
 <p>Select an <strong>ID (DB Branch)</strong> to see its results.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio"/><input id="__tabbed_1_2" name="__tabbed_1" type="radio"/><div class="tabbed-labels"><label for="__tabbed_1_1">ct-result_0000</label><label for="__tabbed_1_2">main</label></div>
 <div class="tabbed-content">
@@ -894,7 +917,7 @@ This site shows the results of all DB Branches together. <a href="../test-operat
 <tbody>
 <tr>
 <td>2026-12-25 20:16</td>
-<td><a href="../tests/groups/CT-FTDI__20261225_201606_226989.html"><code>CT-FTDI-*</code></a></td>
+<td><a href="../tests/groups/CT-FTDI__20261225_201606_226989.html"><code class="id">CT-FTDI-*</code></a></td>
 <td><strong>15 of 15</strong></td>
 <td>hil</td>
 <td><strong>Remote</strong></td>
@@ -902,7 +925,7 @@ This site shows the results of all DB Branches together. <a href="../test-operat
 </tr>
 <tr>
 <td>2026-12-25 19:34</td>
-<td><a href="../tests/groups/CT-DIGILENT__20261225_193447_573852.html"><code>CT-DIGILENT-*</code></a></td>
+<td><a href="../tests/groups/CT-DIGILENT__20261225_193447_573852.html"><code class="id">CT-DIGILENT-*</code></a></td>
 <td><strong>15 of 15</strong></td>
 <td>hil</td>
 <td><strong>Remote</strong></td>
@@ -910,7 +933,7 @@ This site shows the results of all DB Branches together. <a href="../test-operat
 </tr>
 <tr>
 <td>2026-12-25 19:33</td>
-<td><a href="../tests/groups/CT-FTDI__20261225_193317_438479.html"><code>CT-FTDI-*</code></a></td>
+<td><a href="../tests/groups/CT-FTDI__20261225_193317_438479.html"><code class="id">CT-FTDI-*</code></a></td>
 <td><strong>14 of 15</strong></td>
 <td>hil</td>
 <td><strong>Remote</strong></td>
@@ -933,7 +956,7 @@ This site shows the results of all DB Branches together. <a href="../test-operat
 <tbody>
 <tr>
 <td>2026-12-25 20:53</td>
-<td><a href="../tests/pytest/CT-FTDI-001__20261225_205340_737968.html"><code>CT-FTDI-001</code></a></td>
+<td><a href="../tests/pytest/CT-FTDI-001__20261225_205340_737968.html"><code class="id">CT-FTDI-001</code></a></td>
 <td><strong>PASS</strong></td>
 <td>hil</td>
 <td><strong>Remote</strong></td>
@@ -941,7 +964,7 @@ This site shows the results of all DB Branches together. <a href="../test-operat
 </tr>
 <tr>
 <td>2026-12-25 20:46</td>
-<td><a href="../tests/pytest/CT-FTDI-001__20261225_204653_513651.html"><code>CT-FTDI-001</code></a></td>
+<td><a href="../tests/pytest/CT-FTDI-001__20261225_204653_513651.html"><code class="id">CT-FTDI-001</code></a></td>
 <td><strong>PASS</strong></td>
 <td>hil</td>
 <td><strong>Remote</strong></td>
@@ -949,7 +972,7 @@ This site shows the results of all DB Branches together. <a href="../test-operat
 </tr>
 <tr>
 <td>2026-12-25 20:16</td>
-<td><a href="../tests/pytest/CT-FTDI-015__20261225_201614_421763.html"><code>CT-FTDI-015</code></a></td>
+<td><a href="../tests/pytest/CT-FTDI-015__20261225_201614_421763.html"><code class="id">CT-FTDI-015</code></a></td>
 <td><strong>PASS</strong></td>
 <td>hil</td>
 <td><strong>Remote</strong></td>
@@ -957,7 +980,7 @@ This site shows the results of all DB Branches together. <a href="../test-operat
 </tr>
 <tr>
 <td>2026-12-25 20:16</td>
-<td><a href="../tests/pytest/CT-FTDI-014__20261225_201614_194296.html"><code>CT-FTDI-014</code></a></td>
+<td><a href="../tests/pytest/CT-FTDI-014__20261225_201614_194296.html"><code class="id">CT-FTDI-014</code></a></td>
 <td><strong>PASS</strong></td>
 <td>hil</td>
 <td><strong>Remote</strong></td>
@@ -965,7 +988,7 @@ This site shows the results of all DB Branches together. <a href="../test-operat
 </tr>
 <tr>
 <td>2026-12-25 20:16</td>
-<td><a href="../tests/pytest/CT-FTDI-013__20261225_201614_026931.html"><code>CT-FTDI-013</code></a></td>
+<td><a href="../tests/pytest/CT-FTDI-013__20261225_201614_026931.html"><code class="id">CT-FTDI-013</code></a></td>
 <td><strong>PASS</strong></td>
 <td>hil</td>
 <td><strong>Remote</strong></td>
@@ -973,7 +996,7 @@ This site shows the results of all DB Branches together. <a href="../test-operat
 </tr>
 <tr>
 <td>2026-12-25 20:16</td>
-<td><a href="../tests/pytest/CT-FTDI-012__20261225_201613_164567.html"><code>CT-FTDI-012</code></a></td>
+<td><a href="../tests/pytest/CT-FTDI-012__20261225_201613_164567.html"><code class="id">CT-FTDI-012</code></a></td>
 <td><strong>PASS</strong></td>
 <td>hil</td>
 <td><strong>Remote</strong></td>
@@ -981,7 +1004,7 @@ This site shows the results of all DB Branches together. <a href="../test-operat
 </tr>
 <tr>
 <td>2026-12-25 20:16</td>
-<td><a href="../tests/pytest/CT-FTDI-011__20261225_201612_960823.html"><code>CT-FTDI-011</code></a></td>
+<td><a href="../tests/pytest/CT-FTDI-011__20261225_201612_960823.html"><code class="id">CT-FTDI-011</code></a></td>
 <td><strong>PASS</strong></td>
 <td>hil</td>
 <td><strong>Remote</strong></td>
@@ -989,7 +1012,7 @@ This site shows the results of all DB Branches together. <a href="../test-operat
 </tr>
 <tr>
 <td>2026-12-25 20:16</td>
-<td><a href="../tests/pytest/CT-FTDI-010__20261225_201610_993963.html"><code>CT-FTDI-010</code></a></td>
+<td><a href="../tests/pytest/CT-FTDI-010__20261225_201610_993963.html"><code class="id">CT-FTDI-010</code></a></td>
 <td><strong>PASS</strong></td>
 <td>hil</td>
 <td><strong>Remote</strong></td>
@@ -997,7 +1020,7 @@ This site shows the results of all DB Branches together. <a href="../test-operat
 </tr>
 <tr>
 <td>2026-12-25 20:16</td>
-<td><a href="../tests/pytest/CT-FTDI-009__20261225_201610_626154.html"><code>CT-FTDI-009</code></a></td>
+<td><a href="../tests/pytest/CT-FTDI-009__20261225_201610_626154.html"><code class="id">CT-FTDI-009</code></a></td>
 <td><strong>PASS</strong></td>
 <td>hil</td>
 <td><strong>Remote</strong></td>
@@ -1005,7 +1028,7 @@ This site shows the results of all DB Branches together. <a href="../test-operat
 </tr>
 <tr>
 <td>2026-12-25 20:16</td>
-<td><a href="../tests/pytest/CT-FTDI-008__20261225_201610_510529.html"><code>CT-FTDI-008</code></a></td>
+<td><a href="../tests/pytest/CT-FTDI-008__20261225_201610_510529.html"><code class="id">CT-FTDI-008</code></a></td>
 <td><strong>PASS</strong></td>
 <td>hil</td>
 <td><strong>Remote</strong></td>
@@ -1013,7 +1036,7 @@ This site shows the results of all DB Branches together. <a href="../test-operat
 </tr>
 <tr>
 <td>2026-12-25 20:16</td>
-<td><a href="../tests/pytest/CT-FTDI-007__20261225_201610_221705.html"><code>CT-FTDI-007</code></a></td>
+<td><a href="../tests/pytest/CT-FTDI-007__20261225_201610_221705.html"><code class="id">CT-FTDI-007</code></a></td>
 <td><strong>PASS</strong></td>
 <td>hil</td>
 <td><strong>Remote</strong></td>
@@ -1021,7 +1044,7 @@ This site shows the results of all DB Branches together. <a href="../test-operat
 </tr>
 <tr>
 <td>2026-12-25 20:16</td>
-<td><a href="../tests/pytest/CT-FTDI-006__20261225_201608_567943.html"><code>CT-FTDI-006</code></a></td>
+<td><a href="../tests/pytest/CT-FTDI-006__20261225_201608_567943.html"><code class="id">CT-FTDI-006</code></a></td>
 <td><strong>PASS</strong></td>
 <td>hil</td>
 <td><strong>Remote</strong></td>
@@ -1029,7 +1052,7 @@ This site shows the results of all DB Branches together. <a href="../test-operat
 </tr>
 <tr>
 <td>2026-12-25 20:16</td>
-<td><a href="../tests/pytest/CT-FTDI-005__20261225_201608_160206.html"><code>CT-FTDI-005</code></a></td>
+<td><a href="../tests/pytest/CT-FTDI-005__20261225_201608_160206.html"><code class="id">CT-FTDI-005</code></a></td>
 <td><strong>PASS</strong></td>
 <td>hil</td>
 <td><strong>Remote</strong></td>
@@ -1037,7 +1060,7 @@ This site shows the results of all DB Branches together. <a href="../test-operat
 </tr>
 <tr>
 <td>2026-12-25 20:16</td>
-<td><a href="../tests/pytest/CT-FTDI-004__20261225_201607_909252.html"><code>CT-FTDI-004</code></a></td>
+<td><a href="../tests/pytest/CT-FTDI-004__20261225_201607_909252.html"><code class="id">CT-FTDI-004</code></a></td>
 <td><strong>PASS</strong></td>
 <td>hil</td>
 <td><strong>Remote</strong></td>
@@ -1045,7 +1068,7 @@ This site shows the results of all DB Branches together. <a href="../test-operat
 </tr>
 <tr>
 <td>2026-12-25 20:16</td>
-<td><a href="../tests/pytest/CT-FTDI-003__20261225_201606_905175.html"><code>CT-FTDI-003</code></a></td>
+<td><a href="../tests/pytest/CT-FTDI-003__20261225_201606_905175.html"><code class="id">CT-FTDI-003</code></a></td>
 <td><strong>PASS</strong></td>
 <td>hil</td>
 <td><strong>Remote</strong></td>
@@ -1053,7 +1076,7 @@ This site shows the results of all DB Branches together. <a href="../test-operat
 </tr>
 <tr>
 <td>2026-12-25 20:16</td>
-<td><a href="../tests/pytest/CT-FTDI-002__20261225_201606_575613.html"><code>CT-FTDI-002</code></a></td>
+<td><a href="../tests/pytest/CT-FTDI-002__20261225_201606_575613.html"><code class="id">CT-FTDI-002</code></a></td>
 <td><strong>PASS</strong></td>
 <td>hil</td>
 <td><strong>Remote</strong></td>
@@ -1061,7 +1084,7 @@ This site shows the results of all DB Branches together. <a href="../test-operat
 </tr>
 <tr>
 <td>2026-12-25 20:16</td>
-<td><a href="../tests/pytest/CT-FTDI-001__20261225_201606_226989.html"><code>CT-FTDI-001</code></a></td>
+<td><a href="../tests/pytest/CT-FTDI-001__20261225_201606_226989.html"><code class="id">CT-FTDI-001</code></a></td>
 <td><strong>PASS</strong></td>
 <td>hil</td>
 <td><strong>Remote</strong></td>
@@ -1069,7 +1092,7 @@ This site shows the results of all DB Branches together. <a href="../test-operat
 </tr>
 <tr>
 <td>2026-12-25 19:51</td>
-<td><a href="../tests/pytest/CT-FTDI-001__20261225_195114_390986.html"><code>CT-FTDI-001</code></a></td>
+<td><a href="../tests/pytest/CT-FTDI-001__20261225_195114_390986.html"><code class="id">CT-FTDI-001</code></a></td>
 <td><strong>PASS</strong></td>
 <td>hil</td>
 <td><strong>Remote</strong></td>
@@ -1077,7 +1100,7 @@ This site shows the results of all DB Branches together. <a href="../test-operat
 </tr>
 <tr>
 <td>2026-12-25 19:34</td>
-<td><a href="../tests/pytest/CT-DIGILENT-028__20261225_193456_790323.html"><code>CT-DIGILENT-028</code></a></td>
+<td><a href="../tests/pytest/CT-DIGILENT-028__20261225_193456_790323.html"><code class="id">CT-DIGILENT-028</code></a></td>
 <td><strong>PASS</strong></td>
 <td>hil</td>
 <td><strong>Remote</strong></td>
@@ -1085,7 +1108,7 @@ This site shows the results of all DB Branches together. <a href="../test-operat
 </tr>
 <tr>
 <td>2026-12-25 19:34</td>
-<td><a href="../tests/pytest/CT-DIGILENT-027__20261225_193455_385851.html"><code>CT-DIGILENT-027</code></a></td>
+<td><a href="../tests/pytest/CT-DIGILENT-027__20261225_193455_385851.html"><code class="id">CT-DIGILENT-027</code></a></td>
 <td><strong>PASS</strong></td>
 <td>hil</td>
 <td><strong>Remote</strong></td>
@@ -1141,7 +1164,7 @@ This site shows the results of all DB Branches together. <a href="../test-operat
 <tbody>
 <tr>
 <td>2026-10-25 01:00</td>
-<td><a href="../tests/pytest/CT-NETWORK-001__20261025_010029_430349.html"><code>CT-NETWORK-001</code></a></td>
+<td><a href="../tests/pytest/CT-NETWORK-001__20261025_010029_430349.html"><code class="id">CT-NETWORK-001</code></a></td>
 <td><strong>PASS</strong></td>
 <td>mock</td>
 <td>Local</td>
@@ -1149,7 +1172,7 @@ This site shows the results of all DB Branches together. <a href="../test-operat
 </tr>
 <tr>
 <td>2026-10-25 01:00</td>
-<td><a href="../tests/pytest/CT-USB-001__20261025_010029_323019.html"><code>CT-USB-001</code></a></td>
+<td><a href="../tests/pytest/CT-USB-001__20261025_010029_323019.html"><code class="id">CT-USB-001</code></a></td>
 <td><strong>PASS</strong></td>
 <td>mock</td>
 <td>Local</td>
@@ -1157,7 +1180,7 @@ This site shows the results of all DB Branches together. <a href="../test-operat
 </tr>
 <tr>
 <td>2026-10-25 01:00</td>
-<td><a href="../tests/pytest/CT-UART-001__20261025_010029_209658.html"><code>CT-UART-001</code></a></td>
+<td><a href="../tests/pytest/CT-UART-001__20261025_010029_209658.html"><code class="id">CT-UART-001</code></a></td>
 <td><strong>PASS</strong></td>
 <td>mock</td>
 <td>Local</td>
@@ -1165,7 +1188,7 @@ This site shows the results of all DB Branches together. <a href="../test-operat
 </tr>
 <tr>
 <td>2026-10-25 01:00</td>
-<td><a href="../tests/pytest/CT-NETWORK-001__20261025_010014_870452.html"><code>CT-NETWORK-001</code></a></td>
+<td><a href="../tests/pytest/CT-NETWORK-001__20261025_010014_870452.html"><code class="id">CT-NETWORK-001</code></a></td>
 <td><strong>PASS</strong></td>
 <td>mock</td>
 <td>Local</td>
@@ -1173,7 +1196,7 @@ This site shows the results of all DB Branches together. <a href="../test-operat
 </tr>
 <tr>
 <td>2026-10-25 01:00</td>
-<td><a href="../tests/pytest/CT-USB-001__20261025_010014_764765.html"><code>CT-USB-001</code></a></td>
+<td><a href="../tests/pytest/CT-USB-001__20261025_010014_764765.html"><code class="id">CT-USB-001</code></a></td>
 <td><strong>PASS</strong></td>
 <td>mock</td>
 <td>Local</td>
@@ -1181,7 +1204,7 @@ This site shows the results of all DB Branches together. <a href="../test-operat
 </tr>
 <tr>
 <td>2026-10-25 01:00</td>
-<td><a href="../tests/pytest/CT-UART-001__20261025_010014_651893.html"><code>CT-UART-001</code></a></td>
+<td><a href="../tests/pytest/CT-UART-001__20261025_010014_651893.html"><code class="id">CT-UART-001</code></a></td>
 <td><strong>PASS</strong></td>
 <td>mock</td>
 <td>Local</td>
@@ -1189,7 +1212,7 @@ This site shows the results of all DB Branches together. <a href="../test-operat
 </tr>
 <tr>
 <td>2026-10-25 00:55</td>
-<td><a href="../tests/pytest/CT-NETWORK-001__20261025_005546_555188.html"><code>CT-NETWORK-001</code></a></td>
+<td><a href="../tests/pytest/CT-NETWORK-001__20261025_005546_555188.html"><code class="id">CT-NETWORK-001</code></a></td>
 <td><strong>PASS</strong></td>
 <td>mock</td>
 <td>Local</td>
@@ -1197,7 +1220,7 @@ This site shows the results of all DB Branches together. <a href="../test-operat
 </tr>
 <tr>
 <td>2026-10-25 00:54</td>
-<td><a href="../tests/pytest/CT-USB-001__20261025_005424_766618.html"><code>CT-USB-001</code></a></td>
+<td><a href="../tests/pytest/CT-USB-001__20261025_005424_766618.html"><code class="id">CT-USB-001</code></a></td>
 <td><strong>PASS</strong></td>
 <td>mock</td>
 <td>Local</td>
@@ -1205,7 +1228,7 @@ This site shows the results of all DB Branches together. <a href="../test-operat
 </tr>
 <tr>
 <td>2026-10-25 00:53</td>
-<td><a href="../tests/pytest/CT-UART-001__20261025_005302_885490.html"><code>CT-UART-001</code></a></td>
+<td><a href="../tests/pytest/CT-UART-001__20261025_005302_885490.html"><code class="id">CT-UART-001</code></a></td>
 <td><strong>PASS</strong></td>
 <td>mock</td>
 <td>Local</td>
@@ -1213,7 +1236,7 @@ This site shows the results of all DB Branches together. <a href="../test-operat
 </tr>
 <tr>
 <td>2026-10-25 00:50</td>
-<td><a href="../tests/pytest/CT-NETWORK-001__20261025_005035_778552.html"><code>CT-NETWORK-001</code></a></td>
+<td><a href="../tests/pytest/CT-NETWORK-001__20261025_005035_778552.html"><code class="id">CT-NETWORK-001</code></a></td>
 <td><strong>PASS</strong></td>
 <td>mock</td>
 <td>Local</td>
@@ -1221,7 +1244,7 @@ This site shows the results of all DB Branches together. <a href="../test-operat
 </tr>
 <tr>
 <td>2026-10-25 00:49</td>
-<td><a href="../tests/pytest/CT-USB-001__20261025_004913_844235.html"><code>CT-USB-001</code></a></td>
+<td><a href="../tests/pytest/CT-USB-001__20261025_004913_844235.html"><code class="id">CT-USB-001</code></a></td>
 <td><strong>PASS</strong></td>
 <td>mock</td>
 <td>Local</td>
@@ -1229,7 +1252,7 @@ This site shows the results of all DB Branches together. <a href="../test-operat
 </tr>
 <tr>
 <td>2026-10-25 00:48</td>
-<td><a href="../tests/pytest/CT-NETWORK-001__20261025_004833_793812.html"><code>CT-NETWORK-001</code></a></td>
+<td><a href="../tests/pytest/CT-NETWORK-001__20261025_004833_793812.html"><code class="id">CT-NETWORK-001</code></a></td>
 <td><strong>PASS</strong></td>
 <td>mock</td>
 <td>Local</td>
@@ -1237,7 +1260,7 @@ This site shows the results of all DB Branches together. <a href="../test-operat
 </tr>
 <tr>
 <td>2026-10-25 00:48</td>
-<td><a href="../tests/pytest/CT-USB-001__20261025_004833_615965.html"><code>CT-USB-001</code></a></td>
+<td><a href="../tests/pytest/CT-USB-001__20261025_004833_615965.html"><code class="id">CT-USB-001</code></a></td>
 <td><strong>PASS</strong></td>
 <td>mock</td>
 <td>Local</td>
@@ -1245,7 +1268,7 @@ This site shows the results of all DB Branches together. <a href="../test-operat
 </tr>
 <tr>
 <td>2026-10-25 00:48</td>
-<td><a href="../tests/pytest/CT-UART-001__20261025_004833_436612.html"><code>CT-UART-001</code></a></td>
+<td><a href="../tests/pytest/CT-UART-001__20261025_004833_436612.html"><code class="id">CT-UART-001</code></a></td>
 <td><strong>PASS</strong></td>
 <td>mock</td>
 <td>Local</td>
@@ -1253,7 +1276,7 @@ This site shows the results of all DB Branches together. <a href="../test-operat
 </tr>
 <tr>
 <td>2026-10-25 00:47</td>
-<td><a href="../tests/pytest/CT-UART-001__20261025_004751_835587.html"><code>CT-UART-001</code></a></td>
+<td><a href="../tests/pytest/CT-UART-001__20261025_004751_835587.html"><code class="id">CT-UART-001</code></a></td>
 <td><strong>PASS</strong></td>
 <td>mock</td>
 <td>Local</td>
@@ -1261,7 +1284,7 @@ This site shows the results of all DB Branches together. <a href="../test-operat
 </tr>
 <tr>
 <td>2026-10-25 00:40</td>
-<td><a href="../tests/pytest/CT-UART-001__20261025_004028_507196.html"><code>CT-UART-001</code></a></td>
+<td><a href="../tests/pytest/CT-UART-001__20261025_004028_507196.html"><code class="id">CT-UART-001</code></a></td>
 <td><strong>PASS</strong></td>
 <td>mock</td>
 <td>Local</td>
@@ -1269,7 +1292,7 @@ This site shows the results of all DB Branches together. <a href="../test-operat
 </tr>
 <tr>
 <td>2026-10-25 00:40</td>
-<td><a href="../tests/pytest/CT-NETWORK-001__20261025_004016_465123.html"><code>CT-NETWORK-001</code></a></td>
+<td><a href="../tests/pytest/CT-NETWORK-001__20261025_004016_465123.html"><code class="id">CT-NETWORK-001</code></a></td>
 <td><strong>PASS</strong></td>
 <td>mock</td>
 <td>Local</td>
@@ -1277,7 +1300,7 @@ This site shows the results of all DB Branches together. <a href="../test-operat
 </tr>
 <tr>
 <td>2026-10-25 00:40</td>
-<td><a href="../tests/pytest/CT-USB-001__20261025_004016_376705.html"><code>CT-USB-001</code></a></td>
+<td><a href="../tests/pytest/CT-USB-001__20261025_004016_376705.html"><code class="id">CT-USB-001</code></a></td>
 <td><strong>PASS</strong></td>
 <td>mock</td>
 <td>Local</td>
@@ -1285,7 +1308,7 @@ This site shows the results of all DB Branches together. <a href="../test-operat
 </tr>
 <tr>
 <td>2026-10-25 00:40</td>
-<td><a href="../tests/pytest/CT-UART-001__20261025_004016_280252.html"><code>CT-UART-001</code></a></td>
+<td><a href="../tests/pytest/CT-UART-001__20261025_004016_280252.html"><code class="id">CT-UART-001</code></a></td>
 <td><strong>PASS</strong></td>
 <td>mock</td>
 <td>Local</td>
@@ -1293,7 +1316,7 @@ This site shows the results of all DB Branches together. <a href="../test-operat
 </tr>
 <tr>
 <td>2026-10-24 20:23</td>
-<td><a href="../tests/pytest/CT-NETWORK-001__20261024_202320_099505.html"><code>CT-NETWORK-001</code></a></td>
+<td><a href="../tests/pytest/CT-NETWORK-001__20261024_202320_099505.html"><code class="id">CT-NETWORK-001</code></a></td>
 <td><strong>PASS</strong></td>
 <td>mock</td>
 <td>Local</td>
@@ -1480,7 +1503,6 @@ This site shows the results of all DB Branches together. <a href="../test-operat
 </div>
 </div>
 <h2 id="result-pages">Result pages</h2>
-<p><br/></p>
 <table>
 <thead>
 <tr>
@@ -1491,7 +1513,7 @@ This site shows the results of all DB Branches together. <a href="../test-operat
 <tbody>
 <tr>
 <td><a href="../tests/groups/index.html">Group Results</a></td>
-<td>One page for each request that checks a whole equipment, such as <code>CT-FTDI-*</code></td>
+<td>One page for each request that checks a whole equipment, such as <code class="id">CT-FTDI-*</code></td>
 </tr>
 <tr>
 <td><a href="../tests/pytest/index.html">Pytest Results</a></td>
@@ -1504,7 +1526,6 @@ This site shows the results of all DB Branches together. <a href="../test-operat
 </tbody>
 </table>
 <h2 id="db-branches">DB Branches</h2>
-<p><br/></p>
 <p>A <strong>DB Branch</strong> is a Git branch that stores Test Results, like a database. Its name is the ID of the store. Update this table when a DB Branch is added.</p>
 <div class="admonition note">
 <p class="admonition-title">DB Branch and Branch</p>
@@ -1733,7 +1754,7 @@ The deployment adds them to the site: <a href="../test-operation/github-actions.
 </main>
 <footer class="md-footer">
 <nav aria-label="Footer" class="md-footer__inner md-grid">
-<a aria-label="Previous: GitHub" class="md-footer__link md-footer__link--prev" href="../test-operation/github-actions.html">
+<a aria-label="Previous: GitHub Actions" class="md-footer__link md-footer__link--prev" href="../test-operation/github-actions.html">
 <div class="md-footer__button md-icon">
 <svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
 </div>
@@ -1742,7 +1763,7 @@ The deployment adds them to the site: <a href="../test-operation/github-actions.
                 Previous
               </span>
 <div class="md-ellipsis">
-                GitHub
+                GitHub Actions
               </div>
 </div>
 </a>
@@ -1764,7 +1785,7 @@ The deployment adds them to the site: <a href="../test-operation/github-actions.
 <div class="md-footer-meta__inner md-grid">
 <div class="md-copyright">
 <div class="md-copyright__highlight">
-      © 2026 Jeonghun Lee. <br/> All rights reserved.
+      © 2026 Jeonghun Lee. <br/> Licensed under the <a href="https://github.com/JeonghunLee/AI-driven-CI-CT/blob/main/LICENSE">GNU General Public License v3.0</a>.
 
     </div>
   
@@ -1787,5 +1808,6 @@ The deployment adds them to the site: <a href="../test-operation/github-actions.
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-MML-AM_CHTML"></script>
 <script src="https://unpkg.com/mermaid@11.12.0/dist/mermaid.min.js"></script>
 <script src="../javascripts/mermaid-init.js"></script>
+<script src="../javascripts/long-tables.js"></script>
 </body>
 </html>

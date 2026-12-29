@@ -6,6 +6,8 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
 <meta content="AI-driven continuous testing, architecture, and execution history" name="description"/>
+<link href="test-operation/ai-agent.html" rel="prev"/>
+<link href="unittest_operation.html" rel="next"/>
 <link href="imgs/logo.jpg" rel="icon"/>
 <meta content="mkdocs-1.6.1, mkdocs-material-9.8.3" name="generator"/>
 <title>Pytest Operation - AI-driven CI/CT</title>
@@ -20,6 +22,7 @@
 <link href="stylesheets/3_admonition.css" rel="stylesheet"/>
 <link href="stylesheets/4_numbering.css" rel="stylesheet"/>
 <link href="stylesheets/5_mermaid.css" rel="stylesheet"/>
+<link href="stylesheets/5_header.css" rel="stylesheet"/>
 <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
 </head>
 <body data-md-color-accent="indigo" data-md-color-primary="indigo" data-md-color-scheme="default" dir="ltr">
@@ -327,7 +330,7 @@
 <span class="md-ellipsis">
     
   
-    Python
+    Python Environment
   
 
     
@@ -339,7 +342,7 @@
 <span class="md-ellipsis">
     
   
-    VS Code
+    VS Code Environment
   
 
     
@@ -351,7 +354,7 @@
 <span class="md-ellipsis">
     
   
-    Ollama
+    Local LLM Environment
   
 
     
@@ -363,7 +366,7 @@
 <span class="md-ellipsis">
     
   
-    MCP
+    MCP Environment
   
 
     
@@ -375,7 +378,7 @@
 <span class="md-ellipsis">
     
   
-    GitHub
+    GitHub Environment
   
 
     
@@ -487,7 +490,7 @@
 <span class="md-ellipsis">
     
   
-    Unittest
+    Unittest Framework
   
 
     
@@ -497,8 +500,8 @@
 </ul>
 </nav>
 </li>
-<li class="md-nav__item md-nav__item--nested">
-<input class="md-nav__toggle md-toggle" id="__nav_5" type="checkbox"/>
+<li class="md-nav__item md-nav__item--active md-nav__item--nested">
+<input checked="" class="md-nav__toggle md-toggle" id="__nav_5" type="checkbox"/>
 <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
 <span class="md-ellipsis">
     
@@ -510,7 +513,7 @@
   </span>
 <span class="md-nav__icon md-icon"></span>
 </label>
-<nav aria-expanded="false" aria-labelledby="__nav_5_label" class="md-nav" data-md-level="1">
+<nav aria-expanded="true" aria-labelledby="__nav_5_label" class="md-nav" data-md-level="1">
 <label class="md-nav__title" for="__nav_5">
 <span class="md-nav__icon md-icon"></span>
             
@@ -544,12 +547,101 @@
   </span>
 </a>
 </li>
+<li class="md-nav__item md-nav__item--active">
+<input class="md-nav__toggle md-toggle" id="__toc" type="checkbox"/>
+<label class="md-nav__link md-nav__link--active" for="__toc">
+<span class="md-ellipsis">
+    
+  
+    Pytest Operation
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<a class="md-nav__link md-nav__link--active" href="pytest_operation.html">
+<span class="md-ellipsis">
+    
+  
+    Pytest Operation
+  
+
+    
+  </span>
+</a>
+<nav aria-label="Table of contents" class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">
+<span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#operation-summary">
+<span class="md-ellipsis">
+      
+        Operation Summary
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#execution-sequence">
+<span class="md-ellipsis">
+      
+        Execution Sequence
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#run-pytest">
+<span class="md-ellipsis">
+      
+        Run Pytest
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#test-coverage">
+<span class="md-ellipsis">
+      
+        Test Coverage
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#result-and-report">
+<span class="md-ellipsis">
+      
+        Result and Report
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="unittest_operation.html">
+<span class="md-ellipsis">
+    
+  
+    Unittest Operation
+  
+
+    
+  </span>
+</a>
+</li>
 <li class="md-nav__item">
 <a class="md-nav__link" href="test-operation/github-actions.html">
 <span class="md-ellipsis">
     
   
-    GitHub
+    GitHub Actions
   
 
     
@@ -774,16 +866,13 @@
 <div class="md-content" data-md-component="content">
 <article class="md-content__inner md-typeset">
 <h1 id="pytest-operation">Pytest Operation</h1>
-<p><br/></p>
 <div class="admonition abstract">
 <p class="admonition-title">Pytest Operation</p>
 <p>Pytest executes Fixture-based CT Test Cases in <strong><code>mock</code></strong> or <strong><code>hil</code></strong> mode.
 After execution, the Report operation uses a Local LLM to analyze the result and generate Markdown.
 Framework structure and Fixture contracts: <a href="pytest_framework.html">Pytest CT Framework</a></p>
 </div>
-<p><br/></p>
 <h2 id="operation-summary">Operation Summary</h2>
-<p><br/></p>
 <table>
 <thead>
 <tr>
@@ -798,7 +887,7 @@ Framework structure and Fixture contracts: <a href="pytest_framework.html">Pytes
 </tr>
 <tr>
 <td>Primary identifier</td>
-<td>TEST ID, such as <code>CT-UART-001</code></td>
+<td>TEST ID, such as <code class="id">CT-UART-001</code></td>
 </tr>
 <tr>
 <td>Test registration</td>
@@ -826,17 +915,22 @@ Framework structure and Fixture contracts: <a href="pytest_framework.html">Pytes
 </tr>
 </tbody>
 </table>
-<p><br/></p>
 <h2 id="execution-sequence">Execution Sequence</h2>
-<p><br/></p>
 <pre class="mermaid"><code>flowchart TD
-    REG["**Register** &lt;br/&gt; CT markers in test_catalog.json"] --&gt; COL["Collect &lt;br/&gt; CT Test Cases"]
-    COL --&gt; VAL["Validate TEST ID, Fixture ID, &lt;br/&gt; marker, and Fixture metadata"]
-    VAL --&gt; SEL["Apply optional &lt;br/&gt; --test-id selection"]
-    SEL --&gt; MODE["Resolve &lt;br/&gt; mock or hil mode"]
-    MODE --&gt; CON["Connect Fixture &lt;br/&gt; interfaces and equipment"]
-    CON --&gt; EXE["Execute Test Case &lt;br/&gt; record metrics/statistics"]
-    EXE --&gt; DIS["Disconnect &lt;br/&gt; Fixture resources"]
+    subgraph Select["Select the Test"]
+        REG["**Register** &lt;br/&gt; CT markers in test_catalog.json"] --&gt; COL["Collect &lt;br/&gt; CT Test Cases"]
+        COL --&gt; VAL["Validate TEST ID, Fixture ID, &lt;br/&gt; marker, and Fixture metadata"]
+        VAL --&gt; SEL["Apply optional &lt;br/&gt; --test-id selection"]
+        SEL --&gt; MODE["Resolve &lt;br/&gt; mock or hil mode"]
+    end
+
+    subgraph Run["Run It"]
+        CON["Connect Fixture &lt;br/&gt; interfaces and equipment"]
+        CON --&gt; EXE["Execute Test Case &lt;br/&gt; record metrics/statistics"]
+        EXE --&gt; DIS["Disconnect &lt;br/&gt; Fixture resources"]
+    end
+
+    MODE --&gt; Run
     DIS --&gt; OUT["**Write Result JSON** &lt;br/&gt; and Test Log"]
 
     classDef entry fill:#e7f5ff,stroke:#1c7ed6,stroke-width:2px,color:#0b3d6e
@@ -844,7 +938,9 @@ Framework structure and Fixture contracts: <a href="pytest_framework.html">Pytes
     classDef focus fill:#fff3bf,stroke:#f08c00,stroke-width:4px,color:#5f3d00,font-weight:bold
     class REG entry
     class EXE result
-    class OUT focus</code></pre>
+    class OUT focus
+    style Select fill:#1c7ed611,stroke:#1c7ed6,stroke-dasharray:5 5
+    style Run fill:#2f9e4411,stroke:#2f9e44,stroke-dasharray:5 5</code></pre>
 <p><br/></p>
 <table>
 <thead>
@@ -868,7 +964,7 @@ Framework structure and Fixture contracts: <a href="pytest_framework.html">Pytes
 </tr>
 <tr>
 <td style="text-align: right;">4</td>
-<td><code>--test-id</code> keeps one TEST ID, or a group such as <code>CT-FTDI-*</code>, when provided</td>
+<td><code>--test-id</code> keeps one TEST ID, or a group such as <code class="id">CT-FTDI-*</code>, when provided</td>
 </tr>
 <tr>
 <td style="text-align: right;">5</td>
@@ -897,9 +993,7 @@ Framework structure and Fixture contracts: <a href="pytest_framework.html">Pytes
 <p class="admonition-title">Without <code>--fixture-mode</code></p>
 <p>A test uses the <code>mock</code> or <code>hil</code> value declared by <code>@pytest.mark.ct</code>. All tests declare <code>mock</code>.</p>
 </div>
-<p><br/></p>
 <h2 id="run-pytest">Run Pytest</h2>
-<p><br/></p>
 <table>
 <thead>
 <tr>
@@ -929,12 +1023,10 @@ Framework structure and Fixture contracts: <a href="pytest_framework.html">Pytes
 <p><br/></p>
 <div class="admonition warning">
 <p class="admonition-title">HIL</p>
-<p>The equipment checks <code>CT-DIGILENT-*</code> and <code>CT-FTDI-*</code> run on the real equipment with <code>PYTEST_HIL_ALLOW=true</code>.
+<p>The equipment checks <code class="id">CT-DIGILENT-*</code> and <code class="id">CT-FTDI-*</code> run on the real equipment with <code>PYTEST_HIL_ALLOW=true</code>.
 All other CT Test Cases have only a Mock implementation, so they fail in <code>hil</code> mode. <a href="test-framework/test-equipment.html#equipment-check">Test Equipment</a></p>
 </div>
-<p><br/></p>
 <h2 id="test-coverage">Test Coverage</h2>
-<p><br/></p>
 <p>Run CT Test Cases and print missing Python lines:</p>
 <p><br/></p>
 <div class="highlight"><pre><span></span><code><span class="p">.\.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">-m</span> <span class="n">pytest</span> <span class="n">test_programs</span><span class="p">/</span><span class="n">pytest</span><span class="p">/</span><span class="n">test_cases</span> <span class="p">-</span><span class="n">-fixture-mode</span><span class="p">=</span><span class="n">mock</span> <span class="p">-</span><span class="n">-cov</span><span class="p">=</span><span class="n">test_envs</span> <span class="p">-</span><span class="n">-cov-report</span><span class="p">=</span><span class="n">term-missing</span>
@@ -949,9 +1041,7 @@ In VS Code Testing, select a Pytest node and use <strong>Run Test with Coverage<
 <p class="admonition-title">What coverage measures</p>
 <p>Coverage measures executed Python code; it does not measure physical HIL signal or protocol coverage.</p>
 </div>
-<p><br/></p>
 <h2 id="result-and-report">Result and Report</h2>
-<p><br/></p>
 <p>Pytest execution and Report generation are separate operations.</p>
 <p><br/></p>
 <pre class="mermaid"><code>flowchart TD
@@ -1036,11 +1126,39 @@ and uses deterministic fallback analysis so Report generation can continue.</p>
 </button>
 </main>
 <footer class="md-footer">
+<nav aria-label="Footer" class="md-footer__inner md-grid">
+<a aria-label="Previous: AI Agent" class="md-footer__link md-footer__link--prev" href="test-operation/ai-agent.html">
+<div class="md-footer__button md-icon">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+</div>
+<div class="md-footer__title">
+<span class="md-footer__direction">
+                Previous
+              </span>
+<div class="md-ellipsis">
+                AI Agent
+              </div>
+</div>
+</a>
+<a aria-label="Next: Unittest Operation" class="md-footer__link md-footer__link--next" href="unittest_operation.html">
+<div class="md-footer__title">
+<span class="md-footer__direction">
+                Next
+              </span>
+<div class="md-ellipsis">
+                Unittest Operation
+              </div>
+</div>
+<div class="md-footer__button md-icon">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"></path></svg>
+</div>
+</a>
+</nav>
 <div class="md-footer-meta md-typeset">
 <div class="md-footer-meta__inner md-grid">
 <div class="md-copyright">
 <div class="md-copyright__highlight">
-      © 2026 Jeonghun Lee. <br/> All rights reserved.
+      © 2026 Jeonghun Lee. <br/> Licensed under the <a href="https://github.com/JeonghunLee/AI-driven-CI-CT/blob/main/LICENSE">GNU General Public License v3.0</a>.
 
     </div>
   
@@ -1063,5 +1181,6 @@ and uses deterministic fallback analysis so Report generation can continue.</p>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-MML-AM_CHTML"></script>
 <script src="https://unpkg.com/mermaid@11.12.0/dist/mermaid.min.js"></script>
 <script src="javascripts/mermaid-init.js"></script>
+<script src="javascripts/long-tables.js"></script>
 </body>
 </html>

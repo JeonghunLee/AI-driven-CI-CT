@@ -22,6 +22,7 @@
 <link href="../stylesheets/3_admonition.css" rel="stylesheet"/>
 <link href="../stylesheets/4_numbering.css" rel="stylesheet"/>
 <link href="../stylesheets/5_mermaid.css" rel="stylesheet"/>
+<link href="../stylesheets/5_header.css" rel="stylesheet"/>
 <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
 </head>
 <body data-md-color-accent="indigo" data-md-color-primary="indigo" data-md-color-scheme="default" dir="ltr">
@@ -329,7 +330,7 @@
 <span class="md-ellipsis">
     
   
-    Python
+    Python Environment
   
 
     
@@ -341,7 +342,7 @@
 <span class="md-ellipsis">
     
   
-    VS Code
+    VS Code Environment
   
 
     
@@ -353,7 +354,7 @@
 <span class="md-ellipsis">
     
   
-    Ollama
+    Local LLM Environment
   
 
     
@@ -365,7 +366,7 @@
 <span class="md-ellipsis">
     
   
-    MCP
+    MCP Environment
   
 
     
@@ -377,7 +378,7 @@
 <span class="md-ellipsis">
     
   
-    GitHub
+    GitHub Environment
   
 
     
@@ -554,7 +555,7 @@
 <span class="md-ellipsis">
     
   
-    Unittest
+    Unittest Framework
   
 
     
@@ -612,11 +613,35 @@
 </a>
 </li>
 <li class="md-nav__item">
+<a class="md-nav__link" href="../pytest_operation.html">
+<span class="md-ellipsis">
+    
+  
+    Pytest Operation
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../unittest_operation.html">
+<span class="md-ellipsis">
+    
+  
+    Unittest Operation
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="../test-operation/github-actions.html">
 <span class="md-ellipsis">
     
   
-    GitHub
+    GitHub Actions
   
 
     
@@ -859,7 +884,6 @@
 </nav>
 <article class="md-content__inner md-typeset">
 <h1 id="fixtures">Fixtures</h1>
-<p><br/></p>
 <div class="admonition abstract">
 <p class="admonition-title">Fixtures</p>
 <p>A fixture combines several parts into <strong>one ready-to-use test set</strong>: the communication interfaces, the instruments, and the mode.
@@ -880,7 +904,6 @@ The test asks for one fixture and receives every part already created, wired tog
     class TEST,REC result
     class FIX focus</code></pre>
 <h2 id="what-a-fixture-combines">What a fixture combines</h2>
-<p><br/></p>
 <table>
 <thead>
 <tr>
@@ -924,8 +947,7 @@ The test asks for one fixture and receives every part already created, wired tog
 Setup, wiring, and cleanup stay in one place, and other tests can reuse the same set.</p>
 </div>
 <h2 id="how-the-parts-are-combined">How the parts are combined</h2>
-<p><br/></p>
-<p><code>FIXTURE-001</code> combines a UART interface and a Saleae analyzer. The analyzer receives the UART object, so it measures the same traffic that the test sends.</p>
+<p><code class="id">FIXTURE-001</code> combines a UART interface and a Saleae analyzer. The analyzer receives the UART object, so it measures the same traffic that the test sends.</p>
 <pre class="mermaid"><code>flowchart LR
     subgraph Set["fixture_001"]
         UART["uart &lt;br/&gt; MockUARTInterface"] --&gt;|passed to| SAL["saleae &lt;br/&gt; MockSaleaeController"]
@@ -1033,7 +1055,6 @@ Setup, wiring, and cleanup stay in one place, and other tests can reuse the same
 </code></pre></div>
 </details>
 <h2 id="test-and-fixture-mapping">Test and fixture mapping</h2>
-<p><br/></p>
 <p><code>test_fixture_001_uart_timing.py</code> declares <code>fixture_id="FIXTURE-001"</code> in its CT marker and accepts <code>fixture_001</code> as a function argument.</p>
 <div class="admonition warning">
 <p class="admonition-title">Numbers must agree</p>
@@ -1051,73 +1072,73 @@ Setup, wiring, and cleanup stay in one place, and other tests can reuse the same
 </thead>
 <tbody>
 <tr>
-<td><code>FIXTURE-001</code></td>
+<td><code class="id">FIXTURE-001</code></td>
 <td>UART + Saleae</td>
 <td><code>uart</code>, <code>saleae</code>, <code>mode</code></td>
-<td><code>CT-UART-001</code></td>
+<td><code class="id">CT-UART-001</code></td>
 <td>Loopback data, baud rate error, jitter</td>
 </tr>
 <tr>
-<td><code>FIXTURE-002</code></td>
+<td><code class="id">FIXTURE-002</code></td>
 <td>USB + Digilent</td>
 <td><code>usb</code>, <code>digilent</code>, <code>mode</code></td>
-<td><code>CT-USB-001</code></td>
+<td><code class="id">CT-USB-001</code></td>
 <td>256-byte loopback, packet count, bus voltage</td>
 </tr>
 <tr>
-<td><code>FIXTURE-003</code></td>
+<td><code class="id">FIXTURE-003</code></td>
 <td>Network only</td>
 <td><code>network</code>, <code>mode</code></td>
-<td><code>CT-NETWORK-001</code></td>
+<td><code class="id">CT-NETWORK-001</code></td>
 <td>Packet loopback, latency</td>
 </tr>
 <tr>
-<td><code>FIXTURE-004</code></td>
+<td><code class="id">FIXTURE-004</code></td>
 <td>JTAG + FPGA</td>
 <td><code>jtag</code>, <code>fpga</code>, <code>mode</code></td>
-<td><code>CT-FPGA-001</code></td>
+<td><code class="id">CT-FPGA-001</code></td>
 <td>FPGA image, JTAG data path</td>
 </tr>
 <tr>
-<td><code>FIXTURE-007</code></td>
+<td><code class="id">FIXTURE-007</code></td>
 <td>UART + USB + Saleae + Digilent</td>
 <td><code>uart</code>, <code>usb</code>, <code>saleae</code>, <code>digilent</code>, <code>mode</code></td>
-<td><code>CT-BRIDGE-001</code></td>
+<td><code class="id">CT-BRIDGE-001</code></td>
 <td>USB to UART forwarding, UART timing, USB transfer</td>
 </tr>
 <tr>
-<td><code>FIXTURE-008</code></td>
+<td><code class="id">FIXTURE-008</code></td>
 <td>USB + Network + Digilent</td>
 <td><code>usb</code>, <code>network</code>, <code>digilent</code>, <code>mode</code></td>
-<td><code>CT-GATEWAY-001</code></td>
+<td><code class="id">CT-GATEWAY-001</code></td>
 <td>USB to Network forwarding, latency, bus voltage</td>
 </tr>
 <tr>
-<td><code>FIXTURE-009</code></td>
+<td><code class="id">FIXTURE-009</code></td>
 <td>UART + FPGA + Saleae</td>
 <td><code>uart</code>, <code>fpga</code>, <code>saleae</code>, <code>mode</code></td>
-<td><code>CT-SOFTCORE-001</code></td>
+<td><code class="id">CT-SOFTCORE-001</code></td>
 <td>FPGA image, UART console timing</td>
 </tr>
 <tr>
-<td><code>FIXTURE-010</code></td>
+<td><code class="id">FIXTURE-010</code></td>
 <td>UART + USB + Network + JTAG + FPGA + Saleae + Digilent</td>
 <td>all seven parts, <code>mode</code></td>
-<td><code>CT-SYSTEM-001</code></td>
+<td><code class="id">CT-SYSTEM-001</code></td>
 <td>Loopback on every link, UART timing, USB voltage</td>
 </tr>
 <tr>
-<td><code>FIXTURE-011</code></td>
+<td><code class="id">FIXTURE-011</code></td>
 <td>Digilent only</td>
 <td><code>digilent</code>, <code>mode</code></td>
-<td><code>CT-DIGILENT-001</code> to <code>028</code></td>
+<td><code class="id">CT-DIGILENT-001</code> to <code>028</code></td>
 <td>One instrument function per test</td>
 </tr>
 <tr>
-<td><code>FIXTURE-012</code></td>
+<td><code class="id">FIXTURE-012</code></td>
 <td>FTDI only</td>
 <td><code>ftdi</code>, <code>mode</code></td>
-<td><code>CT-FTDI-001</code> to <code>016</code></td>
+<td><code class="id">CT-FTDI-001</code> to <code>016</code></td>
 <td>Loopback inside the chip, GPIO, SPI, I2C, JTAG, UART</td>
 </tr>
 </tbody>
@@ -1125,10 +1146,9 @@ Setup, wiring, and cleanup stay in one place, and other tests can reuse the same
 <p>All tests default to <code>mock</code>. Select any of them by TEST ID in VS Code, in the GitHub Issue Form, or through MCP.</p>
 <div class="admonition note">
 <p class="admonition-title">Numbers without a test</p>
-<p><code>FIXTURE-005</code> only checks HIL enablement. <code>FIXTURE-006</code> is reserved for the planned Wireshark fixture.</p>
+<p><code class="id">FIXTURE-005</code> only checks HIL enablement. <code class="id">FIXTURE-006</code> is reserved for the planned Wireshark fixture.</p>
 </div>
 <h2 id="combine-more-parts">Combine more parts</h2>
-<p><br/></p>
 <p><strong>One fixture may hold several interfaces and several instruments.</strong> <code>interfaces</code> and <code>equipments</code> in <code>FIXTURE_META</code> are lists, and the result records every name in them.</p>
 <table>
 <thead>
@@ -1144,37 +1164,37 @@ Setup, wiring, and cleanup stay in one place, and other tests can reuse the same
 <td>One interface</td>
 <td><code>["Network"]</code></td>
 <td><code>[]</code></td>
-<td><code>FIXTURE-003</code></td>
+<td><code class="id">FIXTURE-003</code></td>
 </tr>
 <tr>
 <td>One instrument, no interface</td>
 <td><code>[]</code></td>
 <td><code>["Digilent"]</code></td>
-<td><code>FIXTURE-011</code>, <code>FIXTURE-012</code></td>
+<td><code class="id">FIXTURE-011</code>, <code class="id">FIXTURE-012</code></td>
 </tr>
 <tr>
 <td>One interface, one instrument</td>
 <td><code>["UART"]</code></td>
 <td><code>["Saleae"]</code></td>
-<td><code>FIXTURE-001</code></td>
+<td><code class="id">FIXTURE-001</code></td>
 </tr>
 <tr>
 <td>One interface, several instruments</td>
 <td><code>["UART"]</code></td>
 <td><code>["FPGA", "Saleae"]</code></td>
-<td><code>FIXTURE-009</code></td>
+<td><code class="id">FIXTURE-009</code></td>
 </tr>
 <tr>
 <td>Several interfaces, one instrument</td>
 <td><code>["USB", "Network"]</code></td>
 <td><code>["Digilent"]</code></td>
-<td><code>FIXTURE-008</code></td>
+<td><code class="id">FIXTURE-008</code></td>
 </tr>
 <tr>
 <td><strong>Several interfaces, several instruments</strong></td>
 <td><code>["UART", "USB"]</code></td>
 <td><code>["Saleae", "Digilent"]</code></td>
-<td><code>FIXTURE-007</code>, <code>FIXTURE-010</code></td>
+<td><code class="id">FIXTURE-007</code>, <code class="id">FIXTURE-010</code></td>
 </tr>
 </tbody>
 </table>
@@ -1182,7 +1202,7 @@ Setup, wiring, and cleanup stay in one place, and other tests can reuse the same
 <p class="admonition-title">The mode applies to the whole fixture</p>
 <p>All parts run in <code>mock</code> or all parts run in <code>hil</code>. One fixture cannot mix the two.</p>
 </div>
-<p><code>FIXTURE-007</code> checks a USB-to-UART bridge. One test sends data over USB, forwards it to UART, and measures both links.</p>
+<p><code class="id">FIXTURE-007</code> checks a USB-to-UART bridge. One test sends data over USB, forwards it to UART, and measures both links.</p>
 <pre class="mermaid"><code>flowchart LR
     subgraph Set["fixture_007"]
         UART["uart"] --&gt; SAL["saleae"]
@@ -1270,7 +1290,6 @@ Setup, wiring, and cleanup stay in one place, and other tests can reuse the same
 </tbody>
 </table>
 <h2 id="mode-selection">Mode selection</h2>
-<p><br/></p>
 <p><code>FIXTURE_META</code> in <code>test_programs/pytest/fixtures/fixture_*.py</code> declares the fixture ID, interfaces, instruments, and supported modes.</p>
 <table>
 <thead>
@@ -1292,7 +1311,7 @@ Setup, wiring, and cleanup stay in one place, and other tests can reuse the same
 </table>
 <div class="admonition warning">
 <p class="admonition-title">HIL works for the equipment checks only</p>
-<p><code>FIXTURE-011</code> and <code>FIXTURE-012</code> run in <code>hil</code> mode with <code>PYTEST_HIL_ALLOW=true</code>. All other fixtures fail in that mode.
+<p><code class="id">FIXTURE-011</code> and <code class="id">FIXTURE-012</code> run in <code>hil</code> mode with <code>PYTEST_HIL_ALLOW=true</code>. All other fixtures fail in that mode.
 <a href="test-equipment.html#equipment-check">Equipment check</a>
 Run physical bench tests through <code>--hil</code> in the tiered pipeline.
 <a href="../architecture/mock-qemu-hil.html">Mock / QEMU / HIL</a></p>
@@ -1325,13 +1344,13 @@ Run physical bench tests through <code>--hil</code> in the tiered pipeline.
               </div>
 </div>
 </a>
-<a aria-label="Next: Unittest" class="md-footer__link md-footer__link--next" href="../unittest_framework.html">
+<a aria-label="Next: Unittest Framework" class="md-footer__link md-footer__link--next" href="../unittest_framework.html">
 <div class="md-footer__title">
 <span class="md-footer__direction">
                 Next
               </span>
 <div class="md-ellipsis">
-                Unittest
+                Unittest Framework
               </div>
 </div>
 <div class="md-footer__button md-icon">
@@ -1343,7 +1362,7 @@ Run physical bench tests through <code>--hil</code> in the tiered pipeline.
 <div class="md-footer-meta__inner md-grid">
 <div class="md-copyright">
 <div class="md-copyright__highlight">
-      © 2026 Jeonghun Lee. <br/> All rights reserved.
+      © 2026 Jeonghun Lee. <br/> Licensed under the <a href="https://github.com/JeonghunLee/AI-driven-CI-CT/blob/main/LICENSE">GNU General Public License v3.0</a>.
 
     </div>
   
@@ -1366,5 +1385,6 @@ Run physical bench tests through <code>--hil</code> in the tiered pipeline.
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-MML-AM_CHTML"></script>
 <script src="https://unpkg.com/mermaid@11.12.0/dist/mermaid.min.js"></script>
 <script src="../javascripts/mermaid-init.js"></script>
+<script src="../javascripts/long-tables.js"></script>
 </body>
 </html>

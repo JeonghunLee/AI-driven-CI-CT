@@ -22,6 +22,7 @@
 <link href="../../stylesheets/3_admonition.css" rel="stylesheet"/>
 <link href="../../stylesheets/4_numbering.css" rel="stylesheet"/>
 <link href="../../stylesheets/5_mermaid.css" rel="stylesheet"/>
+<link href="../../stylesheets/5_header.css" rel="stylesheet"/>
 <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
 </head>
 <body data-md-color-accent="indigo" data-md-color-primary="indigo" data-md-color-scheme="default" dir="ltr">
@@ -329,7 +330,7 @@
 <span class="md-ellipsis">
     
   
-    Python
+    Python Environment
   
 
     
@@ -341,7 +342,7 @@
 <span class="md-ellipsis">
     
   
-    VS Code
+    VS Code Environment
   
 
     
@@ -353,7 +354,7 @@
 <span class="md-ellipsis">
     
   
-    Ollama
+    Local LLM Environment
   
 
     
@@ -365,7 +366,7 @@
 <span class="md-ellipsis">
     
   
-    MCP
+    MCP Environment
   
 
     
@@ -377,7 +378,7 @@
 <span class="md-ellipsis">
     
   
-    GitHub
+    GitHub Environment
   
 
     
@@ -489,7 +490,7 @@
 <span class="md-ellipsis">
     
   
-    Unittest
+    Unittest Framework
   
 
     
@@ -547,11 +548,35 @@
 </a>
 </li>
 <li class="md-nav__item">
+<a class="md-nav__link" href="../../pytest_operation.html">
+<span class="md-ellipsis">
+    
+  
+    Pytest Operation
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../unittest_operation.html">
+<span class="md-ellipsis">
+    
+  
+    Unittest Operation
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="../../test-operation/github-actions.html">
 <span class="md-ellipsis">
     
   
-    GitHub
+    GitHub Actions
   
 
     
@@ -726,10 +751,9 @@
 <div class="md-content" data-md-component="content">
 <article class="md-content__inner md-typeset">
 <h1 id="group-results">Group Results</h1>
-<p><br/></p>
 <div class="admonition abstract">
 <p class="admonition-title">Group Results</p>
-<p>One GitHub Issue with a TEST ID such as <code>CT-FTDI-*</code> checks a whole equipment.
+<p>One GitHub Issue with a TEST ID such as <code class="id">CT-FTDI-*</code> checks a whole equipment.
 Each page shows the request latency, all results, and the captures of one request.
 <a href="../../test-operation/github-actions.html">Request a test</a> · <a href="../pytest/index.html">Pytest Results</a></p>
 </div>
@@ -755,7 +779,7 @@ To see the results of one DB Branch, select it in the
 <tbody>
 <tr>
 <td>2026-12-25 20:16:06</td>
-<td><a href="CT-FTDI__20261225_201606_226989.html"><code>CT-FTDI-*</code></a></td>
+<td><a href="CT-FTDI__20261225_201606_226989.html"><code class="id">CT-FTDI-*</code></a></td>
 <td><strong>15 of 15</strong></td>
 <td>hil</td>
 <td>1 min 8 s</td>
@@ -764,7 +788,7 @@ To see the results of one DB Branch, select it in the
 </tr>
 <tr>
 <td>2026-12-25 19:34:47</td>
-<td><a href="CT-DIGILENT__20261225_193447_573852.html"><code>CT-DIGILENT-*</code></a></td>
+<td><a href="CT-DIGILENT__20261225_193447_573852.html"><code class="id">CT-DIGILENT-*</code></a></td>
 <td><strong>15 of 15</strong></td>
 <td>hil</td>
 <td>2 min 30 s</td>
@@ -773,7 +797,7 @@ To see the results of one DB Branch, select it in the
 </tr>
 <tr>
 <td>2026-12-25 19:33:17</td>
-<td><a href="CT-FTDI__20261225_193317_438479.html"><code>CT-FTDI-*</code></a></td>
+<td><a href="CT-FTDI__20261225_193317_438479.html"><code class="id">CT-FTDI-*</code></a></td>
 <td><strong>14 of 15</strong></td>
 <td>hil</td>
 <td>1 min 42 s</td>
@@ -825,7 +849,7 @@ To see the results of one DB Branch, select it in the
 <div class="md-footer-meta__inner md-grid">
 <div class="md-copyright">
 <div class="md-copyright__highlight">
-      © 2026 Jeonghun Lee. <br/> All rights reserved.
+      © 2026 Jeonghun Lee. <br/> Licensed under the <a href="https://github.com/JeonghunLee/AI-driven-CI-CT/blob/main/LICENSE">GNU General Public License v3.0</a>.
 
     </div>
   
@@ -848,5 +872,6 @@ To see the results of one DB Branch, select it in the
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-MML-AM_CHTML"></script>
 <script src="https://unpkg.com/mermaid@11.12.0/dist/mermaid.min.js"></script>
 <script src="../../javascripts/mermaid-init.js"></script>
+<script src="../../javascripts/long-tables.js"></script>
 </body>
 </html>

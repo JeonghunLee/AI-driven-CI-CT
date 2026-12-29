@@ -22,6 +22,7 @@
 <link href="../stylesheets/3_admonition.css" rel="stylesheet"/>
 <link href="../stylesheets/4_numbering.css" rel="stylesheet"/>
 <link href="../stylesheets/5_mermaid.css" rel="stylesheet"/>
+<link href="../stylesheets/5_header.css" rel="stylesheet"/>
 <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
 </head>
 <body data-md-color-accent="indigo" data-md-color-primary="indigo" data-md-color-scheme="default" dir="ltr">
@@ -358,7 +359,7 @@
 <span class="md-ellipsis">
     
   
-    Python
+    Python Environment
   
 
     
@@ -370,7 +371,7 @@
 <span class="md-ellipsis">
     
   
-    VS Code
+    VS Code Environment
   
 
     
@@ -382,7 +383,7 @@
 <span class="md-ellipsis">
     
   
-    Ollama
+    Local LLM Environment
   
 
     
@@ -394,7 +395,7 @@
 <span class="md-ellipsis">
     
   
-    MCP
+    MCP Environment
   
 
     
@@ -406,7 +407,7 @@
 <span class="md-ellipsis">
     
   
-    GitHub
+    GitHub Environment
   
 
     
@@ -518,7 +519,7 @@
 <span class="md-ellipsis">
     
   
-    Unittest
+    Unittest Framework
   
 
     
@@ -576,11 +577,35 @@
 </a>
 </li>
 <li class="md-nav__item">
+<a class="md-nav__link" href="../pytest_operation.html">
+<span class="md-ellipsis">
+    
+  
+    Pytest Operation
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../unittest_operation.html">
+<span class="md-ellipsis">
+    
+  
+    Unittest Operation
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="../test-operation/github-actions.html">
 <span class="md-ellipsis">
     
   
-    GitHub
+    GitHub Actions
   
 
     
@@ -769,7 +794,6 @@
 <div class="md-content" data-md-component="content">
 <article class="md-content__inner md-typeset">
 <h1 id="mock-qemu-hil">Mock / QEMU / HIL</h1>
-<p><br/></p>
 <div class="admonition abstract">
 <p class="admonition-title">Mock / QEMU / HIL</p>
 <p>Validation starts with repeatable host tests, then extends to firmware boot and hardware measurements.
@@ -814,7 +838,6 @@ Use a local profile for stages that require firmware or physical equipment.</p>
 </tbody>
 </table>
 <h2 id="firmware-and-bench-profiles">Firmware and bench profiles</h2>
-<p><br/></p>
 <p>Use <code>test_envs/test_pipeline/ct.example.json</code> as a starting point for
 <code>ct.local.json</code>. Set the firmware path, QEMU machine and console options,
 instrument addresses, flash commands, and measurement limits for the target
@@ -851,7 +874,7 @@ python<span class="w"> </span>-m<span class="w"> </span>test_envs.test_pipeline.
 </table>
 <div class="admonition info">
 <p class="admonition-title">Pytest CT on hardware</p>
-<p>A Pytest CT case can use physical hardware only when its fixture implements <code>hil</code>. Only the equipment checks, <code>FIXTURE-011</code> and <code>FIXTURE-012</code>, do.
+<p>A Pytest CT case can use physical hardware only when its fixture implements <code>hil</code>. Only the equipment checks, <code class="id">FIXTURE-011</code> and <code class="id">FIXTURE-012</code>, do.
 The tiered runner's <code>--hil</code> option uses the image that passed Tier 1 for the bench tests.
 See <a href="../test-framework/test-equipment.html">Test Equipment</a> and <a href="../test-framework/fixtures.html">Fixtures</a> for equipment roles and modes.</p>
 </div>
@@ -898,7 +921,7 @@ See <a href="../test-framework/test-equipment.html">Test Equipment</a> and <a hr
 <div class="md-footer-meta__inner md-grid">
 <div class="md-copyright">
 <div class="md-copyright__highlight">
-      © 2026 Jeonghun Lee. <br/> All rights reserved.
+      © 2026 Jeonghun Lee. <br/> Licensed under the <a href="https://github.com/JeonghunLee/AI-driven-CI-CT/blob/main/LICENSE">GNU General Public License v3.0</a>.
 
     </div>
   
@@ -921,5 +944,6 @@ See <a href="../test-framework/test-equipment.html">Test Equipment</a> and <a hr
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-MML-AM_CHTML"></script>
 <script src="https://unpkg.com/mermaid@11.12.0/dist/mermaid.min.js"></script>
 <script src="../javascripts/mermaid-init.js"></script>
+<script src="../javascripts/long-tables.js"></script>
 </body>
 </html>

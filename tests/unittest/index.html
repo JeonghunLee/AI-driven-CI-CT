@@ -22,6 +22,7 @@
 <link href="../../stylesheets/3_admonition.css" rel="stylesheet"/>
 <link href="../../stylesheets/4_numbering.css" rel="stylesheet"/>
 <link href="../../stylesheets/5_mermaid.css" rel="stylesheet"/>
+<link href="../../stylesheets/5_header.css" rel="stylesheet"/>
 <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
 </head>
 <body data-md-color-accent="indigo" data-md-color-primary="indigo" data-md-color-scheme="default" dir="ltr">
@@ -329,7 +330,7 @@
 <span class="md-ellipsis">
     
   
-    Python
+    Python Environment
   
 
     
@@ -341,7 +342,7 @@
 <span class="md-ellipsis">
     
   
-    VS Code
+    VS Code Environment
   
 
     
@@ -353,7 +354,7 @@
 <span class="md-ellipsis">
     
   
-    Ollama
+    Local LLM Environment
   
 
     
@@ -365,7 +366,7 @@
 <span class="md-ellipsis">
     
   
-    MCP
+    MCP Environment
   
 
     
@@ -377,7 +378,7 @@
 <span class="md-ellipsis">
     
   
-    GitHub
+    GitHub Environment
   
 
     
@@ -489,7 +490,7 @@
 <span class="md-ellipsis">
     
   
-    Unittest
+    Unittest Framework
   
 
     
@@ -547,11 +548,35 @@
 </a>
 </li>
 <li class="md-nav__item">
+<a class="md-nav__link" href="../../pytest_operation.html">
+<span class="md-ellipsis">
+    
+  
+    Pytest Operation
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../unittest_operation.html">
+<span class="md-ellipsis">
+    
+  
+    Unittest Operation
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="../../test-operation/github-actions.html">
 <span class="md-ellipsis">
     
   
-    GitHub
+    GitHub Actions
   
 
     
@@ -831,7 +856,6 @@
 <div class="md-content" data-md-component="content">
 <article class="md-content__inner md-typeset">
 <h1 id="unittest-results-index">Unittest Results Index</h1>
-<p><br/></p>
 <div class="admonition warning">
 <p class="admonition-title">This page mixes the results of several DB Branches</p>
 <p>The tables show the results of <code>main</code> (Local) and of <code>ct-result_NNNN</code> (Remote) together, the newest first.
@@ -840,7 +864,6 @@ To see the results of one DB Branch, select it in the
 <a href="../../test-results/overview.html#results-by-db-branch">Test Results Overview</a>.</p>
 </div>
 <h2 id="remote-test">Remote Test</h2>
-<p><br/></p>
 <div class="admonition info">
 <p class="admonition-title">Remote Test based on GitHub</p>
 <p>A <strong>Unittest Request</strong> issue runs this test on the selected GitHub-hosted or self-hosted runner.
@@ -870,16 +893,13 @@ This page lists the published Markdown results; open each issue for its GitHub r
 </table>
 </div>
 <h2 id="local-test">Local Test</h2>
-<p><br/></p>
 <ul>
 <li><strong>VSCode-Task</strong><ul>
 <li>REPORT-Mkdocs: Generate Markdown to Pytest/Unittest </li>
 </ul>
 </li>
 </ul>
-<p><br/></p>
 <h3 id="unit-tests">Unit Tests</h3>
-<p><br/></p>
 <ul>
 <li>Latest <strong>Execution ID</strong> Summary <br/>
 Unittest Function Count : Tests </li>
@@ -1127,7 +1147,7 @@ The full Markdown archive of <code>main</code> is in <code>docs/tests/</code> in
 <div class="md-footer-meta__inner md-grid">
 <div class="md-copyright">
 <div class="md-copyright__highlight">
-      © 2026 Jeonghun Lee. <br/> All rights reserved.
+      © 2026 Jeonghun Lee. <br/> Licensed under the <a href="https://github.com/JeonghunLee/AI-driven-CI-CT/blob/main/LICENSE">GNU General Public License v3.0</a>.
 
     </div>
   
@@ -1150,5 +1170,6 @@ The full Markdown archive of <code>main</code> is in <code>docs/tests/</code> in
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-MML-AM_CHTML"></script>
 <script src="https://unpkg.com/mermaid@11.12.0/dist/mermaid.min.js"></script>
 <script src="../../javascripts/mermaid-init.js"></script>
+<script src="../../javascripts/long-tables.js"></script>
 </body>
 </html>

@@ -10,7 +10,7 @@
 <link href="vscode_environment.html" rel="next"/>
 <link href="imgs/logo.jpg" rel="icon"/>
 <meta content="mkdocs-1.6.1, mkdocs-material-9.8.3" name="generator"/>
-<title>Python - AI-driven CI/CT</title>
+<title>Python Environment - AI-driven CI/CT</title>
 <link href="assets/stylesheets/main.57a0d79d.min.css" rel="stylesheet"/>
 <link href="assets/stylesheets/palette.fb2fffe2.min.css" rel="stylesheet"/>
 <script src="https://unpkg.com/iframe-worker/shim"></script>
@@ -22,6 +22,7 @@
 <link href="stylesheets/3_admonition.css" rel="stylesheet"/>
 <link href="stylesheets/4_numbering.css" rel="stylesheet"/>
 <link href="stylesheets/5_mermaid.css" rel="stylesheet"/>
+<link href="stylesheets/5_header.css" rel="stylesheet"/>
 <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
 </head>
 <body data-md-color-accent="indigo" data-md-color-primary="indigo" data-md-color-scheme="default" dir="ltr">
@@ -53,7 +54,7 @@
 <div class="md-header__topic" data-md-component="header-topic">
 <span class="md-ellipsis">
             
-              Python
+              Python Environment
             
           </span>
 </div>
@@ -330,7 +331,7 @@
 <span class="md-ellipsis">
     
   
-    Python
+    Python Environment
   
 
     
@@ -341,7 +342,7 @@
 <span class="md-ellipsis">
     
   
-    Python
+    Python Environment
   
 
     
@@ -486,7 +487,7 @@
 <span class="md-ellipsis">
     
   
-    VS Code
+    VS Code Environment
   
 
     
@@ -498,7 +499,7 @@
 <span class="md-ellipsis">
     
   
-    Ollama
+    Local LLM Environment
   
 
     
@@ -510,7 +511,7 @@
 <span class="md-ellipsis">
     
   
-    MCP
+    MCP Environment
   
 
     
@@ -522,7 +523,7 @@
 <span class="md-ellipsis">
     
   
-    GitHub
+    GitHub Environment
   
 
     
@@ -634,7 +635,7 @@
 <span class="md-ellipsis">
     
   
-    Unittest
+    Unittest Framework
   
 
     
@@ -692,11 +693,35 @@
 </a>
 </li>
 <li class="md-nav__item">
+<a class="md-nav__link" href="pytest_operation.html">
+<span class="md-ellipsis">
+    
+  
+    Pytest Operation
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="unittest_operation.html">
+<span class="md-ellipsis">
+    
+  
+    Unittest Operation
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="test-operation/github-actions.html">
 <span class="md-ellipsis">
     
   
-    GitHub
+    GitHub Actions
   
 
     
@@ -1001,15 +1026,12 @@
 <div class="md-content" data-md-component="content">
 <article class="md-content__inner md-typeset">
 <h1 id="python-environment">Python Environment</h1>
-<p><br/></p>
 <div class="admonition abstract">
 <p class="admonition-title">Python in this project</p>
 <p>The project uses <strong>system Python</strong> for initial setup and the project-local <strong><code>.venv</code></strong> for normal test and report execution.
 Ollama and the Local LLM are installed separately. See <a href="local_llm_environment.html">Local LLM Environment</a>.</p>
 </div>
-<p><br/></p>
 <h2 id="python-usage">Python Usage</h2>
-<p><br/></p>
 <table>
 <thead>
 <tr>
@@ -1069,9 +1091,7 @@ Ollama and the Local LLM are installed separately. See <a href="local_llm_enviro
 </tr>
 </tbody>
 </table>
-<p><br/></p>
 <h2 id="vs-code-usage">VS Code Usage</h2>
-<p><br/></p>
 <table>
 <thead>
 <tr>
@@ -1139,11 +1159,8 @@ Ollama and the Local LLM are installed separately. See <a href="local_llm_enviro
 Use the explicit project Python path or activate <code>.venv</code> manually when needed.</p>
 </div>
 <p>See <a href="vscode_environment.html">VS Code Environment</a> for Settings, Run and Debug, Run Tasks, and Testing configuration.</p>
-<p><br/></p>
 <h2 id="configuration-and-status">Configuration and Status</h2>
-<p><br/></p>
 <h3 id="config_envjson-and-config_ollamajson">config_env.json and config_ollama.json</h3>
-<p><br/></p>
 <table>
 <thead>
 <tr>
@@ -1188,9 +1205,7 @@ Use the explicit project Python path or activate <code>.venv</code> manually whe
 </tr>
 </tbody>
 </table>
-<p><br/></p>
 <h3 id="check_envsjson">check_envs.json</h3>
-<p><br/></p>
 <p><code>test_reports/checks/check_envs.json</code> records detected OS and Python runtime status.
 Ollama status is written separately to <code>test_reports/checks/check_ollama.json</code>.</p>
 <table>
@@ -1225,9 +1240,7 @@ Ollama status is written separately to <code>test_reports/checks/check_ollama.js
 <p>Both check files are generated data.
 Change <code>config_env.json</code> or <code>config_ollama.json</code> and rerun the check command instead of editing them manually.</p>
 </div>
-<p><br/></p>
 <h2 id="usage-rules">Usage Rules</h2>
-<p><br/></p>
 <table>
 <thead>
 <tr>
@@ -1258,9 +1271,7 @@ Change <code>config_env.json</code> or <code>config_ollama.json</code> and rerun
 </tr>
 </tbody>
 </table>
-<p><br/></p>
 <h2 id="troubleshooting">Troubleshooting</h2>
-<p><br/></p>
 <table>
 <thead>
 <tr>
@@ -1295,11 +1306,8 @@ Change <code>config_env.json</code> or <code>config_ollama.json</code> and rerun
 </tr>
 </tbody>
 </table>
-<p><br/></p>
 <h2 id="environment-installation">Environment Installation</h2>
-<p><br/></p>
 <h3 id="requirements">Requirements</h3>
-<p><br/></p>
 <table>
 <thead>
 <tr>
@@ -1326,9 +1334,7 @@ Change <code>config_env.json</code> or <code>config_ollama.json</code> and rerun
 </tr>
 </tbody>
 </table>
-<p><br/></p>
 <h3 id="install-steps">Install Steps</h3>
-<p><br/></p>
 <p>Run each command from the repository root.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio"/><input id="__tabbed_1_2" name="__tabbed_1" type="radio"/><div class="tabbed-labels"><label for="__tabbed_1_1">Windows PowerShell</label><label for="__tabbed_1_2">Linux and macOS</label></div>
 <div class="tabbed-content">
@@ -1388,9 +1394,7 @@ Change <code>config_env.json</code> or <code>config_ollama.json</code> and rerun
 <div class="highlight"><pre><span></span><code><span class="n">python</span> <span class="n">-m</span> <span class="n">test_envs</span><span class="p">.</span><span class="n">tools</span><span class="p">.</span><span class="n">configuration</span> <span class="nb">set-os</span> <span class="p">-</span><span class="n">-os</span> <span class="n">windows</span>
 </code></pre></div>
 </div>
-<p><br/></p>
 <h3 id="installation-flow">Installation Flow</h3>
-<p><br/></p>
 <p><code>test_envs.test_pipeline.environment_setup python</code> performs these operations:</p>
 <pre class="mermaid"><code>flowchart TD
     START["**environment_setup python**"] --&gt; PLATFORM["Resolve &lt;br/&gt; configured platform"]
@@ -1410,9 +1414,7 @@ Change <code>config_env.json</code> or <code>config_ollama.json</code> and rerun
 <p class="admonition-title">Safe to rerun</p>
 <p>An existing <code>.venv</code> is reused. The command still installs <code>requirements.txt</code> again, so it can be rerun after dependency changes.</p>
 </div>
-<p><br/></p>
 <h3 id="installed-packages">Installed Packages</h3>
-<p><br/></p>
 <table>
 <thead>
 <tr>
@@ -1452,9 +1454,7 @@ Change <code>config_env.json</code> or <code>config_ollama.json</code> and rerun
 </tbody>
 </table>
 <p>The authoritative package versions are defined in <code>requirements.txt</code>.</p>
-<p><br/></p>
 <h2 id="full-test_envs-structure">Full test_envs Structure</h2>
-<p><br/></p>
 <details class="example">
 <summary>test_envs, test_programs, and test_reports</summary>
 <div class="highlight"><pre><span></span><code>test_envs/
@@ -1553,13 +1553,13 @@ Pytest CT execution ultimately resolves to one of these two modes.</p>
               </div>
 </div>
 </a>
-<a aria-label="Next: VS Code" class="md-footer__link md-footer__link--next" href="vscode_environment.html">
+<a aria-label="Next: VS Code Environment" class="md-footer__link md-footer__link--next" href="vscode_environment.html">
 <div class="md-footer__title">
 <span class="md-footer__direction">
                 Next
               </span>
 <div class="md-ellipsis">
-                VS Code
+                VS Code Environment
               </div>
 </div>
 <div class="md-footer__button md-icon">
@@ -1571,7 +1571,7 @@ Pytest CT execution ultimately resolves to one of these two modes.</p>
 <div class="md-footer-meta__inner md-grid">
 <div class="md-copyright">
 <div class="md-copyright__highlight">
-      © 2026 Jeonghun Lee. <br/> All rights reserved.
+      © 2026 Jeonghun Lee. <br/> Licensed under the <a href="https://github.com/JeonghunLee/AI-driven-CI-CT/blob/main/LICENSE">GNU General Public License v3.0</a>.
 
     </div>
   
@@ -1594,5 +1594,6 @@ Pytest CT execution ultimately resolves to one of these two modes.</p>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-MML-AM_CHTML"></script>
 <script src="https://unpkg.com/mermaid@11.12.0/dist/mermaid.min.js"></script>
 <script src="javascripts/mermaid-init.js"></script>
+<script src="javascripts/long-tables.js"></script>
 </body>
 </html>

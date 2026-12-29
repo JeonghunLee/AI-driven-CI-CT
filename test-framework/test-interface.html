@@ -22,6 +22,7 @@
 <link href="../stylesheets/3_admonition.css" rel="stylesheet"/>
 <link href="../stylesheets/4_numbering.css" rel="stylesheet"/>
 <link href="../stylesheets/5_mermaid.css" rel="stylesheet"/>
+<link href="../stylesheets/5_header.css" rel="stylesheet"/>
 <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
 </head>
 <body data-md-color-accent="indigo" data-md-color-primary="indigo" data-md-color-scheme="default" dir="ltr">
@@ -329,7 +330,7 @@
 <span class="md-ellipsis">
     
   
-    Python
+    Python Environment
   
 
     
@@ -341,7 +342,7 @@
 <span class="md-ellipsis">
     
   
-    VS Code
+    VS Code Environment
   
 
     
@@ -353,7 +354,7 @@
 <span class="md-ellipsis">
     
   
-    Ollama
+    Local LLM Environment
   
 
     
@@ -365,7 +366,7 @@
 <span class="md-ellipsis">
     
   
-    MCP
+    MCP Environment
   
 
     
@@ -377,7 +378,7 @@
 <span class="md-ellipsis">
     
   
-    GitHub
+    GitHub Environment
   
 
     
@@ -527,7 +528,7 @@
 <span class="md-ellipsis">
     
   
-    Unittest
+    Unittest Framework
   
 
     
@@ -585,11 +586,35 @@
 </a>
 </li>
 <li class="md-nav__item">
+<a class="md-nav__link" href="../pytest_operation.html">
+<span class="md-ellipsis">
+    
+  
+    Pytest Operation
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../unittest_operation.html">
+<span class="md-ellipsis">
+    
+  
+    Unittest Operation
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="../test-operation/github-actions.html">
 <span class="md-ellipsis">
     
   
-    GitHub
+    GitHub Actions
   
 
     
@@ -805,7 +830,6 @@
 </nav>
 <article class="md-content__inner md-typeset">
 <h1 id="test-interface">Test Interface</h1>
-<p><br/></p>
 <div class="admonition abstract">
 <p class="admonition-title">Test Interface</p>
 <p>A test interface exchanges commands and data with the <strong>device under test (DUT)</strong>.
@@ -823,7 +847,6 @@ The fixture supplies the transport so the test can follow the same communication
     class DUT result
     class IF focus</code></pre>
 <h2 id="common-contract">Common contract</h2>
-<p><br/></p>
 <p><code>TestInterface</code> in <code>test_programs/pytest/test_interfaces/base.py</code> defines the connection and I/O methods.</p>
 <table>
 <thead>
@@ -858,7 +881,6 @@ When a test needs multiple interfaces and instruments, the fixture manages their
 <a href="fixtures.html">Fixtures</a></p>
 </div>
 <h2 id="available-interfaces">Available interfaces</h2>
-<p><br/></p>
 <table>
 <thead>
 <tr>
@@ -871,22 +893,22 @@ When a test needs multiple interfaces and instruments, the fixture manages their
 <tr>
 <td>UART</td>
 <td>Records transmissions and provides loopback responses.</td>
-<td>Timing probe in <code>CT-UART-001</code></td>
+<td>Timing probe in <code class="id">CT-UART-001</code></td>
 </tr>
 <tr>
 <td>USB</td>
 <td>Records transfers using the endpoint and packet size.</td>
-<td>USB loopback in <code>CT-USB-001</code></td>
+<td>USB loopback in <code class="id">CT-USB-001</code></td>
 </tr>
 <tr>
 <td>Network</td>
 <td>Exchanges packets with address, port, and latency data in memory.</td>
-<td>Packet loopback in <code>CT-NETWORK-001</code></td>
+<td>Packet loopback in <code class="id">CT-NETWORK-001</code></td>
 </tr>
 <tr>
 <td>JTAG</td>
 <td>Tracks connection state and transferred data in memory.</td>
-<td>FPGA data path in <code>CT-FPGA-001</code></td>
+<td>FPGA data path in <code class="id">CT-FPGA-001</code></td>
 </tr>
 </tbody>
 </table>
@@ -941,7 +963,7 @@ Physical adapters require handlers that match the test environment.
 <div class="md-footer-meta__inner md-grid">
 <div class="md-copyright">
 <div class="md-copyright__highlight">
-      © 2026 Jeonghun Lee. <br/> All rights reserved.
+      © 2026 Jeonghun Lee. <br/> Licensed under the <a href="https://github.com/JeonghunLee/AI-driven-CI-CT/blob/main/LICENSE">GNU General Public License v3.0</a>.
 
     </div>
   
@@ -964,5 +986,6 @@ Physical adapters require handlers that match the test environment.
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-MML-AM_CHTML"></script>
 <script src="https://unpkg.com/mermaid@11.12.0/dist/mermaid.min.js"></script>
 <script src="../javascripts/mermaid-init.js"></script>
+<script src="../javascripts/long-tables.js"></script>
 </body>
 </html>

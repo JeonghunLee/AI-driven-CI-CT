@@ -10,7 +10,7 @@
 <link href="github_environment.html" rel="next"/>
 <link href="imgs/logo.jpg" rel="icon"/>
 <meta content="mkdocs-1.6.1, mkdocs-material-9.8.3" name="generator"/>
-<title>MCP - AI-driven CI/CT</title>
+<title>MCP Environment - AI-driven CI/CT</title>
 <link href="assets/stylesheets/main.57a0d79d.min.css" rel="stylesheet"/>
 <link href="assets/stylesheets/palette.fb2fffe2.min.css" rel="stylesheet"/>
 <script src="https://unpkg.com/iframe-worker/shim"></script>
@@ -22,6 +22,7 @@
 <link href="stylesheets/3_admonition.css" rel="stylesheet"/>
 <link href="stylesheets/4_numbering.css" rel="stylesheet"/>
 <link href="stylesheets/5_mermaid.css" rel="stylesheet"/>
+<link href="stylesheets/5_header.css" rel="stylesheet"/>
 <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
 </head>
 <body data-md-color-accent="indigo" data-md-color-primary="indigo" data-md-color-scheme="default" dir="ltr">
@@ -29,7 +30,7 @@
 <input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
 <label class="md-overlay" for="__drawer"></label>
 <div data-md-component="skip">
-<a class="md-skip" href="#mcp-external-test-execution">
+<a class="md-skip" href="#mcp-environment">
           Skip to content
         </a>
 </div>
@@ -53,7 +54,7 @@
 <div class="md-header__topic" data-md-component="header-topic">
 <span class="md-ellipsis">
             
-              MCP
+              MCP Environment
             
           </span>
 </div>
@@ -329,7 +330,7 @@
 <span class="md-ellipsis">
     
   
-    Python
+    Python Environment
   
 
     
@@ -341,7 +342,7 @@
 <span class="md-ellipsis">
     
   
-    VS Code
+    VS Code Environment
   
 
     
@@ -353,7 +354,7 @@
 <span class="md-ellipsis">
     
   
-    Ollama
+    Local LLM Environment
   
 
     
@@ -366,7 +367,7 @@
 <span class="md-ellipsis">
     
   
-    MCP
+    MCP Environment
   
 
     
@@ -377,7 +378,7 @@
 <span class="md-ellipsis">
     
   
-    MCP
+    MCP Environment
   
 
     
@@ -473,7 +474,7 @@
 <span class="md-ellipsis">
     
   
-    GitHub
+    GitHub Environment
   
 
     
@@ -585,7 +586,7 @@
 <span class="md-ellipsis">
     
   
-    Unittest
+    Unittest Framework
   
 
     
@@ -643,11 +644,35 @@
 </a>
 </li>
 <li class="md-nav__item">
+<a class="md-nav__link" href="pytest_operation.html">
+<span class="md-ellipsis">
+    
+  
+    Pytest Operation
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="unittest_operation.html">
+<span class="md-ellipsis">
+    
+  
+    Unittest Operation
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="test-operation/github-actions.html">
 <span class="md-ellipsis">
     
   
-    GitHub
+    GitHub Actions
   
 
     
@@ -902,16 +927,13 @@
 </div>
 <div class="md-content" data-md-component="content">
 <article class="md-content__inner md-typeset">
-<h1 id="mcp-external-test-execution">MCP External Test Execution</h1>
-<p><br/></p>
+<h1 id="mcp-environment">MCP Environment</h1>
 <div class="admonition abstract">
 <p class="admonition-title">MCP in this project</p>
 <p><code>test_envs.mcp_server</code> exposes the repository test pipeline to an external MCP host through the local <strong><code>stdio</code></strong> transport.
 To run tests through it, see <a href="test-operation/ai-agent.html">Test Operation: AI Agent</a>.</p>
 </div>
-<p><br/></p>
 <h2 id="exposed-tools">Exposed Tools</h2>
-<p><br/></p>
 <p>Source: <code>test_envs/mcp_server/</code></p>
 <table>
 <thead>
@@ -979,15 +1001,11 @@ To run tests through it, see <a href="test-operation/ai-agent.html">Test Operati
 </tr>
 </tbody>
 </table>
-<p><br/></p>
 <h2 id="install">Install</h2>
-<p><br/></p>
 <p>The MCP server uses the project <code>.venv</code>. Install the project requirements:</p>
 <div class="highlight"><pre><span></span><code><span class="p">.\.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">-m</span> <span class="n">pip</span> <span class="n">install</span> <span class="n">-r</span> <span class="n">requirements</span><span class="p">.</span><span class="n">txt</span>
 </code></pre></div>
-<p><br/></p>
 <h2 id="vs-code-mcp">VS Code MCP</h2>
-<p><br/></p>
 <p>The workspace configuration is stored in <code>.vscode/mcp.json</code>.
 Open the Command Palette, run <code>MCP: List Servers</code>, and start <code>ai-driven-ci-ct</code>.</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
@@ -1048,9 +1066,7 @@ Standard output is reserved for MCP protocol messages; test process output is ca
 <p class="admonition-title">Result records</p>
 <p>Results created through this server record <code>test_request</code> as <code>mcp</code>.</p>
 </div>
-<p><br/></p>
 <h3 id="rule-commands">Rule commands</h3>
-<p><br/></p>
 <p>Each TOML file in <code>test_envs/configs/test_rules/</code> is a command with the name of the file: <code>all</code> and <code>uart</code>. <code>default</code> is <code>uart</code>.
 Add a file such as <code>fpga.toml</code> to get the command <code>fpga</code>; it needs no registration.
 An AI Agent passes the command to <code>get_ollama_test_plan</code> or <code>run_ollama_test_workflow</code>.</p>
@@ -1084,9 +1100,7 @@ An AI Agent passes the command to <code>get_ollama_test_plan</code> or <code>run
 </tr>
 </tbody>
 </table>
-<p><br/></p>
 <h2 id="connection-test">Connection Test</h2>
-<p><br/></p>
 <ol>
 <li>
 <p>Run the protocol contract tests without starting a child process.</p>
@@ -1100,9 +1114,7 @@ An AI Agent passes the command to <code>get_ollama_test_plan</code> or <code>run
 </code></pre></div>
 </li>
 </ol>
-<p><br/></p>
 <h2 id="result-flow">Result Flow</h2>
-<p><br/></p>
 <pre class="mermaid"><code>flowchart TD
     HOST["**External MCP Host**"] --&gt;|stdio| SERVER["**test_envs.mcp_server**"]
     SERVER --&gt; PYTEST["Pytest CT"]
@@ -1152,9 +1164,7 @@ Adding a Python CT case requires no MCP source-code edit; run <code>python -m te
 <p>Local MCP remains an independent external test-control path. GitHub Issue Forms do not select Local MCP;
 Issue automation belongs to GitHub-hosted or self-hosted runners. See <a href="github_environment.html">GitHub Environment</a>.</p>
 </div>
-<p><br/></p>
 <h2 id="hil-safety">HIL Safety</h2>
-<p><br/></p>
 <div class="admonition danger">
 <p class="admonition-title">Pytest HIL is disabled by default</p>
 <p>Enable it only on a machine connected to the intended equipment.</p>
@@ -1188,9 +1198,7 @@ Issue automation belongs to GitHub-hosted or self-hosted runners. See <a href="g
 </tr>
 </tbody>
 </table>
-<p><br/></p>
 <h2 id="network-boundary">Network Boundary</h2>
-<p><br/></p>
 <div class="admonition info">
 <p class="admonition-title">Local <code>stdio</code> only</p>
 <p>The default server is local <code>stdio</code>, so it is available to external MCP applications on the same machine without opening a TCP port.
@@ -1228,7 +1236,7 @@ A remotely hosted Streamable HTTP endpoint requires authentication, TLS, and run
 </main>
 <footer class="md-footer">
 <nav aria-label="Footer" class="md-footer__inner md-grid">
-<a aria-label="Previous: Ollama" class="md-footer__link md-footer__link--prev" href="local_llm_environment.html">
+<a aria-label="Previous: Local LLM Environment" class="md-footer__link md-footer__link--prev" href="local_llm_environment.html">
 <div class="md-footer__button md-icon">
 <svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
 </div>
@@ -1237,17 +1245,17 @@ A remotely hosted Streamable HTTP endpoint requires authentication, TLS, and run
                 Previous
               </span>
 <div class="md-ellipsis">
-                Ollama
+                Local LLM Environment
               </div>
 </div>
 </a>
-<a aria-label="Next: GitHub" class="md-footer__link md-footer__link--next" href="github_environment.html">
+<a aria-label="Next: GitHub Environment" class="md-footer__link md-footer__link--next" href="github_environment.html">
 <div class="md-footer__title">
 <span class="md-footer__direction">
                 Next
               </span>
 <div class="md-ellipsis">
-                GitHub
+                GitHub Environment
               </div>
 </div>
 <div class="md-footer__button md-icon">
@@ -1259,7 +1267,7 @@ A remotely hosted Streamable HTTP endpoint requires authentication, TLS, and run
 <div class="md-footer-meta__inner md-grid">
 <div class="md-copyright">
 <div class="md-copyright__highlight">
-      © 2026 Jeonghun Lee. <br/> All rights reserved.
+      © 2026 Jeonghun Lee. <br/> Licensed under the <a href="https://github.com/JeonghunLee/AI-driven-CI-CT/blob/main/LICENSE">GNU General Public License v3.0</a>.
 
     </div>
   
@@ -1282,5 +1290,6 @@ A remotely hosted Streamable HTTP endpoint requires authentication, TLS, and run
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-MML-AM_CHTML"></script>
 <script src="https://unpkg.com/mermaid@11.12.0/dist/mermaid.min.js"></script>
 <script src="javascripts/mermaid-init.js"></script>
+<script src="javascripts/long-tables.js"></script>
 </body>
 </html>
