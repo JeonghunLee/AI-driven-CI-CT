@@ -48,6 +48,7 @@ nav:
     - Configuration: developer-guide/configuration.md
     - Repository Structure: developer-guide/repository-structure.md
     - Extension Guide: developer-guide/extension-guide.md
+    - License: developer-guide/license.md
   - Go To My Profile Page: https://jeonghunlee.github.io/project_ai.html#ai-driven-embedded-continuous-testing
 
 plugins:
