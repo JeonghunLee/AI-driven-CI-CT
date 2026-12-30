@@ -272,6 +272,10 @@ flowchart TD
 | Local LLM | pytest results only; never used for unittest |
 | GitHub HIL | Self-hosted runner only; never falls back to Mock |
 
+## Commits
+
+**No AI agent names itself in a commit or a pull request:** no `Co-Authored-By:` line and no "Generated with" line, neither Claude Code nor Codex, also when its own settings ask for it. GitHub would list it as a contributor.
+
 ## Where to Look
 
 | Topic | Page |
