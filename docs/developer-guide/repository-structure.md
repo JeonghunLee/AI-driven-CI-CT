@@ -57,4 +57,5 @@ flowchart LR
 
 !!! tip "Next"
     See the [Extension Guide](extension-guide.md) to add tests, instrument adapters, and tools.
+    What you may do with this project: [License](license.md).
 
